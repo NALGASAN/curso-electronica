@@ -9,7 +9,7 @@ const FIELD = trace.fourth
 const GOOD = trace.good
 
 /*
- * 开关、继电器与保护元件, ~67 s. Scenes, each keyed to the words that introduce it:
+ * Interruptores, relés y protecciones, ~67 s. Scenes, each keyed to the words that introduce it:
  *   title → a switch, a relay, a fuse
  *   → pole and throw on one SPDT, then the three kinds side by side (the lever keeps flipping)
  *   → a relay: coil pulls the armature, the contact closes, the lamp lights; nothing but magnetism crosses the gap
@@ -55,10 +55,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.go)} dy={rise(b.go, 1)}>
-          在下面的实验台里给线圈通电，看触点怎么动
+          En el simulador de abajo, energizá la bobina y mirá cómo se mueven los contactos
         </T>
         <Svg>
           <g opacity={enter(t, b.go + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -82,7 +82,7 @@ function Title({ t, b, still, rise }: { t: number; b: Record<string, number>; st
   return (
     <>
       <T x={50} y={10} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        开关、继电器与保护元件
+        Interruptores, relés y protecciones
       </T>
       <Svg>
         <g opacity={a}>
@@ -106,22 +106,22 @@ function Title({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         </g>
       </Svg>
       <T x={20} y={38} size={3.2} weight={600} o={a}>
-        开关
+        Interruptor
       </T>
       <T x={20} y={44} size={2.4} color={MUTED} o={enter(t, b.sw + 0.4, 0.5)}>
-        管通断
+        Conecta y desconecta
       </T>
       <T x={50} y={38} size={3.2} weight={600} o={r}>
-        继电器
+        Relé
       </T>
       <T x={50} y={44} size={2.4} color={MUTED} o={enter(t, b.relay + 0.4, 0.5)}>
-        小电路控制大电路
+        Un circuito chico comanda uno grande
       </T>
       <T x={80} y={38} size={3.2} weight={600} o={p}>
-        保护元件
+        Protecciones
       </T>
       <T x={80} y={44} size={2.4} color={MUTED} o={enter(t, b.prot + 0.4, 0.5)}>
-        出事先牺牲
+        Se sacrifican primero
       </T>
     </>
   )
@@ -188,7 +188,7 @@ function Kinds({ t, b, still }: StageProps) {
         <g transform={`translate(82 27) scale(0.5)`} strokeWidth={0.32 / 0.5} opacity={sideO(b.dpdt)}>
           <Sw kind="dpdt" v={v3} />
         </g>
-        {/* 刀: the moving blade; 掷: the places it can land */}
+        {/* polo: the moving blade; vía: the places it can land */}
         <g opacity={enter(t, b.polew, 0.4) * ann} stroke={VOLT} strokeWidth={0.28}>
           <path d="M33 21 L36 25" />
         </g>
@@ -197,34 +197,34 @@ function Kinds({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={31} y={18.5} size={3.4} weight={600} color={VOLT} o={enter(t, b.polew, 0.4) * ann}>
-        刀
+        Polo
       </T>
       <T x={73} y={28} size={3.4} weight={600} o={enter(t, b.throw, 0.4) * ann} anchor="start">
-        掷
+        Vía
       </T>
       <T x={32} y={8} size={3} weight={600} color={VOLT} o={enter(t, b.n - 0.2, 0.5) * ann}>
-        刀：几条电路
+        Polos: cuántos circuitos
       </T>
       <T x={68} y={8} size={3} weight={600} o={enter(t, b.pos - 0.2, 0.5) * ann}>
-        掷：几个位置
+        Vías: cuántas posiciones
       </T>
       <T x={18} y={41} size={3} weight={600} o={enter(t, b.spst - 0.1, 0.5)}>
-        单刀单掷
+        SPST
       </T>
       <T x={18} y={46.5} size={2.4} color={MUTED} o={enter(t, b.spst + 0.4, 0.5)}>
-        只管通断
+        Solo abre y cierra
       </T>
       <T x={50} y={41} size={3} weight={600} o={enter(t, b.spdt - 0.1, 0.5)}>
-        单刀双掷
+        SPDT
       </T>
       <T x={50} y={46.5} size={2.4} color={MUTED} o={enter(t, b.spdt + 0.4, 0.5)}>
-        二选一
+        Elige entre dos
       </T>
       <T x={82} y={41} size={3} weight={600} o={enter(t, b.dpdt - 0.1, 0.5)}>
-        双刀双掷
+        DPDT
       </T>
       <T x={82} y={46.5} size={2.4} color={MUTED} o={enter(t, b.dpdt + 0.4, 0.5)}>
-        同时切两路
+        Conmuta dos a la vez
       </T>
     </>
   )
@@ -282,13 +282,13 @@ function Relay({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={21} y={42} size={2.6} weight={600} o={enter(t, b.coilw, 0.5)}>
-        线圈
+        Bobina
       </T>
       <T x={31} y={12.5} size={2.6} weight={600} o={enter(t, b.pull, 0.5)} color={FG}>
-        衔铁
+        Armadura
       </T>
       <T x={65} y={16.5} size={2.6} weight={600} anchor="start" o={enter(t, b.contact, 0.5)}>
-        触点
+        Contactos
       </T>
       <T x={8} y={21} size={2.4} color={VOLT} o={enter(t, b.v5, 0.5)} className="tabular">
         5 V
@@ -297,7 +297,7 @@ function Relay({ t, b, still }: StageProps) {
         220 V
       </T>
       <T x={39} y={50} size={2.4} weight={600} color={MUTED} o={iso}>
-        电气隔离：只靠磁力
+        Aislación: solo los une el magnetismo
       </T>
     </>
   )
@@ -347,25 +347,25 @@ function Drive({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
         5 V
       </T>
       <T x={7.5} y={33} size={2.2} o={pin}>
-        引脚
+        Pin
       </T>
       <T x={7.5} y={41} size={2.3} color={MUTED} o={enter(t, b.pin + 0.3, 0.5)}>
-        只有十几毫安
+        Solo 10 a 20 mA
       </T>
       <T x={47} y={14} size={2.4} anchor="end" weight={600} color={POWER} o={coil} className="tabular">
-        线圈 70 mA
+        Bobina 70 mA
       </T>
       <T x={62} y={36} size={2.8} anchor="start" weight={600} o={tr} dy={rise(b.bjt - 0.2, 1)}>
-        三极管
+        Transistor
       </T>
       <T x={62} y={41} size={2.3} anchor="start" color={MUTED} o={tr}>
-        当电子开关
+        Como llave electrónica
       </T>
       <T x={73.5} y={16} size={2.6} anchor="start" weight={600} color={AMP} o={dio}>
-        续流二极管
+        Diodo de rueda libre
       </T>
       <T x={73.5} y={21} size={2.3} anchor="start" color={MUTED} o={dio}>
-        反着并在线圈上
+        En paralelo e inversa con la bobina
       </T>
     </div>
   )
@@ -401,22 +401,22 @@ function FuseScene({ t, b, still }: StageProps) {
         <LoopFlow x0={14} y0={14} x1={80} y1={42} phase={phase} spacing={3.6} o={loop * (blown ? 0 : 1) * (still ? 0 : 1)} skip={(x, y) => (y === 14 && x > 29 && x < 51) || (x === 14 && y > 26 && y < 29.5) || (x === 80 && y > 20 && y < 36)} />
       </Svg>
       <T x={40} y={7.4} size={2.8} weight={600} o={enter(t, b.fusew - 0.1, 0.5)}>
-        保险丝
+        Fusible
       </T>
       <T x={40} y={20.2} size={2.4} color={MUTED} o={enter(t, b.ser, 0.5)}>
-        串在回路里
+        En serie con el lazo
       </T>
       <T x={47} y={28} size={2.4} anchor="end" color={MUTED} o={loop}>
-        电流
+        Corriente
       </T>
       <T x={49} y={28} size={6} anchor="start" weight={600} color={blown ? MUTED : glow > 0.4 ? POWER : AMP} o={loop} className="tabular">
         {a.toFixed(1)} A
       </T>
       <T x={47} y={36} size={2.4} color={MUTED} o={enter(t, b.ser + 0.4, 0.5)}>
-        额定 2 A
+        Nominal 2 A
       </T>
       <T x={40} y={46.5} size={3.2} weight={600} color={POWER} o={enter(t, b.blow, 0.4)}>
-        熔断：一次性
+        Se funde: un solo uso
       </T>
     </>
   )
@@ -456,25 +456,25 @@ function Tvs({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise 
         <Draw d={clipped} p={clipP} stroke={VOLT} strokeWidth={0.7} />
       </Svg>
       <T x={14} y={14.5} size={2.4} color={MUTED} o={line}>
-        信号线
+        Línea de señal
       </T>
       <T x={41.5} y={20} size={2.4} o={line}>
-        芯片
+        Chip
       </T>
       <T x={24} y={46} size={2.6} weight={600} o={enter(t, b.tvsw - 0.1, 0.5)} dy={rise(b.tvsw - 0.1, 1)}>
-        瞬态抑制二极管
+        Diodo TVS
       </T>
       <T x={20.5} y={30} size={2.3} anchor="end" color={MUTED} o={par}>
-        并在线和地之间
+        Entre la línea y masa
       </T>
       <T x={55} y={36} size={2.2} anchor="end" color={MUTED} o={line} className="tabular">
         5 V
       </T>
       <T x={66} y={12} size={2.6} weight={600} color={POWER} o={enter(t, b.par + 1.4, 0.4)}>
-        尖峰
+        Pico
       </T>
       <T x={94} y={26.8} size={2.4} anchor="end" weight={600} color={VOLT} o={thr} className="tabular">
-        钳在 5.8 V
+        Recortado en 5.8 V
       </T>
     </>
   )
@@ -491,7 +491,7 @@ function Warn({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
   return (
     <>
       <T x={50} y={8} size={3.2} weight={600} o={l} dy={rise(b.warn - 0.1, 1)}>
-        保险丝保护的是
+        El fusible protege
       </T>
       <Svg>
         <g opacity={wire}>
@@ -505,29 +505,29 @@ function Warn({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
         <Draw d="M80 29 l5 5 M85 29 l-5 5" p={human} stroke={POWER} strokeWidth={0.7} />
       </Svg>
       <T x={26} y={38} size={3} weight={600} o={wire}>
-        导线和电源
+        Cables y fuente
       </T>
       <T x={74} y={40.5} size={3} weight={600} o={human}>
-        不是人
+        No a las personas
       </T>
       <T x={74} y={44.5} size={2.3} color={MUTED} o={enter(t, b.human + 0.4, 0.5)}>
-        几十毫安就致命
+        Decenas de mA pueden matar
       </T>
       <T x={26} y={44.5} size={2.3} color={MUTED} o={enter(t, b.wire + 0.4, 0.5)}>
-        过流时先熔断
+        Se funde ante sobrecorriente
       </T>
       <T x={50} y={49.5} size={2.8} weight={600} color={POWER} o={bigger}>
-        不要换更大的，更不能用铜丝
+        Nunca uno más grande, ni un alambre
       </T>
       <T x={50} y={30} size={3.2} weight={600} o={why} dy={rise(b.why - 0.1, 1)}>
-        烧了，先找原因
+        Si se quemó, buscá la causa
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "开关、继电器与保护元件",
+  title: "Interruptores, relés y protecciones",
   timing,
   poster: 6.9,
   Stage,

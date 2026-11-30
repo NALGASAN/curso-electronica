@@ -9,9 +9,9 @@ import timing from "./timing.json"
 const FIELD = trace.fourth
 
 /*
- * 电感器, ~68 s. Scenes, each keyed to the words that introduce it:
+ * Inductores, ~68 s. Scenes, each keyed to the words that introduce it:
  *   title → capacitor keeps its voltage, inductor keeps its current
- *   → a coil with a field growing around it → "想变大，顶着；想变小，推着"
+ *   → a coil with a field growing around it → "Si quiere subir, se opone; si quiere bajar, empuja"
  *   → I(t) and V(t) plotted together: V is the slope of I
  *   → closing a switch: the current climbs, τ = L / R
  *   → opening it: 350 V spike; with the freewheel diode: 12.7 V and a slow decay
@@ -28,7 +28,7 @@ function Stage({ t, b, still }: StageProps) {
   const climb = span(t, b.rise - 0.3, b.off - 0.15, 0.3, 0.3)
   const kick = span(t, b.off - 0.3, b.types - 0.15, 0.3, 0.3)
   const types = span(t, b.types - 0.3, b.mirror - 0.15, 0.3, 0.3)
-  // the mirror table holds a beat longer: its last cell (电流) lands just before the outro line
+  // the mirror table holds a beat longer: its last cell (Corriente) lands just before the outro line
   const mirror = span(t, b.mirror - 0.3, b.outro - 0.1, 0.3, 0.3)
   const outro = enter(t, b.outro + 0.1, 0.4)
 
@@ -60,10 +60,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro + 0.1)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.open)} dy={rise(b.open, 1)}>
-          断开开关，对比有没有续流二极管
+          Abrí la llave y compará con y sin diodo de rueda libre
         </T>
         <Svg>
           <g opacity={enter(t, b.open + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -85,7 +85,7 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
   return (
     <>
       <T x={50} y={10} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        电感器
+        Inductores
       </T>
       <Svg>
         <g opacity={l}>
@@ -100,16 +100,16 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
         </g>
       </Svg>
       <T x={27} y={37} size={3} weight={600} o={l}>
-        电容
+        Capacitor
       </T>
       <T x={27} y={43} size={2.6} color={VOLT} o={enter(t, b.cap + 0.7, 0.5)}>
-        不让电压突变
+        La tensión no cambia de golpe
       </T>
       <T x={73} y={37} size={3} weight={600} o={r}>
-        电感
+        Inductor
       </T>
       <T x={73} y={43} size={2.6} color={AMP} o={enter(t, b.cur - 0.1, 0.5)}>
-        不让电流突变
+        La corriente no cambia de golpe
       </T>
     </>
   )
@@ -151,13 +151,13 @@ function Coil({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={26} y={45} size={3} weight={600} o={enter(t, b.coilw, 0.5)}>
-        绕成线圈
+        Bobina
       </T>
       <T x={50} y={45} size={3} weight={600} color={FIELD} o={enter(t, b.field, 0.5)}>
-        建起磁场
+        Campo magnético
       </T>
       <T x={74} y={45} size={3} weight={600} color={VOLT} o={enter(t, b.energy, 0.5)}>
-        存下能量
+        Guarda energía
       </T>
     </>
   )
@@ -174,7 +174,7 @@ function Inertia({ t, b, rise }: { t: number; b: Record<string, number>; rise: R
   return (
     <>
       <T x={50} y={9} size={3.6} weight={600} o={head} dy={rise(b.inertia - 0.1, 1)}>
-        磁场不肯立刻变
+        El campo no cambia al instante
       </T>
       <Svg>
         <g opacity={stuck}>
@@ -197,16 +197,16 @@ function Inertia({ t, b, rise }: { t: number; b: Record<string, number>; rise: R
         </g>
       </Svg>
       <T x={26} y={14.5} size={2.6} color={AMP} o={up}>
-        电流想变大
+        La corriente quiere subir
       </T>
       <T x={26} y={42} size={2.8} weight={600} color={VOLT} o={enter(t, b.up + 0.3, 0.5)}>
-        线圈顶着它
+        La bobina se opone
       </T>
       <T x={74} y={14.5} size={2.6} color={AMP} o={down}>
-        电流想变小
+        La corriente quiere bajar
       </T>
       <T x={74} y={42} size={2.8} weight={600} color={VOLT} o={enter(t, b.down + 0.3, 0.5)}>
-        线圈推着它
+        La bobina la empuja
       </T>
     </>
   )
@@ -284,16 +284,16 @@ function Slope({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={SX0 + 1.5} y={6.5} size={2.6} anchor="start" color={AMP} o={axes}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={SX0 + 1.5} y={29} size={2.6} anchor="start" color={VOLT} o={enter(t, b.lv, 0.5)}>
-        线圈两端的电压 <V c={VOLT}>V</V>
+        Tensión en la bobina <V c={VOLT}>V</V>
       </T>
       <T x={x(0.45)} y={51} size={2.6} weight={600} color={VOLT} o={steep}>
-        变得快：电压高
+        Cambio rápido: tensión alta
       </T>
       <T x={x(0.91)} y={51} size={2.6} weight={600} color={AMP} o={flat}>
-        不变：电压为 0
+        Sin cambio: tensión 0
       </T>
     </>
   )
@@ -367,16 +367,16 @@ function Climb({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         <V>R</V>
       </T>
       <T x={16} y={31.5} size={2.6} anchor="start" color={VOLT} o={circuit}>
-        电源
+        Fuente
       </T>
       <T x={GX0 - 2} y={yv(1)} size={2.2} anchor="end" color={AMP} o={axes}>
         <V c={AMP}>V</V> ÷ <V>R</V>
       </T>
       <T x={GX0} y={GY1 - 5} size={2.4} color={MUTED} o={axes}>
-        线圈的电流
+        Corriente
       </T>
       <T x={GX1 + 2} y={GY0 - 2.4} size={2.2} anchor="end" color={MUTED} o={axes}>
-        时间
+        Tiempo
       </T>
       <T x={xu(1)} y={GY0 + 3} size={2.2} color={MUTED} o={m}>
         1τ
@@ -449,29 +449,29 @@ function Kick({ t, b, still }: StageProps) {
         12 V
       </T>
       <T x={46} y={42.5} size={2.6} weight={600} color={AMP} o={enter(t, b.dio - 0.1, 0.5)}>
-        续流二极管
+        Diodo de rueda libre
       </T>
 
       <T x={59} y={14} size={2.5} anchor="start" color={MUTED} o={o}>
-        开关上的尖峰
+        Pico en la llave
       </T>
       <T x={92} y={14} size={4.8} anchor="end" weight={600} color={volts > 100 ? POWER : VOLT} o={o} className="tabular">
         {volts >= 100 ? Math.round(volts) : volts.toFixed(volts === 0 ? 0 : 1)} V
       </T>
       <T x={59} y={30.5} size={2.5} anchor="start" color={POWER} o={spikeLbl}>
-        触点拉弧，三极管会被击穿
+        Arco en los contactos; un transistor se perfora
       </T>
       <T x={59} y={30.5} size={2.5} anchor="start" color={VOLT} o={enter(t, off2, 0.5)}>
-        只比电源高 0.7 V
+        Solo 0.7 V sobre la fuente
       </T>
       <T x={59} y={38} size={2.5} anchor="start" color={MUTED} o={o}>
-        线圈的电流
+        I en la bobina
       </T>
       <T x={92} y={38} size={4.8} anchor="end" weight={600} color={AMP} o={o} className="tabular">
         {Math.round(readI)} mA
       </T>
       <T x={59} y={46} size={2.5} anchor="start" color={MUTED} o={enter(t, b.burn - 0.3, 0.5)}>
-        电流在回路里慢慢耗掉
+        La corriente se extingue de a poco en el lazo
       </T>
     </>
   )
@@ -484,14 +484,14 @@ function Kinds({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
   const c = enter(t, b.types + 0.3, 0.5)
   const d = enter(t, b.types + 0.6, 0.5)
   const cols = [
-    { x: 17, name: "功率电感", note: "电源里储能", at: b.pwr },
-    { x: 50, name: "磁珠", note: "吸收噪声，变成热", at: b.bead },
-    { x: 83, name: "变压器", note: "改变电压，电气隔离", at: b.xfmr },
+    { x: 17, name: "Inductor de potencia", note: "guarda energía en fuentes", at: b.pwr },
+    { x: 50, name: "Ferrita", note: "absorbe ruido y lo vuelve calor", at: b.bead },
+    { x: 83, name: "Transformador", note: "cambia la tensión y aísla", at: b.xfmr },
   ]
   return (
     <>
       <T x={50} y={8} size={2.8} color={MUTED} o={a}>
-        常见的电感
+        Inductores comunes
       </T>
       <Svg>
         <g opacity={a}>
@@ -530,9 +530,9 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
   const head = enter(t, b.mirror - 0.1, 0.5)
   const m = enter(t, b.mir, 0.5)
   const rows = [
-    { y: 28, label: "不能突变的量", l: <span style={{ color: VOLT }}>电压</span>, r: <span style={{ color: AMP }}>电流</span>, la: b.cv, ra: b.ci },
-    { y: 36.5, label: "时间常数", l: <span><V>R</V><V>C</V></span>, r: <span><V>L</V> ÷ <V>R</V></span>, la: b.mir, ra: b.mir },
-    { y: 45, label: "对直流稳态", l: <span>相当于断路</span>, r: <span>相当于导线</span>, la: b.mir + 0.8, ra: b.mir + 0.8 },
+    { y: 28, label: "No puede cambiar de golpe", l: <span style={{ color: VOLT }}>Tensión</span>, r: <span style={{ color: AMP }}>Corriente</span>, la: b.cv, ra: b.ci },
+    { y: 36.5, label: "Constante de tiempo", l: <span><V>R</V><V>C</V></span>, r: <span><V>L</V> ÷ <V>R</V></span>, la: b.mir, ra: b.mir },
+    { y: 45, label: "En continua, en régimen", l: <span>circuito abierto</span>, r: <span>un cable</span>, la: b.mir + 0.8, ra: b.mir + 0.8 },
   ]
   return (
     <>
@@ -549,10 +549,10 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
         <path d="M65 8 V50" stroke={LINE} strokeWidth={0.25} strokeDasharray="0.8 0.8" opacity={m} />
       </Svg>
       <T x={50} y={18} size={2.8} weight={600} o={head} dy={rise(b.mirror - 0.1, 1)}>
-        电容
+        Capacitor
       </T>
       <T x={80} y={18} size={2.8} weight={600} o={head} dy={rise(b.mirror - 0.1, 1)}>
-        电感
+        Inductor
       </T>
       {rows.map((r) => (
         <React.Fragment key={r.label}>
@@ -572,7 +572,7 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
 }
 
 export const film: FilmDef = {
-  title: "电感器",
+  title: "Inductores",
   timing,
   poster: 7.0,
   Stage,

@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "电容不让电压突变，电感正相反：它不让电流突变。",
+   "text": "El capacitor no deja que la tensión cambie de golpe; el inductor, al revés: no deja que cambie de golpe la corriente.",
    "start": 0.9,
    "end": 6.92
   },
   {
    "id": "coil",
-   "text": "把导线绕成线圈，电流一过，就建起磁场，把能量存在里面。",
+   "text": "Un cable enrollado en bobina: cuando pasa corriente, crea un campo magnético y guarda energía en él.",
    "start": 7.62,
    "end": 13.34
   },
   {
    "id": "inertia",
-   "text": "磁场不肯立刻变：电流想变大，线圈顶着；想变小，线圈推着。",
+   "text": "El campo no cambia al instante: si la corriente quiere subir, la bobina se opone; si quiere bajar, la empuja.",
    "start": 14.14,
    "end": 20.58
   },
   {
    "id": "volt",
-   "text": "线圈两端的电压，取决于电流变化的快慢；电流不变，电压就为零。",
+   "text": "La tensión en la bobina depende de qué tan rápido cambia la corriente; si la corriente no cambia, la tensión es cero.",
    "start": 21.38,
    "end": 28.39
   },
   {
    "id": "rise",
-   "text": "接上电源，电流沿曲线慢慢爬升，快慢由电感除以电阻决定。",
+   "text": "Al conectar la fuente, la corriente sube de a poco por una curva; la velocidad la fija la inductancia dividida por la resistencia.",
    "start": 29.19,
    "end": 35.14
   },
   {
    "id": "off",
-   "text": "最危险的是断电：电流没了去路，线圈就把电压一路顶高。",
+   "text": "Lo más peligroso es cortar: la corriente se queda sin camino y la bobina eleva la tensión todo lo que haga falta.",
    "start": 35.94,
    "end": 41.01
   },
   {
    "id": "diode",
-   "text": "办法是并联一只续流二极管，让电流绕回线圈，慢慢耗掉。",
+   "text": "La solución es un diodo de rueda libre en paralelo: la corriente vuelve a la bobina y se extingue de a poco.",
    "start": 41.81,
    "end": 46.79
   },
   {
    "id": "types",
-   "text": "常见的电感：功率电感储能，磁珠吸收噪声，变压器改变电压。",
+   "text": "Inductores comunes: el de potencia guarda energía, la ferrita absorbe ruido y el transformador cambia la tensión.",
    "start": 47.59,
    "end": 55.02
   },
   {
    "id": "mirror",
-   "text": "电感是电容的镜像：一个守着电压，一个守着电流。",
+   "text": "El inductor es el espejo del capacitor: uno cuida la tensión y el otro, la corriente.",
    "start": 55.82,
    "end": 60.42
   },
   {
    "id": "outro",
-   "text": "下面的实验里，断开开关，看看有没有二极管的区别。",
+   "text": "En el simulador de abajo, abrí la llave y fijate qué diferencia hace el diodo.",
    "start": 61.12,
    "end": 66.04
   }
@@ -105,52 +105,52 @@
   {
    "start": 0.9,
    "end": 6.92,
-   "text": "电容不让电压突变，电感正相反：它不让电流突变。"
+   "text": "El capacitor no deja que la tensión cambie de golpe; el inductor, al revés: no deja que cambie de golpe la corriente."
   },
   {
    "start": 7.62,
    "end": 13.34,
-   "text": "把导线绕成线圈，电流一过，就建起磁场，把能量存在里面。"
+   "text": "Un cable enrollado en bobina: cuando pasa corriente, crea un campo magnético y guarda energía en él."
   },
   {
    "start": 14.14,
    "end": 20.58,
-   "text": "磁场不肯立刻变：电流想变大，线圈顶着；想变小，线圈推着。"
+   "text": "El campo no cambia al instante: si la corriente quiere subir, la bobina se opone; si quiere bajar, la empuja."
   },
   {
    "start": 21.38,
    "end": 28.39,
-   "text": "线圈两端的电压，取决于电流变化的快慢；电流不变，电压就为零。"
+   "text": "La tensión en la bobina depende de qué tan rápido cambia la corriente; si la corriente no cambia, la tensión es cero."
   },
   {
    "start": 29.19,
    "end": 35.14,
-   "text": "接上电源，电流沿曲线慢慢爬升，快慢由电感除以电阻决定。"
+   "text": "Al conectar la fuente, la corriente sube de a poco por una curva; la velocidad la fija la inductancia dividida por la resistencia."
   },
   {
    "start": 35.94,
    "end": 41.01,
-   "text": "最危险的是断电：电流没了去路，线圈就把电压一路顶高。"
+   "text": "Lo más peligroso es cortar: la corriente se queda sin camino y la bobina eleva la tensión todo lo que haga falta."
   },
   {
    "start": 41.81,
    "end": 46.79,
-   "text": "办法是并联一只续流二极管，让电流绕回线圈，慢慢耗掉。"
+   "text": "La solución es un diodo de rueda libre en paralelo: la corriente vuelve a la bobina y se extingue de a poco."
   },
   {
    "start": 47.59,
    "end": 55.02,
-   "text": "常见的电感：功率电感储能，磁珠吸收噪声，变压器改变电压。"
+   "text": "Inductores comunes: el de potencia guarda energía, la ferrita absorbe ruido y el transformador cambia la tensión."
   },
   {
    "start": 55.82,
    "end": 60.42,
-   "text": "电感是电容的镜像：一个守着电压，一个守着电流。"
+   "text": "El inductor es el espejo del capacitor: uno cuida la tensión y el otro, la corriente."
   },
   {
    "start": 61.12,
    "end": 66.04,
-   "text": "下面的实验里，断开开关，看看有没有二极管的区别。"
+   "text": "En el simulador de abajo, abrí la llave y fijate qué diferencia hace el diodo."
   }
  ]
 }

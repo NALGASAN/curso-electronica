@@ -3,67 +3,67 @@
  "lines": [
   {
    "id": "intro",
-   "text": "电阻只会发热，电容却能把电存起来，再放出去。",
+   "text": "Una resistencia solo calienta; un capacitor puede guardar la electricidad y devolverla.",
    "start": 0.9,
    "end": 5.23
   },
   {
    "id": "plates",
-   "text": "两片导体夹一层绝缘，一加电压，就聚起正负电荷。",
+   "text": "Dos conductores con un aislante en el medio: al aplicar tensión, se acumulan cargas positivas y negativas.",
    "start": 5.93,
    "end": 10.58
   },
   {
    "id": "q",
-   "text": "存下的电荷和电压成正比，比例叫电容量，单位是法拉。",
+   "text": "La carga guardada es proporcional a la tensión; la constante es la capacidad, y se mide en farads.",
    "start": 11.38,
    "end": 16.56
   },
   {
    "id": "jump",
-   "text": "灌水时，水位只能慢慢涨；电容的电压，也不能突变。",
+   "text": "Al llenar un balde, el nivel sube de a poco; la tensión de un capacitor tampoco puede cambiar de golpe.",
    "start": 17.26,
    "end": 22.18
   },
   {
    "id": "rc",
-   "text": "经过电阻充电：先快后慢，越接近电源电压，就越慢。",
+   "text": "Al cargarse por una resistencia, primero va rápido y después lento: cuanto más cerca de la fuente, más lento.",
    "start": 22.98,
    "end": 27.95
   },
   {
    "id": "tau",
-   "text": "快慢由时间常数决定，它等于电阻乘以电容。",
+   "text": "La velocidad la define la constante de tiempo: resistencia por capacidad.",
    "start": 28.65,
    "end": 32.71
   },
   {
    "id": "t63",
-   "text": "一个时间常数，充到六成三；五个，就算充满。",
+   "text": "En una constante de tiempo llega al 63 %; en cinco, se considera cargado.",
    "start": 33.41,
    "end": 37.83
   },
   {
    "id": "ex",
-   "text": "一万欧配一百微法，时间常数正好一秒。",
+   "text": "10 kΩ con 100 μF dan una constante de tiempo de justo un segundo.",
    "start": 38.53,
    "end": 41.6
   },
   {
    "id": "types",
-   "text": "电容分好几种：电解的容量大，但有正负极，接反会鼓包。",
+   "text": "Hay varios tipos: los electrolíticos tienen mucha capacidad, pero tienen polaridad, y al revés se inflan.",
    "start": 42.4,
    "end": 48.18
   },
   {
    "id": "decouple",
-   "text": "芯片的电源脚旁边，总要放一只一百纳法，就近补电。",
+   "text": "Junto al pin de alimentación de cada chip va siempre uno de 100 nF, que repone desde ahí cerca.",
    "start": 48.98,
    "end": 53.26
   },
   {
    "id": "outro",
-   "text": "下面的实验里，改电阻和电容，看充电曲线怎么变。",
+   "text": "En el simulador de abajo, cambiá la resistencia y el capacitor y mirá cómo cambia la curva de carga.",
    "start": 53.96,
    "end": 59.06
   }
@@ -117,57 +117,57 @@
   {
    "start": 0.9,
    "end": 5.23,
-   "text": "电阻只会发热，电容却能把电存起来，再放出去。"
+   "text": "Una resistencia solo calienta; un capacitor puede guardar la electricidad y devolverla."
   },
   {
    "start": 5.93,
    "end": 10.58,
-   "text": "两片导体夹一层绝缘，一加电压，就聚起正负电荷。"
+   "text": "Dos conductores con un aislante en el medio: al aplicar tensión, se acumulan cargas positivas y negativas."
   },
   {
    "start": 11.38,
    "end": 16.56,
-   "text": "存下的电荷和电压成正比，比例叫电容量，单位是法拉。"
+   "text": "La carga guardada es proporcional a la tensión; la constante es la capacidad, y se mide en farads."
   },
   {
    "start": 17.26,
    "end": 22.18,
-   "text": "灌水时，水位只能慢慢涨；电容的电压，也不能突变。"
+   "text": "Al llenar un balde, el nivel sube de a poco; la tensión de un capacitor tampoco puede cambiar de golpe."
   },
   {
    "start": 22.98,
    "end": 27.95,
-   "text": "经过电阻充电：先快后慢，越接近电源电压，就越慢。"
+   "text": "Al cargarse por una resistencia, primero va rápido y después lento: cuanto más cerca de la fuente, más lento."
   },
   {
    "start": 28.65,
    "end": 32.71,
-   "text": "快慢由时间常数决定，它等于电阻乘以电容。"
+   "text": "La velocidad la define la constante de tiempo: resistencia por capacidad."
   },
   {
    "start": 33.41,
    "end": 37.83,
-   "text": "一个时间常数，充到 63%；五个，就算充满。"
+   "text": "En una constante de tiempo llega al 63 %; en cinco, se considera cargado."
   },
   {
    "start": 38.53,
    "end": 41.6,
-   "text": "10 kΩ 配 100 μF，时间常数正好 1 s。"
+   "text": "10 kΩ con 100 μF dan una constante de tiempo de justo un segundo."
   },
   {
    "start": 42.4,
    "end": 48.18,
-   "text": "电容分好几种：电解的容量大，但有正负极，接反会鼓包。"
+   "text": "Hay varios tipos: los electrolíticos tienen mucha capacidad, pero tienen polaridad, y al revés se inflan."
   },
   {
    "start": 48.98,
    "end": 53.26,
-   "text": "芯片的电源脚旁边，总要放一只 100 nF，就近补电。"
+   "text": "Junto al pin de alimentación de cada chip va siempre uno de 100 nF, que repone desde ahí cerca."
   },
   {
    "start": 53.96,
    "end": 59.06,
-   "text": "下面的实验里，改电阻和电容，看充电曲线怎么变。"
+   "text": "En el simulador de abajo, cambiá la resistencia y el capacitor y mirá cómo cambia la curva de carga."
   }
  ]
 }

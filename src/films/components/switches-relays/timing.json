@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "开关管通断，继电器用小电路控制大电路，保护元件出事先牺牲。",
+   "text": "El interruptor conecta y desconecta, el relé deja que un circuito chico comande uno grande y las protecciones se sacrifican primero.",
    "start": 0.9,
    "end": 8.3
   },
   {
    "id": "pole",
-   "text": "开关用刀和掷来描述：刀是几条电路，掷是几个位置。",
+   "text": "Los interruptores se describen por polos y vías: los polos son cuántos circuitos y las vías, cuántas posiciones.",
    "start": 9.0,
    "end": 14.43
   },
   {
    "id": "kinds",
-   "text": "单刀单掷只管通断，单刀双掷二选一，双刀双掷同时切两路。",
+   "text": "El SPST solo abre y cierra, el SPDT elige entre dos y el DPDT conmuta dos circuitos a la vez.",
    "start": 15.13,
    "end": 21.89
   },
   {
    "id": "coil",
-   "text": "继电器里有线圈和触点：线圈一通电，吸动衔铁，触点切换。",
+   "text": "Un relé tiene una bobina y contactos: al energizar la bobina, atrae la armadura y los contactos conmutan.",
    "start": 22.69,
    "end": 28.27
   },
   {
    "id": "iso",
-   "text": "两侧没有导线，只靠磁力相连，所以五伏能安全地控制两百二十伏。",
+   "text": "Los dos lados no tienen cables entre sí, solo los une el magnetismo: por eso 5 V pueden comandar 220 V con seguridad.",
    "start": 28.97,
    "end": 34.79
   },
   {
    "id": "drive",
-   "text": "引脚带不动线圈，要加三极管驱动；线圈两端，别忘了续流二极管。",
+   "text": "Un pin no puede manejar la bobina: hace falta un transistor. Y en la bobina, no te olvides del diodo de rueda libre.",
    "start": 35.59,
    "end": 42.58
   },
   {
    "id": "fuse",
-   "text": "防过流的元件串联：电流一超，保险丝就熔断。",
+   "text": "Las protecciones contra sobrecorriente van en serie: si la corriente se pasa, el fusible se funde.",
    "start": 43.38,
    "end": 47.88
   },
   {
    "id": "tvs",
-   "text": "防过压的元件并联：尖峰一来，瞬态抑制二极管就把它钳住。",
+   "text": "Las protecciones contra sobretensión van en paralelo: cuando llega un pico, el diodo TVS lo recorta.",
    "start": 48.68,
    "end": 54.49
   },
   {
    "id": "warn",
-   "text": "保险丝保护的是导线，不是人；烧了，先找原因，别换更大的。",
+   "text": "El fusible protege los cables, no a las personas. Si se quema, buscá la causa; no pongas uno más grande.",
    "start": 55.29,
    "end": 61.34
   },
   {
    "id": "outro",
-   "text": "下面，先通电线圈，看触点怎么动。",
+   "text": "Abajo, energizá primero la bobina y mirá cómo se mueven los contactos.",
    "start": 62.04,
    "end": 65.12
   }
@@ -108,52 +108,52 @@
   {
    "start": 0.9,
    "end": 8.3,
-   "text": "开关管通断，继电器用小电路控制大电路，保护元件出事先牺牲。"
+   "text": "El interruptor conecta y desconecta, el relé deja que un circuito chico comande uno grande y las protecciones se sacrifican primero."
   },
   {
    "start": 9.0,
    "end": 14.43,
-   "text": "开关用刀和掷来描述：刀是几条电路，掷是几个位置。"
+   "text": "Los interruptores se describen por polos y vías: los polos son cuántos circuitos y las vías, cuántas posiciones."
   },
   {
    "start": 15.13,
    "end": 21.89,
-   "text": "单刀单掷只管通断，单刀双掷二选一，双刀双掷同时切两路。"
+   "text": "El SPST solo abre y cierra, el SPDT elige entre dos y el DPDT conmuta dos circuitos a la vez."
   },
   {
    "start": 22.69,
    "end": 28.27,
-   "text": "继电器里有线圈和触点：线圈一通电，吸动衔铁，触点切换。"
+   "text": "Un relé tiene una bobina y contactos: al energizar la bobina, atrae la armadura y los contactos conmutan."
   },
   {
    "start": 28.97,
    "end": 34.79,
-   "text": "两侧没有导线，只靠磁力相连，所以 5 V 能安全地控制 220 V。"
+   "text": "Los dos lados no tienen cables entre sí, solo los une el magnetismo: por eso 5 V pueden comandar 220 V con seguridad."
   },
   {
    "start": 35.59,
    "end": 42.58,
-   "text": "引脚带不动线圈，要加三极管驱动；线圈两端，别忘了续流二极管。"
+   "text": "Un pin no puede manejar la bobina: hace falta un transistor. Y en la bobina, no te olvides del diodo de rueda libre."
   },
   {
    "start": 43.38,
    "end": 47.88,
-   "text": "防过流的元件串联：电流一超，保险丝就熔断。"
+   "text": "Las protecciones contra sobrecorriente van en serie: si la corriente se pasa, el fusible se funde."
   },
   {
    "start": 48.68,
    "end": 54.49,
-   "text": "防过压的元件并联：尖峰一来，瞬态抑制二极管就把它钳住。"
+   "text": "Las protecciones contra sobretensión van en paralelo: cuando llega un pico, el diodo TVS lo recorta."
   },
   {
    "start": 55.29,
    "end": 61.34,
-   "text": "保险丝保护的是导线，不是人；烧了，先找原因，别换更大的。"
+   "text": "El fusible protege los cables, no a las personas. Si se quema, buscá la causa; no pongas uno más grande."
   },
   {
    "start": 62.04,
    "end": 65.12,
-   "text": "下面，先通电线圈，看触点怎么动。"
+   "text": "Abajo, energizá primero la bobina y mirá cómo se mueven los contactos."
   }
  ]
 }

@@ -138,13 +138,13 @@ export function InductorKickLab() {
   for (const tp of sampleTimes(prevWave, Math.max(0, prev.dur - HALF), prev.dur)) pts.push({ x: (tp - prev.dur) * 1e3, i: prevWave.i(tp), v: prevWave.v(tp) })
   for (const tc of sampleTimes(wave, 0, tShown)) pts.push({ x: tc * 1e3, i: wave.i(tc), v: wave.v(tc) })
 
-  const xAxis = { min: -HALF * 1e3, max: HALF * 1e3, label: "时间 (ms)" }
-  const event = { x: 0, label: closed ? "合上开关" : "断开开关" }
+  const xAxis = { min: -HALF * 1e3, max: HALF * 1e3, label: "tiempo (ms)" }
+  const event = { x: 0, label: closed ? "Cerrar la llave" : "Abrir la llave" }
 
   return (
     <Lab
-      title="线圈的断电尖峰"
-      hint="慢放 1000 倍：屏幕上的 1 秒是电路里的 1 毫秒。合上开关，等电流升上去再断开；然后加上续流二极管重做一遍。"
+      title="Pico de la bobina al cortar"
+      hint="En cámara lenta ×1000: 1 segundo en pantalla es 1 milisegundo en el circuito. Cerrá la llave, esperá que suba la corriente y abrila; después agregá el diodo de rueda libre y repetí."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setL(0.1)
@@ -163,7 +163,7 @@ export function InductorKickLab() {
             Diode (170,90) rot 270: anode (170,120) at the bottom, cathode (170,60) towards the + rail.
             Switch (140,170) on the bottom rail: (110,170) – (170,170).
           */}
-          <Schematic width={300} height={205} label={`12 V 电源、开关和一个线圈（电感 L 串联线圈电阻 R）${diode ? "，线圈两端反向并联一只续流二极管" : ""}`}>
+          <Schematic width={300} height={205} label={`Fuente de 12 V, llave y bobina (inductancia L en serie con la resistencia R)${diode ? ", con un diodo de rueda libre en paralelo e inversa con la bobina" : ""}`}>
             <Wire points={[[40, 80], [40, 30], [170, 30]]} current={iBattery} scale={0.2} />
             <Wire points={[[170, 30], [230, 30]]} current={iNow} scale={0.2} />
             <Wire points={[[230, 150], [230, 170], [170, 170]]} current={iBattery} scale={0.2} />
@@ -171,13 +171,13 @@ export function InductorKickLab() {
             <g opacity={diode ? undefined : 0.3}>
               <Wire points={[[230, 150], [170, 150], [170, 120]]} current={iDiode} scale={0.2} />
               <Wire points={[[170, 60], [170, 30]]} current={iDiode} scale={0.2} />
-              <Diode x={170} y={90} rot={270} label="续流" value="二极管" labelSide="left" />
+              <Diode x={170} y={90} rot={270} label="rueda" value="libre" labelSide="left" />
             </g>
             {diode && <Junction x={170} y={30} />}
             {diode && <Junction x={230} y={150} />}
             <rect x={214} y={36} width={82} height={108} rx={4} stroke="var(--muted-foreground)" strokeWidth={1.25} strokeDasharray="4 4" />
             <Label x={268} y={26} muted>
-              线圈
+              Bobina
             </Label>
             <Battery x={40} y={110} rot={90} label={`${VS} V`} />
             <Inductor x={230} y={60} rot={90} label="L" value={formatSI(l, "H")} />
@@ -187,20 +187,20 @@ export function InductorKickLab() {
               <>
                 <path d="M153 152v4M153 164v3M145 160h4M157 160h4M147.5 154.5l2.5 2.5M158.5 154.5l-2.5 2.5M158.5 165.5l-2.5 -2.5" stroke={trace.power} />
                 <Label x={141} y={152} anchor="end" color={trace.power}>
-                  电弧
+                  Arco
                 </Label>
               </>
             )}
             <Label x={140} y={194} color={trace.voltage}>
-              开关两端 {formatSI(vNow, "V")}
+              En la llave: {formatSI(vNow, "V")}
             </Label>
           </Schematic>
           <div className="flex min-w-0 flex-col gap-3">
             <Plot
               height={160}
               x={xAxis}
-              y={{ min: 0, max: 250, label: "线圈电流 (mA)" }}
-              series={[{ points: pts.map((p) => [p.x, p.i * 1e3] as const), label: "线圈电流", color: trace.current }]}
+              y={{ min: 0, max: 250, label: "Corriente de la bobina (mA)" }}
+              series={[{ points: pts.map((p) => [p.x, p.i * 1e3] as const), label: "Corriente de la bobina", color: trace.current }]}
               lines={[event]}
               markers={[
                 ...(closed ? [] : [{ x: 0, y: i0 * 1e3, label: formatSI(i0, "A") }]),
@@ -210,9 +210,9 @@ export function InductorKickLab() {
             <Plot
               height={160}
               x={xAxis}
-              y={{ min: 0, max: 400, label: "开关两端电压 (V)" }}
-              series={[{ points: pts.map((p) => [p.x, p.v] as const), label: "开关两端电压", color: trace.voltage }]}
-              lines={[event, { y: VS, label: `电源 ${VS} V` }]}
+              y={{ min: 0, max: 400, label: "Tensión en la llave (V)" }}
+              series={[{ points: pts.map((p) => [p.x, p.v] as const), label: "Tensión en la llave", color: trace.voltage }]}
+              lines={[event, { y: VS, label: `Fuente de ${VS} V` }]}
               markers={[
                 ...(kicked ? [{ x: 0, y: wave.v(0), label: formatSI(wave.v(0), "V") }] : []),
                 { x: tShown * 1e3, y: vNow, color: trace.voltage },
@@ -223,7 +223,7 @@ export function InductorKickLab() {
       </LabStage>
       <LabControls>
         <SliderField
-          label="电感 L"
+          label="Inductancia L"
           value={l}
           onChange={(v) => {
             setL(v)
@@ -235,7 +235,7 @@ export function InductorKickLab() {
           unit="H"
         />
         <SliderField
-          label="线圈电阻 R"
+          label="Resistencia de la bobina R"
           value={r}
           onChange={(v) => {
             setR(v)
@@ -246,10 +246,10 @@ export function InductorKickLab() {
           log
           unit="Ω"
         />
-        <SwitchField label="合上开关" checked={closed} onChange={(on) => on !== closed && flip()} />
+        <SwitchField label="Cerrar la llave" checked={closed} onChange={(on) => on !== closed && flip()} />
         <SwitchField
-          label="加续流二极管"
-          hint="反向并联在线圈两端"
+          label="Agregar diodo de rueda libre"
+          hint="en paralelo e inversa con la bobina"
           checked={diode}
           onChange={(on) => {
             setDiode(on)
@@ -258,27 +258,27 @@ export function InductorKickLab() {
         />
       </LabControls>
       <LabReadouts>
-        <Readout label={<>时间常数 <Tex>{String.raw`\tau = L/R`}</Tex></>} value={formatSI(tau, "s")} />
-        <Readout label={<>稳态电流 <Tex>{"V/R"}</Tex></>} value={formatSI(VS / r, "A")} />
-        <Readout label="线圈电流" value={formatSI(iNow, "A")} color={trace.current} />
-        <Readout label="开关两端电压" value={formatSI(vNow, "V")} color={trace.voltage} />
-        <Readout label={<>线圈储能 <Tex>{String.raw`\tfrac{1}{2}LI^2`}</Tex></>} value={formatSI(0.5 * l * iNow * iNow, "J")} />
+        <Readout label={<>Constante de tiempo <Tex>{String.raw`\tau = L/R`}</Tex></>} value={formatSI(tau, "s")} />
+        <Readout label={<>Corriente en régimen <Tex>{"V/R"}</Tex></>} value={formatSI(VS / r, "A")} />
+        <Readout label="Corriente de la bobina" value={formatSI(iNow, "A")} color={trace.current} />
+        <Readout label="Tensión en la llave" value={formatSI(vNow, "V")} color={trace.voltage} />
+        <Readout label={<>Energía en la bobina <Tex>{String.raw`\tfrac{1}{2}LI^2`}</Tex></>} value={formatSI(0.5 * l * iNow * iNow, "J")} />
       </LabReadouts>
       {closed ? (
         <LabNote>
-          开关合上：电流不会一步到位，按 <Tex>{String.raw`\tau = \frac{L}{R} = ${tex.si(tau, "s")}`}</Tex> 往上爬，大约 <Tex>{String.raw`5\tau`}</Tex> 后稳定在{" "}
-          <Tex>{String.raw`\frac{V}{R} = ${tex.si(VS / r, "A")}`}</Tex>。电感越大、线圈电阻越小，爬得越慢。
+          Llave cerrada: la corriente no llega de golpe; sube con <Tex>{String.raw`\tau = \frac{L}{R} = ${tex.si(tau, "s")}`}</Tex> y a los <Tex>{String.raw`5\tau`}</Tex> más o menos se estabiliza en{" "}
+          <Tex>{String.raw`\frac{V}{R} = ${tex.si(VS / r, "A")}`}</Tex>. Cuanto mayor la inductancia y menor la resistencia de la bobina, más lento sube.
         </LabNote>
       ) : !kicked ? (
-        <LabNote>断开的时候线圈里还没有电流，所以什么也没发生。先合上开关，等电流升上去再断开。</LabNote>
+        <LabNote>Al abrir, la bobina todavía no tenía corriente, así que no pasó nada. Cerrá primero la llave, esperá que suba la corriente y después abrila.</LabNote>
       ) : diode ? (
         <LabNote tone="good">
-          有续流二极管：{formatSI(i0, "A")} 的电流改道走二极管，在线圈里绕圈，用 {formatSI(wave.tEnd, "s")} 慢慢耗尽。开关两端只比电源高一个二极管压降：
-          <Tex>{String.raw`${VS}\,\mathrm{V} + ${VF}\,\mathrm{V} = ${tex.si(VS + VF, "V")}`}</Tex>。
+          Con diodo de rueda libre: los {formatSI(i0, "A")} se desvían por el diodo, circulan por la bobina y se extinguen de a poco en {formatSI(wave.tEnd, "s")}. La llave queda apenas una caída de diodo por encima de la fuente:
+          <Tex>{String.raw`${VS}\,\mathrm{V} + ${VF}\,\mathrm{V} = ${tex.si(VS + VF, "V")}`}</Tex>.
         </LabNote>
       ) : (
         <LabNote tone="bad">
-          没有续流二极管：{formatSI(i0, "A")} 的电流无路可走，约 {formatSI(wave.tEnd, "s", 2)} 就被掐断。线圈为了不让电流突变，把开关两端推到约 {VBD} V（这里按触点间隙在这个电压被击穿、拉出电弧来算），是电源电压的 {Math.round(VBD / VS)} 倍。换成三极管当开关，它会被击穿。
+          Sin diodo de rueda libre: los {formatSI(i0, "A")} no tienen camino y se cortan en unos {formatSI(wave.tEnd, "s", 2)}. Para que la corriente no cambie de golpe, la bobina lleva la llave a unos {VBD} V (acá se supone que a esa tensión salta el arco entre los contactos): {Math.round(VBD / VS)} veces la tensión de la fuente. Si la llave fuera un transistor, se perforaría.
         </LabNote>
       )}
     </Lab>

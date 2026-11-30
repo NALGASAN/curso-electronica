@@ -18,25 +18,25 @@ interface BandColor {
 
 /* The standard resistor colour code (IEC 60062). The hex values are the paint on the real part, so they are data, not theme. */
 const COLORS: BandColor[] = [
-  { key: "black", name: "黑", hex: "#1c1c1c", digit: 0, exp: 0 }, // design-allow: 色环是实物颜色
-  { key: "brown", name: "棕", hex: "#7b4a1e", digit: 1, exp: 1, tol: 1 }, // design-allow: 色环是实物颜色
-  { key: "red", name: "红", hex: "#d0281e", digit: 2, exp: 2, tol: 2 }, // design-allow: 色环是实物颜色
-  { key: "orange", name: "橙", hex: "#f07f13", digit: 3, exp: 3 }, // design-allow: 色环是实物颜色
-  { key: "yellow", name: "黄", hex: "#f5d10d", digit: 4, exp: 4 }, // design-allow: 色环是实物颜色
-  { key: "green", name: "绿", hex: "#2e9e4b", digit: 5, exp: 5, tol: 0.5 }, // design-allow: 色环是实物颜色
-  { key: "blue", name: "蓝", hex: "#2b63c9", digit: 6, exp: 6, tol: 0.25 }, // design-allow: 色环是实物颜色
-  { key: "violet", name: "紫", hex: "#8e44ad", digit: 7, exp: 7, tol: 0.1 }, // design-allow: 色环是实物颜色
-  { key: "grey", name: "灰", hex: "#8c8c8c", digit: 8 }, // design-allow: 色环是实物颜色
-  { key: "white", name: "白", hex: "#f7f7f7", digit: 9 }, // design-allow: 色环是实物颜色
-  { key: "gold", name: "金", hex: "#c9a227", exp: -1, tol: 5 }, // design-allow: 色环是实物颜色
-  { key: "silver", name: "银", hex: "#bfc3c7", exp: -2, tol: 10 }, // design-allow: 色环是实物颜色
+  { key: "black", name: "Negro", hex: "#1c1c1c", digit: 0, exp: 0 }, // design-allow: color real de las bandas
+  { key: "brown", name: "Marrón", hex: "#7b4a1e", digit: 1, exp: 1, tol: 1 }, // design-allow: color real de las bandas
+  { key: "red", name: "Rojo", hex: "#d0281e", digit: 2, exp: 2, tol: 2 }, // design-allow: color real de las bandas
+  { key: "orange", name: "Naranja", hex: "#f07f13", digit: 3, exp: 3 }, // design-allow: color real de las bandas
+  { key: "yellow", name: "Amarillo", hex: "#f5d10d", digit: 4, exp: 4 }, // design-allow: color real de las bandas
+  { key: "green", name: "Verde", hex: "#2e9e4b", digit: 5, exp: 5, tol: 0.5 }, // design-allow: color real de las bandas
+  { key: "blue", name: "Azul", hex: "#2b63c9", digit: 6, exp: 6, tol: 0.25 }, // design-allow: color real de las bandas
+  { key: "violet", name: "Violeta", hex: "#8e44ad", digit: 7, exp: 7, tol: 0.1 }, // design-allow: color real de las bandas
+  { key: "grey", name: "Gris", hex: "#8c8c8c", digit: 8 }, // design-allow: color real de las bandas
+  { key: "white", name: "Blanco", hex: "#f7f7f7", digit: 9 }, // design-allow: color real de las bandas
+  { key: "gold", name: "Dorado", hex: "#c9a227", exp: -1, tol: 5 }, // design-allow: color real de las bandas
+  { key: "silver", name: "Plateado", hex: "#bfc3c7", exp: -2, tol: 10 }, // design-allow: color real de las bandas
 ]
 const BY_KEY = Object.fromEntries(COLORS.map((c) => [c.key, c])) as Record<ColorKey, BandColor>
 
 /* Body paint: carbon-film parts (usually 4 bands) are beige, metal-film parts (usually 5 bands) are blue. */
 const BODY = {
-  "4": "#e3cfa4", // design-allow: 碳膜电阻本体的实物颜色
-  "5": "#8fbadb", // design-allow: 金属膜电阻本体的实物颜色
+  "4": "#e3cfa4", // design-allow: color real del cuerpo de una resistencia de carbón
+  "5": "#8fbadb", // design-allow: color real del cuerpo de una resistencia de película metálica
 }
 
 type Role = "first" | "digit" | "mult" | "tol"
@@ -47,8 +47,8 @@ const ROLES: Record<Count, Role[]> = {
   "5": ["first", "digit", "digit", "mult", "tol"],
 }
 const ROLE_NAME: Record<Count, string[]> = {
-  "4": ["第一位数字", "第二位数字", "倍率", "精度"],
-  "5": ["第一位数字", "第二位数字", "第三位数字", "倍率", "精度"],
+  "4": ["Primer dígito", "Segundo dígito", "Multiplicador", "Tolerancia"],
+  "5": ["Primer dígito", "Segundo dígito", "Tercer dígito", "Multiplicador", "Tolerancia"],
 }
 /** Band centres along the body (which spans x = 62 … 238). The tolerance band sits apart, as on the real part. */
 const BAND_X: Record<Count, number[]> = {
@@ -122,16 +122,16 @@ export function ColorCodeLab({ keepAs }: { keepAs?: string }) {
   return (
     <Lab
       title="Lector de código de colores"
-      hint="先选 4 环还是 5 环，再给每一环选颜色。试着拼出 5 kΩ，看看会怎样。"
+      hint="Elegí primero 4 o 5 bandas y después el color de cada banda. Probá armar 5 kΩ y fijate qué pasa."
       onReset={() => {
         setCount("4")
         setPicked(INITIAL)
       }}
     >
       <LabStage>
-        <Schematic width={300} height={130} label={`一只 ${count} 环电阻，色环依次是${bands.map((c) => c.name).join("、")}`}>
+        <Schematic width={300} height={130} label={`Una resistencia de ${count} bandas, con los colores ${bands.map((c) => c.name).join(", ")}`}>
           <Label x={62} y={24} anchor="start" muted>
-            从色环密的一端读起 →
+            Leé desde este lado →
           </Label>
           {/* leads, then the body */}
           <path d="M12 60H62M238 60H288" strokeWidth={3} />
@@ -143,9 +143,12 @@ export function ColorCodeLab({ keepAs }: { keepAs?: string }) {
           {/* every band says its colour and what it stands for */}
           {bands.map((c, i) => (
             <React.Fragment key={i}>
-              <Label x={BAND_X[count][i]} y={102}>
-                {c.name}
-              </Label>
+              {/* Spanish colour names don't fit under five bands this close; the controls below name each one */}
+              {count === "4" && (
+                <Label x={BAND_X[count][i]} y={102}>
+                  {c.name.slice(0, 3)}
+                </Label>
+              )}
               <Label x={BAND_X[count][i]} y={118} muted>
                 {meaning(c, roles[i])}
               </Label>
@@ -154,21 +157,21 @@ export function ColorCodeLab({ keepAs }: { keepAs?: string }) {
         </Schematic>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="色环数">
+        <ControlField label="Bandas">
           <Segmented
-            aria-label="色环数"
+            aria-label="Bandas"
             value={count}
             onValueChange={setCount}
             options={[
-              { value: "4", label: "4 环" },
-              { value: "5", label: "5 环" },
+              { value: "4", label: "4 bandas" },
+              { value: "5", label: "5 bandas" },
             ]}
           />
         </ControlField>
         {roles.map((role, i) => (
-          <ControlField key={`${count}-${i}`} label={`第 ${i + 1} 环 · ${ROLE_NAME[count][i]}`}>
+          <ControlField key={`${count}-${i}`} label={`Banda ${i + 1} · ${ROLE_NAME[count][i]}`}>
             <Select
-              aria-label={`第 ${i + 1} 环的颜色`}
+              aria-label={`Color de la banda ${i + 1}`}
               value={bands[i].key}
               onValueChange={(key) => setBand(i, key as ColorKey)}
               options={allowed(role).map((c) => ({
@@ -186,18 +189,18 @@ export function ColorCodeLab({ keepAs }: { keepAs?: string }) {
         ))}
       </LabControls>
       <LabReadouts>
-        <Readout label="阻值" value={formatSI(value, "Ω")} />
-        <Readout label="精度" value={`±${tol}%`} />
-        <Readout label="合格范围" value={`${formatSI(lo, "Ω", 4)} – ${formatSI(hi, "Ω", 4)}`} />
-        <Readout label={`${series.name} 标准值`} value={standard ? "是" : "不是"} />
+        <Readout label="Valor" value={formatSI(value, "Ω")} />
+        <Readout label="Tolerancia" value={`±${tol}%`} />
+        <Readout label="Rango aceptable" value={`${formatSI(lo, "Ω", 4)} – ${formatSI(hi, "Ω", 4)}`} />
+        <Readout label={`Valor normalizado ${series.name}`} value={standard ? "sí" : "no"} />
       </LabReadouts>
       {standard ? (
         <LabNote tone="good">
-          {sum}，精度 ±{tol}%：实测落在 {formatSI(lo, "Ω", 4)} 到 {formatSI(hi, "Ω", 4)} 之间都算合格。它是 {series.name} 系列的标准值，买得到。
+          {sum}, tolerancia ±{tol} %: cualquier medición entre {formatSI(lo, "Ω", 4)} y {formatSI(hi, "Ω", 4)} es aceptable. Es un valor normalizado de la serie {series.name}: se consigue.
         </LabNote>
       ) : (
         <LabNote tone="warn">
-          {sum}。读法没错，但它不在 {series.name} 系列里，市面上基本买不到。最接近的标准值是 {formatSI(scale10(below, exp3), "Ω")} 和 {formatSI(scale10(above, exp3), "Ω")}。
+          {sum}. La lectura es correcta, pero no está en la serie {series.name}: casi no se consigue. Los valores normalizados más cercanos son {formatSI(scale10(below, exp3), "Ω")} y {formatSI(scale10(above, exp3), "Ω")}.
         </LabNote>
       )}
     </Lab>

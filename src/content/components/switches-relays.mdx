@@ -2,101 +2,101 @@ import { RelayLab } from "@/widgets/components/RelayLab"
 import { FuseLab } from "@/widgets/components/FuseLab"
 import { RelayDriverFigure } from "@/widgets/components/RelayDriverFigure"
 
-开关负责接通和断开，继电器让一个小电路去开关一个大电路，保护元件在出事时先牺牲自己。它们不参与计算，却决定电路用起来安不安全。
+El interruptor conecta y desconecta; el relé deja que un circuito chico conmute uno grande; los componentes de protección se sacrifican primero cuando algo sale mal. No entran en los cálculos, pero deciden si el circuito es seguro de usar.
 
-## 开关：刀和掷
+## Interruptores: polos y vías
 
-**刀**是一只开关同时控制几条独立的电路，**掷**是每条电路能接到几个位置。
+Los **polos** son cuántos circuitos independientes controla un mismo interruptor; las **vías** son a cuántas posiciones puede conectarse cada circuito.
 
-| 名称 | 含义 | 常见用途 |
+| Nombre | Significado | Uso típico |
 | --- | --- | --- |
-| SPST 单刀单掷 | 一条电路，通或断 | 电源开关 |
-| SPDT 单刀双掷 | 一条电路，两个位置二选一 | 模式选择，「电容器」一课里的充放电开关 |
-| DPDT 双刀双掷 | 两条电路同时切换 | 电机换向 |
+| SPST (1 polo, 1 vía) | un circuito, abierto o cerrado | interruptor de encendido |
+| SPDT (1 polo, 2 vías) | un circuito, elige entre dos posiciones | selector de modo; la llave de carga y descarga de la lección "Capacitores" |
+| DPDT (2 polos, 2 vías) | conmuta dos circuitos a la vez | invertir el giro de un motor |
 
-**轻触按键**是按下才接通、松手就断开的单刀单掷，最常见的是 6 mm × 6 mm 的四脚款。描述触点有两个词：
+El **pulsador** conecta solo mientras está apretado: es un SPST momentáneo. El más común es el de 6 mm × 6 mm con cuatro patas. Para describir un contacto se usan dos términos:
 
-- **常开**（NO）：平时断开，动作时接通。
-- **常闭**（NC）：平时接通，动作时断开。
+- **Normal abierto** (NA, en inglés NO): abierto en reposo, se cierra al actuar.
+- **Normal cerrado** (NC): cerrado en reposo, se abre al actuar.
 
-机械触点闭合的瞬间会弹跳几毫秒，单片机可能把一次按键读成好几次，这叫**抖动**。怎么消抖，留到「单片机与 GPIO」一课。
+Cuando un contacto mecánico se cierra, rebota durante algunos milisegundos y el microcontrolador puede leer una pulsación como varias: es el **rebote**. Cómo eliminarlo se ve en la lección "Microcontroladores y GPIO".
 
-## 继电器：用电控制的开关
+## Relés: interruptores comandados eléctricamente
 
-**继电器**里有一个线圈和一组触点。线圈通电产生磁力，吸动一片叫**衔铁**的铁片，带着触点切换。线圈和触点之间只靠磁力和机械动作联系，没有导线相连，这叫**电气隔离**。
+Un **relé** tiene una bobina y un juego de contactos. Al energizar la bobina aparece una fuerza magnética que atrae una chapa de hierro, la **armadura**, que mueve los contactos. Bobina y contactos solo se vinculan por el magnetismo y el movimiento mecánico, sin cables entre sí: eso es **aislación eléctrica**.
 
 <RelayLab />
 
-所以 5 V、几十毫安的控制电路，能安全地开关 220 V、几安的负载。常见的 5 V 小型继电器（如 SRD-05VDC-SL-C）：
+Así, un circuito de control de 5 V y unas decenas de mA puede conmutar con seguridad una carga de 220 V y varios amperes. Un relé chico típico de 5 V (como el SRD-05VDC-SL-C):
 
-| 参数 | 典型值 |
+| Parámetro | Valor típico |
 | --- | --- |
-| 线圈 | 5 V，约 70 mA |
-| 触点 | 10 A / 250 V 交流 |
-| 动作时间 | 约 10 ms |
+| Bobina | 5 V, unos 70 mA |
+| Contactos | 10 A / 250 V de alterna |
+| Tiempo de actuación | unos 10 ms |
 
-单片机的引脚一般只能给一二十毫安，带不动 70 mA 的线圈，中间要加一只三极管当电子开关。线圈是电感，按上一课的结论，两端必须反向并联续流二极管：
+Un pin de microcontrolador suele entregar solo 10 o 20 mA, no alcanza para una bobina de 70 mA: hace falta un transistor como llave electrónica. La bobina es un inductor, así que, como vimos en la lección anterior, lleva un diodo de rueda libre en paralelo y en inversa:
 
-<Figure caption="继电器的标准驱动电路。GPIO 输出高电平，三极管导通，线圈得电；三极管怎么工作，留到「三极管（BJT）」一课。">
+<Figure caption="Circuito típico para comandar un relé. Cuando el GPIO pone un nivel alto, el transistor conduce y la bobina se energiza; cómo funciona el transistor se ve en la lección “Transistor bipolar (BJT)”.">
 <RelayDriverFigure />
 </Figure>
 
-**固态继电器**（SSR）用光耦和半导体开关代替线圈和触点：没有机械动作，无声、寿命长，但导通时有压降、会发热。
+El **relé de estado sólido** (SSR) reemplaza bobina y contactos por un optoacoplador y una llave semiconductora: sin partes móviles, silencioso y de larga vida, pero con caída de tensión al conducir y, por lo tanto, calor.
 
 <Quiz
-  question="继电器的线圈一侧和触点一侧，靠什么联系在一起？"
-  options={["一根公共的地线", "磁力带动的机械动作", "一只限流电阻"]}
+  question="En un relé, ¿qué vincula el lado de la bobina con el lado de los contactos?"
+  options={["Un cable de masa común", "El movimiento mecánico producido por la fuerza magnética", "Una resistencia limitadora"]}
   answer={1}
-  explain="线圈产生磁力吸动衔铁，衔铁带动触点。两侧没有导线相连，所以低压控制电路和高压负载是隔离的。"
+  explain="La bobina genera una fuerza magnética que atrae la armadura, y la armadura mueve los contactos. No hay cables entre los dos lados: el control de baja tensión queda aislado de la carga de alta tensión."
 />
 
-## 保护元件各防什么
+## Contra qué protege cada componente
 
-| 元件 | 防什么 | 怎么起作用 | 怎么接 |
+| Componente | Protege contra | Cómo actúa | Cómo se conecta |
 | --- | --- | --- | --- |
-| 保险丝 | 过流、短路 | 电流过大时熔断，一次性 | 串在电源入口 |
-| 自恢复保险丝（PPTC） | 过流 | 过流发热后电阻剧增，把电流压到很小；冷却后恢复 | 串联，USB 口常用 |
-| TVS 管、ESD 管 | 静电、瞬间过压 | 电压超过阈值就导通，把尖峰钳住，如 SMAJ5.0A | 并在被保护的线和地之间 |
-| 压敏电阻（MOV） | 市电上的浪涌、雷击 | 同样是过压导通，能吸收的能量大，但会老化 | 并在火线和零线之间 |
+| Fusible | sobrecorriente, cortocircuito | se funde si la corriente es excesiva; se usa una vez | en serie, a la entrada de alimentación |
+| Fusible rearmable (PPTC) | sobrecorriente | al calentarse por sobrecorriente su resistencia sube mucho y limita la corriente; se recupera al enfriarse | en serie, típico en puertos USB |
+| Diodo TVS o ESD | estática, sobretensión instantánea | conduce cuando la tensión pasa un umbral y recorta el pico; por ejemplo, SMAJ5.0A | en paralelo, entre la línea protegida y masa |
+| Varistor (MOV) | sobretensiones de red, rayos | también conduce con sobretensión; absorbe mucha energía, pero envejece | en paralelo, entre fase y neutro |
 
-规律只有一条：**防过流的串联，防过压的并联**。
+Hay una sola regla: **contra sobrecorriente, en serie; contra sobretensión, en paralelo**.
 
 <FuseLab />
 
-保险丝不是一过额定值就断：
+Un fusible no se corta apenas pasás su valor nominal:
 
-| 电流 | 结果 |
+| Corriente | Resultado |
 | --- | --- |
-| 不超过额定值 | 长期不断 |
-| 略高于额定值 | 发烫，可能很久才断，甚至不断 |
-| 额定值的 2 倍 | 一两秒到一两分钟，看是快断还是慢断 |
-| 短路 | 毫秒级 |
+| Hasta la nominal | no se corta nunca |
+| Un poco por encima de la nominal | calienta y puede tardar mucho, o no cortarse |
+| El doble de la nominal | de uno o dos segundos a uno o dos minutos, según sea rápido o lento |
+| Cortocircuito | milisegundos |
 
-实验用的是简化的发热模型，真实的时间要查手册里的时间–电流曲线。选型时让正常工作电流不超过额定值的 75% 左右，同时额定值要低于导线和电源能承受的电流；电机这类启动电流大的负载选慢断型。
+El simulador usa un modelo térmico simplificado; los tiempos reales hay que buscarlos en la curva tiempo-corriente de la hoja de datos. Elegí el fusible para que la corriente normal no pase de alrededor del 75 % de la nominal, y que a la vez la nominal esté por debajo de lo que aguantan los cables y la fuente. Para cargas con mucha corriente de arranque, como motores, usá fusibles lentos.
 
-<Warn title="保险丝保护的是导线和电源，不是人">
-- 几十毫安的电流流过人体就可能致命，保险丝却要到几安才动作。防触电靠的是漏电保护器和绝缘。
-- 保险丝烧了，先找原因。不能换更大的，更不能用铜丝代替：那等于把起火的机会留给了导线。
+<Warn title="El fusible protege los cables y la fuente, no a las personas">
+- Unas decenas de miliamperes por el cuerpo pueden ser mortales, y un fusible recién actúa con varios amperes. Contra los choques eléctricos protegen el disyuntor diferencial y la aislación.
+- Si se quemó un fusible, buscá primero la causa. Nunca pongas uno más grande, y menos un alambre de cobre: es dejarle el incendio al cableado.
 </Warn>
 
 <Quiz
-  question="USB 接口的数据线想防静电，该用哪种元件、怎么接？"
-  options={["保险丝，串在线上", "ESD 管，并在线和地之间", "压敏电阻，串在线上"]}
+  question="Querés proteger contra estática las líneas de datos de un puerto USB. ¿Qué componente usás y cómo lo conectás?"
+  options={["Un fusible, en serie con la línea", "Un diodo ESD, en paralelo entre la línea y masa", "Un varistor, en serie con la línea"]}
   answer={1}
-  explain="静电是瞬间过压。防过压的元件并联：平时不导通，电压一超过阈值就把尖峰导到地。"
+  explain="La estática es una sobretensión instantánea. Los componentes contra sobretensión van en paralelo: no conducen en condiciones normales y, cuando la tensión pasa el umbral, derivan el pico a masa."
 />
 
 <Quiz
-  question="一台设备的 2 A 保险丝反复烧断。正确的做法是？"
-  options={["换成 10 A 的，就不会再烧", "找出过流的原因，排除后换同规格的", "用一段铜丝接上"]}
+  question="El fusible de 2 A de un equipo se quema una y otra vez. ¿Qué corresponde hacer?"
+  options={["Cambiarlo por uno de 10 A para que no se queme más", "Encontrar la causa de la sobrecorriente, resolverla y poner uno de la misma especificación", "Puentearlo con un alambre de cobre"]}
   answer={1}
-  explain="保险丝烧断说明电流确实超了。换大的或短接，下一次出事的就是导线和电源。"
+  explain="Si el fusible se quema, la corriente realmente se excedió. Con uno más grande o un puente, la próxima vez lo que se daña es el cableado o la fuente."
 />
 
-## 小结
+## Resumen
 
-- 开关用**刀**和**掷**描述：SPST、SPDT、DPDT；触点分**常开**和**常闭**。
-- **继电器**靠磁力带动触点，线圈侧和触点侧电气隔离，可以用小电流控制大负载。
-- 驱动继电器要用三极管，线圈两端并联续流二极管。
-- 保护元件：防过流的（保险丝、PPTC）串联，防过压的（TVS、压敏电阻）并联。
-- 保险丝保护的是导线和电源，不保护人；烧了先找原因，换同规格的。
+- Los interruptores se describen por **polos** y **vías**: SPST, SPDT, DPDT; los contactos pueden ser **normal abierto** o **normal cerrado**.
+- El **relé** mueve sus contactos con fuerza magnética; bobina y contactos están aislados, así que una corriente chica comanda una carga grande.
+- Para manejar un relé hace falta un transistor y un diodo de rueda libre en paralelo con la bobina.
+- Protecciones: contra sobrecorriente (fusible, PPTC), en serie; contra sobretensión (TVS, varistor), en paralelo.
+- El fusible protege cables y fuente, no personas; si se quema, buscá la causa y reemplazalo por uno igual.

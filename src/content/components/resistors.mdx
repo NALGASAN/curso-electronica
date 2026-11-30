@@ -1,119 +1,119 @@
 import { ColorCodeLab } from "@/widgets/components/ColorCodeLab"
 import { SmdCodeLab } from "@/widgets/components/SmdCodeLab"
 
-前面几课里的「电阻」只是原理图上的一个符号。真要买一只焊上去，还得回答四个问题：它是多少欧、准不准、扛得住多少功率、长什么样。这一课把这些认全。
+En las lecciones anteriores, la "resistencia" era solo un símbolo en el esquemático. Para comprar una y soldarla hay que contestar cuatro preguntas: cuántos ohms tiene, qué tan exacta es, cuánta potencia aguanta y qué forma tiene. En esta lección las vemos todas.
 
-## 三种常见的电阻
+## Tres tipos comunes de resistencia
 
-| 种类 | 长相 | 特点 |
+| Tipo | Aspecto | Características |
 | --- | --- | --- |
-| 碳膜电阻 | 直插，米黄色，多为 4 道色环 | 便宜，精度 ±5% |
-| 金属膜电阻 | 直插，蓝色，多为 5 道色环 | 精度 ±1%，受温度影响更小 |
-| 贴片电阻 | 黑色小方块，表面印数字 | 体积小，机器贴装，量产的电路板基本都用它 |
+| Película de carbón | de inserción, color beige, casi siempre 4 bandas | barata, tolerancia ±5 % |
+| Película metálica | de inserción, azul, casi siempre 5 bandas | tolerancia ±1 %, menos sensible a la temperatura |
+| SMD | cuadradito negro con números impresos | chica, se monta a máquina; casi todas las placas de producción la usan |
 
-直插电阻适合面包板和手工焊接。阻值的规矩三种都一样，只是标法不同。
+Las de inserción son cómodas para protoboard y soldadura a mano. Los valores siguen las mismas reglas en los tres tipos; solo cambia la forma de marcarlos.
 
-## 色环怎么读
+## Cómo leer el código de colores
 
-直插电阻上印不下数字，就用颜色代表：
+En una resistencia de inserción no entran números, así que se usan colores:
 
-| 颜色 | 黑 | 棕 | 红 | 橙 | 黄 | 绿 | 蓝 | 紫 | 灰 | 白 |
+| Color | Negro | Marrón | Rojo | Naranja | Amarillo | Verde | Azul | Violeta | Gris | Blanco |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 数字 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| Dígito | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 
-- **4 环**：前两环是有效数字，第三环是**倍率**（后面加几个零），第四环是精度。
-- **5 环**：前三环是有效数字，第四环是倍率，第五环是精度。
+- **4 bandas**: las dos primeras son dígitos, la tercera es el **multiplicador** (cuántos ceros agregar) y la cuarta, la tolerancia.
+- **5 bandas**: las tres primeras son dígitos, la cuarta es el multiplicador y la quinta, la tolerancia.
 
-倍率环还多两种颜色：金是 ×0.1，银是 ×0.01。精度环最常见的是金 ±5% 和棕 ±1%。
+El multiplicador tiene dos colores más: dorado es ×0.1 y plateado, ×0.01. En la tolerancia, lo más común es dorado (±5 %) y marrón (±1 %).
 
-算例：黄、紫、红、金，$47 \times 100 = 4700\ \Omega = 4.7\ \text{k}\Omega$，精度 ±5%。
+Ejemplo: amarillo, violeta, rojo, dorado: $47 \times 100 = 4700\ \Omega = 4.7\ \text{k}\Omega$, con ±5 %.
 
 <ColorCodeLab />
 
-<Tip title="从哪一头读起">
-精度环和前面几环之间的间隔通常更宽，金色、银色也只会出现在后面。实在分不清就用万用表量，比猜可靠。
+<Tip title="Por qué lado empezar">
+Entre la banda de tolerancia y las demás suele haber más espacio, y el dorado y el plateado solo aparecen al final. Si igual no te das cuenta, medila con el multímetro: es más confiable que adivinar.
 </Tip>
 
 <Quiz
-  question="一只 4 环电阻，色环依次是棕、黑、橙、金。它是多少？"
-  options={["1 kΩ ±5%", "10 kΩ ±5%", "103 Ω ±5%"]}
+  question="Una resistencia de 4 bandas tiene marrón, negro, naranja y dorado. ¿Cuánto vale?"
+  options={["1 kΩ ±5 %", "10 kΩ ±5 %", "103 Ω ±5 %"]}
   answer={1}
-  explain="棕 1、黑 0 是有效数字 10，橙是 ×1000：10 × 1000 = 10 kΩ，金是 ±5%。"
+  explain="Marrón 1 y negro 0 dan los dígitos 10; naranja es ×1000: 10 × 1000 = 10 kΩ. Dorado es ±5 %."
 />
 
-## 贴片电阻上的数字
+## Los números de una resistencia SMD
 
-读法和色环相同，只是直接印成数字：
+Se leen igual que los colores, pero impresos como números:
 
-| 丝印 | 读法 | 阻值 |
+| Marca | Cómo se lee | Valor |
 | --- | --- | --- |
-| 103 | 10 后面加 3 个零 | 10 kΩ |
-| 472 | 47 后面加 2 个零 | 4.7 kΩ |
-| 1002 | 四位：100 后面加 2 个零 | 10 kΩ（±1%） |
-| 4R7 | R 当小数点 | 4.7 Ω |
-| 000 | 有效数字是 0 | 0 Ω，当跳线用 |
+| 103 | 10 con 3 ceros | 10 kΩ |
+| 472 | 47 con 2 ceros | 4.7 kΩ |
+| 1002 | cuatro dígitos: 100 con 2 ceros | 10 kΩ (±1 %) |
+| 4R7 | la R es la coma decimal | 4.7 Ω |
+| 000 | dígitos 0 | 0 Ω, se usa como puente |
 
 <SmdCodeLab />
 
-陶瓷电容上的「104」也是这套读法，单位换成 pF：$10 \times 10^{4}\ \text{pF} = 100\ \text{nF}$。
+El "104" de un capacitor cerámico se lee igual, pero en pF: $10 \times 10^{4}\ \text{pF} = 100\ \text{nF}$.
 
 <Quiz
-  question="贴片电阻上印着 100，它的阻值是？"
+  question="Una resistencia SMD tiene impreso 100. ¿Cuánto vale?"
   options={["100 Ω", "10 Ω", "1 kΩ"]}
   answer={1}
-  explain="前两位 10 是有效数字，最后一位 0 表示后面不加零，所以是 10 Ω。100 Ω 印的是 101。"
+  explain="Los dos primeros dígitos, 10, son el valor; el último, 0, indica que no se agregan ceros: 10 Ω. Una de 100 Ω lleva 101."
 />
 
-## 为什么买不到 5 kΩ
+## Por qué no se consiguen de 5 kΩ
 
-阻值不是随便取的，而是按 **E 系列**排好的一串标准值，每十倍重复一轮：
+Los valores no son arbitrarios: siguen las **series E**, una lista de valores normalizados que se repite en cada década:
 
-| 系列 | 每十倍里的标准值 | 配套精度 |
+| Serie | Valores normalizados por década | Tolerancia asociada |
 | --- | --- | --- |
-| E12 | 10 12 15 18 22 27 33 39 47 56 68 82 | ±10% |
-| E24 | 在 E12 的空当里再加 11 13 16 20 24 30 36 43 51 62 75 91 | ±5% |
-| E96 | 96 个三位数，例如 4.99 kΩ | ±1% |
+| E12 | 10 12 15 18 22 27 33 39 47 56 68 82 | ±10 % |
+| E24 | agrega entre los de E12: 11 13 16 20 24 30 36 43 51 62 75 91 | ±5 % |
+| E96 | 96 valores de tres cifras, por ejemplo 4.99 kΩ | ±1 % |
 
-相邻两个值之间差一个固定的比例（E24 约 10%），每个值的误差范围刚好和邻居接上。所以 5 kΩ 买不到，只能选 4.7 kΩ 或 5.1 kΩ。设计时先算出理想值，再挑最近的标准值回头验算。
+Dos valores vecinos difieren en una proporción fija (en E24, alrededor del 10 %), y el rango de tolerancia de cada uno empalma con el del vecino. Por eso no hay de 5 kΩ: hay que elegir 4.7 kΩ o 5.1 kΩ. Al diseñar, primero calculá el valor ideal, después elegí el normalizado más cercano y volvé a verificar.
 
-**精度**是实际阻值允许偏离标称值的范围：4.7 kΩ ±5% 的电阻，实测在 4.465 kΩ 到 4.935 kΩ 之间都合格。限流、上拉用 ±5% 就够；分压取样这类靠比例的地方用 ±1%。
+La **tolerancia** es cuánto puede apartarse el valor real del nominal: una de 4.7 kΩ ±5 % está bien si mide entre 4.465 kΩ y 4.935 kΩ. Para limitar corriente o hacer pull-up, ±5 % alcanza; en divisores de medición, que dependen de la relación, usá ±1 %.
 
-## 功率与封装
+## Potencia y encapsulado
 
-电阻把电能变成热。封装越大散热越好，额定功率越高：
+La resistencia convierte energía eléctrica en calor. Cuanto más grande el encapsulado, mejor disipa y mayor es la potencia nominal:
 
-| 封装 | 尺寸 | 额定功率 |
+| Encapsulado | Tamaño | Potencia nominal |
 | --- | --- | --- |
-| 贴片 0402 | 1.0 mm × 0.5 mm | 1/16 W |
-| 贴片 0603 | 1.6 mm × 0.8 mm | 1/10 W |
-| 贴片 0805 | 2.0 mm × 1.25 mm | 1/8 W |
-| 直插（最常用的一种） | 本体长约 6 mm | 1/4 W |
+| SMD 0402 | 1.0 mm × 0.5 mm | 1/16 W |
+| SMD 0603 | 1.6 mm × 0.8 mm | 1/10 W |
+| SMD 0805 | 2.0 mm × 1.25 mm | 1/8 W |
+| De inserción (la más común) | cuerpo de unos 6 mm | 1/4 W |
 
-算例：5 V 直接加在 100 Ω 上，$P = V^2 / R = 25 \div 100 = 0.25\ \text{W}$。0603 只能承受 0.1 W，会烧；直插 1/4 W 也已经顶格。
+Ejemplo: 5 V directamente sobre 100 Ω: $P = V^2 / R = 25 \div 100 = 0.25\ \text{W}$. Una 0603 solo aguanta 0.1 W y se quema; una de inserción de 1/4 W queda justo en el límite.
 
-<Warn title="功率要留一半余量">
-按额定功率满载工作的电阻烫得能伤手，寿命也短。经验做法是让实际功耗不超过额定值的一半。
+<Warn title="Dejá la mitad de margen en potencia">
+Una resistencia trabajando a su potencia nominal calienta como para quemarte y dura menos. La regla práctica es que la potencia real no pase de la mitad de la nominal.
 </Warn>
 
 <Quiz
-  question="12 V 直接加在一只 100 Ω 电阻上，该怎么选？"
-  options={["0603 贴片（1/10 W）就行", "直插 1/4 W 就行", "都不行，功耗有 1.44 W，要用几瓦的功率电阻"]}
+  question="12 V directamente sobre una resistencia de 100 Ω. ¿Cuál elegís?"
+  options={["Alcanza una SMD 0603 (1/10 W)", "Alcanza una de inserción de 1/4 W", "Ninguna: disipa 1.44 W, hace falta una resistencia de potencia de varios watts"]}
   answer={2}
-  explain="P = V² ÷ R = 144 ÷ 100 = 1.44 W，远超 1/4 W。要么换成 3 W 左右的功率电阻，要么加大阻值。"
+  explain="P = V² ÷ R = 144 ÷ 100 = 1.44 W, mucho más que 1/4 W. O usás una resistencia de potencia de unos 3 W, o subís el valor."
 />
 
-## 电阻都用来干什么
+## Para qué se usan las resistencias
 
-| 用途 | 做法 | 典型取值 |
+| Uso | Cómo | Valor típico |
 | --- | --- | --- |
-| 限流 | 和 LED 串联，限制电流 | 5 V 点红色 LED：330 Ω 到 1 kΩ |
-| 分压 | 两只串联，从中点取电压 | 10 kΩ + 10 kΩ 得到一半 |
-| 上拉、下拉 | 把悬空的引脚拉到确定的电平 | 4.7 kΩ、10 kΩ |
-| 电流采样 | 串进回路，量它的压降 | 0.1 Ω：流过 1 A 时是 0.1 V |
+| Limitar corriente | en serie con un LED | LED rojo con 5 V: de 330 Ω a 1 kΩ |
+| Dividir tensión | dos en serie, se toma el punto medio | 10 kΩ + 10 kΩ dan la mitad |
+| Pull-up y pull-down | llevan un pin al aire a un nivel definido | 4.7 kΩ, 10 kΩ |
+| Medir corriente | en serie con el lazo, se mide su caída | 0.1 Ω: con 1 A, 0.1 V |
 
-## 小结
+## Resumen
 
-- 色环和贴片丝印是同一套读法：**有效数字 + 倍率**，色环再加一环精度。
-- 阻值只有 **E 系列**标准值：算出理想值后，选最近的 E24（±5%）或 E96（±1%）。
-- 选电阻看三样：阻值、精度、**额定功率**；功耗控制在额定值的一半以内。
-- 直插常用 1/4 W；贴片 0402、0603、0805 分别是 1/16 W、1/10 W、1/8 W。
+- El código de colores y la marca SMD se leen igual: **dígitos + multiplicador**; los colores agregan una banda de tolerancia.
+- Solo hay valores de las **series E**: calculá el ideal y elegí el E24 (±5 %) o E96 (±1 %) más cercano.
+- Para elegir una resistencia mirá tres cosas: valor, tolerancia y **potencia nominal**; la potencia real, por debajo de la mitad de la nominal.
+- Las de inserción comunes son de 1/4 W; las SMD 0402, 0603 y 0805 son de 1/16 W, 1/10 W y 1/8 W.

@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "真要买一只电阻，得先认清四件事：阻值、精度、功率、封装。",
+   "text": "Para comprar una resistencia hay que conocer cuatro cosas: valor, tolerancia, potencia y encapsulado.",
    "start": 0.9,
    "end": 7.78
   },
   {
    "id": "band",
-   "text": "直插电阻用色环标阻值：前两环是数字，第三环是倍率。",
+   "text": "Las de inserción marcan el valor con bandas de color: las dos primeras son dígitos y la tercera, el multiplicador.",
    "start": 8.48,
    "end": 13.94
   },
   {
    "id": "ex",
-   "text": "黄、紫、红：四十七，后面加两个零，就是四点七千欧。",
+   "text": "Amarillo, violeta, rojo: 47 con dos ceros, o sea 4.7 kΩ.",
    "start": 14.64,
    "end": 21.02
   },
   {
    "id": "tol",
-   "text": "最后一环是金色，表示精度，正负百分之五。",
+   "text": "La última banda, dorada, es la tolerancia: más o menos 5 %.",
    "start": 21.72,
    "end": 25.67
   },
   {
    "id": "smd",
-   "text": "贴片电阻直接印数字：四七二，就是四十七加两个零。",
+   "text": "Las SMD llevan números impresos: 472 es 47 con dos ceros.",
    "start": 26.47,
    "end": 32.87
   },
   {
    "id": "std",
-   "text": "阻值只有标准系列：五千欧买不到，只能选四点七千欧或五点一千欧。",
+   "text": "Solo hay valores normalizados: 5 kΩ no se consigue, hay que elegir 4.7 kΩ o 5.1 kΩ.",
    "start": 33.67,
    "end": 40.11
   },
   {
    "id": "heat",
-   "text": "电阻会发热：封装越大，散热越好，额定功率就越高。",
+   "text": "Las resistencias calientan: cuanto más grande el encapsulado, mejor disipan y mayor es la potencia nominal.",
    "start": 40.91,
    "end": 46.82
   },
   {
    "id": "calc",
-   "text": "五伏加在一百欧上，功耗零点二五瓦，已经顶格；要留一半余量。",
+   "text": "5 V sobre 100 Ω disipan 0.25 W: ya está al límite. Hay que dejar la mitad de margen.",
    "start": 47.62,
    "end": 53.31
   },
   {
    "id": "uses",
-   "text": "电阻的用途很多：限流、分压、上拉，还有采样电流。",
+   "text": "Las resistencias tienen muchos usos: limitar corriente, dividir tensión, pull-up y medir corriente.",
    "start": 54.11,
    "end": 59.25
   },
   {
    "id": "outro",
-   "text": "下面，选几种色环，自己读一读阻值。",
+   "text": "Abajo, elegí algunas bandas de color y leé el valor vos.",
    "start": 59.95,
    "end": 63.32
   }
@@ -111,52 +111,52 @@
   {
    "start": 0.9,
    "end": 7.78,
-   "text": "真要买一只电阻，得先认清四件事：阻值、精度、功率、封装。"
+   "text": "Para comprar una resistencia hay que conocer cuatro cosas: valor, tolerancia, potencia y encapsulado."
   },
   {
    "start": 8.48,
    "end": 13.94,
-   "text": "直插电阻用色环标阻值：前两环是数字，第三环是倍率。"
+   "text": "Las de inserción marcan el valor con bandas de color: las dos primeras son dígitos y la tercera, el multiplicador."
   },
   {
    "start": 14.64,
    "end": 21.02,
-   "text": "黄、紫、红：47，后面加 2 个零，就是 4.7 kΩ。"
+   "text": "Amarillo, violeta, rojo: 47 con dos ceros, o sea 4.7 kΩ."
   },
   {
    "start": 21.72,
    "end": 25.67,
-   "text": "最后一环是金色，表示精度，±5%。"
+   "text": "La última banda, dorada, es la tolerancia: más o menos 5 %."
   },
   {
    "start": 26.47,
    "end": 32.87,
-   "text": "贴片电阻直接印数字：472，就是 47 加 2 个零。"
+   "text": "Las SMD llevan números impresos: 472 es 47 con dos ceros."
   },
   {
    "start": 33.67,
    "end": 40.11,
-   "text": "阻值只有标准系列：5 kΩ 买不到，只能选 4.7 kΩ 或 5.1 kΩ。"
+   "text": "Solo hay valores normalizados: 5 kΩ no se consigue, hay que elegir 4.7 kΩ o 5.1 kΩ."
   },
   {
    "start": 40.91,
    "end": 46.82,
-   "text": "电阻会发热：封装越大，散热越好，额定功率就越高。"
+   "text": "Las resistencias calientan: cuanto más grande el encapsulado, mejor disipan y mayor es la potencia nominal."
   },
   {
    "start": 47.62,
    "end": 53.31,
-   "text": "5 V 加在 100 Ω 上，功耗 0.25 W，已经顶格；要留一半余量。"
+   "text": "5 V sobre 100 Ω disipan 0.25 W: ya está al límite. Hay que dejar la mitad de margen."
   },
   {
    "start": 54.11,
    "end": 59.25,
-   "text": "电阻的用途很多：限流、分压、上拉，还有采样电流。"
+   "text": "Las resistencias tienen muchos usos: limitar corriente, dividir tensión, pull-up y medir corriente."
   },
   {
    "start": 59.95,
    "end": 63.32,
-   "text": "下面，选几种色环，自己读一读阻值。"
+   "text": "Abajo, elegí algunas bandas de color y leé el valor vos."
   }
  ]
 }

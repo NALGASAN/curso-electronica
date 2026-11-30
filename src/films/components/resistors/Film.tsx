@@ -6,9 +6,9 @@ import { AMP, FG, LINE, MUTED, PAINT, POWER, VOLT } from "../shared"
 import timing from "./timing.json"
 
 /*
- * 电阻器, ~65 s. Scenes, each keyed to the words that introduce it:
- *   title → a resistor and four cards: 阻值 精度 功率 封装
- *   → colour bands: the digit chart, then 黄紫红 = 47 × 100 = 4.7 kΩ, then the gold band
+ * Resistencias, ~65 s. Scenes, each keyed to the words that introduce it:
+ *   title → a resistor and four cards: Valor Tolerancia Potencia Encapsulado
+ *   → colour bands: the digit chart, then AmarilloVioletaRojo = 47 × 100 = 4.7 kΩ, then the gold band
  *   → SMD marking 472 → the E24 number line (5 kΩ is missing) → packages and ratings
  *   → the 0.25 W power bar → four uses → "try it below".
  */
@@ -50,10 +50,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.pick)} dy={rise(b.pick, 1)}>
-          在下面选色环，看阻值怎么变
+          Elegí las bandas abajo y mirá cómo cambia el valor
         </T>
         <Svg>
           <g opacity={enter(t, b.pick + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -90,15 +90,15 @@ function ResBody({ cx, cy, o = 1, bands }: { cx: number; cy: number; o?: number;
 
 function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise }) {
   const cards = [
-    { x: 21, word: "阻值", value: "4.7 kΩ", at: b.kVal, c: FG },
-    { x: 40.5, word: "精度", value: "±5%", at: b.kTol, c: FG },
-    { x: 59.5, word: "功率", value: "1/4 W", at: b.kPow, c: POWER },
-    { x: 79, word: "封装", value: "0603", at: b.kPkg, c: FG },
+    { x: 21, word: "Valor", value: "4.7 kΩ", at: b.kVal, c: FG },
+    { x: 40.5, word: "Tolerancia", value: "±5%", at: b.kTol, c: FG },
+    { x: 59.5, word: "Potencia", value: "1/4 W", at: b.kPow, c: POWER },
+    { x: 79, word: "Encapsulado", value: "0603", at: b.kPkg, c: FG },
   ]
   return (
     <>
       <T x={50} y={11} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        电阻器
+        Resistencias
       </T>
       <Svg>
         <ResBody cx={50} cy={24} o={enter(t, 0.9, 0.7)} bands={[enter(t, b.kVal - 0.2), enter(t, b.kVal), enter(t, b.kVal + 0.2), enter(t, b.kTol)]} />
@@ -155,20 +155,20 @@ function Bands({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
         </T>
       ))}
       <T x={50} y={31} size={2.4} color={MUTED} o={chartO * enter(t, b.dig, 0.4)}>
-        每种颜色，代表一个数字
+        Cada color representa un dígito
       </T>
 
       <T x={bandX(0)} y={22.5} size={2.4} color={MUTED} o={enter(t, b.dig - 0.1)}>
-        数字
+        Dígito
       </T>
       <T x={bandX(1)} y={22.5} size={2.4} color={MUTED} o={enter(t, b.dig + 0.1)}>
-        数字
+        Dígito
       </T>
       <T x={bandX(2)} y={22.5} size={2.4} color={MUTED} o={enter(t, b.mult - 0.1)}>
-        倍率
+        ×10ⁿ
       </T>
       <T x={bandX(3)} y={22.5} size={2.4} color={MUTED} o={enter(t, b.tolw - 0.1)}>
-        精度
+        Tolerancia
       </T>
 
       {/* the reading, built one band at a time */}
@@ -213,7 +213,7 @@ function Smd({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise 
   return (
     <>
       <T x={50} y={8} size={2.6} color={MUTED} o={enter(t, b.smd, 0.4)}>
-        贴片电阻
+        Resistencia SMD
       </T>
       <Svg>
         <g opacity={chip}>
@@ -230,10 +230,10 @@ function Smd({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise 
         </T>
       ))}
       <T x={46} y={34} size={2.4} color={MUTED} o={enter(t, b.n472 + 0.3)}>
-        有效数字
+        Dígitos
       </T>
       <T x={61} y={34} size={2.4} color={VOLT} o={enter(t, b.n472 + 0.6)}>
-        后面几个零
+        Cantidad de ceros
       </T>
       <T x={50} y={43} size={6} className="tabular" dy={rise(b.n472 + 0.8)} o={enter(t, b.n472 + 0.8)}>
         <span className="inline-flex items-baseline gap-[0.12em]">
@@ -267,7 +267,7 @@ function Series({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={3.4} weight={600} o={enter(t, b.std - 0.1, 0.5)}>
-        E24 标准系列
+        Serie normalizada E24
       </T>
       <Svg>
         <Draw d={`M10 ${y} H90`} p={draw} />
@@ -301,7 +301,7 @@ function Series({ t, b, still }: StageProps) {
         5.1 kΩ
       </T>
       <T x={50} y={46} size={2.6} color={MUTED} o={enter(t, b.no5 + 0.3, 0.5)}>
-        算出理想值，再选最近的标准值
+        Calculá el ideal y elegí el normalizado más cercano
       </T>
     </>
   )
@@ -313,10 +313,10 @@ const PKGS = [
   { x: 17, name: "0402", w: 3, h: 1.5, p: 1 / 16, label: "1/16 W" },
   { x: 39, name: "0603", w: 4.8, h: 2.4, p: 1 / 10, label: "1/10 W" },
   { x: 61, name: "0805", w: 6, h: 3.75, p: 1 / 8, label: "1/8 W" },
-  { x: 83, name: "直插", w: 18, h: 6.9, p: 1 / 4, label: "1/4 W" },
+  { x: 83, name: "Inserción", w: 18, h: 6.9, p: 1 / 4, label: "1/4 W" },
 ]
 
-/** Bar height per watt: the 1/4 W bar stays clear of the 直插 label above it. */
+/** Bar height per watt: the 1/4 W bar stays clear of the Inserción label above it. */
 const BAR = 58
 
 function Packages({ t, b, still }: StageProps) {
@@ -331,7 +331,7 @@ function Packages({ t, b, still }: StageProps) {
           const y = pkgY
           return (
             <g key={p.name} opacity={o}>
-              {p.name === "直插" ? (
+              {p.name === "Inserción" ? (
                 <>
                   <path d={`M${p.x - p.w / 2 - 3} ${y} H${p.x - p.w / 2} M${p.x + p.w / 2} ${y} H${p.x + p.w / 2 + 3}`} />
                   <rect x={p.x - p.w / 2} y={y - p.h / 2} width={p.w} height={p.h} rx={1.6} fill={PAINT.body} stroke={LINE} strokeWidth={0.25} />
@@ -374,7 +374,7 @@ function Packages({ t, b, still }: StageProps) {
         </React.Fragment>
       ))}
       <T x={12} y={34} size={2.4} anchor="start" color={MUTED} o={enter(t, b.rate, 0.5)}>
-        额定功率
+        Potencia nominal
       </T>
     </>
   )
@@ -420,13 +420,13 @@ function Power({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
         </g>
       </Svg>
       <T x={x1} y={46.5} size={2.5} anchor="end" color={MUTED} o={track}>
-        直插额定 1/4 W
+        Inserción: 1/4 W nominal
       </T>
       <T x={(x0 + x1) / 2} y={32} size={2.6} weight={600} color={AMP} o={enter(t, b.half, 0.4)}>
-        留一半余量
+        Dejá la mitad de margen
       </T>
       <T x={x0} y={46.5} size={2.5} anchor="start" color={POWER} o={enter(t, b.pw + 0.5, 0.5)}>
-        已经满了
+        Ya está al límite
       </T>
     </>
   )
@@ -436,10 +436,10 @@ function Power({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ris
 
 function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise }) {
   const cols = [
-    { x: 16, name: "限流", note: "330 Ω ~ 1 kΩ", at: b.u1 },
-    { x: 38.7, name: "分压", note: "10 kΩ + 10 kΩ", at: b.u2 },
-    { x: 61.3, name: "上拉", note: "4.7 kΩ ~ 10 kΩ", at: b.u3 },
-    { x: 84, name: "采样", note: "0.1 Ω", at: b.u4 },
+    { x: 16, name: "Limitar corriente", note: "330 Ω ~ 1 kΩ", at: b.u1 },
+    { x: 38.7, name: "Dividir tensión", note: "10 kΩ + 10 kΩ", at: b.u2 },
+    { x: 61.3, name: "Pull-up", note: "4.7 kΩ ~ 10 kΩ", at: b.u3 },
+    { x: 84, name: "Medir corriente", note: "0.1 Ω", at: b.u4 },
   ]
   const R = (x: number, y: number, o: number, c?: string) => (
     <Sym x={x} y={y} scale={0.15} opacity={o} color={c}>
@@ -448,7 +448,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
   )
   const [c0, c1, c2, c3] = cols.map((c) => enter(t, c.at - 0.1, 0.5))
   return (
-    // nudged left so the 采样 labels on the right keep the same margin as 限流 on the left
+    // nudged left so the Medir corriente labels on the right keep the same margin as Limitar corriente on the left
     <div className="absolute inset-0" style={{ transform: "translateX(-2cqw)" }}>
       {cols.map((c, i) => (
         <React.Fragment key={c.name}>
@@ -461,7 +461,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
         </React.Fragment>
       ))}
       <Svg>
-        {/* 限流: 5 V → R → LED → ground */}
+        {/* Limitar corriente: 5 V → R → LED → ground */}
         <g opacity={c0}>
           <path d="M16 17 V19 M16 28 V30" />
           {R(16, 23.5, 1)}
@@ -471,7 +471,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
           <path d="M16 39 V41" />
           <path d="M13.8 41 H18.2 M14.6 42 H17.4 M15.4 43 H16.6" />
         </g>
-        {/* 分压: two in series, tap in the middle */}
+        {/* Dividir tensión: two in series, tap in the middle */}
         <g opacity={c1}>
           <path d="M38.7 17 V19 M38.7 28 V32.5 M38.7 41 V43" />
           {R(38.7, 23.5, 1)}
@@ -482,7 +482,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
           <circle cx={38.7} cy={30} r={0.55} fill="currentColor" stroke="none" />
           <path d="M36.5 43 H40.9 M37.3 44 H40.1" />
         </g>
-        {/* 上拉: R from the rail to a pin */}
+        {/* Pull-up: R from the rail to a pin */}
         <g opacity={c2}>
           <path d="M61.3 17 V19 M61.3 28 V34" />
           {R(61.3, 23.5, 1)}
@@ -490,7 +490,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
           <path d="M61.3 34 H66" />
           <rect x={66} y={31.5} width={8.5} height={5} rx={0.8} stroke={LINE} strokeWidth={0.25} />
         </g>
-        {/* 采样: a tiny resistor with the current through it */}
+        {/* Medir corriente: a tiny resistor with the current through it */}
         <g opacity={c3}>
           <path d="M84 17 V19 M84 28 V41" />
           {R(84, 23.5, 1)}
@@ -511,7 +511,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
         2.5 V
       </T>
       <T x={70.2} y={34} size={2.2} o={c2} color={MUTED}>
-        引脚
+        Pin
       </T>
       <T x={86} y={32.2} size={2.4} anchor="start" color={AMP} o={c3} className="tabular">
         1 A
@@ -524,7 +524,7 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
 }
 
 export const film: FilmDef = {
-  title: "电阻器",
+  title: "Resistencias",
   timing,
   poster: 7.5,
   Stage,
