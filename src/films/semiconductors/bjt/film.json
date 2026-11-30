@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "单片机的引脚，只能给一点点电流，推不动大负载，得有个帮手。",
+      "text": "Un pin de microcontrolador da muy poca corriente: no puede con una carga grande y necesita un ayudante.",
       "beats": {
         "pin": "引脚",
         "help": "帮手"
@@ -16,7 +16,7 @@
     },
     {
       "id": "pins",
-      "text": "三极管有三个脚：基极、集电极、发射极。基极是控制端。",
+      "text": "El transistor tiene tres terminales: base, colector y emisor. La base es el control.",
       "beats": {
         "base": "基极",
         "col": "集电极",
@@ -27,7 +27,7 @@
     },
     {
       "id": "small",
-      "text": "往基极送一点点电流，集电极就能流过它的好多倍。",
+      "text": "Una corriente chica en la base deja pasar muchas veces esa corriente por el colector.",
       "beats": {
         "ib": "一点点",
         "ic": "集电极",
@@ -37,7 +37,7 @@
     },
     {
       "id": "example",
-      "text": "比如基极零点一毫安，集电极最多二十毫安，两百倍。",
+      "text": "Por ejemplo, 0.1 mA en la base permiten hasta 20 mA en el colector: doscientas veces.",
       "caption": "比如基极 0.1 mA，集电极最多 20 mA，200 倍。",
       "beats": {
         "e1": "零点一毫安",
@@ -48,7 +48,7 @@
     },
     {
       "id": "circuit",
-      "text": "把它接成开关来控制一盏灯，它会处在三种状态。",
+      "text": "Conectado como llave para una lámpara, puede estar en tres estados.",
       "beats": {
         "lamp": "一盏灯",
         "three": "三种"
@@ -57,7 +57,7 @@
     },
     {
       "id": "cutoff",
-      "text": "基极没有电流，是截止，像一个断开的开关。",
+      "text": "Sin corriente de base está en corte: como una llave abierta.",
       "beats": {
         "cut": "截止"
       },
@@ -65,7 +65,7 @@
     },
     {
       "id": "linear",
-      "text": "电流小一些，是放大，像拧到一半的阀门，管子自己也在发热。",
+      "text": "Con poca corriente está en región activa: como una canilla a medio abrir, y el transistor calienta.",
       "beats": {
         "lin": "放大",
         "heat": "发热"
@@ -74,7 +74,7 @@
     },
     {
       "id": "sat",
-      "text": "电流足够大，是饱和，像闭合的开关，管子两端只剩零点二伏。",
+      "text": "Con corriente suficiente está saturado: como una llave cerrada, con apenas 0.2 V encima.",
       "caption": "电流足够大，是饱和，像闭合的开关，管子两端只剩 0.2 V。",
       "beats": {
         "satw": "饱和",
@@ -84,7 +84,7 @@
     },
     {
       "id": "deep",
-      "text": "当开关用，要深度饱和：基极电流取负载电流的十分之一。",
+      "text": "Como llave, saturación profunda: corriente de base igual a un décimo de la de carga.",
       "caption": "当开关用，要深度饱和：基极电流取负载电流的 1/10。",
       "beats": {
         "deepw": "深度饱和",
@@ -94,7 +94,7 @@
     },
     {
       "id": "rb",
-      "text": "三点三伏引脚控制一百毫安的灯，基极电阻取二百七十欧。",
+      "text": "Un pin de 3.3 V que comanda una lámpara de 100 mA necesita 270 Ω de base.",
       "caption": "3.3 V 引脚控制 100 mA 的灯，基极电阻取 270 Ω。",
       "beats": {
         "r1": "三点三伏",
@@ -105,7 +105,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台里，拖动引脚电压，看三种状态一路走过。",
+      "text": "En el simulador de abajo, mové la tensión del pin y recorré los tres estados.",
       "beats": {
         "drag": "拖动"
       }
@@ -328,5 +328,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

@@ -3,67 +3,67 @@
  "lines": [
   {
    "id": "intro",
-   "text": "单片机的引脚，只能给一点点电流，推不动大负载，得有个帮手。",
+   "text": "Un pin de microcontrolador da muy poca corriente: no puede con una carga grande y necesita un ayudante.",
    "start": 0.9,
    "end": 6.74
   },
   {
    "id": "pins",
-   "text": "三极管有三个脚：基极、集电极、发射极。基极是控制端。",
+   "text": "El transistor tiene tres terminales: base, colector y emisor. La base es el control.",
    "start": 7.44,
    "end": 13.52
   },
   {
    "id": "small",
-   "text": "往基极送一点点电流，集电极就能流过它的好多倍。",
+   "text": "Una corriente chica en la base deja pasar muchas veces esa corriente por el colector.",
    "start": 14.22,
    "end": 18.93
   },
   {
    "id": "example",
-   "text": "比如基极零点一毫安，集电极最多二十毫安，两百倍。",
+   "text": "Por ejemplo, 0.1 mA en la base permiten hasta 20 mA en el colector: doscientas veces.",
    "start": 19.63,
    "end": 25.15
   },
   {
    "id": "circuit",
-   "text": "把它接成开关来控制一盏灯，它会处在三种状态。",
+   "text": "Conectado como llave para una lámpara, puede estar en tres estados.",
    "start": 25.95,
    "end": 29.95
   },
   {
    "id": "cutoff",
-   "text": "基极没有电流，是截止，像一个断开的开关。",
+   "text": "Sin corriente de base está en corte: como una llave abierta.",
    "start": 30.55,
    "end": 34.64
   },
   {
    "id": "linear",
-   "text": "电流小一些，是放大，像拧到一半的阀门，管子自己也在发热。",
+   "text": "Con poca corriente está en región activa: como una canilla a medio abrir, y el transistor calienta.",
    "start": 35.14,
    "end": 40.95
   },
   {
    "id": "sat",
-   "text": "电流足够大，是饱和，像闭合的开关，管子两端只剩零点二伏。",
+   "text": "Con corriente suficiente está saturado: como una llave cerrada, con apenas 0.2 V encima.",
    "start": 41.45,
    "end": 47.69
   },
   {
    "id": "deep",
-   "text": "当开关用，要深度饱和：基极电流取负载电流的十分之一。",
+   "text": "Como llave, saturación profunda: corriente de base igual a un décimo de la de carga.",
    "start": 48.49,
    "end": 54.59
   },
   {
    "id": "rb",
-   "text": "三点三伏引脚控制一百毫安的灯，基极电阻取二百七十欧。",
+   "text": "Un pin de 3.3 V que comanda una lámpara de 100 mA necesita 270 Ω de base.",
    "start": 55.29,
    "end": 60.89
   },
   {
    "id": "outro",
-   "text": "下面的实验台里，拖动引脚电压，看三种状态一路走过。",
+   "text": "En el simulador de abajo, mové la tensión del pin y recorré los tres estados.",
    "start": 61.69,
    "end": 66.46
   }
@@ -110,62 +110,57 @@
   {
    "start": 0.9,
    "end": 6.74,
-   "text": "单片机的引脚，只能给一点点电流，推不动大负载，得有个帮手。"
+   "text": "Un pin de microcontrolador da muy poca corriente: no puede con una carga grande y necesita un ayudante."
   },
   {
    "start": 7.44,
-   "end": 11.69,
-   "text": "三极管有三个脚：基极、集电极、发射极。"
-  },
-  {
-   "start": 12.18,
    "end": 13.52,
-   "text": "基极是控制端。"
+   "text": "El transistor tiene tres terminales: base, colector y emisor. La base es el control."
   },
   {
    "start": 14.22,
    "end": 18.93,
-   "text": "往基极送一点点电流，集电极就能流过它的好多倍。"
+   "text": "Una corriente chica en la base deja pasar muchas veces esa corriente por el colector."
   },
   {
    "start": 19.63,
    "end": 25.15,
-   "text": "比如基极 0.1 mA，集电极最多 20 mA，200 倍。"
+   "text": "Por ejemplo, 0.1 mA en la base permiten hasta 20 mA en el colector: doscientas veces."
   },
   {
    "start": 25.95,
    "end": 29.95,
-   "text": "把它接成开关来控制一盏灯，它会处在三种状态。"
+   "text": "Conectado como llave para una lámpara, puede estar en tres estados."
   },
   {
    "start": 30.55,
    "end": 34.64,
-   "text": "基极没有电流，是截止，像一个断开的开关。"
+   "text": "Sin corriente de base está en corte: como una llave abierta."
   },
   {
    "start": 35.14,
    "end": 40.95,
-   "text": "电流小一些，是放大，像拧到一半的阀门，管子自己也在发热。"
+   "text": "Con poca corriente está en región activa: como una canilla a medio abrir, y el transistor calienta."
   },
   {
    "start": 41.45,
    "end": 47.69,
-   "text": "电流足够大，是饱和，像闭合的开关，管子两端只剩 0.2 V。"
+   "text": "Con corriente suficiente está saturado: como una llave cerrada, con apenas 0.2 V encima."
   },
   {
    "start": 48.49,
    "end": 54.59,
-   "text": "当开关用，要深度饱和：基极电流取负载电流的 1/10。"
+   "text": "Como llave, saturación profunda: corriente de base igual a un décimo de la de carga."
   },
   {
    "start": 55.29,
    "end": 60.89,
-   "text": "3.3 V 引脚控制 100 mA 的灯，基极电阻取 270 Ω。"
+   "text": "Un pin de 3.3 V que comanda una lámpara de 100 mA necesita 270 Ω de base."
   },
   {
    "start": 61.69,
    "end": 66.46,
-   "text": "下面的实验台里，拖动引脚电压，看三种状态一路走过。"
+   "text": "En el simulador de abajo, mové la tensión del pin y recorré los tres estados."
   }
  ]
 }

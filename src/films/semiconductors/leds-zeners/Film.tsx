@@ -7,7 +7,7 @@ import { AMP, Arrow, FlowDots, HEAT, LINE, MUTED, Sb, VOLT, curvePts, polyD, typ
 import timing from "./timing.json"
 
 /*
- * LED 与稳压二极管, 62 s. Scenes, each keyed to the words that introduce it:
+ * LED y diodo Zener, 62 s. Scenes, each keyed to the words that introduce it:
  *   title → an LED and a zener, the first one lights up
  *   → current sets the brightness → colours and their forward drops (bars)
  *   → no resistor: the current runs away and the LED dies → with a resistor it is fine
@@ -84,7 +84,7 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
   return (
     <>
       <T x={50} y={12} size={7.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        LED 与稳压二极管
+        LED y diodo Zener
       </T>
       <Svg>
         <Sym x={27} y={34} scale={0.5} opacity={enter(t, b.intro + 0.2, 0.6)}>
@@ -95,10 +95,10 @@ function Title({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </Sym>
       </Svg>
       <T x={27} y={44} size={3.6} weight={600} o={enter(t, b.led, 0.4)} dy={rise(b.led, 1)}>
-        会发光
+        Emite luz
       </T>
       <T x={73} y={44} size={3.6} weight={600} o={enter(t, b.zen, 0.4)} dy={rise(b.zen, 1)}>
-        会稳压
+        Regula tensión
       </T>
     </>
   )
@@ -174,16 +174,16 @@ function Light({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         <rect x={64.3} y={36.3} width={Math.max(0.1, 25.4 * ((mA - 3) / 17))} height={2.4} rx={1.2} fill={glow.red} stroke="none" opacity={enter(t, b.light + 0.6)} />
       </Svg>
       <T x={77} y={13} size={2.8} color={MUTED} o={enter(t, b.light + 0.3)} dy={rise(b.light + 0.3, 1)}>
-        电能变成光
+        Energía eléctrica en luz
       </T>
       <T x={77} y={22} size={2.6} color={MUTED} o={enter(t, b.light + 0.5)}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={77} y={29} size={6.4} weight={600} color={AMP} o={enter(t, b.light + 0.5)} className="tabular">
         <M>{Math.round(mA)} mA</M>
       </T>
       <T x={77} y={43} size={2.6} color={MUTED} o={enter(t, b.light + 0.6)}>
-        亮度
+        Brillo
       </T>
     </>
   )
@@ -193,17 +193,17 @@ function Light({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
 
 function Colors({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: number, d?: number) => number }) {
   const cols: { x: number; name: string; v: number; color: GlowColor; at: number; vAt: number; show: number }[] = [
-    { x: 14, name: "红光", v: 2.0, color: "red", at: b.red, vAt: b.r2, show: b.colors - 0.1 },
-    { x: 38, name: "黄光", v: 2.1, color: "amber", at: b.red + 0.2, vAt: b.r2 + 0.15, show: b.colors + 0.05 },
-    { x: 62, name: "蓝光", v: 3.0, color: "blue", at: b.blue, vAt: b.b3, show: b.colors + 0.2 },
-    { x: 86, name: "白光", v: 3.0, color: "white", at: b.blue + 0.7, vAt: b.b3 + 0.15, show: b.colors + 0.35 },
+    { x: 14, name: "Rojo", v: 2.0, color: "red", at: b.red, vAt: b.r2, show: b.colors - 0.1 },
+    { x: 38, name: "Amarillo", v: 2.1, color: "amber", at: b.red + 0.2, vAt: b.r2 + 0.15, show: b.colors + 0.05 },
+    { x: 62, name: "Azul", v: 3.0, color: "blue", at: b.blue, vAt: b.b3, show: b.colors + 0.2 },
+    { x: 86, name: "Blanco", v: 3.0, color: "white", at: b.blue + 0.7, vAt: b.b3 + 0.15, show: b.colors + 0.35 },
   ]
   const BASE = 48
   const YS = 3.6
   return (
     <>
       <T x={50} y={5.5} size={2.6} color={MUTED} o={enter(t, b.colors + 0.1)} dy={rise(b.colors)}>
-        正向压降 <V c={VOLT}>V</V>
+        DirectaCaída <V c={VOLT}>V</V>
         <Sb>f</Sb>
       </T>
       <Svg>
@@ -235,7 +235,7 @@ function Colors({ t, b, rise }: Pick<StageProps, "t" | "b"> & { rise: (at: numbe
 
 function Burn({ t, b, still, rise }: StageProps & { rise: (at: number, d?: number) => number }) {
   const s0 = b.burn + 0.35
-  const d0 = b.direct + 0.7 // the runaway starts with "电流不受控制"
+  const d0 = b.direct + 0.7 // the runaway starts with "Corriente sin control"
   const wires = enter(t, s0, 0.8)
   const res = enter(t, b.rr - 0.1, 0.5)
   const speed = (s: number) => (s < d0 ? 8 : s < b.boom ? 8 + 55 * enter(s, d0, 1.8) : s < b.rr ? 0 : 9)
@@ -252,22 +252,22 @@ function Burn({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numbe
         {flash > 0.01 && <circle cx={44} cy={28} r={9} fill={glow.white} stroke="none" opacity={flash * 0.6} />}
       </Svg>
       <T x={77} y={17} size={2.6} color={MUTED} o={enter(t, s0 + 0.3)}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={77} y={27} size={6.4} weight={600} color={HEAT} o={span(t, d0, b.rr - 0.2, 0.4, 0.3)} scale={still ? 1 : lerp(0.9, 1.15, enter(t, d0, 1.8))}>
-        失控
+        Sin control
       </T>
       <T x={77} y={27} size={6.4} weight={600} color={AMP} o={enter(t, b.rr + 0.5, 0.5)} className="tabular">
         <M>10 mA</M>
       </T>
       <T x={77} y={38} size={2.8} color={HEAT} o={span(t, b.boom, b.rr - 0.2, 0.3, 0.3)}>
-        LED 烧坏了
+        El LED se quemó
       </T>
       <T x={77} y={38} size={2.8} color={MUTED} o={enter(t, b.dec, 0.4)} dy={rise(b.dec, 1)}>
-        电流由电阻决定
+        La resistencia define la corriente
       </T>
       <T x={28} y={6.5} size={2.8} o={enter(t, b.rr + 0.1)} color={MUTED}>
-        限流电阻
+        Resistencia limitadora
       </T>
       <T x={7.5} y={28} size={3.2} anchor="end" weight={600} color={VOLT} o={enter(t, s0 + 0.2)} className="tabular">
         <M>5 V</M>
@@ -286,10 +286,10 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
   const full = enter(t, b.fVs - 0.2, 0.7)
   const lower = enter(t, b.fVf, 0.6)
   const rows: { y: number; letter: React.ReactNode; word: string; at: number }[] = [
-    { y: 34, letter: <V>R</V>, word: "限流电阻", at: b.formula + 0.3 },
-    { y: 39.5, letter: <><V c={VOLT}>V</V><Sb>S</Sb></>, word: "电源电压", at: b.fVs },
-    { y: 45, letter: <><V c={VOLT}>V</V><Sb>f</Sb></>, word: "LED 压降", at: b.fVf },
-    { y: 50.5, letter: <><V c={AMP}>I</V><Sb>f</Sb></>, word: "想要的电流", at: b.fI },
+    { y: 34, letter: <V>R</V>, word: "Resistencia limitadora", at: b.formula + 0.3 },
+    { y: 39.5, letter: <><V c={VOLT}>V</V><Sb>S</Sb></>, word: "Tensión de la fuente", at: b.fVs },
+    { y: 45, letter: <><V c={VOLT}>V</V><Sb>f</Sb></>, word: "Caída del LED", at: b.fVf },
+    { y: 50.5, letter: <><V c={AMP}>I</V><Sb>f</Sb></>, word: "Corriente deseada", at: b.fI },
   ]
   return (
     <>
@@ -342,7 +342,7 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
         V<Sb>S</Sb>
       </T>
       <T x={BX + 6} y={(TOP + split) / 2} size={2.6} anchor="start" color={MUTED} o={enter(t, b.fVf + 0.2)}>
-        归电阻
+        Para la resistencia
       </T>
       <T x={BX + 6} y={(split + BOT) / 2} size={2.6} anchor="start" color={VOLT} o={enter(t, b.fVf + 0.1)} font="var">
         V<Sb>f</Sb>
@@ -428,25 +428,25 @@ function ZenerCurve({ t, b }: StageProps) {
         </g>
       </Svg>
       <T x={88} y={OY + 4} size={2.4} anchor="end" color={MUTED} o={axes}>
-        反向电压 <V c={VOLT}>V</V>
+        Tensión inversa <V c={VOLT}>V</V>
       </T>
       <T x={OX} y={5.2} size={2.4} color={MUTED} o={axes}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={34} y={27} size={2.8} color={MUTED} o={sym}>
-        反着接
+        En inversa
       </T>
       <T x={zx - 7.5} y={OY + 4} size={2.6} weight={600} color={VOLT} o={enter(t, b.brk + 0.5)} className="tabular">
         <M>5.1 V</M>
       </T>
       <T x={58} y={28} size={2.8} anchor="end" color={HEAT} o={enter(t, b.brk, 0.5)}>
-        击穿
+        Ruptura
       </T>
       <T x={77} y={24} size={2.8} anchor="start" color={AMP} o={enter(t, b.wide + 0.2)}>
-        电流变化很大
+        La corriente cambia mucho
       </T>
       <T x={zx - 3} y={10.5} size={2.6} anchor="end" color={VOLT} o={enter(t, b.flat + 0.2)}>
-        电压几乎不动
+        La tensión casi no cambia
       </T>
     </>
   )
@@ -492,16 +492,16 @@ function ZenerCircuit({ t, b, still }: StageProps) {
         <M>9 V</M>
       </T>
       <T x={28} y={6.5} size={2.8} color={MUTED} o={enter(t, b.zr + 0.1)}>
-        串一只电阻
+        Con una resistencia en serie
       </T>
       <T x={54.5} y={28} size={2.8} anchor="start" color={MUTED} o={enter(t, b.zz + 0.2)}>
-        稳压管
+        Zener
       </T>
       <T x={79} y={28} size={7} weight={600} anchor="start" color={VOLT} o={enter(t, b.zo, 0.4)} scale={still ? 1 : lerp(1.12, 1, enter(t, b.zo, 0.5))} className="tabular">
         <M>5.1 V</M>
       </T>
       <T x={70} y={50} size={2.6} color={MUTED} o={out}>
-        输出
+        Salida
       </T>
     </>
   )
@@ -535,25 +535,25 @@ function Limit({ t, b, still }: StageProps) {
         <circle cx={dot[0]} cy={dot[1]} r={1} fill={bad ? HEAT : AMP} stroke="none" opacity={enter(t, b.small, 0.4)} />
       </Svg>
       <T x={90} y={LY + 4} size={2.4} anchor="end" color={MUTED} o={axes}>
-        负载电流
+        Corriente de carga
       </T>
       <T x={LX} y={5.2} size={2.4} color={MUTED} o={axes}>
-        输出电压
+        Tensión de salida
       </T>
       <T x={LX + 1.95 * LXS} y={LY + 7.6} size={2.6} color={MUTED} o={enter(t, b.small + 0.2)}>
-        毫安级的小电流
+        Pocos miliamperes
       </T>
       <T x={48} y={LY - VZ * LYS - 3} size={2.8} color={VOLT} o={enter(t, b.limit + 0.8) * (1 - enter(t, b.drop - 0.6, 0.4))}>
-        稳在 <M>5.1 V</M>
+        Fija en <M>5.1 V</M>
       </T>
       <T x={78} y={26} size={2.8} color={HEAT} o={enter(t, b.drop, 0.5)}>
-        稳压失效
+        Ya no regula
       </T>
       <T x={82} y={12} size={4} weight={600} anchor="end" color={bad ? HEAT : VOLT} o={enter(t, b.small + 0.2)} className="tabular">
         <M>{v.toFixed(1)} V</M>
       </T>
       <T x={82} y={17.5} size={2.4} anchor="end" color={MUTED} o={enter(t, b.small + 0.2)} className="tabular">
-        <M>负载 {il.toFixed(1)} mA</M>
+        <M>Carga {il.toFixed(1)} mA</M>
       </T>
     </>
   )
@@ -579,20 +579,20 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
         </g>
       </Svg>
       <T x={24} y={22} size={6} weight={600} dy={rise(b.outro)} o={enter(t, b.outro - 0.1, 0.5)}>
-        动手试试
+        Probalo
       </T>
       <T x={24} y={31} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-        拖动下面的电阻
+        Mové la resistencia abajo
       </T>
       <T x={58} y={19} size={2.6} color={MUTED} o={enter(t, b.drag + 0.2)}>
-        限流电阻
+        Resistencia limitadora
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "LED 与稳压二极管",
+  title: "LED y diodo Zener",
   timing,
   poster: 3.6,
   Stage,

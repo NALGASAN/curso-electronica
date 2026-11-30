@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "三极管当开关有个麻烦：负载越大，基极要喂的电流就越多。",
+      "text": "El transistor bipolar como llave tiene un problema: cuanto mayor la carga, más corriente de base necesita.",
       "beats": {
         "bjt": "三极管",
         "more": "越多"
@@ -16,7 +16,7 @@
     },
     {
       "id": "idea",
-      "text": "场效应管换了个思路：用电压来控制，几乎不要电流。",
+      "text": "El MOSFET cambia de enfoque: se controla con tensión y casi no necesita corriente.",
       "beats": {
         "volt": "用电压",
         "zero": "几乎不要电流"
@@ -25,7 +25,7 @@
     },
     {
       "id": "pins",
-      "text": "三个脚：栅极、漏极、源极。栅极是控制端。",
+      "text": "Tres terminales: compuerta, drenador y fuente. La compuerta es el control.",
       "beats": {
         "g": "栅极",
         "d": "漏极",
@@ -36,7 +36,7 @@
     },
     {
       "id": "channel",
-      "text": "栅极下面隔着绝缘层。加上电压，下面就形成一条导电的沟道。",
+      "text": "Debajo de la compuerta hay un aislante. Al aplicar tensión, debajo se forma un canal conductor.",
       "beats": {
         "ox": "绝缘层",
         "vg": "加上电压",
@@ -46,7 +46,7 @@
     },
     {
       "id": "thresh",
-      "text": "电压要超过阈值电压，沟道才刚开始形成，离全开还差得远。",
+      "text": "Recién por encima de la tensión umbral el canal empieza a formarse, y está lejos de abrir del todo.",
       "beats": {
         "th": "阈值电压",
         "far": "差得远"
@@ -55,7 +55,7 @@
     },
     {
       "id": "rds",
-      "text": "完全导通后，漏极和源极之间，就像一只几毫欧的小电阻。",
+      "text": "Totalmente encendido, entre drenador y fuente hay como una resistencia de unos pocos miliohms.",
       "beats": {
         "on": "完全导通",
         "rr": "小电阻"
@@ -64,7 +64,7 @@
     },
     {
       "id": "heat",
-      "text": "发热是电流的平方乘电阻：两安培流过三十三毫欧，零点一三瓦。",
+      "text": "El calor es la corriente al cuadrado por la resistencia: 2 A por 33 mΩ son 0.13 W.",
       "caption": "发热是电流的平方乘电阻：2 A 流过 33 mΩ，0.13 W。",
       "beats": {
         "pw": "电流的平方",
@@ -76,7 +76,7 @@
     },
     {
       "id": "logic",
-      "text": "三点三伏驱动时，逻辑电平管全开了，标准管只开一半，烫得厉害。",
+      "text": "Con 3.3 V, el de nivel lógico abre por completo y el estándar queda a medias, y calienta mucho.",
       "caption": "3.3 V 驱动时，逻辑电平管全开了，标准管只开一半，烫得厉害。",
       "beats": {
         "lg": "逻辑电平管",
@@ -87,7 +87,7 @@
     },
     {
       "id": "gate",
-      "text": "栅极要配两只电阻：下拉电阻防止误开，串联电阻保护引脚。",
+      "text": "La compuerta lleva dos resistencias: un pull-down para que no se encienda solo y una en serie para proteger el pin.",
       "beats": {
         "pd": "下拉电阻",
         "sr": "串联电阻"
@@ -96,7 +96,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台里，拖动栅极电压，对比两种管子什么时候全开。",
+      "text": "En el simulador de abajo, mové la tensión de compuerta y compará cuándo abre del todo cada tipo.",
       "beats": {
         "drag": "拖动"
       }
@@ -319,5 +319,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

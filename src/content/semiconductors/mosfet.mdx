@@ -1,117 +1,117 @@
 import { MosfetSwitchLab } from "@/widgets/semiconductors/MosfetSwitchLab"
 import { MosfetGateFigure } from "@/widgets/semiconductors/MosfetGateFigure"
 
-三极管当开关有个麻烦：负载电流越大，基极要喂的电流就越多。**MOSFET**（场效应管）换了个思路，用电压来控制，控制端几乎不要电流。从手机里的电源开关到电动车的电机驱动，今天的开关电路大多用它。
+El transistor bipolar como llave tiene un problema: cuanto mayor la corriente de carga, más corriente hay que darle a la base. El **MOSFET** (transistor de efecto de campo) cambia de enfoque: se controla con tensión, y el terminal de control casi no toma corriente. Desde la llave de alimentación de un celular hasta el control del motor de una bicicleta eléctrica, la mayoría de las llaves de hoy son MOSFET.
 
-## 三个脚：G、D、S
+## Tres terminales: G, D, S
 
-MOSFET 的三个脚是**栅极**（G）、**漏极**（D）和**源极**（S）。栅极是控制端，大电流在漏极和源极之间流过。
+Los terminales del MOSFET son **compuerta** (G, gate), **drenador** (D, drain) y **fuente** (S, source). La compuerta es el control; la corriente grande circula entre drenador y fuente.
 
-| MOSFET | 相当于三极管的 | 作用 |
+| MOSFET | Equivale en el BJT a | Función |
 | --- | --- | --- |
-| 栅极 G | 基极 B | 控制 |
-| 漏极 D | 集电极 C | 接负载 |
-| 源极 S | 发射极 E | N 沟道接地，P 沟道接电源 |
+| Compuerta G | base B | control |
+| Drenador D | colector C | va a la carga |
+| Fuente S | emisor E | en canal N, a masa; en canal P, a la alimentación |
 
-它也分两种：**N 沟道**（N-MOS，对应 NPN）和 **P 沟道**（P-MOS，对应 PNP）。
+También hay dos tipos: **canal N** (N-MOS, equivalente al NPN) y **canal P** (P-MOS, equivalente al PNP).
 
-## 用电压控制
+## Comandado por tensión
 
-栅极和管子里的导电沟道之间，隔着一层极薄的绝缘层。栅极就像一只小电容的极板：加上电压，沟道形成；电压保持着，管子就一直导通，不需要持续的电流。
+Entre la compuerta y el canal conductor hay una capa aislante finísima. La compuerta es como la placa de un capacitor chico: al aplicar tensión, se forma el canal; mientras la tensión se mantiene, conduce, sin necesidad de corriente continua.
 
-这只**栅极电容**（几十 pF 到几 nF）带来两个后果：
+Esa **capacidad de compuerta** (de decenas de pF a varios nF) tiene dos consecuencias:
 
-- 稳态下栅极电流几乎是 0，单片机引脚可以直接驱动。
-- 每次开关都要给它充电、放电。开关得越快、越频繁，驱动电路要出的瞬时电流越大。
+- En régimen la corriente de compuerta es casi 0: un pin de microcontrolador la puede manejar directo.
+- En cada conmutación hay que cargarla y descargarla. Cuanto más rápido y más seguido conmuta, mayor la corriente instantánea que tiene que dar el excitador.
 
-## 两个关键参数
+## Dos parámetros clave
 
-**阈值电压** $V_{GS(th)}$：栅极比源极高出这个电压，沟道才**开始**形成。手册通常按漏极电流只有 250 μA 来定义它，离完全导通还差得远。
+**Tensión umbral** $V_{GS(th)}$: cuando la compuerta supera a la fuente en esta tensión, el canal **empieza** a formarse. Las hojas de datos suelen definirla con una corriente de drenador de solo 250 μA: está lejos de conducir del todo.
 
-**导通电阻** $R_{DS(on)}$：完全导通后，漏极和源极之间相当于一只很小的电阻，一般是几毫欧到几十毫欧。它和栅极电压有关，所以手册总带着条件写，比如「30 mΩ @ $V_{GS}$ = 4.5 V」。
+**Resistencia de conducción** $R_{DS(on)}$: con el MOSFET totalmente encendido, entre drenador y fuente queda una resistencia muy chica, típicamente de unos pocos a decenas de miliohms. Depende de la tensión de compuerta, por eso la hoja de datos la da con condición, por ejemplo "30 mΩ @ $V_{GS}$ = 4.5 V".
 
-导通时管子的发热，就是这只电阻的发热：
+Lo que calienta el MOSFET al conducir es el calor en esa resistencia:
 
 $$
 P = I_D^2 \times R_{DS(on)}
 $$
 
-**例：** 2 A 流过 33 mΩ，$P = 2^2 \times 0.033 \approx 0.13\ \text{W}$，贴片小管子不加散热片也没问题。
+**Ejemplo:** 2 A por 33 mΩ: $P = 2^2 \times 0.033 \approx 0.13\ \text{W}$. Un MOSFET SMD chico lo aguanta sin disipador.
 
 <MosfetSwitchLab />
 
-最该记住的一幕：栅极 3.3 V 时，**逻辑电平管**（阈值约 1.5 V）已经完全导通；**标准管**（阈值约 3 V）却卡在半开状态，管子上压着好几伏，发热好几瓦。标准管要 10 V 左右的栅极电压才能完全打开。
+Lo que más tenés que recordar: con 3.3 V en la compuerta, un **MOSFET de nivel lógico** (umbral de 1.5 V aproximadamente) ya conduce por completo; uno **estándar** (umbral de unos 3 V) queda a medio abrir, con varios volts encima y varios watts de calor. Un MOSFET estándar necesita unos 10 V de compuerta para abrirse del todo.
 
-<Note title="实验台用的是简化模型">
-沟道电流按教科书里的平方律计算，再串上一只固定的小电阻。数值接近真实器件，但不对应某一个具体型号。真实管子的阈值电压个体差异很大，还会随温度漂移。
+<Note title="El simulador usa un modelo simplificado">
+La corriente del canal se calcula con la ley cuadrática de los libros, más una pequeña resistencia fija en serie. Los valores se parecen a los de componentes reales, pero no corresponden a un modelo concreto. En los MOSFET reales la tensión umbral varía mucho de una unidad a otra y además cambia con la temperatura.
 </Note>
 
 <Quiz
-  question="某 MOSFET 的手册写着 Vgs(th) = 2–4 V，Rds(on) = 20 mΩ @ Vgs = 10 V。用 3.3 V 的引脚直接驱动它去开关 3 A 的负载，行不行？"
-  options={["行，3.3 V 已经超过 2 V 的阈值", "不行，3.3 V 时它可能只是半开，会严重发热", "行，只是导通电阻会大一倍"]}
+  question="Un MOSFET tiene en su hoja de datos Vgs(th) = 2–4 V y Rds(on) = 20 mΩ @ Vgs = 10 V. ¿Lo podés manejar directo con un pin de 3.3 V para conmutar 3 A?"
+  options={["Sí, 3.3 V supera el umbral de 2 V", "No, con 3.3 V puede quedar a medio abrir y calentar mucho", "Sí, solo que la resistencia de conducción se duplica"]}
   answer={1}
-  explain="阈值只代表刚开始导通，而且这只管子的阈值可能高到 4 V。它的导通电阻只在 10 V 下有保证。3.3 V 直接驱动，要选手册里给出了 Vgs = 2.5 V 下 Rds(on) 的逻辑电平管。"
+  explain="El umbral solo indica que empieza a conducir, y en este MOSFET puede llegar a 4 V. Su resistencia de conducción solo está garantizada con 10 V. Para manejarlo con 3.3 V, elegí uno de nivel lógico cuya hoja de datos dé Rds(on) con Vgs = 2.5 V."
 />
 
-## N 沟道低边，P 沟道高边
+## Canal N del lado bajo, canal P del lado alto
 
-- **N-MOS 做低边开关**：源极接地，负载接在电源和漏极之间，栅极给高电平导通。最常用。
-- **P-MOS 做高边开关**：源极接电源，栅极拉低导通。和 PNP 一样，电源电压高于单片机电压时关不断，要再加一只小 N-MOS 或 NPN 去拉它的栅极。
+- **N-MOS como llave del lado bajo**: fuente a masa, carga entre la alimentación y el drenador, compuerta en alto para conducir. Es lo más usado.
+- **P-MOS como llave del lado alto**: fuente a la alimentación, compuerta en bajo para conducir. Igual que con el PNP, si la alimentación es mayor que la del microcontrolador no se apaga, y hace falta un N-MOS o un NPN chico que tire de su compuerta.
 
-MOSFET 的结构里天生带着一只二极管，叫**体二极管**。N-MOS 的体二极管从源极指向漏极。它意味着 MOSFET 只挡得住一个方向：电压反过来，电流直接从体二极管里穿过去。
+La estructura del MOSFET trae incorporado un diodo: el **diodo de cuerpo**. En un N-MOS va de la fuente al drenador. Eso significa que el MOSFET solo bloquea en un sentido: si la tensión se invierte, la corriente pasa directo por el diodo de cuerpo.
 
-## 栅极上的两只电阻
+## Las dos resistencias de la compuerta
 
-<Figure caption="N-MOS 低边开关驱动电机的常见接法">
+<Figure caption="Conexión típica de un N-MOS como llave del lado bajo para un motor">
 <MosfetGateFigure />
 </Figure>
 
-- **下拉电阻**（10 kΩ–100 kΩ，栅极到源极）：单片机上电、复位的那一小段时间，引脚是悬空的，栅极只要感应到一点电荷，管子就可能自己打开。下拉电阻保证这时栅极是 0 V。
-- **串联电阻**（几十到一百欧）：限制给栅极电容充放电的瞬时电流，保护引脚，也减轻开关瞬间的振荡。
-- 负载是电机、继电器这类电感时，续流二极管照样不能少。
+- **Resistencia de pull-down** (10 kΩ–100 kΩ, de compuerta a fuente): durante el arranque o el reset del microcontrolador el pin queda al aire, y con que la compuerta capte un poco de carga el MOSFET se puede encender solo. La pull-down asegura 0 V en la compuerta en ese momento.
+- **Resistencia en serie** (decenas a cien ohms): limita la corriente instantánea de carga y descarga de la capacidad de compuerta, protege el pin y reduce las oscilaciones al conmutar.
+- Si la carga es un motor, un relé u otro inductor, el diodo de rueda libre sigue siendo obligatorio.
 
-<Warn title="栅极很娇气">
-栅极的绝缘层非常薄。栅源电压超过手册的最大值（常见 ±12 V 或 ±20 V）会把它永久击穿，人体静电也做得到。拿取和焊接时别用手碰引脚，电路里的栅极不要悬空。
+<Warn title="La compuerta es delicada">
+La capa aislante de la compuerta es finísima. Si la tensión compuerta-fuente supera el máximo de la hoja de datos (típicamente ±12 V o ±20 V), se perfora para siempre, y la electricidad estática del cuerpo alcanza para hacerlo. Al manipular y soldar, no toques los pines con los dedos, y nunca dejes una compuerta al aire en un circuito.
 </Warn>
 
-## 选型看什么
+## Cómo elegir
 
-| 参数 | 怎么看 |
+| Parámetro | Qué mirar |
 | --- | --- |
-| 耐压 $V_{DS}$ | 至少是电源电压的 1.5–2 倍，感性负载会有尖峰 |
-| 最大电流 $I_D$ | 手册上的值是理想散热下的，实际按一半以下用 |
-| $R_{DS(on)}$ | 看和你的驱动电压对应的那一行，再用 $I^2 R$ 算发热 |
-| $V_{GS(th)}$ | 它的最大值要明显低于你的驱动电压 |
+| Tensión $V_{DS}$ | al menos 1.5 a 2 veces la alimentación; las cargas inductivas generan picos |
+| Corriente máxima $I_D$ | el valor de la hoja de datos es con disipación ideal; usalo por debajo de la mitad |
+| $R_{DS(on)}$ | mirá la fila que corresponde a tu tensión de excitación y calculá el calor con $I^2 R$ |
+| $V_{GS(th)}$ | su valor máximo tiene que estar claramente por debajo de tu tensión de excitación |
 
-| 型号 | 沟道 | $V_{DS}$ | $I_D$ | $R_{DS(on)}$ | 说明 |
+| Modelo | Canal | $V_{DS}$ | $I_D$ | $R_{DS(on)}$ | Comentario |
 | --- | --- | --- | --- | --- | --- |
-| AO3400 | N | 30 V | 5.7 A | 约 30 mΩ @ 4.5 V | SOT-23，3.3 V 可直接驱动 |
-| 2N7002 | N | 60 V | 0.1–0.3 A | 几欧 | 小信号开关、电平转换 |
-| IRLZ44N | N | 55 V | 47 A | 22 mΩ @ 10 V | TO-220，逻辑电平，大电流 |
-| AO3401 | P | 30 V | 4 A | 约 50–60 mΩ @ 4.5 V | SOT-23，高边开关 |
+| AO3400 | N | 30 V | 5.7 A | unos 30 mΩ @ 4.5 V | SOT-23, se maneja directo con 3.3 V |
+| 2N7002 | N | 60 V | 0.1–0.3 A | algunos ohms | llaves de señal y adaptación de niveles |
+| IRLZ44N | N | 55 V | 47 A | 22 mΩ @ 10 V | TO-220, nivel lógico, mucha corriente |
+| AO3401 | P | 30 V | 4 A | unos 50–60 mΩ @ 4.5 V | SOT-23, llave del lado alto |
 
-## 和三极管比
+## Comparado con el transistor bipolar
 
-| | 三极管（BJT） | MOSFET |
+| | Transistor bipolar (BJT) | MOSFET |
 | --- | --- | --- |
-| 控制方式 | 基极电流 | 栅极电压 |
-| 维持导通要的电流 | 负载电流的 1/10 左右 | 几乎为 0 |
-| 导通时的损耗 | $V_{CE} \times I_C$，压降 0.1–0.3 V | $I_D^2 \times R_{DS(on)}$，通常小得多 |
-| 适合的电流 | 1 A 以内 | 几十毫安到上百安 |
-| 最怕 | 基极电流不够，掉出饱和 | 栅极电压不够，半开；静电 |
-| 典型用途 | 小继电器、蜂鸣器、指示灯 | 电机、灯带、电源开关 |
+| Se controla con | corriente de base | tensión de compuerta |
+| Corriente para mantenerlo encendido | alrededor de 1/10 de la carga | casi 0 |
+| Pérdida al conducir | $V_{CE} \times I_C$, con 0.1–0.3 V de caída | $I_D^2 \times R_{DS(on)}$, en general mucho menor |
+| Corriente adecuada | hasta 1 A | de decenas de mA a cientos de A |
+| Su punto débil | poca corriente de base: sale de saturación | poca tensión de compuerta: queda a medias; la estática |
+| Uso típico | relés chicos, buzzers, LED indicadores | motores, tiras de LED, llaves de alimentación |
 
 <Quiz
-  question="单片机复位的那一瞬间，MOSFET 控制的电机偶尔会自己转一下。最可能是少了什么？"
-  options={["续流二极管", "栅极下拉电阻", "栅极串联电阻"]}
+  question="Justo cuando el microcontrolador se resetea, el motor que comanda un MOSFET a veces gira un instante solo. ¿Qué es lo más probable que falte?"
+  options={["El diodo de rueda libre", "La resistencia de pull-down de compuerta", "La resistencia en serie de compuerta"]}
   answer={1}
-  explain="复位期间引脚悬空，栅极电压不确定，管子可能被感应到的电荷打开。在栅极和源极之间接一只 10 kΩ 的下拉电阻，就能保证这段时间栅极是 0 V。"
+  explain="Durante el reset el pin queda al aire, la tensión de compuerta es incierta y la carga inducida puede encender el MOSFET. Una pull-down de 10 kΩ entre compuerta y fuente asegura 0 V en ese momento."
 />
 
-## 小结
+## Resumen
 
-- MOSFET 用栅极电压控制，稳态几乎不取电流；但栅极有电容，每次开关都要充放电。
-- $V_{GS(th)}$ 只是开始导通的电压。是否完全导通，要看手册在指定 $V_{GS}$ 下给出的 $R_{DS(on)}$。
-- 导通发热 $P = I_D^2 \times R_{DS(on)}$。3.3 V、5 V 直接驱动要选逻辑电平管。
-- N-MOS 做低边开关，P-MOS 做高边开关；体二极管让它只挡得住一个方向。
-- 栅极配下拉电阻和串联电阻，感性负载加续流二极管。
+- El MOSFET se controla con la tensión de compuerta y en régimen casi no toma corriente; pero la compuerta tiene capacidad y hay que cargarla y descargarla en cada conmutación.
+- $V_{GS(th)}$ es solo la tensión a la que empieza a conducir. Si conduce del todo lo dice la $R_{DS(on)}$ que da la hoja de datos para cierta $V_{GS}$.
+- Calor al conducir: $P = I_D^2 \times R_{DS(on)}$. Para manejarlo directo con 3.3 V o 5 V, MOSFET de nivel lógico.
+- N-MOS para el lado bajo, P-MOS para el lado alto; el diodo de cuerpo hace que solo bloquee en un sentido.
+- La compuerta lleva pull-down y resistencia en serie; las cargas inductivas, diodo de rueda libre.

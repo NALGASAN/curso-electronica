@@ -12,8 +12,8 @@ type Kind = "logic" | "standard"
  * Close to real parts, but not any one part's datasheet.
  */
 const FETS: Record<Kind, { name: string; vth: number; k: number; rs: number }> = {
-  logic: { name: "逻辑电平管", vth: 1.5, k: 30, rs: 0.015 },
-  standard: { name: "标准管", vth: 3, k: 30, rs: 0.015 },
+  logic: { name: "Nivel lógico", vth: 1.5, k: 30, rs: 0.015 },
+  standard: { name: "Estándar", vth: 3, k: 30, rs: 0.015 },
 }
 
 const VDD = 12
@@ -62,22 +62,22 @@ export function MosfetSwitchLab() {
   let tone: "neutral" | "good" | "warn" | "bad" = "neutral"
   let note: string
   if (state === "off") {
-    note = `关断：Vgs 没超过阈值电压（${fixed(fet.vth, 1)} V），沟道没有形成，D–S 之间不通，负载没有电流。`
+    note = `Apagado: Vgs no supera la tensión umbral (${fixed(fet.vth, 1)} V), no se forma el canal, D–S no conduce y la carga no tiene corriente.`
   } else if (state === "half") {
     tone = p >= 1 ? "bad" : "warn"
-    note = `半开半关：管子只放得过 ${formatSI(id, "A")}，负载本来要 ${formatSI(iLoad, "A")}。12 V 里有 ${fixed(vds, 1)} V 压在管子上，发热 ${formatSI(p, "W")}${p >= 1 ? "，贴片小管子几秒钟就烧毁" : ""}。${kind === "standard" && vgs <= 3.5 ? "单片机的 3.3 V 引脚带不动标准管，要换逻辑电平管。" : "栅极电压要再高一些。"}`
+    note = `A medias: el MOSFET solo deja pasar ${formatSI(id, "A")} y la carga necesita ${formatSI(iLoad, "A")}. De los 12 V, ${fixed(vds, 1)} V quedan sobre el MOSFET, que disipa ${formatSI(p, "W")}${p >= 1 ? "; un MOSFET SMD chico se quema en segundos" : ""}. ${kind === "standard" && vgs <= 3.5 ? "Un pin de 3.3 V de microcontrolador no alcanza para un MOSFET estándar: hace falta uno de nivel lógico." : "La tensión de compuerta tiene que ser un poco mayor."}`
   } else if (p >= 1) {
     tone = "warn"
-    note = `导通了，但 Rds(on) 还有 ${formatSI(rds, "Ω")}，${formatSI(id, "A")} 流过去要发热 ${formatSI(p, "W")}，得加散热片。栅极电压再高一些，或者换 Rds(on) 更小的管子。`
+    note = `Conduce, pero Rds(on) todavía es de ${formatSI(rds, "Ω")}: con ${formatSI(id, "A")} disipa ${formatSI(p, "W")} y necesita disipador. Subí un poco la tensión de compuerta o usá un MOSFET con menor Rds(on).`
   } else {
     tone = "good"
-    note = `完全导通：Rds(on) 只有 ${formatSI(rds, "Ω")}，比负载的 ${formatSI(rl, "Ω")} 小得多。管子上只掉 ${formatSI(vds, "V")}，发热 ${formatSI(p, "W")}，栅极不需要持续的电流。`
+    note = `Conduce por completo: Rds(on) es de solo ${formatSI(rds, "Ω")}, mucho menos que los ${formatSI(rl, "Ω")} de la carga. En el MOSFET caen apenas ${formatSI(vds, "V")}, disipa ${formatSI(p, "W")} y la compuerta no necesita corriente continua.`
   }
 
   return (
     <Lab
-      title="MOSFET 开关实验台"
-      hint="先把栅极电压停在 3.3 V，切换两种管子对比；再从 0 慢慢往上拖，看 D–S 之间的电阻怎么从无穷大掉到毫欧级。"
+      title="Simulador de MOSFET como llave"
+      hint="Dejá la compuerta en 3.3 V y compará los dos tipos; después subila de a poco desde 0 y mirá cómo la resistencia D–S baja de infinito a miliohms."
       onReset={() => {
         setVgs(3.3)
         setILoad(2)
@@ -90,56 +90,56 @@ export function MosfetSwitchLab() {
            * Port (50,130) → gate (110,130). N-MOS (140,130): drain (154,100), source (154,160).
            * Lamp (154,70) vertical: terminals (154,40) / (154,100). Rail at (154,30), ground at (154,172).
            */}
-          <Schematic width={260} height={196} label="N 沟道 MOSFET 接在 12 V 负载和地之间做低边开关">
+          <Schematic width={260} height={196} label="N-MOS entre una carga de 12 V y masa, como llave del lado bajo">
             <Wire points={[[50, 130], [110, 130]]} />
             <Wire points={[[154, 30], [154, 40]]} current={id} scale={2} />
             <Wire points={[[154, 160], [154, 172]]} current={id} scale={2} />
             <Rail x={154} y={30} label="12 V" />
-            <Lamp x={154} y={70} rot={90} brightness={brightness} label="负载" />
+            <Lamp x={154} y={70} rot={90} brightness={brightness} label="Carga" />
             <Mosfet x={140} y={130} label="N-MOS" value={`Vds ${vds >= 1 ? `${fixed(vds, 1)} V` : formatSI(vds, "V")}`} color={p >= 1 ? trace.power : undefined} />
             <Ground x={154} y={172} />
             <Port x={50} y={130} label={`${fixed(vgs, 1)} V`} side="bottom" color={trace.voltage} />
             <Label x={50} y={117} muted>
-              栅极
+              Compuerta
             </Label>
           </Schematic>
           <div className="min-w-0">
             <Plot
               height={230}
-              ariaLabel="漏极和源极之间的等效电阻随栅极电压变化的曲线"
-              x={{ min: 0, max: 10, label: "栅源电压 Vgs (V)" }}
-              y={{ min: 0.01, max: 1000, log: true, format: (v) => (!Number.isFinite(v) ? "∞" : v >= 1000 ? `${sig(v / 1000, 3)}k` : sig(v, 3)), label: "D–S 之间的电阻 (Ω)" }}
+              ariaLabel="Resistencia equivalente entre drenador y fuente según la tensión de compuerta"
+              x={{ min: 0, max: 10, label: "Tensión compuerta-fuente Vgs (V)" }}
+              y={{ min: 0.01, max: 1000, log: true, format: (v) => (!Number.isFinite(v) ? "∞" : v >= 1000 ? `${sig(v / 1000, 3)}k` : sig(v, 3)), label: "Resistencia D–S (Ω)" }}
               series={[
-                { fn: (v) => rdsAt(v, fet), label: `${fet.name}（Vth ${fixed(fet.vth, 1)} V）`, color: trace.second },
-                { fn: (v) => rdsAt(v, other), label: `${other.name}，对比`, color: trace.ref, dashed: true },
+                { fn: (v) => rdsAt(v, fet), label: `${fet.name} (Vth ${fixed(fet.vth, 1)} V)`, color: trace.second },
+                { fn: (v) => rdsAt(v, other), label: `${other.name}, para comparar`, color: trace.ref, dashed: true },
               ]}
-              markers={[{ x: vgs, y: clamp(rds, 0.01, 1000), label: state === "off" ? "关断" : formatSI(rds, "Ω"), color: trace.second }]}
-              lines={[{ y: rl, label: `负载 ${formatSI(rl, "Ω")}` }]}
+              markers={[{ x: vgs, y: clamp(rds, 0.01, 1000), label: state === "off" ? "Apagado" : formatSI(rds, "Ω"), color: trace.second }]}
+              lines={[{ y: rl, label: `Carga ${formatSI(rl, "Ω")}` }]}
             />
-            <p className="mt-1 text-caption text-muted-foreground">纵轴是对数刻度，每一格是 10 倍。曲线和负载那条线相交的地方，管子发热最厉害。</p>
+            <p className="mt-1 text-caption text-muted-foreground">El eje vertical es logarítmico: cada división es 10 veces. Donde la curva cruza la línea de la carga, el MOSFET disipa más.</p>
           </div>
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="栅极电压 Vgs" value={vgs} onChange={setVgs} min={0} max={10} step={0.1} format={(v) => `${fixed(v, 1)} V`} color={trace.voltage} />
-        <SliderField label="负载电流（全开时）" value={iLoad} onChange={setILoad} min={0.5} max={5} step={0.1} format={(v) => `${fixed(v, 1)} A`} color={trace.current} />
-        <ControlField label="MOSFET 类型">
+        <SliderField label="Tensión de compuerta Vgs" value={vgs} onChange={setVgs} min={0} max={10} step={0.1} format={(v) => `${fixed(v, 1)} V`} color={trace.voltage} />
+        <SliderField label="Corriente de carga (a pleno)" value={iLoad} onChange={setILoad} min={0.5} max={5} step={0.1} format={(v) => `${fixed(v, 1)} A`} color={trace.current} />
+        <ControlField label="Tipo de MOSFET">
           <Segmented
-            aria-label="MOSFET 类型"
+            aria-label="Tipo de MOSFET"
             value={kind}
             onValueChange={setKind}
             options={[
-              { value: "logic", label: "逻辑电平管" },
-              { value: "standard", label: "标准管" },
+              { value: "logic", label: "Nivel lógico" },
+              { value: "standard", label: "Estándar" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="状态" value={state === "off" ? "关断" : state === "half" ? "半开" : "导通"} />
-        <Readout label="D–S 之间的电阻" value={formatSI(rds, "Ω")} color={trace.second} sub={state === "on" ? "就是 Rds(on)" : state === "half" ? "远大于 Rds(on)" : undefined} />
-        <Readout label="漏极电流 Id" value={formatSI(id, "A")} color={trace.current} />
-        <Readout label="管子功耗" value={formatSI(p, "W")} color={trace.power} />
+        <Readout label="Estado" value={state === "off" ? "Apagado" : state === "half" ? "A medias" : "Conduce"} />
+        <Readout label="Resistencia D–S" value={formatSI(rds, "Ω")} color={trace.second} sub={state === "on" ? "es la Rds(on)" : state === "half" ? "mucho mayor que Rds(on)" : undefined} />
+        <Readout label="Corriente de drenador Id" value={formatSI(id, "A")} color={trace.current} />
+        <Readout label="Potencia en el MOSFET" value={formatSI(p, "W")} color={trace.power} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

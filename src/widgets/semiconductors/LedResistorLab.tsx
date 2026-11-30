@@ -9,10 +9,10 @@ type Hue = "red" | "green" | "blue" | "white"
  * 20 mA; blue / white 2.75 V and 3.15 V — the spread real parts show.
  */
 const LEDS: Record<Hue, { name: string; vf: number; nVt: number; rs: number }> = {
-  red: { name: "红", vf: 2.0, nVt: 0.05, rs: 5 },
-  green: { name: "绿", vf: 2.2, nVt: 0.05, rs: 6 },
-  blue: { name: "蓝", vf: 3.0, nVt: 0.07, rs: 10 },
-  white: { name: "白", vf: 3.0, nVt: 0.07, rs: 10 },
+  red: { name: "Rojo", vf: 2.0, nVt: 0.05, rs: 5 },
+  green: { name: "Verde", vf: 2.2, nVt: 0.05, rs: 6 },
+  blue: { name: "Azul", vf: 3.0, nVt: 0.07, rs: 10 },
+  white: { name: "Blanco", vf: 3.0, nVt: 0.07, rs: 10 },
 }
 
 /** Vf in the table above is quoted at this current; it is also the current the suggested resistor aims for. */
@@ -59,33 +59,33 @@ export function LedResistorLab() {
     tone = "bad"
     note =
       i > 0.1
-        ? `电流 ${formatSI(i, "A")}，是 20 mA 上限的 ${fixed(i / I_MAX, 0)} 倍，LED 会立刻烧毁。把电阻换大。`
+        ? `Corriente de ${formatSI(i, "A")}: ${fixed(i / I_MAX, 0)} veces el límite de 20 mA. El LED se quema al instante. Poné una resistencia más grande.`
         : i > 0.03
-          ? `电流 ${formatSI(i, "A")}，远超 20 mA 的上限。LED 会过热、很快变暗，用不了多久就烧毁。把电阻换大。`
-          : `电流 ${formatSI(i, "A")}，超过了 20 mA 的额定值。一时烧不掉，但 LED 发热变多、寿命缩短。把电阻换大一档。`
+          ? `Corriente de ${formatSI(i, "A")}, muy por encima del límite de 20 mA. El LED se sobrecalienta, pierde brillo rápido y en poco tiempo se quema. Poné una resistencia más grande.`
+          : `Corriente de ${formatSI(i, "A")}, por encima de los 20 mA nominales. No se quema enseguida, pero calienta más y dura menos. Subí la resistencia un valor.`
   } else if (i < 1e-4 && headroom <= 0) {
     tone = "warn"
-    note = `电源只有 ${fixed(vs, 1)} V，比这颗 LED 的导通电压（约 ${fixed(led.vf, 1)} V）还低，电流几乎为 0，点不亮。换多小的电阻都没用。`
+    note = `La fuente es de solo ${fixed(vs, 1)} V, menos que la tensión de encendido de este LED (unos ${fixed(led.vf, 1)} V): la corriente es casi 0 y no prende. Ninguna resistencia lo soluciona.`
   } else if (i < 1e-3) {
     tone = "warn"
-    note = `电流只有 ${formatSI(i, "A")}，LED 很暗，亮一点的环境里几乎看不出来。把电阻换小。`
+    note = `Corriente de apenas ${formatSI(i, "A")}: el LED brilla muy poco y con algo de luz ambiente casi no se nota. Poné una resistencia más chica.`
   } else if (i < 5e-3) {
-    note = `电流 ${formatSI(i, "A")}：不算亮，但做指示灯够用，还省电。`
+    note = `Corriente de ${formatSI(i, "A")}: no es mucho brillo, pero alcanza para un indicador y ahorra energía.`
   } else {
     tone = "good"
-    note = `电流 ${formatSI(i, "A")}，落在 5–20 mA 之间，亮度合适。LED 自己占 ${fixed(v, 2)} V，电阻分担剩下的 ${fixed(vs - v, 2)} V。`
+    note = `Corriente de ${formatSI(i, "A")}, entre 5 y 20 mA: buen brillo. El LED toma ${fixed(v, 2)} V y la resistencia, los ${fixed(vs - v, 2)} V restantes.`
   }
   if (!over && i >= 1e-4 && headroom < 0.8) {
     if (tone === "good") tone = "neutral"
-    note += "电源电压和 LED 的导通电压太接近，Vf 稍有偏差电流就差一大截，这种搭配亮度很难做一致。"
+    note += "La fuente está demasiado cerca de la tensión de encendido del LED: una pequeña diferencia en Vf cambia mucho la corriente, y es difícil lograr un brillo parejo."
   }
-  if (pr > 0.25) note += `电阻要耗 ${formatSI(pr, "W")}，普通的 1/4 W 电阻也会烧。`
-  else if (pr > 0.1 && !over) note += `电阻要耗 ${formatSI(pr, "W")}，0603 贴片电阻（0.1 W）扛不住，要换大一号的封装。`
+  if (pr > 0.25) note += `La resistencia disipa ${formatSI(pr, "W")}: hasta una común de 1/4 W se quema.`
+  else if (pr > 0.1 && !over) note += `La resistencia disipa ${formatSI(pr, "W")}: una SMD 0603 (0.1 W) no aguanta, hace falta un encapsulado más grande.`
 
   return (
     <Lab
-      title="LED 限流电阻实验台"
-      hint="换电源电压和 LED 颜色，再调电阻：电流要落在 20 mA 以下。试试把电阻拖到最小。"
+      title="Simulador de resistencia para LED"
+      hint="Cambiá la tensión y el color del LED, y ajustá la resistencia: la corriente tiene que quedar por debajo de 20 mA. Probá llevar la resistencia al mínimo."
       onReset={() => {
         setVs(5)
         setR(330)
@@ -99,11 +99,11 @@ export function LedResistorLab() {
            * Resistor (125,40): terminals (95,40) / (155,40).
            * LED (210,100) vertical: anode (210,70), cathode (210,130); its glow reaches 26 px out.
            */}
-          <Schematic width={260} height={190} label="电源、限流电阻和一颗 LED 串成的回路">
+          <Schematic width={260} height={190} label="Lazo con fuente, resistencia limitadora y un LED">
             <Wire points={[[40, 70], [40, 40], [95, 40]]} current={i} scale={0.02} />
             <Wire points={[[155, 40], [210, 40], [210, 70]]} current={i} scale={0.02} />
             <Wire points={[[210, 130], [210, 160], [40, 160], [40, 130]]} current={i} scale={0.02} />
-            <Battery x={40} y={100} rot={90} label="电源" value={`${fixed(vs, 1)} V`} />
+            <Battery x={40} y={100} rot={90} label="Fuente" value={`${fixed(vs, 1)} V`} />
             <Resistor x={125} y={40} label={`R = ${formatSI(r, "Ω")}`} />
             <Led x={210} y={100} rot={90} color={hue} brightness={i / I_MAX} label="LED" value={`${fixed(v, 2)} V`} labelSide="left" />
             <Label x={125} y={180} color={over ? trace.power : trace.current}>
@@ -112,39 +112,39 @@ export function LedResistorLab() {
           </Schematic>
           <Plot
             height={220}
-            ariaLabel="LED 电流随限流电阻变化的曲线"
-            x={{ min: 10, max: 10000, log: true, label: "限流电阻 (Ω)" }}
-            y={{ min: 0, max: 40, label: "LED 电流 (mA)" }}
-            series={[{ fn: (rx) => ledLoop(vs, rx, led).i * 1000, label: `${fixed(vs, 1)} V 电源下${led.name}色 LED 的电流`, color: trace.current }]}
+            ariaLabel="Corriente del LED según la resistencia limitadora"
+            x={{ min: 10, max: 10000, log: true, label: "Resistencia limitadora (Ω)" }}
+            y={{ min: 0, max: 40, label: "Corriente del LED (mA)" }}
+            series={[{ fn: (rx) => ledLoop(vs, rx, led).i * 1000, label: `Corriente de un LED ${led.name} con ${fixed(vs, 1)} V`, color: trace.current }]}
             // off-scale currents stay pinned to the top edge; the label still says the real value
             markers={[{ x: r, y: Math.min(i * 1000, 40), label: formatSI(i, "A"), color: over ? trace.power : trace.current }]}
-            lines={[{ y: I_MAX * 1000, label: "上限 20 mA", color: trace.power }, ...(suggested != null ? [{ x: suggested, label: `推荐 ${formatSI(suggested, "Ω")}`, color: trace.good }] : [])]}
+            lines={[{ y: I_MAX * 1000, label: "Límite 20 mA", color: trace.power }, ...(suggested != null ? [{ x: suggested, label: `Recomendado ${formatSI(suggested, "Ω")}`, color: trace.good }] : [])]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="电源电压" value={vs} onChange={setVs} min={1.5} max={12} step={0.1} format={(x) => `${fixed(x, 1)} V`} color={trace.voltage} />
-        <SliderField label="限流电阻 R" value={r} onChange={setR} min={10} max={10000} log snap="E12" unit="Ω" />
-        <ControlField label="LED 颜色">
+        <SliderField label="Tensión de la fuente" value={vs} onChange={setVs} min={1.5} max={12} step={0.1} format={(x) => `${fixed(x, 1)} V`} color={trace.voltage} />
+        <SliderField label="Resistencia limitadora R" value={r} onChange={setR} min={10} max={10000} log snap="E12" unit="Ω" />
+        <ControlField label="Color del LED">
           <Segmented
-            aria-label="LED 颜色"
+            aria-label="Color del LED"
             value={hue}
             onValueChange={setHue}
             options={[
-              { value: "red", label: "红" },
-              { value: "green", label: "绿" },
-              { value: "blue", label: "蓝" },
-              { value: "white", label: "白" },
+              { value: "red", label: "Rojo" },
+              { value: "green", label: "Verde" },
+              { value: "blue", label: "Azul" },
+              { value: "white", label: "Blanco" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="LED 电流" value={formatSI(i, "A")} color={over ? trace.power : trace.current} />
-        <Readout label="LED 两端电压" value={`${fixed(v, 2)} V`} color={trace.voltage} />
-        <Readout label="亮度" value={percent(Math.min(1, i / I_MAX))} sub="以 20 mA 为 100%" />
-        <Readout label="电阻功耗" value={formatSI(pr, "W")} color={trace.power} />
-        <Readout label="推荐阻值" value={suggested != null ? formatSI(suggested, "Ω") : "—"} sub={suggested != null ? "按 10 mA 算，往大取标准值" : "电源电压不够点亮"} color={trace.good} />
+        <Readout label="Corriente del LED" value={formatSI(i, "A")} color={over ? trace.power : trace.current} />
+        <Readout label="Tensión en el LED" value={`${fixed(v, 2)} V`} color={trace.voltage} />
+        <Readout label="Brillo" value={percent(Math.min(1, i / I_MAX))} sub="20 mA = 100 %" />
+        <Readout label="Potencia en la resistencia" value={formatSI(pr, "W")} color={trace.power} />
+        <Readout label="Valor recomendado" value={suggested != null ? formatSI(suggested, "Ω") : "—"} sub={suggested != null ? "Para 10 mA, redondeado hacia arriba" : "La tensión no alcanza para encenderlo"} color={trace.good} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>
