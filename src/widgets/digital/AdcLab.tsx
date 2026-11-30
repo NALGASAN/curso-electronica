@@ -56,8 +56,8 @@ export function AdcLab() {
 
   return (
     <Lab
-      title="采样与量化"
-      hint="细线是真实的模拟输入，阶梯是 ADC 读到的数。减少位数、降低采样率，再把输入频率推过采样率的一半。"
+      title="Muestreo y cuantización"
+      hint="La línea fina es la entrada analógica real; la escalera es lo que lee el ADC. Bajá los bits y la frecuencia de muestreo, y después llevá la entrada por encima de la mitad de la frecuencia de muestreo."
       onReset={() => {
         setBits(INITIAL.bits)
         setFs(INITIAL.fs)
@@ -67,37 +67,37 @@ export function AdcLab() {
       <LabStage>
         <Plot
           height={260}
-          x={{ min: 0, max: SPAN * 1000, label: "时间 (ms)" }}
-          y={{ min: 0, max: VREF, label: "电压 (V)", ticks: [0, 1, 2, 3] }}
+          x={{ min: 0, max: SPAN * 1000, label: "tiempo (ms)" }}
+          y={{ min: 0, max: VREF, label: "Tensión (V)", ticks: [0, 1, 2, 3] }}
           series={[
-            { points: model.input, label: "模拟输入", color: trace.voltage, width: 1.25 },
-            { points: model.held, label: `ADC 读数（${bits} 位）`, color: trace.second, step: true },
-            ...(aliasing ? [{ points: model.alias, label: "采样点连起来像这样（混叠）", color: trace.third, dashed: true }] : []),
+            { points: model.input, label: "Entrada analógica", color: trace.voltage, width: 1.25 },
+            { points: model.held, label: `Lectura del ADC (${bits} bits)`, color: trace.second, step: true },
+            ...(aliasing ? [{ points: model.alias, label: "Lo que parecen las muestras unidas (aliasing)", color: trace.third, dashed: true }] : []),
           ]}
           markers={model.dots}
           lines={rungs}
-          ariaLabel="模拟输入的正弦波，和 ADC 采样保持、量化之后的阶梯波"
+          ariaLabel="Senoidal de entrada analógica y la escalera que resulta del muestreo, retención y cuantización del ADC"
         />
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="分辨率" value={bits} onChange={(v) => setBits(Math.round(v))} min={2} max={12} step={1} format={(v) => `${v} 位`} />
-        <SliderField label="采样率" value={fs} onChange={setFs} min={500} max={20000} log unit="Hz" color={trace.second} />
-        <SliderField label="输入信号频率" value={fin} onChange={setFin} min={100} max={3000} log unit="Hz" color={trace.voltage} />
+        <SliderField label="Resolución" value={bits} onChange={(v) => setBits(Math.round(v))} min={2} max={12} step={1} format={(v) => `${v} bits`} />
+        <SliderField label="Frecuencia de muestreo" value={fs} onChange={setFs} min={500} max={20000} log unit="Hz" color={trace.second} />
+        <SliderField label="Frecuencia de la señal de entrada" value={fin} onChange={setFin} min={100} max={3000} log unit="Hz" color={trace.voltage} />
       </LabControls>
       <LabReadouts>
-        <Readout label="台阶数" value={levels} sub={`2 的 ${bits} 次方`} />
-        <Readout label="每级台阶（LSB）" value={lsbText} sub={<Tex>{String.raw`${VREF}\,\mathrm{V} / ${levels}`}</Tex>} />
-        <Readout label="奈奎斯特频率" value={formatSI(nyquist, "Hz")} sub="采样率的一半" />
-        <Readout label="每个周期采样" value={`${sig(perCycle, 3)} 点`} />
+        <Readout label="Escalones" value={levels} sub={`2 a la ${bits}`} />
+        <Readout label="Cada escalón (LSB)" value={lsbText} sub={<Tex>{String.raw`${VREF}\,\mathrm{V} / ${levels}`}</Tex>} />
+        <Readout label="Frecuencia de Nyquist" value={formatSI(nyquist, "Hz")} sub="mitad de la frecuencia de muestreo" />
+        <Readout label="Muestras por período" value={`${sig(perCycle, 3)} muestras`} />
       </LabReadouts>
       <LabNote tone={aliasing ? "bad" : perCycle < 5 ? "warn" : "neutral"}>
         {aliasing
           ? Math.abs(fAlias) < 1e-9
-            ? `输入 ${formatSI(fin, "Hz")} 正好是采样率的整数倍：每次都采在波形的同一个位置，读数连成一条直线，看起来像直流。这是混叠最极端的样子。`
-            : `输入 ${formatSI(fin, "Hz")} 不低于奈奎斯特频率 ${formatSI(nyquist, "Hz")}：采样点连起来像一个 ${formatSI(Math.abs(fAlias), "Hz")} 的信号（虚线）。这就是混叠，采完之后再也分不出真假。`
+            ? `La entrada, ${formatSI(fin, "Hz")}, es justo un múltiplo de la frecuencia de muestreo: siempre se muestrea en el mismo punto de la onda y las lecturas forman una recta, como si fuera continua. Es el caso más extremo de aliasing.`
+            : `La entrada, ${formatSI(fin, "Hz")}, no está por debajo de la frecuencia de Nyquist, ${formatSI(nyquist, "Hz")}: las muestras unidas parecen una señal de ${formatSI(Math.abs(fAlias), "Hz")} (línea punteada). Eso es aliasing, y después de muestrear ya no se puede distinguir lo real de lo falso.`
           : perCycle < 5
-            ? `每个周期只采到 ${sig(perCycle, 2)} 个点：频率还认得出，波形已经走样。实际设计里，采样率通常取信号最高频率的 5–10 倍。`
-            : `每个周期采 ${sig(perCycle, 3)} 个点，每级台阶 ${lsbText}。采样率决定台阶有多窄，位数决定台阶有多矮。`}
+            ? `Solo ${sig(perCycle, 2)} muestras por período: la frecuencia todavía se reconoce, pero la forma ya se deformó. En la práctica, la frecuencia de muestreo suele ser de 5 a 10 veces la máxima de la señal.`
+            : `${sig(perCycle, 3)} muestras por período, con escalones de ${lsbText}. La frecuencia de muestreo define qué tan angostos son los escalones; los bits, qué tan bajos.`}
       </LabNote>
     </Lab>
   )

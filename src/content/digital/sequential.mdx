@@ -1,95 +1,95 @@
 import { DFlipFlopLab } from "@/widgets/digital/DFlipFlopLab"
 import { CounterShiftLab } from "@/widgets/digital/CounterShiftLab"
 
-组合逻辑没有记忆：输入一撤，结果就没了。可是计数要记得数到了几，按键要记得刚才按过没有。有了能记住 1 位的触发器，电路的输出就不只取决于现在，还取决于过去。这类电路叫**时序逻辑**。
+La lógica combinacional no tiene memoria: si se quita la entrada, el resultado se pierde. Pero para contar hay que recordar hasta dónde se llegó, y para un pulsador hay que recordar si se apretó. Con un flip-flop, que recuerda 1 bit, la salida ya no depende solo del presente, también del pasado. Estos circuitos son de **lógica secuencial**.
 
-## 锁存器：记住 1 位
+## Latch: recordar 1 bit
 
-把两个与非门的输出各自接回对方的输入，电路就有了两个稳定的状态，不去动它就一直保持。这是最基本的记忆单元，叫**锁存器**。
+Si la salida de cada una de dos compuertas NAND se conecta a una entrada de la otra, el circuito tiene dos estados estables y se queda en el que está mientras nadie lo toque. Es la unidad de memoria más básica: el **latch** (cerrojo).
 
-常用的是 **D 锁存器**：使能端为高时，输出 Q 跟着输入 D 变，像一扇开着的门；使能端变低，门关上，Q 停在关门那一刻的值。
+El más usado es el **latch D**: con la habilitación en alto, la salida Q sigue a la entrada D, como una puerta abierta; cuando la habilitación pasa a bajo, la puerta se cierra y Q se queda con el valor del instante del cierre.
 
-它的毛病是门开着的整段时间里都是「透明」的。D 上有一个毛刺，会原样穿到 Q 上。
+Su problema es que, mientras la puerta está abierta, es "transparente": un glitch en D pasa tal cual a Q.
 
-## 触发器：只在时钟沿采样
+## Flip-flop: muestrea solo en el flanco del reloj
 
-**D 触发器**把开门的时间缩成一个瞬间：只在时钟信号从低跳到高的那一刻（**上升沿**）把 D 抄到 Q，其余时间不管 D 怎么变都不理会。这叫**边沿触发**。
+El **flip-flop D** reduce el tiempo de puerta abierta a un instante: solo copia D en Q en el momento en que el reloj pasa de bajo a alto (el **flanco ascendente**), y el resto del tiempo ignora lo que haga D. Eso es **disparo por flanco**.
 
 <DFlipFlopLab />
 
-在两个时钟脉冲之间把 D 拨过去再拨回来：时序图上 D 那一行有一个脉冲，Q 那一行什么都没发生。触发器只在竖虚线的位置「看」一眼 D。
+Entre dos pulsos de reloj, cambiá D y volvé a dejarlo como estaba: en el diagrama de tiempos, la fila de D muestra un pulso y la de Q, nada. El flip-flop solo "mira" D en las líneas punteadas verticales.
 
-| 器件 | 什么时候更新 Q | 常见型号 |
+| Componente | Cuándo actualiza Q | Modelos comunes |
 | --- | --- | --- |
-| D 锁存器 | 使能为高的整段时间 | 74HC573（8 位） |
-| D 触发器 | 时钟上升沿的一瞬间 | 74HC74（2 个）、74HC574（8 位） |
+| Latch D | todo el tiempo en que la habilitación está en alto | 74HC573 (8 bits) |
+| Flip-flop D | en el instante del flanco ascendente del reloj | 74HC74 (2), 74HC574 (8 bits) |
 
-要让触发器抄对，D 在时钟沿之前要稳定一小段时间（**建立时间**），之后还要再保持一小段（**保持时间**）。对 74HC74 来说，建立时间是十几纳秒，保持时间只有几纳秒。在这个窗口里改变 D，Q 可能抄到一个不确定的结果。
+Para que el flip-flop copie bien, D tiene que estar estable un poco antes del flanco (**tiempo de setup**) y mantenerse un poco después (**tiempo de hold**). En el 74HC74, el setup es de una decena de nanosegundos y el hold, de pocos nanosegundos. Si D cambia dentro de esa ventana, Q puede quedar en un resultado incierto.
 
 <Quiz
-  question="D 触发器的 D 在两个时钟上升沿之间，从 0 变成 1 又变回 0。Q 会怎样？"
-  options={["跟着变成 1 再变回 0", "变成 1 之后保持", "完全不受影响"]}
+  question="Entre dos flancos ascendentes de reloj, la D de un flip-flop pasa de 0 a 1 y vuelve a 0. ¿Qué pasa con Q?"
+  options={["Pasa a 1 y vuelve a 0", "Pasa a 1 y se queda", "No cambia en absoluto"]}
   answer={2}
-  explain="触发器只在时钟上升沿那一刻采样 D。两个沿之间发生的变化，它看不到。"
+  explain="El flip-flop solo muestrea D en el instante del flanco ascendente. Lo que pasa entre dos flancos, no lo ve."
 />
 
-## 时钟：数字系统的心跳
+## El reloj: el corazón de un sistema digital
 
-一个系统里的所有触发器通常共用一个**时钟**：一路周期固定的方波。每来一个上升沿，所有触发器同时更新一次，然后组合逻辑用一个周期的时间算出下一拍要存的值。
+En un sistema, todos los flip-flops suelen compartir un mismo **reloj**: una cuadrada de período fijo. En cada flanco ascendente, todos los flip-flops se actualizan a la vez, y la lógica combinacional tiene un período para calcular el valor que se guardará en el siguiente.
 
-上一课说的毛刺就这样被挡住了：只要它在下一个时钟沿之前平息，触发器就看不到。反过来，时钟周期必须比最慢的那条组合逻辑路径长，这决定了芯片的最高主频。
+Así se frenan los glitches de la lección anterior: mientras se apaguen antes del próximo flanco, el flip-flop no los ve. Al revés, el período del reloj tiene que ser más largo que el camino combinacional más lento, y eso fija la frecuencia máxima del chip.
 
-## 寄存器、计数器和移位寄存器
+## Registros, contadores y registros de desplazamiento
 
-把几个触发器排在一起，接法不同，用处就不同：
+Con varios flip-flops en fila, según cómo se conecten, sirven para distintas cosas:
 
-| 电路 | 接法 | 用处 |
+| Circuito | Conexión | Uso |
 | --- | --- | --- |
-| **寄存器** | 几个触发器共用时钟，各存 1 位 | 保存一个多位的数，8 个就是 1 字节 |
-| **计数器** | 每来一个时钟，存的数加 1 | 计数、定时、分频 |
-| **移位寄存器** | 每一级的 Q 接下一级的 D | 串行和并行互相转换 |
+| **Registro** | varios flip-flops con el mismo reloj, cada uno guarda 1 bit | guardar un número de varios bits; 8 forman 1 byte |
+| **Contador** | en cada pulso de reloj, el número guardado aumenta en 1 | contar, temporizar, dividir frecuencia |
+| **Registro de desplazamiento** | la Q de cada etapa va a la D de la siguiente | convertir de serie a paralelo y al revés |
 
-计数器的每一位，翻转的频率都是低一位的一半，所以它同时也是**分频器**。$n$ 级分频之后：
+Cada bit de un contador cambia a la mitad de frecuencia que el bit anterior, así que también es un **divisor de frecuencia**. Después de $n$ etapas:
 
 $$
 f_{out} = \frac{f_{in}}{2^n}
 $$
 
-电子表里的晶振是 32.768 kHz，也就是 $2^{15}$ Hz。经过 15 级二分频，正好得到 1 Hz 的秒信号。
+El cristal de un reloj digital es de 32.768 kHz, es decir, $2^{15}$ Hz. Con 15 etapas de división por dos se obtiene justo 1 Hz, la señal de los segundos.
 
 <CounterShiftLab />
 
-在计数器模式下看时序图：Q0 的周期是时钟的 2 倍，Q3 是 16 倍。切到移位寄存器，先把时钟暂停：DIN 是 1 时走一拍，再把 DIN 拨成 0 走几拍，这个 1 会一拍一格地从 Q0 走到 Q3，然后掉出去。
+En modo contador, mirá el diagrama de tiempos: Q0 tiene el doble del período del reloj, y Q3, 16 veces. Después pasá a registro de desplazamiento y pausá el reloj: con DIN en 1 avanzá un pulso, poné DIN en 0 y avanzá varios más; ese 1 recorre de Q0 a Q3, de a una posición por pulso, y después sale.
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-单片机的引脚不够用时，最常见的办法是 **74HC595**。它是一个 8 位移位寄存器，后面再跟一个 8 位输出寄存器，只占 3 根线：
+Cuando faltan pines en el microcontrolador, la solución más común es el **74HC595**: un registro de desplazamiento de 8 bits seguido de un registro de salida de 8 bits, que solo ocupa 3 líneas:
 
-| 引脚 | 作用 |
+| Pin | Función |
 | --- | --- |
-| DS（数据） | 每次送进 1 位 |
-| SHCP（移位时钟） | 每个上升沿把数据移进一位 |
-| STCP（锁存时钟） | 8 位都送完后给一个上升沿，8 个输出同时更新 |
+| DS (datos) | entra 1 bit por vez |
+| SHCP (reloj de desplazamiento) | cada flanco ascendente desplaza un bit |
+| STCP (reloj de latch) | cuando entraron los 8 bits, un flanco ascendente actualiza las 8 salidas a la vez |
 
-有的手册把这三个引脚叫 SER、SRCLK、RCLK，是同一回事。移位的过程中输出不变，所以 LED 不会乱闪。最后一级的串行输出 Q7S 可以接下一片的 DS，几片级联仍然只用 3 根线：两片就是 16 路输出。
+Algunas hojas de datos llaman a estos pines SER, SRCLK y RCLK: es lo mismo. Mientras se desplaza, la salida no cambia, así que los LED no parpadean de cualquier forma. La salida serie de la última etapa, Q7S, se conecta al DS del siguiente chip: con varios encadenados siguen siendo 3 líneas; dos chips dan 16 salidas.
 
-反方向的是 74HC165：把 8 路输入一次装进去，再一位一位读出来，用来扩展输入。
+El inverso es el 74HC165: carga 8 entradas de una vez y después las lee de a un bit, para ampliar las entradas.
 
-<Tip title="状态机">
-触发器保存「现在的状态」，组合逻辑根据状态和输入算出「下一个状态」，每个时钟沿走一步。这种结构叫状态机，红绿灯控制器和 CPU 都是。
+<Tip title="Máquinas de estados">
+Los flip-flops guardan el "estado actual"; la lógica combinacional calcula el "próximo estado" a partir del estado y las entradas, y en cada flanco de reloj se avanza un paso. Esa estructura es una máquina de estados: un controlador de semáforo y una CPU lo son.
 </Tip>
 
 <Quiz
-  question="用 3 片 74HC595 级联控制 24 颗 LED，单片机需要几根信号线？"
-  options={["3 根", "9 根", "24 根"]}
+  question="Con tres 74HC595 encadenados se controlan 24 LED. ¿Cuántas líneas de señal necesita el microcontrolador?"
+  options={["3", "9", "24"]}
   answer={0}
-  explain="数据从上一片的 Q7S 串到下一片的 DS，移位时钟和锁存时钟由所有芯片共用，所以无论级联几片都是 3 根。"
+  explain="Los datos pasan de la Q7S de un chip al DS del siguiente, y los relojes de desplazamiento y de latch son comunes a todos: con cualquier cantidad de chips encadenados, son 3 líneas."
 />
 
-## 小结
+## Resumen
 
-- **锁存器**在使能期间是透明的；**触发器**只在时钟沿采样 D，其余时间保持不变。
-- **时钟**让所有触发器同步更新，两个时钟沿之间的毛刺不会被记下来。
-- 一排触发器可以接成寄存器（存数）、计数器（加 1，也是分频器）或移位寄存器（串并转换）。
-- $n$ 级二分频把频率除以 $2^n$：32.768 kHz 经过 15 级得到 1 Hz。
-- 74HC595 用 3 根线扩展出 8 路输出，可以级联。
+- El **latch** es transparente mientras está habilitado; el **flip-flop** solo muestrea D en el flanco del reloj y el resto del tiempo mantiene el valor.
+- El **reloj** hace que todos los flip-flops se actualicen juntos; los glitches entre dos flancos no quedan registrados.
+- Una fila de flip-flops puede ser un registro (guarda un número), un contador (suma 1, y también divide frecuencia) o un registro de desplazamiento (serie ↔ paralelo).
+- $n$ etapas de división por dos dividen la frecuencia por $2^n$: 32.768 kHz pasan a 1 Hz con 15 etapas.
+- El 74HC595 amplía a 8 salidas con 3 líneas y se puede encadenar.

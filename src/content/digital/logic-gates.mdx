@@ -1,133 +1,133 @@
 import { LogicLevelLab } from "@/widgets/digital/LogicLevelLab"
 import { LogicGateLab } from "@/widgets/digital/LogicGateLab"
 
-前两个阶段的电路都是**模拟电路**：电压可以取任意值，每一毫伏都有意义。从这一章开始换一种玩法，只关心电压是「高」还是「低」。这就是**数字电路**，单片机、存储器、通信总线全都建在它上面。
+Los circuitos de las dos primeras etapas eran **analógicos**: la tensión puede tomar cualquier valor y cada milivolt importa. Desde este capítulo cambia el juego: solo importa si la tensión es "alta" o "baja". Eso es la **electrónica digital**, sobre la que están construidos los microcontroladores, las memorias y los buses de comunicación.
 
-## 为什么只用两个值
+## Por qué solo dos valores
 
-模拟信号怕干扰：1.50 V 的信号混进 0.1 V 噪声就成了 1.60 V，接收的一方分不出哪部分是噪声。
+Una señal analógica es sensible a la interferencia: una señal de 1.50 V con 0.1 V de ruido pasa a 1.60 V, y quien la recibe no puede distinguir qué parte es ruido.
 
-数字信号只约定两种状态：电压高代表 **1**，电压低代表 **0**。3.3 V 的高电平被干扰成 3.0 V，接收方照样认作 1，再输出一个干净的 3.3 V。噪声在每一级都被洗掉，信号复制多少遍都不走样。
+Una señal digital acuerda solo dos estados: tensión alta representa **1** y tensión baja, **0**. Si un nivel alto de 3.3 V llega a 3.0 V por interferencia, el receptor igual lo toma como 1 y saca un 3.3 V limpio. El ruido se elimina en cada etapa, y la señal se puede copiar cuantas veces haga falta sin degradarse.
 
-代价是一根线一次只能表示 1 **位**（bit）信息。
+El precio es que un cable solo representa 1 **bit** de información por vez.
 
-## 逻辑电平和噪声容限
+## Niveles lógicos y margen de ruido
 
-多高算高，多低算低？每个芯片的数据手册用四个电压来回答：
+¿Cuánto es alto y cuánto es bajo? La hoja de datos de cada chip lo responde con cuatro tensiones:
 
-| 参数 | 含义 |
+| Parámetro | Significado |
 | --- | --- |
-| $V_{IH}$ | 输入不低于它，保证被认作 1 |
-| $V_{IL}$ | 输入不高于它，保证被认作 0 |
-| $V_{OH}$ | 输出 1 时，保证不低于它 |
-| $V_{OL}$ | 输出 0 时，保证不高于它 |
+| $V_{IH}$ | con la entrada en este valor o más, se garantiza que lee 1 |
+| $V_{IL}$ | con la entrada en este valor o menos, se garantiza que lee 0 |
+| $V_{OH}$ | con la salida en 1, se garantiza que no baja de este valor |
+| $V_{OL}$ | con la salida en 0, se garantiza que no supera este valor |
 
-$V_{IL}$ 和 $V_{IH}$ 之间是**不确定区**：芯片可能认成 0，也可能认成 1。信号不能停在这里。
+Entre $V_{IL}$ y $V_{IH}$ está la **zona indefinida**: el chip puede leer 0 o 1. Una señal no puede quedarse ahí.
 
-输出的要求比输入更严，中间留出的余量叫**噪声容限**：
+Las exigencias de salida son más estrictas que las de entrada, y el margen que queda es el **margen de ruido**:
 
 $$
 NM_H = V_{OH} - V_{IH}, \qquad NM_L = V_{IL} - V_{OL}
 $$
 
-常见的三套电平：
+Tres familias de niveles comunes:
 
-| 系列 | 供电 | $V_{IL}$ | $V_{IH}$ | $V_{OL}$ | $V_{OH}$ |
+| Familia | Alimentación | $V_{IL}$ | $V_{IH}$ | $V_{OL}$ | $V_{OH}$ |
 | --- | --- | --- | --- | --- | --- |
-| 5 V CMOS（74HC） | 5 V | 1.5 V | 3.5 V | 0.5 V | 4.44 V |
-| 5 V TTL（74LS，以及 74HCT 的输入） | 5 V | 0.8 V | 2.0 V | 0.4 V | 2.4 V |
-| 3.3 V CMOS（74LVC） | 3.3 V | 0.8 V | 2.0 V | 0.4 V | 2.4 V |
+| CMOS de 5 V (74HC) | 5 V | 1.5 V | 3.5 V | 0.5 V | 4.44 V |
+| TTL de 5 V (74LS, y las entradas de los 74HCT) | 5 V | 0.8 V | 2.0 V | 0.4 V | 2.4 V |
+| CMOS de 3.3 V (74LVC) | 3.3 V | 0.8 V | 2.0 V | 0.4 V | 2.4 V |
 
-拿 5 V CMOS 算一下：$NM_H = 4.44 - 3.5 = 0.94\ \text{V}$，$NM_L = 1.5 - 0.5 = 1.0\ \text{V}$。线上叠加 0.9 V 以内的噪声都不会出错。TTL 电平只有 0.4 V 的余量。
+Calculemos para CMOS de 5 V: $NM_H = 4.44 - 3.5 = 0.94\ \text{V}$ y $NM_L = 1.5 - 0.5 = 1.0\ \text{V}$. Hasta 0.9 V de ruido en la línea no producen errores. Los niveles TTL tienen solo 0.4 V de margen.
 
 <LogicLevelLab />
 
-实验台一开始摆着的是一个真实的问题：3.3 V 单片机输出的高电平约 3.3 V，送给 5 V CMOS 芯片，够不着 3.5 V 的 $V_{IH}$。把接收芯片换成 5 V TTL 电平，2.0 V 以上就算 1，问题消失。
+El simulador arranca con un problema real: el nivel alto de un microcontrolador de 3.3 V, unos 3.3 V, va a un chip CMOS de 5 V y no llega a su $V_{IH}$ de 3.5 V. Si cambiás el receptor por uno con niveles TTL de 5 V, con más de 2.0 V ya es 1 y el problema desaparece.
 
-<Tip title="单片机引脚的门槛">
-很多单片机按电源电压的比例规定门槛，常见的是 $V_{IL} = 0.3\,V_{DD}$、$V_{IH} = 0.7\,V_{DD}$，3.3 V 供电时约为 1.0 V 和 2.3 V。以数据手册为准。
+<Tip title="Umbrales de los pines de un microcontrolador">
+Muchos microcontroladores definen los umbrales como proporción de la alimentación, típicamente $V_{IL} = 0.3\,V_{DD}$ y $V_{IH} = 0.7\,V_{DD}$: con 3.3 V, unos 1.0 V y 2.3 V. Lo que manda es la hoja de datos.
 </Tip>
 
-## 3.3 V 和 5 V 混接
+## Mezclar 3.3 V y 5 V
 
-| 连接 | 结果 | 办法 |
+| Conexión | Resultado | Solución |
 | --- | --- | --- |
-| 3.3 V 输出 → 5 V CMOS 输入 | 高电平不够高，可能认不出 1 | 换成 74HCT 系列，或加电平转换 |
-| 3.3 V 输出 → 5 V TTL 输入 | 正常 | 直接连 |
-| 5 V 输出 → 3.3 V 输入 | 超过电源电压，可能损坏引脚 | 引脚耐 5 V 才能直连，否则分压或加电平转换 |
+| Salida de 3.3 V → entrada CMOS de 5 V | el nivel alto no alcanza y puede no leer 1 | usar la familia 74HCT o un adaptador de niveles |
+| Salida de 3.3 V → entrada TTL de 5 V | funciona | conexión directa |
+| Salida de 5 V → entrada de 3.3 V | supera la alimentación y puede dañar el pin | solo directo si el pin tolera 5 V; si no, divisor o adaptador de niveles |
 
-<Warn title="5 V 不要直接送进 3.3 V 的引脚">
-普通 3.3 V 引脚的输入电压上限，通常只比电源电压高 0.3–0.5 V。5 V 送进去，电流会顺着内部的保护二极管灌进 3.3 V 电源，可能烧毁引脚。标着「5 V tolerant」的引脚才能直接接。
+<Warn title="No conectes 5 V directo a un pin de 3.3 V">
+Un pin común de 3.3 V suele admitir como máximo 0.3–0.5 V por encima de su alimentación. Con 5 V, la corriente entra por los diodos internos de protección hacia la alimentación de 3.3 V y puede quemar el pin. Solo los pines marcados "5 V tolerant" se pueden conectar directo.
 </Warn>
 
-专门的电平转换电路，放在「常见单元电路」一课里讲。
+Los circuitos adaptadores de niveles se ven en la lección "Circuitos típicos".
 
 <Quiz
-  question="3.3 V 单片机的输出，直接接到 5 V 供电的 74HC 芯片输入端，可能出什么问题？"
-  options={["电压太高，烧坏 74HC", "高电平不够高，74HC 可能认不出 1", "没有问题，3.3 V 一定算高电平"]}
+  question="La salida de un microcontrolador de 3.3 V va directo a la entrada de un 74HC alimentado con 5 V. ¿Qué problema puede haber?"
+  options={["La tensión es demasiado alta y quema el 74HC", "El nivel alto no alcanza y el 74HC puede no leer 1", "Ninguno: 3.3 V siempre es nivel alto"]}
   answer={1}
-  explain="5 V 供电的 74HC 要求输入不低于 3.5 V 才保证认作 1，3.3 V 落在不确定区。"
+  explain="Un 74HC alimentado con 5 V exige al menos 3.5 V para garantizar un 1; 3.3 V cae en la zona indefinida."
 />
 
-## 七种逻辑门
+## Las siete compuertas lógicas
 
-**逻辑门**是数字电路的基本零件：输入一两个 0 或 1，按固定规则输出一个 0 或 1。把所有输入组合和对应的输出列成表，就是**真值表**。
+Las **compuertas lógicas** son las piezas básicas de la electrónica digital: reciben uno o dos 0 o 1 y, según una regla fija, sacan un 0 o un 1. La lista de todas las combinaciones de entrada con su salida es la **tabla de verdad**.
 
-| 门 | 表达式 | 什么时候输出 1 | 74HC 型号 |
+| Compuerta | Expresión | Cuándo da 1 | Modelo 74HC |
 | --- | --- | --- | --- |
-| 与（AND） | $Y = A \cdot B$ | 两个输入都是 1 | 74HC08 |
-| 或（OR） | $Y = A + B$ | 至少一个输入是 1 | 74HC32 |
-| 非（NOT） | $Y = \overline{A}$ | 输入是 0 | 74HC04 |
-| 与非（NAND） | $Y = \overline{A \cdot B}$ | 不是两个都为 1 | 74HC00 |
-| 或非（NOR） | $Y = \overline{A + B}$ | 两个输入都是 0 | 74HC02 |
-| 异或（XOR） | $Y = A \oplus B$ | 两个输入不一样 | 74HC86 |
-| 同或（XNOR） | $Y = \overline{A \oplus B}$ | 两个输入一样 | 74HC7266 |
+| AND | $Y = A \cdot B$ | las dos entradas en 1 | 74HC08 |
+| OR | $Y = A + B$ | al menos una entrada en 1 | 74HC32 |
+| NOT | $Y = \overline{A}$ | la entrada en 0 | 74HC04 |
+| NAND | $Y = \overline{A \cdot B}$ | no están las dos en 1 | 74HC00 |
+| NOR | $Y = \overline{A + B}$ | las dos entradas en 0 | 74HC02 |
+| XOR | $Y = A \oplus B$ | las dos entradas distintas | 74HC86 |
+| XNOR | $Y = \overline{A \oplus B}$ | las dos entradas iguales | 74HC7266 |
 
-符号上的小圆圈表示取反：与非门就是与门后面跟一个非门。
+El circulito del símbolo indica negación: una NAND es una AND seguida de una NOT.
 
 <LogicGateLab />
 
-把七种门挨个试一遍。异或门值得多看两眼：两个输入不同时才输出 1，下一课的加法器就靠它。
+Probá las siete una por una. La XOR merece una mirada extra: da 1 solo si las entradas son distintas, y el sumador de la próxima lección depende de ella.
 
-## 布尔代数和万能的与非门
+## Álgebra de Boole y la NAND universal
 
-逻辑运算有一套自己的代数，叫**布尔代数**。最常用的一条是**德摩根定律**：
+Las operaciones lógicas tienen su propia álgebra: el **álgebra de Boole**. La regla más usada son las **leyes de De Morgan**:
 
 $$
 \overline{A \cdot B} = \overline{A} + \overline{B}, \qquad \overline{A + B} = \overline{A} \cdot \overline{B}
 $$
 
-说成人话：「不是两个都亮」等于「至少有一个不亮」。代入 $A = 1$、$B = 0$ 验证第一条：左边 $\overline{1 \cdot 0} = 1$，右边 $0 + 1 = 1$。
+En palabras: "no están las dos prendidas" es lo mismo que "al menos una está apagada". Verifiquemos la primera con $A = 1$ y $B = 0$: a la izquierda, $\overline{1 \cdot 0} = 1$; a la derecha, $0 + 1 = 1$.
 
-它让与和或可以互相转换。所以只用与非门就能搭出其他所有的门，与非门被称为**万能门**：
+Gracias a ellas, AND y OR se convierten una en otra. Por eso con solo compuertas NAND se arman todas las demás, y la NAND se llama **compuerta universal**:
 
-| 想要 | 用与非门怎么搭 |
+| Para obtener | Con NAND |
 | --- | --- |
-| 非 | 把两个输入接在一起 |
-| 与 | 与非之后再接一个「非」 |
-| 或 | 两个输入各自先取「非」，再进一个与非门 |
+| NOT | unir las dos entradas |
+| AND | una NAND seguida de una "NOT" |
+| OR | negar cada entrada primero y después pasar por una NAND |
 
 <Quiz
-  question="只有两个输入都是 0 时才输出 1，这是哪种门？"
-  options={["与非门", "或非门", "异或门"]}
+  question="Da 1 solo cuando las dos entradas están en 0. ¿Qué compuerta es?"
+  options={["NAND", "NOR", "XOR"]}
   answer={1}
-  explain="或门只在两个输入都是 0 时输出 0，或非门把结果取反。"
+  explain="La OR solo da 0 cuando las dos entradas están en 0, y la NOR invierte ese resultado."
 />
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-**74HC 系列**是最常见的独立逻辑芯片，供电 2–6 V。一片 14 脚的芯片里通常有 4 个双输入门（74HC04 是 6 个非门），每个输出能提供几毫安电流。
+La **familia 74HC** es la de chips lógicos discretos más común, con alimentación de 2 a 6 V. Un chip de 14 pines suele traer 4 compuertas de dos entradas (el 74HC04 trae 6 inversores), y cada salida entrega unos pocos mA.
 
-- 电源引脚旁边放一只 100 nF 去耦电容。
-- **不用的输入端不能悬空。** CMOS 输入的阻抗极高，悬空的引脚会被干扰带着乱跳，还会让芯片白白耗电。把它接到地或电源上。
-- 两个输出不能直接并在一起。一个输出 1、一个输出 0 时，等于电源对地短路。
+- Junto al pin de alimentación, un capacitor de desacople de 100 nF.
+- **Las entradas que no se usan no pueden quedar al aire.** Una entrada CMOS tiene impedancia altísima: al aire, la interferencia la hace saltar y además el chip consume de más. Conectala a masa o a la alimentación.
+- Dos salidas no se pueden unir directamente. Si una saca 1 y la otra 0, es un cortocircuito entre alimentación y masa.
 
-门的内部是一对互补的 MOS 管：P 沟道管把输出拉到电源，N 沟道管拉到地，两只永远一开一关。CMOS 的名字由此而来，它静止时几乎不耗电。
+Por dentro, cada compuerta tiene un par de transistores MOS complementarios: el de canal P lleva la salida a la alimentación y el de canal N, a masa; siempre uno conduce y el otro no. De ahí viene el nombre CMOS, y por eso en reposo casi no consume.
 
-## 小结
+## Resumen
 
-- 数字电路只分高低两种电平，噪声在每一级都被洗掉。
-- $V_{IH}$、$V_{IL}$ 管输入，$V_{OH}$、$V_{OL}$ 管输出，两者之差是**噪声容限**。
-- 3.3 V 和 5 V 混接前先对电平：高电平够不够高，输入会不会超压。
-- 七种门各有一张**真值表**；与非门是万能门。
-- 74HC 芯片不用的输入端不能悬空。
+- La electrónica digital solo distingue dos niveles, alto y bajo, y elimina el ruido en cada etapa.
+- $V_{IH}$ y $V_{IL}$ rigen las entradas, $V_{OH}$ y $V_{OL}$ las salidas, y la diferencia es el **margen de ruido**.
+- Antes de mezclar 3.3 V y 5 V, verificá los niveles: si el alto alcanza y si la entrada no se pasa de tensión.
+- Cada una de las siete compuertas tiene su **tabla de verdad**; la NAND es universal.
+- En un chip 74HC, las entradas que no se usan no pueden quedar al aire.

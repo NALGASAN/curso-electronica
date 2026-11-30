@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "温度、声音、光，都是连续变化的电压，可单片机只认数字。",
+      "text": "Temperatura, sonido, luz: todo son tensiones que cambian en forma continua, pero el microcontrolador solo entiende números.",
       "beats": {
         "wave": "连续变化",
         "num": "数字"
@@ -16,7 +16,7 @@
     },
     {
       "id": "pair",
-      "text": "模数转换器，简称ADC，把电压变成数。数模转换器，简称DAC，反过来。",
+      "text": "El conversor analógico-digital, o ADC, convierte una tensión en un número. El digital-analógico, o DAC, hace lo contrario.",
       "beats": {
         "adc": "模数转换器",
         "dac": "数模转换器"
@@ -25,7 +25,7 @@
     },
     {
       "id": "sampleL",
-      "text": "第一步是采样：每隔固定的时间，看一眼电压。",
+      "text": "El primer paso es muestrear: cada cierto tiempo fijo, mirar la tensión.",
       "beats": {
         "sample": "采样",
         "every": "每隔"
@@ -34,7 +34,7 @@
     },
     {
       "id": "quantL",
-      "text": "第二步是量化：把每个读数，归到最近的一级台阶上。",
+      "text": "El segundo es cuantizar: llevar cada lectura al escalón más cercano.",
       "beats": {
         "quant": "量化",
         "snap": "最近"
@@ -43,7 +43,7 @@
     },
     {
       "id": "res",
-      "text": "台阶越细，分辨率越高。三位只有八级，十二位有四千零九十六级。",
+      "text": "Cuanto más finos los escalones, más resolución. Tres bits son solo ocho niveles; doce bits, 4096.",
       "caption": "台阶越细，分辨率越高。3 位只有 8 级，12 位有 4096 级。",
       "beats": {
         "fine": "越细",
@@ -54,7 +54,7 @@
     },
     {
       "id": "lsb",
-      "text": "每一级的高度，等于三点三伏除以四千零九十六，约零点八毫伏。",
+      "text": "Cada escalón mide 3.3 V dividido 4096: unos 0.8 mV.",
       "caption": "每一级的高度，等于 3.3 V ÷ 4096，约 0.8 mV。",
       "beats": {
         "step": "每一级",
@@ -65,7 +65,7 @@
     },
     {
       "id": "alias",
-      "text": "采样太慢就会出错：九百赫兹的波，用一千赫兹采，读出来像一百赫兹。",
+      "text": "Si se muestrea muy lento hay errores: una onda de 900 Hz muestreada a 1 kHz parece de 100 Hz.",
       "caption": "采样太慢就会出错：900 Hz 的波，用 1000 Hz 采，读出来像 100 Hz。",
       "beats": {
         "slow": "采样太慢",
@@ -77,7 +77,7 @@
     },
     {
       "id": "fix",
-      "text": "所以采样率要超过信号最高频率的两倍，前面还要加低通滤波。",
+      "text": "Por eso la frecuencia de muestreo tiene que superar el doble de la máxima de la señal, con un pasabajos antes.",
       "beats": {
         "two": "两倍",
         "filter": "低通滤波"
@@ -86,7 +86,7 @@
     },
     {
       "id": "outro",
-      "text": "下面，拖动位数和采样率，看阶梯怎么变。",
+      "text": "Abajo, mové los bits y la frecuencia de muestreo y mirá cómo cambia la escalera.",
       "beats": {
         "drag": "拖动"
       }
@@ -242,5 +242,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

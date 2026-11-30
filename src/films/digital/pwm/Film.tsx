@@ -7,7 +7,7 @@ import { DownArrow, FG, HI, LINE, MUTED, keys, makeLift, makeRise } from "../sha
 import timing from "./timing.json"
 
 /*
- * PWM 脉宽调制, ~65 s. Scenes, each keyed to the words that introduce it:
+ * PWM: modulación por ancho de pulso, ~65 s. Scenes, each keyed to the words that introduce it:
  *   title (high and low only, an LED that is on or off) → switching faster and faster, the LED settles at half
  *   → one period: t_on / T → duty 10 % → 90 % → 30 %: the average line and the LED follow
  *   → a resistor burns 6 W, a switch 0.05 W → which frequencies suit LEDs and motors against what we hear
@@ -49,7 +49,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={span(t, 0.25, b.fastL - 0.15, 0.4, 0.3)} dy={lift(b.fastL - 0.45)}>
         <T x={50} y={14} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          PWM 脉宽调制
+          PWM: modulación por ancho de pulso
         </T>
         <Svg>
           <Draw d={pwm(0.5, 4, 10.5, 12, 26, 36)} p={enter(t, 0.9, 1.4)} stroke={HI} strokeWidth={0.5} />
@@ -60,7 +60,7 @@ function Stage({ t, b, still }: StageProps) {
           <Led x={74} y={31} r={4.5} v={lv} o={enter(t, 1.9, 0.5)} />
         </Svg>
         <T x={50} y={46} size={3} color={MUTED} o={enter(t, b.intro + 3.4, 0.5)} dy={rise(b.intro + 3.4, 1)}>
-          只有全亮和全灭，半亮从哪来？
+          Solo prendido o apagado: ¿y a medias?
         </T>
       </Scene>
 
@@ -91,10 +91,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={enter(t, b.outro - 0.3, 0.4)}>
         <T x={50} y={22} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={31} size={2.8} color={MUTED} o={enter(t, b.drag, 0.5)} dy={rise(b.drag, 1)}>
-          拖动占空比，看亮度和平均电压
+          Mové el ciclo de trabajo y mirá el brillo y la tensión media
         </T>
         <Svg>
           <DownArrow t={t} at={b.drag + 0.3} still={still} y={37} />
@@ -131,13 +131,13 @@ function Fast({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M64 28 H69 M67.6 26.6 L69 28 L67.6 29.4" strokeWidth={0.35} opacity={on} />
         <Led x={80} y={28} r={5} v={v} o={on} />
       </Svg>
-      {["开", "关", "开", "关"].map((w, i) => (
+      {["ON", "OFF", "ON", "OFF"].map((w, i) => (
         <T key={i} x={15 + i * 12} y={14} size={3.4} weight={600} color={i % 2 ? MUTED : HI} o={enter(t, b.blink + i * 0.28 - 0.1, 0.3) * (1 - 0.6 * mix)}>
           {w}
         </T>
       ))}
       <T x={80} y={42} size={2.8} color={MUTED} o={mix}>
-        看上去，半亮
+        Se ve a medias
       </T>
     </>
   )
@@ -164,10 +164,10 @@ function Duty({ t, b }: Pick<StageProps, "t" | "b">) {
         <Draw d={`M${x0} 24 H${x0 + d * P}`} p={ton} stroke={HI} strokeWidth={1.1} />
       </Svg>
       <T x={x0 + P / 2} y={51} size={2.6} color={MUTED} o={per}>
-        一个周期 <V>T</V>
+        Un período <V>T</V>
       </T>
       <T x={x0 + (d * P) / 2} y={20} size={2.6} weight={600} color={HI} o={ton}>
-        开着 <V>t</V>
+        Prendido <V>t</V>
         {sub("on")}
       </T>
       <T x={84} y={25} size={5} o={enter(t, b.duty, 0.5)}>
@@ -187,7 +187,7 @@ function Duty({ t, b }: Pick<StageProps, "t" | "b">) {
         </span>
       </T>
       <T x={84} y={38} size={2.8} color={MUTED} o={enter(t, b.duty + 0.5, 0.5)}>
-        占空比
+        Ciclo de trabajo
       </T>
     </>
   )
@@ -215,22 +215,22 @@ function Avg({ t, b }: Pick<StageProps, "t" | "b">) {
         <Led x={80} y={28} r={4.5} v={D} o={on} />
       </Svg>
       <T x={65} y={yAvg} size={2.4} anchor="start" color={MUTED} o={on}>
-        平均
+        Media
       </T>
       <T x={80} y={11} size={2.6} color={MUTED} o={on}>
-        占空比
+        Ciclo de trabajo
       </T>
       <T x={80} y={17.5} size={5} weight={600} color={HI} o={on} className="tabular">
         {Math.round(D * 100)}%
       </T>
       <T x={80} y={39} size={2.6} color={MUTED} o={on}>
-        平均电压
+        Tensión media
       </T>
       <T x={80} y={45.5} size={5} weight={600} o={on} className="tabular">
         {(D * 5).toFixed(1)} V
       </T>
       <T x={36} y={47} size={2.6} color={MUTED} o={on}>
-        高电平 5 V
+        Nivel alto 5 V
       </T>
     </>
   )
@@ -244,7 +244,7 @@ function Eff({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={6.5} size={2.8} color={MUTED} o={enter(t, b.eff, 0.5)}>
-        12 V 电机降到半速，1 A
+        Motor de 12 V a media velocidad, 1 A
       </T>
       <Svg>
         <path d="M12 44 H88" stroke={LINE} strokeWidth={0.3} opacity={enter(t, b.eff, 0.4)} />
@@ -258,10 +258,10 @@ function Eff({ t, b }: Pick<StageProps, "t" | "b">) {
         0.05 W
       </T>
       <T x={31} y={49.5} size={2.8} o={enter(t, b.res, 0.4)}>
-        电阻降压：变成热
+        Con resistencia: se vuelve calor
       </T>
       <T x={69} y={49.5} size={2.8} o={enter(t, b.eff + 1.0, 0.4)}>
-        开关：几乎不发热
+        Con llave: casi no calienta
       </T>
     </>
   )
@@ -302,16 +302,16 @@ function Freq({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={90} y={49.5} size={2.2} anchor="end" color={MUTED} o={ax}>
-        频率 Hz
+        Frecuencia Hz
       </T>
       <T x={fx(300)} y={9.5} size={2.8} anchor="start" weight={600} color={HI} o={enter(t, b.led, 0.5)}>
-        调光：几百 Hz 以上
+        LED: más de unos cientos de Hz
       </T>
       <T x={90} y={20.5} size={2.8} anchor="end" weight={600} color={HI} o={enter(t, b.motor, 0.5)}>
-        电机：20 kHz 以上
+        Motores: más de 20 kHz
       </T>
       <T x={(fx(20) + fx(20000)) / 2} y={35.5} size={2.8} color={FG} o={ear}>
-        人耳听得到
+        Audible
       </T>
     </>
   )
@@ -347,16 +347,16 @@ function Servo({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={34} y={14} size={3} weight={600} o={on}>
-        脉冲宽度
+        Ancho de pulso
       </T>
       <T x={34} y={45} size={5.4} weight={600} color={HI} o={on} className="tabular">
         {w.toFixed(1)} ms
       </T>
       <T x={34} y={51} size={2.4} color={MUTED} o={on} className="tabular">
-        每 20 ms 一个脉冲
+        Un pulso cada 20 ms
       </T>
       <T x={px} y={51} size={2.4} color={MUTED} o={on}>
-        舵机转角
+        Ángulo del servo
       </T>
     </>
   )
@@ -392,7 +392,7 @@ function Drive({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={14} y={30} size={2.6} weight={600} o={on}>
-        单片机
+        Microcontrolador
       </T>
       <T x={X} y={12} size={3.4} weight={600} font="var" o={on}>
         M
@@ -401,16 +401,16 @@ function Drive({ t, b }: Pick<StageProps, "t" | "b">) {
         12 V
       </T>
       <T x={14} y={42} size={2.6} color={trace.power} o={big}>
-        只有几毫安
+        Pocos mA
       </T>
       <T x={X - 7.5} y={12} size={2.6} anchor="end" color={trace.power} o={big}>
-        要几安
+        Varios A
       </T>
       <T x={66} y={30} size={3} anchor="start" weight={600} o={fet}>
-        场效应管
+        MOSFET
       </T>
       <T x={66} y={36} size={2.4} anchor="start" color={MUTED} o={fet}>
-        MOSFET，当开关
+        MOSFET como llave
       </T>
     </>
   )
@@ -461,20 +461,20 @@ function Rc({ t, b }: Pick<StageProps, "t" | "b">) {
         PWM
       </T>
       <T x={44} y={24.3} size={2.6} weight={600} o={lp}>
-        低通滤波
+        Pasabajos
       </T>
       <T x={10} y={40} size={2.4} anchor="end" color={MUTED} o={lp}>
-        输出
+        Salida
       </T>
       <T x={x0 + n * P + 5} y={48 - 18 * d} size={2.8} anchor="start" weight={600} o={avg}>
-        平均电压
+        Tensión media
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "PWM 脉宽调制",
+  title: "PWM: modulación por ancho de pulso",
   timing,
   poster: 3.4,
   Stage,

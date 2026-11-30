@@ -1,35 +1,35 @@
 import { AdcLab } from "@/widgets/digital/AdcLab"
 
-温度、声音、光强，现实世界里的量都是连续变化的电压；单片机只认 0 和 1 组成的数。**ADC**（模数转换器）把电压变成数，**DAC**（数模转换器）把数变回电压。它们是模拟世界和数字世界之间的门。
+Temperatura, sonido, luz: las magnitudes del mundo real son tensiones que varían en forma continua; un microcontrolador solo entiende números hechos de 0 y 1. El **ADC** (conversor analógico-digital) convierte una tensión en un número, y el **DAC** (conversor digital-analógico) convierte un número de vuelta en tensión. Son la puerta entre el mundo analógico y el digital.
 
-## 采样和量化
+## Muestreo y cuantización
 
-ADC 做两件事：
+Un ADC hace dos cosas:
 
-- **采样**：每隔固定的时间看一眼输入电压。每秒看多少次，叫**采样率**。
-- **量化**：把看到的电压归到最近的一级台阶上，用台阶的编号当作读数。台阶分得多细，叫**分辨率**。
+- **Muestrear**: cada cierto tiempo fijo, mira la tensión de entrada. Cuántas veces por segundo lo hace es la **frecuencia de muestreo**.
+- **Cuantizar**: asigna la tensión medida al escalón más cercano y usa el número de escalón como lectura. Qué tan finos son los escalones es la **resolución**.
 
-一个在时间上离散，一个在幅度上离散。两步都会丢掉一些信息，设计时要做的是让丢掉的部分无关紧要。
+Uno discretiza en el tiempo y el otro en amplitud. Los dos pasos pierden algo de información; lo que hay que lograr al diseñar es que lo que se pierde no importe.
 
-## 分辨率和 LSB
+## Resolución y LSB
 
-$N$ 位的 ADC 把 0 到**参考电压** $V_{ref}$ 之间分成 $2^N$ 级。相邻两级的间隔叫 1 **LSB**，它是 ADC 能分辨的最小电压变化：
+Un ADC de $N$ bits divide el rango de 0 a la **tensión de referencia** $V_{ref}$ en $2^N$ escalones. La distancia entre dos escalones vecinos es 1 **LSB**, el menor cambio de tensión que el ADC puede distinguir:
 
 $$
 \text{LSB} = \frac{V_{ref}}{2^N}
 $$
 
-12 位、参考电压 3.3 V：$3.3\ \text{V} \div 4096 \approx 0.806\ \text{mV}$，约 0.8 mV。
+12 bits con referencia de 3.3 V: $3.3\ \text{V} \div 4096 \approx 0.806\ \text{mV}$, unos 0.8 mV.
 
-把读数 $D$ 换算回电压，乘以 LSB 就行：
+Para pasar una lectura $D$ a tensión, se multiplica por el LSB:
 
 $$
 V_{in} \approx D \times \frac{V_{ref}}{2^N}
 $$
 
-读数是 2048 时，$V_{in} \approx 2048 \times 0.806\ \text{mV} \approx 1.65\ \text{V}$，正好是量程的一半。
+Con una lectura de 2048, $V_{in} \approx 2048 \times 0.806\ \text{mV} \approx 1.65\ \text{V}$: justo la mitad del rango.
 
-| 位数 | 台阶数 | LSB（$V_{ref}$ = 3.3 V） |
+| Bits | Escalones | LSB ($V_{ref}$ = 3.3 V) |
 | --- | --- | --- |
 | 8 | 256 | 12.9 mV |
 | 10 | 1024 | 3.22 mV |
@@ -38,70 +38,70 @@ $$
 
 <AdcLab />
 
-把分辨率降到 2–3 位，阶梯明显变高；降低采样率，阶梯变宽。再把输入频率推到采样率的一半以上，图上会多出一条虚线，下一节讲它。
+Si bajás la resolución a 2 o 3 bits, los escalones se hacen bien altos; si bajás la frecuencia de muestreo, se hacen más anchos. Después llevá la frecuencia de entrada por encima de la mitad de la de muestreo: aparece una línea punteada extra en el gráfico, que se explica en la próxima sección.
 
-<Warn title="分辨率不等于精度">
-分辨率说的是台阶有多细，精度说的是读数离真实值有多远。一把刻度印到 0.1 mm、整体却印歪了的尺子，分辨率高而精度差。12 位 ADC 的 1 LSB 只有量程的 0.024%，可如果直接拿 3.3 V 电源当参考电压，电源偏 2%，所有读数就跟着偏 2%。
+<Warn title="Resolución no es exactitud">
+La resolución dice qué tan finos son los escalones; la exactitud, qué tan lejos está la lectura del valor real. Una regla con marcas cada 0.1 mm pero impresa torcida tiene mucha resolución y poca exactitud. En un ADC de 12 bits, 1 LSB es apenas el 0.024 % del rango; pero si usás la alimentación de 3.3 V como referencia y está corrida un 2 %, todas las lecturas se corren un 2 %.
 </Warn>
 
-## 采样定理和混叠
+## Teorema de muestreo y aliasing
 
-采样率要多高才够？**采样定理**给出了下限：采样率必须大于信号最高频率的 2 倍。
+¿Qué frecuencia de muestreo alcanza? El **teorema de muestreo** da el mínimo: la frecuencia de muestreo tiene que ser mayor que el doble de la frecuencia máxima de la señal.
 
 $$
 f_s > 2 f_{max}
 $$
 
-采样率的一半 $f_s / 2$ 叫**奈奎斯特频率**。输入里高于它的成分不会消失，而是伪装成一个低频信号混进来，这叫**混叠**。假信号的频率是输入频率与采样率整数倍之间的差：
+La mitad de la frecuencia de muestreo, $f_s / 2$, es la **frecuencia de Nyquist**. Las componentes de la entrada por encima de ella no desaparecen: se disfrazan de una señal de baja frecuencia y se mezclan. Eso es el **aliasing**. La frecuencia falsa es la diferencia entre la de entrada y un múltiplo entero de la de muestreo:
 
 $$
 f_{alias} = |f_{in} - k f_s|
 $$
 
-用 1 kHz 的采样率去采 900 Hz 的正弦波：$|900 - 1000| = 100\ \text{Hz}$，读到的数据看上去是一个 100 Hz 的信号。采样之后它和真正的 100 Hz 一模一样，软件没有办法把它挑出来。
+Muestreando a 1 kHz una senoidal de 900 Hz: $|900 - 1000| = 100\ \text{Hz}$; los datos parecen una señal de 100 Hz. Después de muestrear es idéntica a una de 100 Hz real, y ningún software la puede separar.
 
-所以要在 ADC **之前**用模拟低通滤波器把高于 $f_s / 2$ 的成分滤掉，这个滤波器叫**抗混叠滤波器**。最简单的就是「RC 滤波器」一课里的一阶低通：$R$ = 1 kΩ、$C$ = 100 nF 时，截止频率 $f_c = 1 / (2\pi RC) \approx 1.6\ \text{kHz}$。一阶 RC 衰减得很慢，所以实际的采样率通常取信号最高频率的 5–10 倍，给滤波器留出余地。
+Por eso **antes** del ADC hay que eliminar con un filtro pasabajos analógico las componentes por encima de $f_s / 2$: el **filtro antialiasing**. El más simple es el de primer orden de la lección "Filtro RC": con $R$ = 1 kΩ y $C$ = 100 nF, la frecuencia de corte es $f_c = 1 / (2\pi RC) \approx 1.6\ \text{kHz}$. Un RC de primer orden atenúa muy lento, así que en la práctica la frecuencia de muestreo suele ser de 5 a 10 veces la máxima de la señal, para darle margen al filtro.
 
 <Quiz
-  question="ADC 的采样率是 8 kHz，输入一个 5 kHz 的正弦波。采到的数据看起来像多少赫兹？"
+  question="Un ADC muestrea a 8 kHz y la entrada es una senoidal de 5 kHz. ¿De qué frecuencia parecen los datos?"
   options={["5 kHz", "3 kHz", "4 kHz"]}
   answer={1}
-  explain="奈奎斯特频率是 4 kHz，5 kHz 超过了它，会发生混叠：|5 − 8| = 3 kHz。"
+  explain="La frecuencia de Nyquist es 4 kHz; 5 kHz la supera y hay aliasing: |5 − 8| = 3 kHz."
 />
 
-## 两种常见的 ADC
+## Dos tipos de ADC comunes
 
-| 类型 | 怎么工作 | 特点 | 例子 |
+| Tipo | Cómo funciona | Características | Ejemplos |
 | --- | --- | --- | --- |
-| **SAR**（逐次逼近） | 像用砝码称重，从最高位开始一位一位比较，$N$ 位比 $N$ 次 | 速度快，10–16 位 | 单片机内置的 ADC |
-| **ΔΣ**（Delta-Sigma） | 用极高的速率做很粗的量化，再用数字滤波求平均 | 16–24 位，速度慢 | HX711（称重）、ADS1115 |
+| **SAR** (aproximaciones sucesivas) | como pesar con una balanza de pesas: compara bit por bit desde el más significativo, $N$ comparaciones para $N$ bits | rápido, de 10 a 16 bits | el ADC integrado de los microcontroladores |
+| **ΔΣ** (Delta-Sigma) | cuantiza muy grueso a una velocidad altísima y promedia con un filtro digital | de 16 a 24 bits, lento | HX711 (balanzas), ADS1115 |
 
-## DAC：把数变回电压
+## DAC: de número a tensión
 
-DAC 是反过来的过程。经典的结构是 **R-2R 电阻网络**：每一位控制一个开关，电阻网络按位权把各位的贡献加起来，数值 $D$ 对应的输出是 $V_{ref} \times D / 2^N$。有些单片机自带 DAC，没有的话可以外接 MCP4725（12 位，I²C 接口）。
+El DAC hace el camino inverso. La estructura clásica es la **red R-2R**: cada bit maneja una llave, la red de resistencias suma el aporte de cada bit según su peso, y para un valor $D$ la salida es $V_{ref} \times D / 2^N$. Algunos microcontroladores traen DAC integrado; si no, se puede agregar un MCP4725 (12 bits, I²C).
 
-还有一种不需要 DAC 的土办法：用 PWM 输出占空比可调的方波，再接一级 RC 低通取平均值。下一课专门讲它。
+También hay una solución casera sin DAC: un PWM de ciclo de trabajo ajustable seguido de un pasabajos RC que toma el valor medio. La próxima lección trata justamente eso.
 
-## 单片机内置 ADC 的坑
+## Trampas del ADC integrado
 
-| 坑 | 现象 | 办法 |
+| Trampa | Síntoma | Solución |
 | --- | --- | --- |
-| 信号源阻抗太高 | ADC 内部有一只采样电容，要在很短的采样时间里充到位。信号源的电阻太大就充不满，读数偏低，或者带着上一个通道的残留 | 信号源阻抗一般控制在 10 kΩ 以内；在引脚上并一只 100 nF 电容；或加运放跟随器；或把采样时间调长 |
-| 参考电压不准 | 用电源当参考，电源有纹波、随负载变化，读数跟着漂 | 测绝对电压时用芯片内部基准或外接基准源；测电位器、热敏电阻这类分压时，让分压电路和 ADC 用同一个参考，误差会抵消 |
-| 噪声 | 输入不变，读数的最后几位也在跳 | 多次采样取平均。平均 $n$ 次，随机噪声降到 $1/\sqrt{n}$：平均 16 次，噪声剩四分之一 |
-| 输入超量程 | 高于参考电压的输入只会读到满量程；超过电源电压还可能损坏引脚 | 先分压，必要时加钳位保护 |
+| Fuente de señal de impedancia muy alta | adentro del ADC hay un capacitor de muestreo que tiene que cargarse en muy poco tiempo; con una fuente de mucha resistencia no llega, y la lectura da baja o arrastra restos del canal anterior | mantener la impedancia de la fuente en general por debajo de 10 kΩ; un capacitor de 100 nF en el pin; un seguidor con operacional; o alargar el tiempo de muestreo |
+| Referencia imprecisa | con la alimentación como referencia, el ripple y los cambios de carga hacen derivar la lectura | para tensiones absolutas, la referencia interna del chip o una referencia externa; para potenciómetros o termistores en divisor, usar la misma referencia en el divisor y en el ADC: el error se cancela |
+| Ruido | con la entrada fija, los últimos bits igual saltan | promediar varias muestras: con $n$ muestras, el ruido aleatorio baja a $1/\sqrt{n}$; con 16, queda en un cuarto |
+| Entrada fuera de rango | por encima de la referencia solo se lee el máximo; por encima de la alimentación, puede dañarse el pin | dividir primero y, si hace falta, agregar recorte |
 
 <Quiz
-  question="10 位 ADC，参考电压 5 V，读数是 512。输入电压大约是多少？"
-  options={["约 1.25 V", "约 2.5 V", "约 5 V"]}
+  question="Un ADC de 10 bits con referencia de 5 V lee 512. ¿Cuánto vale aproximadamente la entrada?"
+  options={["Unos 1.25 V", "Unos 2.5 V", "Unos 5 V"]}
   answer={1}
-  explain="LSB = 5 V ÷ 1024 ≈ 4.88 mV，512 × 4.88 mV ≈ 2.5 V。读数正好是满量程的一半。"
+  explain="LSB = 5 V ÷ 1024 ≈ 4.88 mV; 512 × 4.88 mV ≈ 2.5 V. La lectura es justo la mitad del rango."
 />
 
-## 小结
+## Resumen
 
-- ADC 做两件事：**采样**（时间离散）和**量化**（幅度离散）。
-- $\text{LSB} = V_{ref} / 2^N$：12 位、3.3 V 参考时约 0.8 mV。分辨率高不代表精度高，参考电压准不准同样要紧。
-- 采样率必须大于信号最高频率的 2 倍，否则发生**混叠**；ADC 前面要有抗混叠低通滤波器。
-- SAR 型快，ΔΣ 型分辨率高；DAC 用电阻网络或 PWM 加 RC 把数变回电压。
-- 用内置 ADC 时留意信号源阻抗、参考电压和噪声，读数要多次平均。
+- El ADC hace dos cosas: **muestrear** (discretiza el tiempo) y **cuantizar** (discretiza la amplitud).
+- $\text{LSB} = V_{ref} / 2^N$: con 12 bits y 3.3 V, unos 0.8 mV. Mucha resolución no es mucha exactitud: la referencia importa igual.
+- La frecuencia de muestreo tiene que superar el doble de la máxima de la señal, o hay **aliasing**; antes del ADC va un filtro pasabajos antialiasing.
+- El SAR es rápido; el ΔΣ tiene más resolución; un DAC usa una red de resistencias o PWM con RC para volver a tensión.
+- Con el ADC integrado, cuidá la impedancia de la fuente, la referencia y el ruido, y promediá varias lecturas.

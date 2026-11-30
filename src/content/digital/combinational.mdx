@@ -1,21 +1,21 @@
 import { BinaryAdderLab } from "@/widgets/digital/BinaryAdderLab"
 import { SevenSegLab } from "@/widgets/digital/SevenSegLab"
 
-一个逻辑门只能处理一位 0 或 1。把很多位排在一起，就能表示数；把很多门连在一起，就能对这些数做运算。这一课从二进制讲到加法器、译码器和数码管，它们都属于**组合逻辑**。
+Una compuerta solo procesa un bit, 0 o 1. Con muchos bits en fila se representan números; con muchas compuertas conectadas, se hacen cuentas con esos números. Esta lección va del binario a sumadores, decodificadores y displays de 7 segmentos: todo eso es **lógica combinacional**.
 
-## 二进制和十六进制
+## Binario y hexadecimal
 
-十进制每一位的「分量」是 1、10、100……**二进制**每一位的分量是 1、2、4、8……这个分量叫**位权**。把是 1 的那些位的位权加起来，就是它代表的数：
+En decimal, el "peso" de cada dígito es 1, 10, 100…; en **binario**, cada bit pesa 1, 2, 4, 8… Ese peso es el **peso posicional**. Sumando los pesos de los bits en 1 se obtiene el número que representa:
 
 $$
 1011_2 = 8 + 0 + 2 + 1 = 11
 $$
 
-$n$ 位二进制能表示 $2^n$ 个不同的值。8 位合在一起叫 1 个**字节**（byte），范围是 0–255。
+Con $n$ bits se representan $2^n$ valores distintos. 8 bits juntos forman un **byte**, que va de 0 a 255.
 
-二进制写起来太长，所以每 4 位合并成 1 位**十六进制**，用 0–9 和 A–F 表示 0–15，前面加 `0x` 表示这是十六进制：
+El binario es muy largo de escribir, así que cada 4 bits se agrupan en un dígito **hexadecimal**, que usa 0–9 y A–F para 0–15; adelante se pone `0x` para indicar que es hexadecimal:
 
-| 十进制 | 二进制 | 十六进制 | 十进制 | 二进制 | 十六进制 |
+| Decimal | Binario | Hexadecimal | Decimal | Binario | Hexadecimal |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 0000 | 0x0 | 8 | 1000 | 0x8 |
 | 1 | 0001 | 0x1 | 9 | 1001 | 0x9 |
@@ -26,83 +26,83 @@ $n$ 位二进制能表示 $2^n$ 个不同的值。8 位合在一起叫 1 个**�
 | 6 | 0110 | 0x6 | 14 | 1110 | 0xE |
 | 7 | 0111 | 0x7 | 15 | 1111 | 0xF |
 
-一个字节正好是两位十六进制。比如 `0x3C`：3 是 0011，C 是 1100，合起来是 0011 1100，等于 $3 \times 16 + 12 = 60$。
+Un byte son justo dos dígitos hexadecimales. Por ejemplo, `0x3C`: 3 es 0011 y C es 1100; juntos, 0011 1100, que vale $3 \times 16 + 12 = 60$.
 
 <Quiz
-  question="一个字节的值是 0xA5，写成二进制是？"
+  question="Un byte vale 0xA5. ¿Cómo se escribe en binario?"
   options={["1010 0101", "1001 0101", "0101 1010"]}
   answer={0}
-  explain="A 是 10，写成 1010；5 写成 0101。两位十六进制各自换成 4 位二进制，再拼起来。"
+  explain="A es 10, que se escribe 1010; 5 se escribe 0101. Cada dígito hexadecimal se convierte en 4 bits y se juntan."
 />
 
-## 用门做加法
+## Sumar con compuertas
 
-两个 1 位的数相加，只有四种情况：
+Sumar dos números de 1 bit tiene solo cuatro casos:
 
-| A | B | 进位 C | 和 S |
+| A | B | Acarreo C | Suma S |
 | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 |
 | 0 | 1 | 0 | 1 |
 | 1 | 0 | 0 | 1 |
 | 1 | 1 | 1 | 0 |
 
-对照上一课的真值表：和 S 就是**异或**，进位 C 就是**与**。一个异或门加一个与门，叫**半加器**。
+Comparando con las tablas de verdad de la lección anterior: la suma S es una **XOR** y el acarreo C es una **AND**. Una XOR más una AND forman un **semisumador**.
 
-多位相加时，每一位除了本位的两个数，还要加上低位送来的进位，一共三个输入。这样的电路叫**全加器**，它由两个半加器和一个或门组成：
+Al sumar varios bits, cada posición suma sus dos bits más el acarreo que llega de la posición anterior: tres entradas. Ese circuito es un **sumador completo**, hecho con dos semisumadores y una OR:
 
 $$
 S = A \oplus B \oplus C_{in}, \qquad C_{out} = A \cdot B + C_{in} \cdot (A \oplus B)
 $$
 
-代入 $A = 1$、$B = 1$、$C_{in} = 1$：$S = 1$，$C_{out} = 1$，也就是 $1 + 1 + 1 = 11_2 = 3$。
+Con $A = 1$, $B = 1$ y $C_{in} = 1$: $S = 1$ y $C_{out} = 1$, es decir, $1 + 1 + 1 = 11_2 = 3$.
 
-把 4 个全加器的进位首尾相连，就是一个 4 位加法器。
+Encadenando los acarreos de 4 sumadores completos se obtiene un sumador de 4 bits.
 
 <BinaryAdderLab />
 
-把 A 调成 1111，B 调成 0001 试试：进位从最低位一路传到最高位，和变成 5 位的 10000。如果只有 4 位的位置可以存，最高位的 1 就丢了，结果成了 0。这叫**溢出**，写程序时 `uint8_t` 的 255 加 1 变回 0，就是同一件事。
+Probá A = 1111 y B = 0001: el acarreo se propaga desde el bit menos significativo hasta el más significativo, y la suma queda en 5 bits: 10000. Si solo hay lugar para 4 bits, el 1 de arriba se pierde y el resultado es 0. Eso es **desbordamiento** (overflow): en programación, cuando un `uint8_t` en 255 más 1 vuelve a 0, es lo mismo.
 
-## 译码器和多路选择器
+## Decodificadores y multiplexores
 
-**译码器**把一个二进制数翻译成「第几根线」。74HC138 有 3 根地址输入和 8 根输出，地址是几，就把第几根输出拉低，其余保持高。3 根线能从 8 个芯片里选中 1 个，常用来扩展片选信号。
+Un **decodificador** convierte un número binario en "cuál de las líneas". El 74HC138 tiene 3 entradas de dirección y 8 salidas: pone en bajo la salida que indica la dirección y deja las demás en alto. Con 3 líneas se elige 1 entre 8 chips; se usa mucho para generar más señales de chip select.
 
-**多路选择器**（MUX）反过来：用地址从多路输入里挑一路送到输出，像一个受数字控制的拨动开关。
+El **multiplexor** (MUX) hace lo contrario: con una dirección elige una de varias entradas y la manda a la salida, como una llave selectora comandada por un número.
 
-| 器件 | 功能 | 典型用途 |
+| Componente | Función | Uso típico |
 | --- | --- | --- |
-| 74HC138 | 3 线 – 8 线译码器，输出低电平有效 | 片选扩展、LED 点阵的行扫描 |
-| 74HC151 | 8 选 1 数据选择器 | 用 3 根线轮流读 8 路数字信号 |
-| 74HC4051 | 8 选 1 模拟开关 | 一个 ADC 引脚轮流测 8 路模拟电压 |
+| 74HC138 | decodificador 3 a 8, salidas activas en bajo | más chip selects, barrido de filas en matrices de LED |
+| 74HC151 | selector de datos 8 a 1 | leer 8 señales digitales por turno con 3 líneas |
+| 74HC4051 | llave analógica 8 a 1 | medir 8 tensiones por turno con un solo pin de ADC |
 
-## 七段译码
+## Decodificación de 7 segmentos
 
-**七段数码管**是 7 颗排成「日」字的条形 LED，按位置叫 a–g。要显示一个数字，得先把 4 位二进制翻译成「哪几段该亮」，这也是一种译码。
+Un **display de 7 segmentos** son 7 LED en barra dispuestos en forma de "8", llamados a–g según su posición. Para mostrar un dígito, primero hay que traducir 4 bits a "qué segmentos prenden": también es una decodificación.
 
 <SevenSegLab />
 
-留意 a–g 七根输出线：每一根都只由当前的 4 位输入决定，可以单独写出一张真值表，用几个门搭出来。实验台里的「段码」把 7 根线的电平拼成一个数，单片机驱动数码管时查的就是这张表。
+Fijate en las siete salidas a–g: cada una depende solo de los 4 bits de entrada actuales, se puede escribir con su propia tabla de verdad y armar con unas pocas compuertas. El "código de segmentos" del simulador junta los niveles de las 7 líneas en un número: es la tabla que consulta un microcontrolador para manejar un display.
 
-<Tip title="共阴和共阳">
-数码管有两种。共阴：所有段的负极连在一起接地，输出高电平的段亮。共阳：正极连在一起接电源，输出低电平的段亮，段码要全部取反。两种都要给每一段串一只限流电阻（常用 330 Ω–1 kΩ）。专用译码芯片 CD4511 配共阴数码管，只认 0–9，输入 10–15 时全灭。
+<Tip title="Cátodo común y ánodo común">
+Hay dos tipos de display. Cátodo común: todos los negativos unidos a masa, y prende el segmento cuya salida está en alto. Ánodo común: los positivos unidos a la alimentación, y prende el segmento en bajo; el código de segmentos se invierte. En los dos casos, cada segmento lleva su resistencia limitadora (típicamente de 330 Ω a 1 kΩ). El decodificador dedicado CD4511 maneja displays de cátodo común, solo reconoce 0–9 y con 10–15 apaga todo.
 </Tip>
 
-## 组合逻辑的特点
+## Qué caracteriza a la lógica combinacional
 
-加法器、译码器、选择器有一个共同点：**输出只取决于当前的输入**。输入一变，输出跟着变；输入撤掉，结果也就没了。这类电路叫组合逻辑，它没有记忆。
+Sumadores, decodificadores y selectores tienen algo en común: **la salida solo depende de las entradas actuales**. Si cambia la entrada, cambia la salida; si se quita la entrada, el resultado desaparece. Esto es lógica combinacional: no tiene memoria.
 
-它也不是瞬间完成的。每经过一级门，信号要延迟几纳秒到十几纳秒。同一个输入的变化沿着长短不同的路径到达输出，输出在稳定之前可能冒出一个极短的错误脉冲。这种现象叫**竞争冒险**，那个脉冲叫毛刺。对付它的通用办法是等输出稳定之后再去读，这要靠下一课的时钟和触发器。
+Tampoco es instantánea. Cada compuerta demora la señal de unos pocos a una decena de nanosegundos. Un cambio de entrada llega a la salida por caminos de distinto largo, y antes de estabilizarse la salida puede mostrar un pulso erróneo muy corto. Ese fenómeno es una **condición de carrera** (hazard), y el pulso, un glitch. La solución general es leer la salida recién cuando está estable, y para eso hacen falta el reloj y los flip-flops de la próxima lección.
 
 <Quiz
-  question="全加器的三个输入 A、B 和进位输入都是 1，它的两个输出是？"
-  options={["和 0，进位 1", "和 1，进位 1", "和 1，进位 0"]}
+  question="Las tres entradas de un sumador completo, A, B y el acarreo de entrada, están en 1. ¿Cuánto valen sus dos salidas?"
+  options={["Suma 0, acarreo 1", "Suma 1, acarreo 1", "Suma 1, acarreo 0"]}
   answer={1}
-  explain="1 + 1 + 1 = 3，二进制是 11：本位的和是 1，同时向高位进 1。"
+  explain="1 + 1 + 1 = 3, que en binario es 11: la suma de esta posición es 1 y además pasa un acarreo de 1 a la siguiente."
 />
 
-## 小结
+## Resumen
 
-- 二进制每一位有位权 1、2、4、8……；每 4 位对应 1 位十六进制，1 字节是 8 位，范围 0–255（0x00–0xFF）。
-- **半加器**是异或加与；**全加器**多一个进位输入，多个全加器串起来就能加多位数。
-- 位数装不下结果时发生**溢出**，高位的进位被丢掉。
-- **译码器**把数变成「第几根线」，**多路选择器**用数挑一路信号，七段译码把数变成笔画。
-- 组合逻辑没有记忆，输出只看当前输入；输入变化的瞬间可能出现毛刺。
+- En binario cada bit tiene peso 1, 2, 4, 8…; cada 4 bits forman un dígito hexadecimal; 1 byte son 8 bits, de 0 a 255 (0x00–0xFF).
+- El **semisumador** es una XOR más una AND; el **sumador completo** agrega una entrada de acarreo, y varios encadenados suman números de varios bits.
+- Cuando el resultado no entra en los bits disponibles hay **desbordamiento**: se pierde el acarreo más alto.
+- El **decodificador** convierte un número en "cuál línea", el **multiplexor** elige una señal con un número, y la decodificación de 7 segmentos convierte números en trazos.
+- La lógica combinacional no tiene memoria: la salida solo depende de la entrada actual, y en el instante del cambio puede aparecer un glitch.

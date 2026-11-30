@@ -3,55 +3,55 @@
  "lines": [
   {
    "id": "intro",
-   "text": "温度、声音、光，都是连续变化的电压，可单片机只认数字。",
+   "text": "Temperatura, sonido, luz: todo son tensiones que cambian en forma continua, pero el microcontrolador solo entiende números.",
    "start": 0.9,
    "end": 6.6
   },
   {
    "id": "pair",
-   "text": "模数转换器，简称ADC，把电压变成数。数模转换器，简称DAC，反过来。",
+   "text": "El conversor analógico-digital, o ADC, convierte una tensión en un número. El digital-analógico, o DAC, hace lo contrario.",
    "start": 7.3,
    "end": 15.79
   },
   {
    "id": "sampleL",
-   "text": "第一步是采样：每隔固定的时间，看一眼电压。",
+   "text": "El primer paso es muestrear: cada cierto tiempo fijo, mirar la tensión.",
    "start": 16.59,
    "end": 20.85
   },
   {
    "id": "quantL",
-   "text": "第二步是量化：把每个读数，归到最近的一级台阶上。",
+   "text": "El segundo es cuantizar: llevar cada lectura al escalón más cercano.",
    "start": 21.55,
    "end": 26.24
   },
   {
    "id": "res",
-   "text": "台阶越细，分辨率越高。三位只有八级，十二位有四千零九十六级。",
+   "text": "Cuanto más finos los escalones, más resolución. Tres bits son solo ocho niveles; doce bits, 4096.",
    "start": 27.04,
    "end": 33.89
   },
   {
    "id": "lsb",
-   "text": "每一级的高度，等于三点三伏除以四千零九十六，约零点八毫伏。",
+   "text": "Cada escalón mide 3.3 V dividido 4096: unos 0.8 mV.",
    "start": 34.69,
    "end": 40.9
   },
   {
    "id": "alias",
-   "text": "采样太慢就会出错：九百赫兹的波，用一千赫兹采，读出来像一百赫兹。",
+   "text": "Si se muestrea muy lento hay errores: una onda de 900 Hz muestreada a 1 kHz parece de 100 Hz.",
    "start": 41.7,
    "end": 48.86
   },
   {
    "id": "fix",
-   "text": "所以采样率要超过信号最高频率的两倍，前面还要加低通滤波。",
+   "text": "Por eso la frecuencia de muestreo tiene que superar el doble de la máxima de la señal, con un pasabajos antes.",
    "start": 49.66,
    "end": 55.35
   },
   {
    "id": "outro",
-   "text": "下面，拖动位数和采样率，看阶梯怎么变。",
+   "text": "Abajo, mové los bits y la frecuencia de muestreo y mirá cómo cambia la escalera.",
    "start": 56.15,
    "end": 59.67
   }
@@ -92,57 +92,47 @@
   {
    "start": 0.9,
    "end": 6.6,
-   "text": "温度、声音、光，都是连续变化的电压，可单片机只认数字。"
+   "text": "Temperatura, sonido, luz: todo son tensiones que cambian en forma continua, pero el microcontrolador solo entiende números."
   },
   {
    "start": 7.3,
-   "end": 11.38,
-   "text": "模数转换器，简称ADC，把电压变成数。"
-  },
-  {
-   "start": 12.29,
    "end": 15.79,
-   "text": "数模转换器，简称DAC，反过来。"
+   "text": "El conversor analógico-digital, o ADC, convierte una tensión en un número. El digital-analógico, o DAC, hace lo contrario."
   },
   {
    "start": 16.59,
    "end": 20.85,
-   "text": "第一步是采样：每隔固定的时间，看一眼电压。"
+   "text": "El primer paso es muestrear: cada cierto tiempo fijo, mirar la tensión."
   },
   {
    "start": 21.55,
    "end": 26.24,
-   "text": "第二步是量化：把每个读数，归到最近的一级台阶上。"
+   "text": "El segundo es cuantizar: llevar cada lectura al escalón más cercano."
   },
   {
    "start": 27.04,
-   "end": 29.2,
-   "text": "台阶越细，分辨率越高。"
-  },
-  {
-   "start": 30.09,
    "end": 33.89,
-   "text": "3 位只有 8 级，12 位有 4096 级。"
+   "text": "Cuanto más finos los escalones, más resolución. Tres bits son solo ocho niveles; doce bits, 4096."
   },
   {
    "start": 34.69,
    "end": 40.9,
-   "text": "每一级的高度，等于 3.3 V ÷ 4096，约 0.8 mV。"
+   "text": "Cada escalón mide 3.3 V dividido 4096: unos 0.8 mV."
   },
   {
    "start": 41.7,
    "end": 48.86,
-   "text": "采样太慢就会出错：900 Hz 的波，用 1000 Hz 采，读出来像 100 Hz。"
+   "text": "Si se muestrea muy lento hay errores: una onda de 900 Hz muestreada a 1 kHz parece de 100 Hz."
   },
   {
    "start": 49.66,
    "end": 55.35,
-   "text": "所以采样率要超过信号最高频率的两倍，前面还要加低通滤波。"
+   "text": "Por eso la frecuencia de muestreo tiene que superar el doble de la máxima de la señal, con un pasabajos antes."
   },
   {
    "start": 56.15,
    "end": 59.67,
-   "text": "下面，拖动位数和采样率，看阶梯怎么变。"
+   "text": "Abajo, mové los bits y la frecuencia de muestreo y mirá cómo cambia la escalera."
   }
  ]
 }

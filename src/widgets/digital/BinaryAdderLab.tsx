@@ -38,7 +38,7 @@ function FullAdder({ a, b, cin }: { a: boolean; b: boolean; cin: boolean }) {
   const cout = g || h
   const dot = (on: boolean) => (on ? trace.voltage : undefined)
   return (
-    <Schematic width={300} height={186} label="一位全加器：两个异或门算出和，两个与门加一个或门算出进位">
+    <Schematic width={300} height={186} label="Sumador completo de un bit: dos XOR calculan la suma; dos AND y una OR, el acarreo">
       {/* A → AND.a (58, 32), branch at x = 46 down to XOR.a (58, 92) */}
       <Net on={a} points={[[14, 32], [58, 32]]} />
       <Net on={a} points={[[46, 32], [46, 92], [58, 92]]} />
@@ -71,10 +71,10 @@ function FullAdder({ a, b, cin }: { a: boolean; b: boolean; cin: boolean }) {
       <Port x={288} y={100} color={dot(cout)} />
       <Port x={288} y={160} color={dot(s)} />
       <Label x={294} y={130} anchor="end" color={dot(cout)}>
-        进位 Cout
+        Acarreo Cout
       </Label>
       <Label x={294} y={150} anchor="end" color={dot(s)}>
-        和 S
+        Suma S
       </Label>
     </Schematic>
   )
@@ -111,7 +111,7 @@ export function BinaryAdderLab() {
       <button
         type="button"
         aria-pressed={on}
-        aria-label={`${name} 的位 ${i}（位权 ${2 ** i}），现在是 ${on ? 1 : 0}，点击翻转`}
+        aria-label={`Bit ${i} de ${name} (peso ${2 ** i}), ahora en ${on ? 1 : 0}; tocá para cambiarlo`}
         onClick={() => set((n) => n ^ (1 << i))}
         className={cn(
           "tabular size-8 rounded-md border text-body font-semibold transition-colors duration-(--duration-fast)",
@@ -125,8 +125,8 @@ export function BinaryAdderLab() {
 
   return (
     <Lab
-      title="4 位二进制加法器"
-      hint="点 A、B 的任意一位把它翻转，看进位怎么一级一级往高位传。点最上面一行的位权，换一位看它的全加器。"
+      title="Sumador binario de 4 bits"
+      hint="Tocá cualquier bit de A o B para cambiarlo y mirá cómo se propaga el acarreo hacia los bits altos. Tocá los pesos de la fila de arriba para ver el sumador completo de otro bit."
       onReset={() => {
         setA(0b0110)
         setB(0b0111)
@@ -136,7 +136,7 @@ export function BinaryAdderLab() {
       <LabStage>
         <div className="grid items-center justify-items-center gap-x-8 gap-y-5 @2xl:grid-cols-[auto_minmax(0,1fr)]">
           <div className="tabular grid w-fit grid-cols-[auto_repeat(5,2.25rem)] gap-x-1 text-center text-body">
-            <RowLabel>位权</RowLabel>
+            <RowLabel>Peso</RowLabel>
             {COLUMNS.map((i) =>
               i === 4 ? (
                 <Cell key={i}>
@@ -147,7 +147,7 @@ export function BinaryAdderLab() {
                   <button
                     type="button"
                     aria-pressed={i === col}
-                    aria-label={`查看位权 ${2 ** i} 这一位的全加器`}
+                    aria-label={`Ver el sumador completo del bit de peso ${2 ** i}`}
                     onClick={() => setCol(i)}
                     className={cn(
                       "h-7 w-8 rounded-md text-small transition-colors duration-(--duration-fast) hover:bg-accent",
@@ -159,7 +159,7 @@ export function BinaryAdderLab() {
                 </Cell>
               ),
             )}
-            <RowLabel>进位</RowLabel>
+            <RowLabel>Acarreo</RowLabel>
             {COLUMNS.map((i) => (
               <Cell key={i} selected={i === col}>
                 <span className={carry[i] ? "font-semibold" : "text-faint-foreground"} style={carry[i] ? { color: trace.voltage } : undefined}>
@@ -180,7 +180,7 @@ export function BinaryAdderLab() {
               </Cell>
             ))}
             <div className="col-span-full h-px bg-foreground" />
-            <RowLabel>和</RowLabel>
+            <RowLabel>Suma</RowLabel>
             {COLUMNS.map((i) => (
               <Cell key={i} selected={i === col} edge="bottom">
                 <span className={cn("text-heading font-semibold", i === 4 && !overflow && "text-faint-foreground")}>{sumBits[i]}</span>
@@ -190,7 +190,7 @@ export function BinaryAdderLab() {
           <figure className="w-full min-w-0">
             <FullAdder a={ai === 1} b={bi === 1} cin={ci === 1} />
             <figcaption className="tabular mt-1 text-center text-caption text-muted-foreground">
-              位权 {2 ** col} 这一位：{ai} + {bi} + 进位 {ci} = {column}，二进制写作 {bin(column, 2)}，本位得 {sumBits[col]}，向高位进 {carry[col + 1]}
+              Bit de peso {2 ** col}: {ai} + {bi} + acarreo {ci} = {column}, en binario {bin(column, 2)}: queda {sumBits[col]} y pasa {carry[col + 1]} al bit siguiente
             </figcaption>
           </figure>
         </div>
@@ -203,8 +203,8 @@ export function BinaryAdderLab() {
       <LabNote tone={overflow ? "warn" : "neutral"}>
         <Tex>{`${a} + ${b} = ${sum}`}</Tex>
         {overflow
-          ? `，超过了 4 位能表示的最大值 15。最高位的进位如果没有地方放，只剩下低 4 位 ${bin(sum & 15, 4)}（${sum & 15}），这就是溢出。`
-          : "。每一位都是一个全加器：把本位的两个数和低位送来的进位加起来，得到本位的和，再把进位交给高一位。"}
+          ? `, más que 15, el máximo que entra en 4 bits. Si el acarreo más alto no tiene lugar, quedan solo los 4 bits bajos, ${bin(sum & 15, 4)} (${sum & 15}): eso es desbordamiento.`
+          : ". Cada bit es un sumador completo: suma sus dos bits y el acarreo que llega del bit anterior, obtiene la suma de esa posición y le pasa el acarreo al siguiente."}
       </LabNote>
     </Lab>
   )

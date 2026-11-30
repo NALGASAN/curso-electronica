@@ -7,12 +7,12 @@
   "lines": [
     {
       "id": "intro",
-      "text": "这一课讲数字电路最基础的两样东西：高低电平，和逻辑门。",
+      "text": "Esta lección trata de lo más básico de la electrónica digital: los niveles alto y bajo, y las compuertas lógicas.",
       "gapAfter": 0.7
     },
     {
       "id": "ana",
-      "text": "模拟信号的电压可以取任意值，一点噪声，就会改变它的样子。",
+      "text": "Una señal analógica puede tener cualquier tensión, y un poco de ruido la deforma.",
       "beats": {
         "any": "任意值",
         "noise": "噪声"
@@ -21,7 +21,7 @@
     },
     {
       "id": "dig",
-      "text": "数字信号只约定两种状态：高是一，低是零。",
+      "text": "Una señal digital acuerda solo dos estados: alto es uno y bajo es cero.",
       "caption": "数字信号只约定两种状态：高是 1，低是 0。",
       "beats": {
         "hi": "高",
@@ -33,7 +33,7 @@
     },
     {
       "id": "regen",
-      "text": "噪声再大，只要没越过门槛，接收方照样认得，再输出干净的信号。",
+      "text": "Por mucho ruido que haya, si no cruza el umbral el receptor la entiende igual y saca una señal limpia.",
       "beats": {
         "noise2": "噪声",
         "thr": "门槛",
@@ -43,7 +43,7 @@
     },
     {
       "id": "gateL",
-      "text": "逻辑门按固定规则，把输入变成输出。规则列成表，叫真值表。",
+      "text": "Una compuerta convierte entradas en salidas con una regla fija; la regla en forma de tabla es la tabla de verdad.",
       "beats": {
         "gate": "逻辑门",
         "rule": "固定规则",
@@ -53,7 +53,7 @@
     },
     {
       "id": "andL",
-      "text": "与门：两个输入都是一，输出才是一。",
+      "text": "AND: la salida es uno solo si las dos entradas son uno.",
       "caption": "与门：两个输入都是 1，输出才是 1。",
       "beats": {
         "and": "与门",
@@ -63,7 +63,7 @@
     },
     {
       "id": "orL",
-      "text": "或门：只要有一个输入是一，输出就是一。",
+      "text": "OR: con que una entrada sea uno, la salida es uno.",
       "caption": "或门：只要有一个输入是 1，输出就是 1。",
       "beats": {
         "or": "或门",
@@ -73,7 +73,7 @@
     },
     {
       "id": "notL",
-      "text": "非门只有一个输入，输出和它正相反。",
+      "text": "La NOT tiene una sola entrada, y la salida es lo contrario.",
       "beats": {
         "not": "非门",
         "inv": "正相反"
@@ -82,7 +82,7 @@
     },
     {
       "id": "xorL",
-      "text": "异或门：两个输入不一样，输出才是一。",
+      "text": "XOR: la salida es uno solo si las entradas son distintas.",
       "caption": "异或门：两个输入不一样，输出才是 1。",
       "beats": {
         "xor": "异或门",
@@ -92,7 +92,7 @@
     },
     {
       "id": "nandL",
-      "text": "只用与非门，就能搭出所有别的门，所以它叫万能门。",
+      "text": "Con solo compuertas NAND se arman todas las demás: por eso es la compuerta universal.",
       "beats": {
         "nand": "与非门",
         "all": "所有",
@@ -102,7 +102,7 @@
     },
     {
       "id": "outro",
-      "text": "下面，把七种门挨个试一遍，看真值表怎么变。",
+      "text": "Abajo, probá las siete compuertas una por una y mirá cómo cambia la tabla de verdad.",
       "beats": {
         "try": "挨个试"
       }
@@ -255,5 +255,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

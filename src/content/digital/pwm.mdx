@@ -1,105 +1,105 @@
 import { PwmLab } from "@/widgets/digital/PwmLab"
 
-单片机的引脚只会输出高和低两种电平。想让 LED 半亮、电机半速，中间的那些值从哪儿来？办法是飞快地开、关、开、关，然后调节「开」所占的时间比例。这就是 **PWM**（脉宽调制）。
+Un pin de microcontrolador solo saca dos niveles: alto y bajo. ¿De dónde salen los valores intermedios para que un LED brille a medias o un motor gire a media velocidad? La respuesta: prender, apagar, prender, apagar muy rápido, y ajustar la fracción del tiempo que está prendido. Eso es **PWM** (modulación por ancho de pulso).
 
-## 占空比决定平均值
+## El ciclo de trabajo define el valor medio
 
-PWM 是一路周期固定的方波。一个周期 $T$ 里，高电平持续的时间是 $t_{on}$，它占的比例叫**占空比**：
+Un PWM es una cuadrada de período fijo. En un período $T$, el nivel alto dura $t_{on}$; esa fracción es el **ciclo de trabajo**:
 
 $$
 D = \frac{t_{on}}{T}
 $$
 
-只要开关得足够快，负载感受到的就是平均值：
+Si conmuta lo bastante rápido, la carga percibe el valor medio:
 
 $$
 V_{avg} = D \times V_H
 $$
 
-高电平 5 V、占空比 30%：$V_{avg} = 0.3 \times 5\ \text{V} = 1.5\ \text{V}$。
+Con nivel alto de 5 V y 30 % de ciclo de trabajo: $V_{avg} = 0.3 \times 5\ \text{V} = 1.5\ \text{V}$.
 
 <PwmLab />
 
-拖动占空比时，周期没变，变的只是每个周期里高电平的宽度，「脉宽调制」说的就是这件事。把频率降到几十赫兹以下，LED 不再是变暗，而是一亮一灭：平均值没变，只是眼睛跟得上了。
+Al mover el ciclo de trabajo, el período no cambia: cambia el ancho del nivel alto en cada período. Eso es lo que dice "modulación por ancho de pulso". Si bajás la frecuencia por debajo de algunas decenas de Hz, el LED ya no se ve más tenue: prende y apaga. El valor medio es el mismo; lo que pasa es que el ojo alcanza a seguirlo.
 
 <Quiz
-  question="5 V 的 PWM，占空比 20%，平均电压是多少？"
+  question="Un PWM de 5 V con 20 % de ciclo de trabajo. ¿Cuánto vale la tensión media?"
   options={["1 V", "2 V", "4 V"]}
   answer={0}
-  explain="平均电压 = 占空比 × 高电平电压 = 0.2 × 5 V = 1 V。"
+  explain="Tensión media = ciclo de trabajo × nivel alto = 0.2 × 5 V = 1 V."
 />
 
-## 为什么它高效
+## Por qué es eficiente
 
-想把 12 V 电机降到半速，可以串一只电阻分掉 6 V。电机电流 1 A 时，电阻上白白烧掉 $6\ \text{V} \times 1\ \text{A} = 6\ \text{W}$。
+Para llevar un motor de 12 V a media velocidad se podría poner una resistencia en serie que se quede con 6 V. Con 1 A de motor, la resistencia quema inútilmente $6\ \text{V} \times 1\ \text{A} = 6\ \text{W}$.
 
-PWM 用的是开关。关断时没有电流，导通时开关上几乎没有电压，两种状态都几乎不发热。用一只导通电阻 50 mΩ 的 MOSFET 来开关同样的 1 A，导通时的损耗只有 $I^2 R = 1^2 \times 0.05 = 0.05\ \text{W}$。开关电源效率高，也是同一个道理。
+PWM usa una llave. Abierta no hay corriente; cerrada casi no hay tensión sobre la llave: en los dos estados casi no calienta. Con un MOSFET de 50 mΩ de resistencia de conducción para el mismo 1 A, la pérdida al conducir es apenas $I^2 R = 1^2 \times 0.05 = 0.05\ \text{W}$. Las fuentes conmutadas son eficientes por la misma razón.
 
-## 频率怎么选
+## Cómo elegir la frecuencia
 
-占空比决定平均值，频率决定负载会不会「察觉」到开关动作。
+El ciclo de trabajo define el valor medio; la frecuencia, si la carga "nota" la conmutación.
 
-| 用途 | 常用频率 | 原因 |
+| Uso | Frecuencia típica | Por qué |
 | --- | --- | --- |
-| LED 调光 | 几百 Hz 以上 | 太低人眼能看到闪烁；1 kHz 以上，手机拍摄时也不容易出条纹 |
-| 直流电机调速 | 20 kHz 以上 | 低了能听到电机「吱吱」叫，20 kHz 已经超出人耳范围 |
-| 舵机 | 50 Hz（周期 20 ms） | 约定如此，见下面的说明 |
-| PWM 当 DAC 用 | 越高越好 | 频率越高，滤波后的纹波越小 |
+| Dimmer de LED | más de unos cientos de Hz | muy baja, el ojo ve el parpadeo; por encima de 1 kHz, tampoco aparecen franjas al filmar con el celular |
+| Control de velocidad de motores de continua | más de 20 kHz | más bajo, se oye el motor "chillar"; 20 kHz ya está fuera del oído humano |
+| Servos | 50 Hz (período de 20 ms) | es la convención; ver la nota de abajo |
+| PWM como DAC | cuanto más alta, mejor | a mayor frecuencia, menos ripple después del filtro |
 
-频率也不是越高越好：开关每动作一次都有一点损耗，而且频率和分辨率此消彼长，下一节会算。
+Tampoco conviene que sea altísima: cada conmutación tiene un poco de pérdida, y además frecuencia y resolución compiten entre sí, como se calcula en la próxima sección.
 
-<Note title="舵机是另一种用法">
-舵机看的不是平均电压，而是脉冲的宽度本身：每 20 ms 来一个脉冲，1 ms 宽转到一端，1.5 ms 居中，2 ms 转到另一端。
+<Note title="Los servos son otro uso">
+Un servo no mira la tensión media, sino el ancho del pulso en sí: cada 20 ms llega un pulso; con 1 ms de ancho va a un extremo, con 1.5 ms al centro y con 2 ms al otro extremo.
 </Note>
 
-## 分辨率
+## Resolución
 
-PWM 由定时器数数产生：计数器从 0 数到最大值，数到某个比较值之前输出高，之后输出低。8 位计数器能把占空比分成 256 级，Arduino 的 `analogWrite(pin, 128)` 给出的就是一半左右的占空比。
+El PWM lo genera un temporizador que cuenta: el contador va de 0 al máximo, y mientras no llega a cierto valor de comparación la salida está en alto, y después en bajo. Un contador de 8 bits divide el ciclo de trabajo en 256 niveles; el `analogWrite(pin, 128)` de Arduino da más o menos la mitad.
 
-计数器数完一圈才是一个周期，所以：
+Un período es una vuelta completa del contador, así que:
 
 $$
 f_{PWM} = \frac{f_{clk}}{2^N}
 $$
 
-定时器时钟 16 MHz、8 位分辨率：$16\ \text{MHz} \div 256 = 62.5\ \text{kHz}$。想要 10 位（1024 级），最高只能到 $16\ \text{MHz} \div 1024 \approx 15.6\ \text{kHz}$。
+Con un reloj de temporizador de 16 MHz y 8 bits: $16\ \text{MHz} \div 256 = 62.5\ \text{kHz}$. Con 10 bits (1024 niveles), el máximo es $16\ \text{MHz} \div 1024 \approx 15.6\ \text{kHz}$.
 
-## 驱动大负载
+## Manejar cargas grandes
 
-单片机的引脚一般只能提供几毫安到二十毫安，点一颗 LED 可以，带不动电机和灯带。做法在「MOSFET」一课里讲过：PWM 引脚控制一只 N 沟道 MOSFET 的栅极，让 MOSFET 去开关负载电流。
+Un pin de microcontrolador suele dar de unos pocos a 20 mA: alcanza para un LED, no para un motor ni una tira de LED. La forma de hacerlo se vio en la lección "MOSFET": el pin PWM maneja la compuerta de un N-MOS, y el MOSFET conmuta la corriente de la carga.
 
-- 选 3.3 V 或 5 V 就能完全导通的逻辑电平 MOSFET，比如 AO3400。
-- 栅极串一只 100 Ω 左右的电阻，栅极到地接一只 10 kΩ 下拉电阻，保证上电时是关断的。
+- Elegí un MOSFET de nivel lógico que conduzca del todo con 3.3 V o 5 V, como el AO3400.
+- Una resistencia de unos 100 Ω en serie con la compuerta y un pull-down de 10 kΩ de compuerta a masa, para que arranque apagado.
 
-<Warn title="电机不要直接接引脚">
-电机起动时的电流是正常运转时的好几倍，关断时还会产生反向电动势，直接接在引脚上会烧毁单片机。电机、继电器这类感性负载两端要并续流二极管。
+<Warn title="Un motor no se conecta directo al pin">
+Al arrancar, un motor consume varias veces la corriente normal, y al cortar genera fuerza contraelectromotriz: conectado directo a un pin, quema el microcontrolador. Motores, relés y otras cargas inductivas llevan diodo de rueda libre en paralelo.
 </Warn>
 
-## PWM 加 RC：简易 DAC
+## PWM más RC: un DAC casero
 
-在 PWM 引脚后面接一级 RC 低通滤波器，把开关频率滤掉，剩下的就是平均电压。在实验台里打开「加 RC 低通滤波」可以看到效果。
+Si después del pin PWM ponés un pasabajos RC, se filtra la frecuencia de conmutación y queda la tensión media. Activá "Agregar filtro RC pasabajos" en el simulador para ver el efecto.
 
-滤不干净的部分是**纹波**。PWM 周期远小于 $RC$ 时，纹波的峰峰值约为：
+Lo que no se llega a filtrar es el **ripple**. Con el período del PWM mucho menor que $RC$, el ripple pico a pico es de aproximadamente:
 
 $$
 \Delta V \approx V_H \cdot D(1 - D) \cdot \frac{T}{RC}
 $$
 
-$R$ = 10 kΩ、$C$ = 1 μF（$RC$ = 10 ms），5 V、30%、1 kHz：$\Delta V \approx 5 \times 0.3 \times 0.7 \times (1\ \text{ms} / 10\ \text{ms}) = 0.105\ \text{V}$。频率提高到 20 kHz，纹波降到约 5 mV。
+Con $R$ = 10 kΩ y $C$ = 1 μF ($RC$ = 10 ms), 5 V, 30 % y 1 kHz: $\Delta V \approx 5 \times 0.3 \times 0.7 \times (1\ \text{ms} / 10\ \text{ms}) = 0.105\ \text{V}$. Subiendo la frecuencia a 20 kHz, el ripple baja a unos 5 mV.
 
-代价是响应变慢：占空比改变之后，输出要过大约 5 倍 $RC$（这里是 50 ms）才稳定。
+El precio es una respuesta lenta: después de cambiar el ciclo de trabajo, la salida tarda unas 5 veces $RC$ (acá, 50 ms) en estabilizarse.
 
 <Quiz
-  question="用 PWM 给直流电机调速，频率常常选在 20 kHz 以上，主要是为了什么？"
-  options={["让电机转得更快", "避开人耳能听到的频率，电机不会啸叫", "提高占空比的分辨率"]}
+  question="Al controlar la velocidad de un motor de continua con PWM, muchas veces se elige más de 20 kHz. ¿Para qué, principalmente?"
+  options={["Para que el motor gire más rápido", "Para salir del rango audible y que el motor no chille", "Para tener más resolución de ciclo de trabajo"]}
   answer={1}
-  explain="电机线圈会随 PWM 频率振动发声。20 kHz 以上人耳听不到。频率越高，分辨率反而越难做高。"
+  explain="El bobinado del motor vibra a la frecuencia del PWM y hace ruido. Por encima de 20 kHz el oído no lo percibe. Y cuanto mayor la frecuencia, más difícil es tener mucha resolución."
 />
 
-## 小结
+## Resumen
 
-- **占空比** $D = t_{on} / T$；平均电压 $V_{avg} = D \times V_H$。
-- 开关要么全通要么全断，两种状态都几乎不耗电，所以 PWM 调节效率高。
-- LED 调光用几百 Hz 以上，电机用 20 kHz 以上；舵机是 50 Hz、脉宽 1–2 ms 的另一种用法。
-- $N$ 位分辨率有 $2^N$ 级；时钟固定时，分辨率越高，PWM 频率越低。
-- 大负载用 MOSFET 驱动；PWM 加 RC 低通就是简易 DAC，频率越高纹波越小。
+- **Ciclo de trabajo** $D = t_{on} / T$; tensión media $V_{avg} = D \times V_H$.
+- La llave está totalmente cerrada o totalmente abierta, y en los dos estados casi no consume: por eso PWM es eficiente.
+- Para LED, más de unos cientos de Hz; para motores, más de 20 kHz; los servos son otro uso: 50 Hz con pulsos de 1 a 2 ms.
+- Con $N$ bits hay $2^N$ niveles; con el reloj fijo, a más resolución, menor frecuencia de PWM.
+- Las cargas grandes se manejan con un MOSFET; PWM más un pasabajos RC es un DAC casero, y a mayor frecuencia, menos ripple.

@@ -68,13 +68,13 @@ export function DFlipFlopLab() {
   const row = (pick: (slot: Slot) => Bit, rest: Bit): Level[] => Array.from({ length: WINDOW }, (_, i) => (i < hist.length ? pick(hist[i]) : rest))
   const edges = hist.flatMap((slot, i) => (slot.edge ? [{ at: i }] : []))
   return (
-    <Lab title="D 触发器" hint="随便拨动 D，再给一个时钟脉冲：Q 只在时钟上升沿（竖虚线）那一刻照抄 D，其余时间不理会 D。" onReset={() => dispatch({ type: "reset" })}>
+    <Lab title="Flip-flop D" hint="Cambiá D como quieras y después dá un pulso de reloj: Q solo copia D en el instante del flanco ascendente (líneas punteadas verticales) y el resto del tiempo lo ignora." onReset={() => dispatch({ type: "reset" })}>
       <LabStage>
         <div className="flex flex-col gap-4">
           {/* box x 100…180, y 26…96; D pin at y = 46, CLK pin at y = 76, Q pin at y = 46 */}
-          <Schematic width={280} height={106} label={`D 触发器：D = ${d}，Q = ${q}`}>
+          <Schematic width={280} height={106} label={`Flip-flop D: D = ${d}, Q = ${q}`}>
             <Label x={140} y={16} muted>
-              D 触发器（74HC74 的一半）
+              Flip-flop D (la mitad de un 74HC74)
             </Label>
             <Wire points={[[40, 46], [100, 46]]} {...hot(d === 1)} />
             <Wire points={[[40, 76], [100, 76]]} />
@@ -104,29 +104,29 @@ export function DFlipFlopLab() {
               { label: "D", values: row((slot) => slot.d, d), color: trace.second },
               { label: "Q", values: row((slot) => slot.q, q) },
             ]}
-            ariaLabel="时序图：时钟 CLK、输入 D、输出 Q 的历史"
+            ariaLabel="Diagrama de tiempos: historia del reloj CLK, la entrada D y la salida Q"
           />
         </div>
       </LabStage>
       <LabControls>
-        <SwitchField label="输入 D" checked={d === 1} onChange={(v) => dispatch({ type: "d", value: v ? 1 : 0 })} hint={d ? "高电平（1）" : "低电平（0）"} />
-        <ControlField label="时钟 CLK">
-          <Button onClick={() => dispatch({ type: "pulse" })}>给一个时钟脉冲</Button>
+        <SwitchField label="Entrada D" checked={d === 1} onChange={(v) => dispatch({ type: "d", value: v ? 1 : 0 })} hint={d ? "Nivel alto (1)" : "Nivel bajo (0)"} />
+        <ControlField label="Reloj CLK">
+          <Button onClick={() => dispatch({ type: "pulse" })}>Dar un pulso de reloj</Button>
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="输入 D" value={d} color={trace.second} />
-        <Readout label="输出 Q" value={q} color={trace.voltage} />
-        <Readout label="Q 和 D" value={d === q ? "一致" : "不一致"} sub={d === q ? undefined : "等下一个时钟沿"} />
+        <Readout label="Entrada D" value={d} color={trace.second} />
+        <Readout label="Salida Q" value={q} color={trace.voltage} />
+        <Readout label="Q y D" value={d === q ? "Iguales" : "Distintas"} sub={d === q ? undefined : "espera el próximo flanco"} />
       </LabReadouts>
       <LabNote tone={s.last === "captured" ? "good" : "neutral"}>
         {s.last === "captured"
-          ? `时钟上升沿到了：触发器把这一刻的 D（${d}）抄进 Q，然后一直记住它。`
+          ? `Llegó el flanco ascendente del reloj: el flip-flop copia en Q el valor de D en ese instante (${d}) y lo recuerda.`
           : s.last === "same"
-            ? `时钟上升沿到了，但 D 还是 ${d}，Q 抄到的是同一个值，看不出变化。先改 D 再给时钟。`
+            ? `Llegó el flanco ascendente, pero D sigue en ${d}: Q copia el mismo valor y no se nota ningún cambio. Primero cambiá D y después dá el pulso.`
             : d === q
-              ? `D 回到了 ${d}，和 Q 一样。中间那段变化没有碰上时钟沿，Q 完全不知道它发生过。`
-              : `D 变成了 ${d}，但时钟沿还没来，Q 仍然记着 ${q}。给一个时钟脉冲试试。`}
+              ? `D volvió a ${d}, igual que Q. El cambio del medio no coincidió con ningún flanco: Q ni se enteró.`
+              : `D pasó a ${d}, pero todavía no llegó el flanco: Q sigue recordando ${q}. Dá un pulso de reloj.`}
       </LabNote>
     </Lab>
   )

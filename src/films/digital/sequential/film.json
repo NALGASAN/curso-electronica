@@ -7,12 +7,12 @@
   "lines": [
     {
       "id": "intro",
-      "text": "组合逻辑没有记忆。给电路加上记忆，它就有了过去。",
+      "text": "La lógica combinacional no tiene memoria. Si le agregás memoria, el circuito tiene pasado.",
       "gapAfter": 0.7
     },
     {
       "id": "latchL",
-      "text": "两个与非门首尾相接，就能锁住一位，这叫锁存器。",
+      "text": "Dos NAND conectadas una a la otra pueden guardar un bit: eso es un latch.",
       "beats": {
         "loop": "首尾相接",
         "hold": "锁住",
@@ -22,7 +22,7 @@
     },
     {
       "id": "edgeL",
-      "text": "触发器更挑剔：只在时钟上升沿的那一瞬间，把输入抄进输出。",
+      "text": "El flip-flop es más exigente: solo copia la entrada en la salida en el instante del flanco ascendente del reloj.",
       "beats": {
         "clk": "时钟",
         "edge": "上升沿",
@@ -32,7 +32,7 @@
     },
     {
       "id": "ignoreL",
-      "text": "两个沿之间，输入怎么抖，输出都不理会。",
+      "text": "Entre dos flancos, cambie como cambie la entrada, la salida no le hace caso.",
       "beats": {
         "shake": "怎么抖",
         "ignore": "不理会"
@@ -41,7 +41,7 @@
     },
     {
       "id": "countL",
-      "text": "同一个时钟，推着一排触发器同步更新，就成了计数器。",
+      "text": "Un mismo reloj que actualiza a la vez una fila de flip-flops forma un contador.",
       "beats": {
         "same": "同一个时钟",
         "count": "计数器"
@@ -50,7 +50,7 @@
     },
     {
       "id": "divL",
-      "text": "每一位翻转的频率，都是低一位的一半，所以它也是分频器。",
+      "text": "Cada bit cambia a la mitad de frecuencia que el anterior: también es un divisor de frecuencia.",
       "beats": {
         "half": "一半",
         "div": "分频器"
@@ -59,7 +59,7 @@
     },
     {
       "id": "xtalL",
-      "text": "电子表的晶振每秒震三万多次，二分频十五次，正好是一秒。",
+      "text": "El cristal de un reloj digital oscila más de treinta mil veces por segundo; dividido por dos quince veces, da justo un segundo.",
       "caption": "电子表的晶振每秒震 32768 次，二分频 15 次，正好是 1 秒。",
       "beats": {
         "xtal": "晶振",
@@ -71,7 +71,7 @@
     },
     {
       "id": "shiftL",
-      "text": "移位寄存器一拍挪一格，把数据一位位送进去，再一起亮出来。",
+      "text": "Un registro de desplazamiento avanza una posición por pulso: los datos entran de a un bit y después aparecen todos juntos.",
       "beats": {
         "shift": "挪一格",
         "latch2": "一起"
@@ -80,7 +80,7 @@
     },
     {
       "id": "outro",
-      "text": "下面，拨动输入，看触发器只在时钟沿抄数。",
+      "text": "Abajo, cambiá la entrada y mirá que el flip-flop solo copia en el flanco del reloj.",
       "beats": {
         "try": "拨动"
       }
@@ -215,5 +215,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

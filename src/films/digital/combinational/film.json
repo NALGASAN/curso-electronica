@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "一个门只管一位。把很多位排在一起，很多门连起来，就能做算术。",
+      "text": "Una compuerta maneja un solo bit. Con muchos bits en fila y muchas compuertas conectadas, se puede hacer aritmética.",
       "beats": {
         "bits": "很多位",
         "gates": "很多门"
@@ -16,7 +16,7 @@
     },
     {
       "id": "weight",
-      "text": "二进制的位权，从右往左是一、二、四、八。",
+      "text": "En binario, los pesos de derecha a izquierda son uno, dos, cuatro, ocho.",
       "caption": "二进制的位权，从右往左是 1、2、4、8。",
       "beats": {
         "w1": "是一",
@@ -27,7 +27,7 @@
     },
     {
       "id": "sumL",
-      "text": "把是一的位权加起来：八加二加一，等于十一。",
+      "text": "Se suman los pesos de los bits en uno: ocho más dos más uno dan once.",
       "caption": "把是 1 的位权加起来：8 + 2 + 1 = 11。",
       "beats": {
         "sum": "加起来",
@@ -40,7 +40,7 @@
     },
     {
       "id": "hexL",
-      "text": "每四位合成一位十六进制，一个字节，正好是两位。",
+      "text": "Cada cuatro bits forman un dígito hexadecimal; un byte son justo dos.",
       "beats": {
         "nib": "四位",
         "hex": "十六进制",
@@ -50,7 +50,7 @@
     },
     {
       "id": "halfL",
-      "text": "两个一位数相加：和是异或，进位是与。",
+      "text": "Al sumar dos bits, la suma es una XOR y el acarreo, una AND.",
       "beats": {
         "half": "相加",
         "xor": "异或",
@@ -60,7 +60,7 @@
     },
     {
       "id": "carryL",
-      "text": "多位相加时，进位会从低位，一路传到高位。",
+      "text": "Al sumar varios bits, el acarreo se propaga desde el bit bajo hasta el alto.",
       "beats": {
         "carry": "进位",
         "ripple": "一路"
@@ -69,7 +69,7 @@
     },
     {
       "id": "overL",
-      "text": "如果只有四位能存，最高位的一就丢了，这叫溢出。",
+      "text": "Si solo entran cuatro bits, el uno de arriba se pierde: eso es desbordamiento.",
       "beats": {
         "lost": "丢了",
         "over": "溢出"
@@ -78,7 +78,7 @@
     },
     {
       "id": "decL",
-      "text": "译码器把一个二进制数，翻译成第几根线亮起来。",
+      "text": "Un decodificador traduce un número binario en cuál línea se activa.",
       "beats": {
         "dec": "译码器",
         "line": "第几根线"
@@ -87,7 +87,7 @@
     },
     {
       "id": "segL",
-      "text": "数码管也是这样：把四位数，翻译成哪几段该亮。",
+      "text": "Un display hace lo mismo: traduce cuatro bits en qué segmentos prenden.",
       "beats": {
         "seg": "数码管",
         "lit": "哪几段"
@@ -96,7 +96,7 @@
     },
     {
       "id": "combL",
-      "text": "它们都是组合逻辑：输出只看当前的输入，没有记忆。",
+      "text": "Todo esto es lógica combinacional: la salida solo depende de la entrada actual, sin memoria.",
       "beats": {
         "comb": "组合逻辑",
         "mem": "没有记忆"
@@ -105,7 +105,7 @@
     },
     {
       "id": "outro",
-      "text": "下面，拨一拨加数，看进位怎么一路传过去。",
+      "text": "Abajo, cambiá los sumandos y mirá cómo se propaga el acarreo.",
       "beats": {
         "drag": "拨一拨"
       }
@@ -285,5 +285,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

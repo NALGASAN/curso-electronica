@@ -122,8 +122,8 @@ export function CounterShiftLab() {
   const qRows = [0, 1, 2, 3].map((i) => ({ label: `Q${i}`, values: row((slot) => ((slot.q >> i) & 1) as Bit, bit(i)) }))
   return (
     <Lab
-      title="计数器和移位寄存器"
-      hint="时钟在自动走，右上角可以暂停，然后点「走一拍」手动送时钟。切到移位寄存器，拨动 DIN，看数据一位一位移进去。"
+      title="Contador y registro de desplazamiento"
+      hint="El reloj avanza solo; arriba a la derecha lo podés pausar y dar pulsos a mano con “Un pulso”. Pasá a registro de desplazamiento, cambiá DIN y mirá cómo entran los datos de a un bit."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         dispatch({ type: "reset" })
@@ -135,7 +135,7 @@ export function CounterShiftLab() {
         <div className="flex flex-col gap-3">
           <figure>
             {/* boxes are 42 × 40 around (x, 76); each Q lamp sits at (x, 30) */}
-            <Schematic width={300} height={128} label={counter ? `4 位计数器，当前计数值 ${q}` : `4 位移位寄存器，Q3 到 Q0 是 ${bin4(q)}`}>
+            <Schematic width={300} height={128} label={counter ? `Contador de 4 bits, cuenta actual ${q}` : `Registro de desplazamiento de 4 bits, Q3 a Q0 = ${bin4(q)}`}>
               {FF_X.map((x, i) => {
                 const on = bit(i) === 1
                 return (
@@ -185,7 +185,7 @@ export function CounterShiftLab() {
               )}
             </Schematic>
             <figcaption className="mt-1 text-center text-caption text-muted-foreground">
-              {counter ? "时钟只送给 FF0；每一级的输出再去当下一级的时钟，每级把频率除以 2。" : "4 个触发器共用一个时钟；每一级的 Q 接到下一级的 D。"}
+              {counter ? "El reloj solo llega a FF0; la salida de cada etapa hace de reloj de la siguiente, y cada etapa divide la frecuencia por 2." : "Los 4 flip-flops comparten un reloj; la Q de cada etapa va a la D de la siguiente."}
             </figcaption>
           </figure>
           <Timing
@@ -196,46 +196,46 @@ export function CounterShiftLab() {
               ...(counter ? [] : [{ label: "DIN", values: row((slot) => slot.din, din), color: trace.second }]),
               ...qRows,
             ]}
-            ariaLabel={counter ? "时序图：时钟和 Q0 到 Q3，每一路的频率是上一路的一半" : "时序图：时钟、串行输入 DIN 和 Q0 到 Q3"}
+            ariaLabel={counter ? "Diagrama de tiempos: reloj y Q0 a Q3; cada una tiene la mitad de frecuencia que la anterior" : "Diagrama de tiempos: reloj, entrada serie DIN y Q0 a Q3"}
           />
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="4 个触发器怎么连">
+        <ControlField label="Cómo se conectan los 4 flip-flops">
           <Segmented
             value={mode}
             onValueChange={(value) => dispatch({ type: "mode", value })}
             options={[
-              { value: "counter", label: "计数器" },
-              { value: "shift", label: "移位寄存器" },
+              { value: "counter", label: "Contador" },
+              { value: "shift", label: "Registro de desplazamiento" },
             ]}
-            aria-label="电路类型"
+            aria-label="Tipo de circuito"
           />
         </ControlField>
-        <SliderField label="时钟频率" value={hz} onChange={setHz} min={0.5} max={8} step={0.5} unit="Hz" />
-        <ControlField label="手动时钟">
-          <Button onClick={() => dispatch({ type: "step" })}>走一拍</Button>
+        <SliderField label="Frecuencia del reloj" value={hz} onChange={setHz} min={0.5} max={8} step={0.5} unit="Hz" />
+        <ControlField label="Reloj manual">
+          <Button onClick={() => dispatch({ type: "step" })}>Un pulso</Button>
         </ControlField>
-        {!counter && <SwitchField label="串行输入 DIN" checked={din === 1} onChange={(v) => dispatch({ type: "din", value: v ? 1 : 0 })} hint="下一个时钟沿移进 Q0 的那一位" />}
+        {!counter && <SwitchField label="Entrada serie DIN" checked={din === 1} onChange={(v) => dispatch({ type: "din", value: v ? 1 : 0 })} hint="el bit que entra a Q0 en el próximo flanco" />}
       </LabControls>
       {counter ? (
         <LabReadouts>
-          <Readout label="计数值" value={q} sub={`${bin4(q)}₂ · 0x${q.toString(16).toUpperCase()}`} color={trace.voltage} />
-          <Readout label="Q0 的频率" value={`${sig(hz / 2)} Hz`} sub="时钟 ÷ 2" />
-          <Readout label="Q3 的频率" value={`${sig(hz / 16)} Hz`} sub="时钟 ÷ 16" />
+          <Readout label="Cuenta" value={q} sub={`${bin4(q)}₂ · 0x${q.toString(16).toUpperCase()}`} color={trace.voltage} />
+          <Readout label="Frecuencia de Q0" value={`${sig(hz / 2)} Hz`} sub="reloj ÷ 2" />
+          <Readout label="Frecuencia de Q3" value={`${sig(hz / 16)} Hz`} sub="reloj ÷ 16" />
         </LabReadouts>
       ) : (
         <LabReadouts>
-          <Readout label="并行输出 Q3 Q2 Q1 Q0" value={bin4(q)} color={trace.voltage} />
-          <Readout label="串行输入 DIN" value={din} color={trace.second} />
+          <Readout label="Salida paralelo Q3 Q2 Q1 Q0" value={bin4(q)} color={trace.voltage} />
+          <Readout label="Entrada serie DIN" value={din} color={trace.second} />
         </LabReadouts>
       )}
       <LabNote>
         {counter
           ? s.wrapped
-            ? "数到 15（1111）之后再来一拍，4 位装不下 16，回到 0 重新数。"
-            : "每来一个时钟上升沿，计数值加 1。看时序图：Q0 的频率是时钟的一半，Q1 又是 Q0 的一半，每一级都是一个二分频器。"
-          : "每来一个时钟上升沿，4 位一起往高位挪一格，DIN 的值进入 Q0。连续送 4 拍，串行送来的 4 位就并排出现在 Q3–Q0 上。"}
+            ? "Después de 15 (1111), un pulso más: 16 no entra en 4 bits y vuelve a 0."
+            : "En cada flanco ascendente del reloj, la cuenta suma 1. Mirá el diagrama de tiempos: Q0 tiene la mitad de frecuencia que el reloj, Q1 la mitad que Q0, y cada etapa divide por dos."
+          : "En cada flanco ascendente del reloj, los 4 bits se corren una posición hacia arriba y el valor de DIN entra a Q0. Después de 4 pulsos seguidos, los 4 bits que llegaron en serie quedan uno al lado del otro en Q3–Q0."}
       </LabNote>
     </Lab>
   )

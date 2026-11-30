@@ -5,7 +5,7 @@ import { DownArrow, FG, HI, LINE, MUTED, makeLift, makeRise } from "../shared"
 import timing from "./timing.json"
 
 /*
- * ADC 与 DAC, ~60 s. Scenes, each keyed to the words that introduce it:
+ * ADC y DAC, ~60 s. Scenes, each keyed to the words that introduce it:
  *   title (a smooth wave, then its digits) → wave → ADC → number → DAC → wave
  *   → sample (a dot every fixed interval) and quantise (dots snap to the nearest step, a staircase appears)
  *   → finer steps (2 → 3 → 12 bits) → one step's height: 3.3 V ÷ 4096 ≈ 0.8 mV
@@ -56,7 +56,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={span(t, 0.25, b.pair - 0.15, 0.4, 0.3)} dy={lift(b.pair - 0.45)}>
         <T x={50} y={16} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          ADC 与 DAC
+          ADC y DAC
         </T>
         <Svg>
           <Draw d={curve((u) => 33 + 5.5 * Math.sin(2 * Math.PI * 1.5 * u + 0.4) + 2 * Math.sin(2 * Math.PI * 4 * u), 120).replace(/^M/, "M")} p={enter(t, b.wave - 0.4, 1.8)} stroke={HI} strokeWidth={0.5} />
@@ -87,10 +87,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={enter(t, b.outro - 0.3, 0.4)}>
         <T x={50} y={22} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={31} size={2.8} color={MUTED} o={enter(t, b.drag, 0.5)} dy={rise(b.drag, 1)}>
-          拖动位数和采样率
+          Mové los bits y la frecuencia de muestreo
         </T>
         <Svg>
           <DownArrow t={t} at={b.drag + 0.3} still={still} y={37} />
@@ -136,16 +136,16 @@ function Pair({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={13 + dx} y={15} size={2.6} color={MUTED} o={a}>
-        电压
+        Tensión
       </T>
       <T x={32.5 + dx} y={26} size={3.6} weight={600} o={adc}>
         ADC
       </T>
       <T x={32.5 + dx} y={38} size={2.4} color={MUTED} o={adc}>
-        模数转换器
+        Conversor A/D
       </T>
       <T x={50 + dx} y={15} size={2.6} color={MUTED} o={adc}>
-        数
+        Número
       </T>
       <T x={50 + dx} y={26} size={3.6} weight={600} o={adc} className="tabular">
         <M>1011</M>
@@ -154,10 +154,10 @@ function Pair({ t, b }: Pick<StageProps, "t" | "b">) {
         DAC
       </T>
       <T x={67.5 + dx} y={38} size={2.4} color={MUTED} o={dac}>
-        数模转换器
+        Conversor D/A
       </T>
       <T x={87 + dx} y={15} size={2.6} color={MUTED} o={dac}>
-        电压
+        Tensión
       </T>
     </>
   )
@@ -178,10 +178,10 @@ function SampleQuant({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={12} y={8.5} size={3} weight={600} anchor="start" o={enter(t, b.sampleL, 0.4) * (1 - enter(t, b.quant - 0.1, 0.3))}>
-        采样：每隔一段时间看一眼
+        Muestrear: mirar cada cierto tiempo
       </T>
       <T x={12} y={8.5} size={3} weight={600} anchor="start" o={enter(t, b.quant - 0.1, 0.4)}>
-        量化：归到最近的台阶
+        Cuantizar: llevar al escalón más cercano
       </T>
       <Svg>
         <g stroke={LINE} strokeDasharray="1 1" strokeWidth={0.2} opacity={grid}>
@@ -217,9 +217,9 @@ function Resolution({ t, b }: Pick<StageProps, "t" | "b">) {
   const s2 = enter(t, b.b3 - 0.15, 0.3) * (1 - enter(t, b.b12 - 0.4, 0.25))
   const s3 = enter(t, b.b12 - 0.15, 0.3)
   const states = [
-    { o: s1, levels: 4, label: "2 位 · 4 级", color: FG },
-    { o: s2, levels: 8, label: "3 位 · 8 级", color: FG },
-    { o: s3, levels: 400, label: "12 位 · 4096 级", color: HI },
+    { o: s1, levels: 4, label: "2 bits · 4 niveles", color: FG },
+    { o: s2, levels: 8, label: "3 bits · 8 niveles", color: FG },
+    { o: s3, levels: 400, label: "12 bits · 4096 niveles", color: HI },
   ]
   return (
     <>
@@ -235,7 +235,7 @@ function Resolution({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={50} y={50} size={2.6} color={MUTED} o={enter(t, b.fine, 0.5)}>
-        台阶越细，越接近原来的波形
+        Escalones más finos, más parecida a la original
       </T>
     </>
   )
@@ -260,7 +260,7 @@ function Lsb({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={49.5} y={29} size={2.8} anchor="start" weight={600} color={HI} o={step}>
-        一级
+        Un escalón
       </T>
       <T x={76} y={18} size={4.6} o={calc} className="tabular">
         <M>3.3 V ÷ 4096</M>
@@ -269,10 +269,10 @@ function Lsb({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>≈ 0.8 mV</M>
       </T>
       <T x={76} y={40} size={2.6} color={MUTED} o={mv}>
-        能分辨的最小电压变化
+        El menor cambio de tensión que distingue
       </T>
       <T x={26} y={50} size={2.4} color={MUTED} o={o}>
-        台阶越细，每一级越矮
+        Más escalones, cada uno más bajo
       </T>
     </>
   )
@@ -308,16 +308,16 @@ function Alias({ t, b }: Pick<StageProps, "t" | "b">) {
         ))}
       </Svg>
       <T x={12} y={9} size={3} anchor="start" weight={600} color={HI} o={enter(t, b.sig, 0.5)} className="tabular">
-        真实：900 Hz
+        Real: 900 Hz
       </T>
       <T x={88} y={9} size={3} anchor="end" weight={600} color={SEC} o={enter(t, b.fake, 0.5)} className="tabular">
-        读出来：100 Hz
+        Lectura: 100 Hz
       </T>
       <T x={50} y={51.5} size={2.6} color={MUTED} o={enter(t, b.sig - 0.5, 0.5) * (1 - dotsO)}>
-        采样点太稀了
+        Muy pocas muestras
       </T>
       <T x={50} y={51.5} size={2.6} color={MUTED} o={dotsO}>
-        每 1 ms 看一次（1000 Hz）
+        Una muestra cada 1 ms (1000 Hz)
       </T>
     </>
   )
@@ -350,7 +350,7 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
         </span>
       </T>
       <T x={50} y={26} size={2.8} color={MUTED} o={f}>
-        采样率 &gt; 信号最高频率的两倍
+        Frecuencia de muestreo &gt; 2 × máxima de la señal
       </T>
       <Svg>
         <g opacity={ends} strokeWidth={0.4}>
@@ -366,10 +366,10 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={21} y={40.5} size={2.8} o={ends}>
-        模拟信号
+        Señal analógica
       </T>
       <T x={50} y={40.5} size={2.8} weight={600} color={HI} o={ch}>
-        低通滤波
+        Pasabajos
       </T>
       <T x={79} y={40.5} size={2.8} weight={600} o={ends}>
         ADC
@@ -379,7 +379,7 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
 }
 
 export const film: FilmDef = {
-  title: "ADC 与 DAC",
+  title: "ADC y DAC",
   timing,
   poster: 3.6,
   Stage,

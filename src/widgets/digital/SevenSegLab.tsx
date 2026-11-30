@@ -39,8 +39,8 @@ export function SevenSegLab() {
   const glyph = GLYPHS[value]
   return (
     <Lab
-      title="七段译码器"
-      hint="点 4 个输入位，或者拖滑块从 0 走到 15：译码器决定 a–g 七段里哪几段亮。"
+      title="Decodificador de 7 segmentos"
+      hint="Tocá los 4 bits de entrada o mové el control de 0 a 15: el decodificador decide cuáles de los segmentos a–g prenden."
       onReset={() => {
         setValue(10)
         setAnode(false)
@@ -49,7 +49,7 @@ export function SevenSegLab() {
       <LabStage>
         <div className="grid items-center justify-center justify-items-center gap-x-10 gap-y-4 @xl:grid-cols-[auto_auto]">
           <div className="flex flex-col items-center gap-2">
-            <p className="text-caption text-muted-foreground">4 位二进制输入</p>
+            <p className="text-caption text-muted-foreground">Entrada binaria de 4 bits</p>
             <div className="flex gap-1.5">
               {[3, 2, 1, 0].map((i) => {
                 const on = ((value >> i) & 1) === 1
@@ -58,7 +58,7 @@ export function SevenSegLab() {
                     <button
                       type="button"
                       aria-pressed={on}
-                      aria-label={`输入位 D${i}（位权 ${2 ** i}），现在是 ${on ? 1 : 0}，点击翻转`}
+                      aria-label={`Bit de entrada D${i} (peso ${2 ** i}), ahora en ${on ? 1 : 0}; tocá para cambiarlo`}
                       onClick={() => setValue((v) => v ^ (1 << i))}
                       className={cn(
                         "tabular size-9 rounded-md border text-body font-semibold transition-colors duration-(--duration-fast)",
@@ -73,7 +73,7 @@ export function SevenSegLab() {
               })}
             </div>
             <ArrowDown aria-hidden className="size-4 text-faint-foreground" />
-            <p className="text-caption text-muted-foreground">译码器的 7 根输出线{anode ? "（低电平点亮）" : "（高电平点亮）"}</p>
+            <p className="text-caption text-muted-foreground">Las 7 salidas del decodificador{anode ? " (prende en bajo)" : " (prende en alto)"}</p>
             <div className="flex gap-1">
               {SEGMENTS.map((name, i) => (
                 <div key={name} className="flex flex-col items-center gap-0.5">
@@ -88,7 +88,7 @@ export function SevenSegLab() {
               ))}
             </div>
           </div>
-          <Schematic width={140} height={196} label={`七段数码管，显示 ${glyph}，点亮的段：${litNames}`}>
+          <Schematic width={140} height={196} label={`Display de siete segmentos mostrando ${glyph}; segmentos prendidos: ${litNames}`}>
             {SEGMENTS.map((name, i) => (
               <g key={name}>
                 <polygon points={SHAPES[name].points} fill={lit[i] ? LIT : "var(--input)"} fillOpacity={lit[i] ? 1 : 0.55} stroke="none" />
@@ -101,19 +101,19 @@ export function SevenSegLab() {
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="输入的数" value={value} onChange={(v) => setValue(Math.round(v))} min={0} max={15} step={1} format={(v) => `${v}（${bin4(v)}）`} />
-        <SwitchField label="换成共阳数码管" checked={anode} onChange={setAnode} hint="公共端接电源，输出低电平的段才亮" />
+        <SliderField label="Número de entrada" value={value} onChange={(v) => setValue(Math.round(v))} min={0} max={15} step={1} format={(v) => `${v} (${bin4(v)})`} />
+        <SwitchField label="Pasar a display de ánodo común" checked={anode} onChange={setAnode} hint="común a la alimentación: prende el segmento con salida en bajo" />
       </LabControls>
       <LabReadouts>
-        <Readout label="二进制" value={bin4(value)} />
-        <Readout label="十六进制" value={`0x${glyph.toUpperCase()}`} />
-        <Readout label="数码管显示" value={glyph} color={LIT} />
-        <Readout label="段码（gfedcba）" value={hex2(wireCode)} sub={wireCode.toString(2).padStart(7, "0")} />
+        <Readout label="Binario" value={bin4(value)} />
+        <Readout label="Hexadecimal" value={`0x${glyph.toUpperCase()}`} />
+        <Readout label="Display" value={glyph} color={LIT} />
+        <Readout label="Código de segmentos (gfedcba)" value={hex2(wireCode)} sub={wireCode.toString(2).padStart(7, "0")} />
       </LabReadouts>
       <LabNote>
-        输入 {bin4(value)}（十进制 {value}）：点亮 {litNames} 这 {lit.filter(Boolean).length} 段，显示「{glyph}」。
-        {value === 11 || value === 13 ? "七段拼不出大写的 B 和 D（会和 8、0 长得一样），所以用小写的 b、d。" : ""}
-        {anode ? "共阳接法下输出全部取反：要亮的段输出 0。" : ""}
+        Entrada {bin4(value)} (decimal {value}): prenden los {lit.filter(Boolean).length} segmentos {litNames} y se ve “{glyph}”.
+        {value === 11 || value === 13 ? "Con siete segmentos no se pueden formar la B y la D mayúsculas (se confundirían con 8 y 0), por eso se usan b y d minúsculas." : ""}
+        {anode ? "En ánodo común todas las salidas se invierten: los segmentos que prenden salen en 0." : ""}
       </LabNote>
     </Lab>
   )

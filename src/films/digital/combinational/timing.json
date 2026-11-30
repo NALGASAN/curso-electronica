@@ -3,67 +3,67 @@
  "lines": [
   {
    "id": "intro",
-   "text": "一个门只管一位。把很多位排在一起，很多门连起来，就能做算术。",
+   "text": "Una compuerta maneja un solo bit. Con muchos bits en fila y muchas compuertas conectadas, se puede hacer aritmética.",
    "start": 0.9,
    "end": 6.56
   },
   {
    "id": "weight",
-   "text": "二进制的位权，从右往左是一、二、四、八。",
+   "text": "En binario, los pesos de derecha a izquierda son uno, dos, cuatro, ocho.",
    "start": 7.26,
    "end": 12.31
   },
   {
    "id": "sumL",
-   "text": "把是一的位权加起来：八加二加一，等于十一。",
+   "text": "Se suman los pesos de los bits en uno: ocho más dos más uno dan once.",
    "start": 12.91,
    "end": 17.43
   },
   {
    "id": "hexL",
-   "text": "每四位合成一位十六进制，一个字节，正好是两位。",
+   "text": "Cada cuatro bits forman un dígito hexadecimal; un byte son justo dos.",
    "start": 18.23,
    "end": 22.6
   },
   {
    "id": "halfL",
-   "text": "两个一位数相加：和是异或，进位是与。",
+   "text": "Al sumar dos bits, la suma es una XOR y el acarreo, una AND.",
    "start": 23.4,
    "end": 27.3
   },
   {
    "id": "carryL",
-   "text": "多位相加时，进位会从低位，一路传到高位。",
+   "text": "Al sumar varios bits, el acarreo se propaga desde el bit bajo hasta el alto.",
    "start": 28.1,
    "end": 32.5
   },
   {
    "id": "overL",
-   "text": "如果只有四位能存，最高位的一就丢了，这叫溢出。",
+   "text": "Si solo entran cuatro bits, el uno de arriba se pierde: eso es desbordamiento.",
    "start": 33.2,
    "end": 37.35
   },
   {
    "id": "decL",
-   "text": "译码器把一个二进制数，翻译成第几根线亮起来。",
+   "text": "Un decodificador traduce un número binario en cuál línea se activa.",
    "start": 38.15,
    "end": 42.26
   },
   {
    "id": "segL",
-   "text": "数码管也是这样：把四位数，翻译成哪几段该亮。",
+   "text": "Un display hace lo mismo: traduce cuatro bits en qué segmentos prenden.",
    "start": 43.06,
    "end": 47.42
   },
   {
    "id": "combL",
-   "text": "它们都是组合逻辑：输出只看当前的输入，没有记忆。",
+   "text": "Todo esto es lógica combinacional: la salida solo depende de la entrada actual, sin memoria.",
    "start": 48.22,
    "end": 52.86
   },
   {
    "id": "outro",
-   "text": "下面，拨一拨加数，看进位怎么一路传过去。",
+   "text": "Abajo, cambiá los sumandos y mirá cómo se propaga el acarreo.",
    "start": 53.66,
    "end": 57.52
   }
@@ -111,63 +111,58 @@
  "captions": [
   {
    "start": 0.9,
-   "end": 1.86,
-   "text": "一个门只管一位。"
-  },
-  {
-   "start": 2.4,
    "end": 6.56,
-   "text": "把很多位排在一起，很多门连起来，就能做算术。"
+   "text": "Una compuerta maneja un solo bit. Con muchos bits en fila y muchas compuertas conectadas, se puede hacer aritmética."
   },
   {
    "start": 7.26,
    "end": 12.31,
-   "text": "二进制的位权，从右往左是 1、2、4、8。"
+   "text": "En binario, los pesos de derecha a izquierda son uno, dos, cuatro, ocho."
   },
   {
    "start": 12.91,
    "end": 17.43,
-   "text": "把是 1 的位权加起来：8 + 2 + 1 = 11。"
+   "text": "Se suman los pesos de los bits en uno: ocho más dos más uno dan once."
   },
   {
    "start": 18.23,
    "end": 22.6,
-   "text": "每四位合成一位十六进制，一个字节，正好是两位。"
+   "text": "Cada cuatro bits forman un dígito hexadecimal; un byte son justo dos."
   },
   {
    "start": 23.4,
    "end": 27.3,
-   "text": "两个一位数相加：和是异或，进位是与。"
+   "text": "Al sumar dos bits, la suma es una XOR y el acarreo, una AND."
   },
   {
    "start": 28.1,
    "end": 32.5,
-   "text": "多位相加时，进位会从低位，一路传到高位。"
+   "text": "Al sumar varios bits, el acarreo se propaga desde el bit bajo hasta el alto."
   },
   {
    "start": 33.2,
    "end": 37.35,
-   "text": "如果只有四位能存，最高位的一就丢了，这叫溢出。"
+   "text": "Si solo entran cuatro bits, el uno de arriba se pierde: eso es desbordamiento."
   },
   {
    "start": 38.15,
    "end": 42.26,
-   "text": "译码器把一个二进制数，翻译成第几根线亮起来。"
+   "text": "Un decodificador traduce un número binario en cuál línea se activa."
   },
   {
    "start": 43.06,
    "end": 47.42,
-   "text": "数码管也是这样：把四位数，翻译成哪几段该亮。"
+   "text": "Un display hace lo mismo: traduce cuatro bits en qué segmentos prenden."
   },
   {
    "start": 48.22,
    "end": 52.86,
-   "text": "它们都是组合逻辑：输出只看当前的输入，没有记忆。"
+   "text": "Todo esto es lógica combinacional: la salida solo depende de la entrada actual, sin memoria."
   },
   {
    "start": 53.66,
    "end": 57.52,
-   "text": "下面，拨一拨加数，看进位怎么一路传过去。"
+   "text": "Abajo, cambiá los sumandos y mirá cómo se propaga el acarreo."
   }
  ]
 }
