@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, BatteryV, Box, Check, GOOD, MUTED, POWER, VOLT, zig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 仪器与调试, ~65 s.
@@ -471,7 +470,6 @@ function Order({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "仪器与调试",
-  audio,
   timing,
   poster: 6.0,
   Stage,

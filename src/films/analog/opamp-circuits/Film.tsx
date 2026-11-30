@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { clamp, poly, pop, sample } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -379,7 +378,6 @@ function Bandwidth({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "运放的常用电路",
-  audio,
   timing,
   poster: 4.2,
   Stage,

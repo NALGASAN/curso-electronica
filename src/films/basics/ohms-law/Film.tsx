@@ -3,7 +3,6 @@ import { trace } from "@/lab/colors"
 import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Sub, Svg, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -469,7 +468,6 @@ function Graph({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "欧姆定律",
-  audio,
   timing,
   poster: 3.4,
   Stage,

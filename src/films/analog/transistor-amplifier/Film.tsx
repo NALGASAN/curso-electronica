@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, Frac, Sym, T, V, easeInOut, enter, glide, span, type FilmDef, type StageProps } from "../../kit"
 import { clamp, poly, pop, sample } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -424,7 +423,6 @@ function Configs({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "三极管放大电路",
-  audio,
   timing,
   poster: 5.6,
   Stage,

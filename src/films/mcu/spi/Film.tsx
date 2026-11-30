@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { Box, LINE, MUTED, Outro, along, head, stepPath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -430,7 +429,6 @@ function Speed({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "SPI 总线",
-  audio,
   timing,
   poster: 5.2,
   Stage,

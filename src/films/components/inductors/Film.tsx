@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, BatteryV, FG, LINE, LoopFlow, MUTED, POWER, VOLT, integ, zig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const FIELD = trace.fourth
 
@@ -574,7 +573,6 @@ function Mirror({ t, b, rise }: { t: number; b: Record<string, number>; rise: Ri
 
 export const film: FilmDef = {
   title: "电感器",
-  audio,
   timing,
   poster: 7.0,
   Stage,

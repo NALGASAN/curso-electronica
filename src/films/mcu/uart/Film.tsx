@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, easeInOut, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { Box, LINE, MUTED, Outro, head, levelAt, rnd, stepPath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -322,7 +321,6 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
 
 export const film: FilmDef = {
   title: "UART 串口",
-  audio,
   timing,
   poster: 4.8,
   Stage,

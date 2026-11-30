@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Svg, Sym, T, V, clamp01, easeInOut, enter, glide, lerp, leave, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, FlowDots, HEAT, LINE, MUTED, Sb, VOLT, Arrow, curvePts, polyD, type Pt } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 二极管, 66 s. Scenes, each keyed to the words that introduce it:
@@ -472,7 +471,6 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
 
 export const film: FilmDef = {
   title: "二极管",
-  audio,
   timing,
   poster: 3.6,
   Stage,

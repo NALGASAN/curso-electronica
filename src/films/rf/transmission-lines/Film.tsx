@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, enter, span, type FilmDef, type StageProps } from "../../kit"
 import { MUTED, Outro, riseOf, sinePath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -476,7 +475,6 @@ function Net({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "传输线与阻抗匹配",
-  audio,
   timing,
   poster: 4.8,
   Stage,

@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, enter, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, FG, GOOD, Hl, MUTED, POWER, VOLT, riseAt } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 常见单元电路, ~58 s. Scenes, each keyed to its line:
@@ -452,7 +451,6 @@ function Level({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "常见单元电路",
-  audio,
   timing,
   poster: 3.6,
   Stage,

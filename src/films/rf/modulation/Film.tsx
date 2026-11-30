@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { MUTED, Outro, hash, riseOf, sinePath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -509,7 +508,6 @@ function Shannon({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "调制：把信息装上载波",
-  audio,
   timing,
   poster: 4.6,
   Stage,

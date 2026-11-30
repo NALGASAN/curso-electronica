@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { MUTED, Outro, riseOf, sinePath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -478,7 +477,6 @@ function Pcb({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "天线",
-  audio,
   timing,
   poster: 4.6,
   Stage,

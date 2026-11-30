@@ -3,7 +3,6 @@ import { trace } from "@/lab/colors"
 import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -556,7 +555,6 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 
 export const film: FilmDef = {
   title: "电压、电流与电阻",
-  audio,
   timing,
   poster: 7.0,
   Stage,

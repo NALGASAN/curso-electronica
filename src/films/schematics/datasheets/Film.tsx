@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, V, enter, glide, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, FG, GOOD, MUTED, POWER, Pill, VOLT, riseAt } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 读懂数据手册, ~69 s. Scenes, each keyed to its line:
@@ -433,7 +432,6 @@ function Derate({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "读懂数据手册",
-  audio,
   timing,
   poster: 3.6,
   Stage,

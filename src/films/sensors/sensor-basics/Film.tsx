@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, HEAT, LINE, MUTED, Outro, VOLT, Box, HArrow, curve, rnd, riseFn, sceneO } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 传感器与信号调理, ~59 s. Scenes, each keyed to the words that introduce it:
@@ -410,7 +409,6 @@ function Average({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "传感器与信号调理",
-  audio,
   timing,
   poster: 5.2,
   Stage,

@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, easeInOut, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { Box, LINE, MUTED, Outro, along, head, polyD, stepPath, vzig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -564,7 +563,6 @@ function Choose({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "CAN、RS-485 与 USB 一览",
-  audio,
   timing,
   poster: 4.6,
   Stage,

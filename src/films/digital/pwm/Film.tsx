@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Svg, Sym, T, V, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { DownArrow, FG, HI, LINE, MUTED, keys, makeLift, makeRise } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * PWM 脉宽调制, ~65 s. Scenes, each keyed to the words that introduce it:
@@ -476,7 +475,6 @@ function Rc({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "PWM 脉宽调制",
-  audio,
   timing,
   poster: 3.4,
   Stage,

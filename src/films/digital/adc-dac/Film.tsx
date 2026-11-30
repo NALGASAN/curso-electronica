@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { DownArrow, FG, HI, LINE, MUTED, makeLift, makeRise } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * ADC 与 DAC, ~60 s. Scenes, each keyed to the words that introduce it:
@@ -381,7 +380,6 @@ function Fix({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "ADC 与 DAC",
-  audio,
   timing,
   poster: 3.6,
   Stage,

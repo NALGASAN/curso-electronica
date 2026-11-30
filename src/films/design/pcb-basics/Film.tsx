@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Box, GOOD, MUTED, POWER, VOLT } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * PCB 基础, ~65 s.
@@ -515,7 +514,6 @@ function Files({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "PCB 基础",
-  audio,
   timing,
   poster: 3.8,
   Stage,

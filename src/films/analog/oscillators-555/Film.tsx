@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { poly, pop } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -561,7 +560,6 @@ function Crystals({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "振荡器与 555 定时器",
-  audio,
   timing,
   poster: 3.6,
   Stage,

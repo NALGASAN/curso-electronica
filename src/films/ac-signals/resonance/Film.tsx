@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { TAU, curve, logX } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -504,7 +503,6 @@ function Ring({ t, b, still, rise }: P) {
 
 export const film: FilmDef = {
   title: "LC 谐振",
-  audio,
   timing,
   poster: 6,
   Stage,

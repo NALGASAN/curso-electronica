@@ -4,7 +4,6 @@ import { Draw, M, Scene, Svg, T, V, clamp01, easeInOut, enter, glide, lerp, span
 import { AMP, LINE, MUTED, POWER, VOLT, Readout } from "../../basics/shared"
 import { Outro, StepChip } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const GOOD = trace.good
 const SECOND = trace.second
@@ -455,7 +454,6 @@ function Swap({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numbe
 
 export const film: FilmDef = {
   title: "线性稳压器",
-  audio,
   timing,
   poster: 6.2,
   Stage,

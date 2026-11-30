@@ -5,7 +5,6 @@ import { M, Scene, Svg, T, V, clamp01, easeInOut, enter, lerp, span, type FilmDe
 import { AMP, MUTED, POWER, VOLT, Readout } from "../../basics/shared"
 import { Outro, PolyDots, StepChip, type Seg } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const GOOD = trace.good
 
@@ -505,7 +504,6 @@ function Safety({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "电池与充电",
-  audio,
   timing,
   poster: 5.4,
   Stage,

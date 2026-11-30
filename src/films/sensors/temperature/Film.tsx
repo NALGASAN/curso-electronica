@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Box, HArrow, HEAT, LINE, MUTED, Outro, VOLT, riseFn, sceneO } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const RES = trace.second
 
@@ -489,7 +488,6 @@ function Hot({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "温度传感器",
-  audio,
   timing,
   poster: 3.2,
   Stage,

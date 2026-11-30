@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Svg, T, V, easeInOut, enter, glide, lerp, leave, span, type FilmDef, type StageProps } from "../../kit"
 import { Pill, TAU, hArrow, sinePath, vArrow } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -349,7 +348,6 @@ function Phase({ t, b }: StageProps) {
 
 export const film: FilmDef = {
   title: "波形与它的参数",
-  audio,
   timing,
   poster: 5.2,
   Stage,

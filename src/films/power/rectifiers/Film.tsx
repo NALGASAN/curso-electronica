@@ -5,7 +5,6 @@ import { Draw, Frac, M, Scene, Svg, T, V, easeInOut, enter, glide, lerp, span, t
 import { AMP, LINE, MUTED, POWER, VOLT } from "../../basics/shared"
 import { DiodeMark, Outro, StepChip, lobe, vzig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const TEAL = trace.third
 
@@ -488,7 +487,6 @@ function Compare({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "整流与滤波",
-  audio,
   timing,
   poster: 3.6,
   Stage,

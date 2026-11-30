@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { DownArrow, FG, GateAt, HI, LINE, MUTED, gateFn, hash, makeLift, makeRise, sq } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 逻辑电平与逻辑门, ~65 s. Scenes, each keyed to the words that introduce it:
@@ -359,7 +358,6 @@ function Seven({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
 
 export const film: FilmDef = {
   title: "逻辑电平与逻辑门",
-  audio,
   timing,
   poster: 3.4,
   Stage,

@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { TAU, curve, hArrow } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -378,7 +377,6 @@ function Rule({ t, b, rise }: P) {
 
 export const film: FilmDef = {
   title: "频谱与分贝",
-  audio,
   timing,
   poster: 5.2,
   Stage,

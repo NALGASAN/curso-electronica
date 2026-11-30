@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, Sym, T, V, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Box, GOOD, HArrow, HEAT, LINE, MUTED, Outro, VOLT, riseFn, sceneO } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const RES = trace.second
 
@@ -439,7 +438,6 @@ function Qualitative({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "力、压力与环境传感器",
-  audio,
   timing,
   poster: 3.6,
   Stage,

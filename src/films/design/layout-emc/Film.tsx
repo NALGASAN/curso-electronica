@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Box, Check, GOOD, MUTED, POWER, VOLT } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 布局、接地与 EMC, ~70 s.
@@ -435,7 +434,6 @@ function Three({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "布局、接地与 EMC",
-  audio,
   timing,
   poster: 6.2,
   Stage,

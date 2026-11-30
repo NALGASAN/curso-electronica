@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, easeInOut, enter, leave, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, BatteryV, Flow, LINE, MUTED, POWER, VOLT, integ, zig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const FG = "var(--foreground)"
 
@@ -463,7 +462,6 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 
 export const film: FilmDef = {
   title: "串联与并联",
-  audio,
   timing,
   poster: 6.2,
   Stage,

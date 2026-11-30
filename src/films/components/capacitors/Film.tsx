@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, BatteryV, FG, LINE, LoopFlow, MUTED, POWER, VOLT, integ, zig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const CHARGE = trace.second
 
@@ -492,7 +491,6 @@ function Decouple({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "电容器",
-  audio,
   timing,
   poster: 5.3,
   Stage,

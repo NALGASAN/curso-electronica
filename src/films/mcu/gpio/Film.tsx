@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { Box, LINE, MUTED, Outro, along, head, rnd, stepPath, zig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -505,7 +504,6 @@ function Load({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "单片机与 GPIO",
-  audio,
   timing,
   poster: 6.0,
   Stage,

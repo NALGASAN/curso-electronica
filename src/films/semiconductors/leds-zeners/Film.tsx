@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, leave, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Arrow, FlowDots, HEAT, LINE, MUTED, Sb, VOLT, curvePts, polyD, type Pt } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * LED 与稳压二极管, 62 s. Scenes, each keyed to the words that introduce it:
@@ -594,7 +593,6 @@ function Outro({ t, b, still, rise }: StageProps & { rise: (at: number, d?: numb
 
 export const film: FilmDef = {
   title: "LED 与稳压二极管",
-  audio,
   timing,
   poster: 3.6,
   Stage,

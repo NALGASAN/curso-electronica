@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, Sym, T, V, easeOut, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { Pill, TAU, curve, hArrow, logX, sinePath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -487,7 +486,6 @@ function Triangle({ t, b, rise }: P) {
 
 export const film: FilmDef = {
   title: "容抗、感抗与阻抗",
-  audio,
   timing,
   poster: 5,
   Stage,

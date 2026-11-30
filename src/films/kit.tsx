@@ -31,9 +31,8 @@ export interface StageProps {
 }
 
 export interface FilmDef {
-  /** Accessible name: "欧姆定律". */
+  /** Accessible name: "Ley de Ohm". */
   title: string
-  audio: string
   timing: Timing
   /** The moment shown before the film is played. */
   poster: number

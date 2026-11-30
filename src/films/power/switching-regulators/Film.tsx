@@ -5,7 +5,6 @@ import { M, Scene, Svg, T, V, clamp01, easeInOut, enter, lerp, span, type FilmDe
 import { AMP, LINE, MUTED, POWER, VOLT, Readout, rnd } from "../../basics/shared"
 import { DiodeMark, Outro, PolyDots, StepChip, coil, vzig, type Seg } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const GOOD = trace.good
 
@@ -601,7 +600,6 @@ function Efficiency({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "开关电源：Buck 与 Boost",
-  audio,
   timing,
   poster: 5.0,
   Stage,

@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, T, easeInOut, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { Box, LINE, MUTED, Outro, Sw, along, gnd, head, stepPath, vzig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -318,7 +317,6 @@ function PullUp({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "I²C 总线",
-  audio,
   timing,
   poster: 7.2,
   Stage,

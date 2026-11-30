@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, easeInOut, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Box, Check, Flow, GOOD, MUTED, POWER, VOLT } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 从需求到电路：设计流程, ~65 s.
@@ -453,7 +452,6 @@ function PowerUp({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "从需求到电路：设计流程",
-  audio,
   timing,
   poster: 3.6,
   Stage,

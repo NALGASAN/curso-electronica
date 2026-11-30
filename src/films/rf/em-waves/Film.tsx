@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, easeInOut, easeOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { MUTED, Outro, riseOf, sinePath } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -452,7 +451,6 @@ function Ism({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "电磁波与无线电频谱",
-  audio,
   timing,
   poster: 4.2,
   Stage,

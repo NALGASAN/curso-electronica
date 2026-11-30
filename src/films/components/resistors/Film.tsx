@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, FG, LINE, MUTED, PAINT, POWER, VOLT } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 电阻器, ~65 s. Scenes, each keyed to the words that introduce it:
@@ -526,7 +525,6 @@ function Uses({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
 
 export const film: FilmDef = {
   title: "电阻器",
-  audio,
   timing,
   poster: 7.5,
   Stage,

@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { CUR, DownArrow, FG, GateAt, HI, LINE, MUTED, gateFn, makeLift, makeRise } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 二进制与组合逻辑, ~65 s. Scenes, each keyed to the words that introduce it:
@@ -429,7 +428,6 @@ function Comb({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "二进制与组合逻辑",
-  audio,
   timing,
   poster: 4.2,
   Stage,

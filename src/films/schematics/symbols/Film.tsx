@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, enter, span, type FilmDef, type StageProps } from "../../kit"
 import { FG, MUTED, POWER, SECOND, VOLT, riseAt } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 原理图符号, ~60 s. Scenes, each keyed to its line:
@@ -417,7 +416,6 @@ function Diff({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "原理图符号",
-  audio,
   timing,
   poster: 3.6,
   Stage,

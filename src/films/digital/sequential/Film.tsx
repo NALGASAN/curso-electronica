@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Sym, Svg, T, enter, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { DownArrow, FG, GateAt, HI, LINE, MUTED, keys, makeLift, makeRise } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 /*
  * 触发器与时序逻辑, ~60 s. Scenes, each keyed to the words that introduce it:
@@ -406,7 +405,6 @@ function Shift({ t, b }: Pick<StageProps, "t" | "b">) {
 
 export const film: FilmDef = {
   title: "触发器与时序逻辑",
-  audio,
   timing,
   poster: 3.4,
   Stage,

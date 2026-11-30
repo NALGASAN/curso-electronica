@@ -5,7 +5,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { clamp, poly, pop, sample } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const VOLT = trace.voltage
 const AMP = trace.current
@@ -373,7 +372,6 @@ function Buffer({ t, b }: StageProps) {
 
 export const film: FilmDef = {
   title: "运算放大器入门",
-  audio,
   timing,
   poster: 7,
   Stage,

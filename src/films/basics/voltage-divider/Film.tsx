@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Frac, M, Scene, Sub, Svg, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Flow, Ground, LINE, MUTED, VOLT, integ, zig } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const GOOD = trace.good
 const BAD = trace.power
@@ -558,7 +557,6 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 
 export const film: FilmDef = {
   title: "分压器与基尔霍夫定律",
-  audio,
   timing,
   poster: 6.4,
   Stage,

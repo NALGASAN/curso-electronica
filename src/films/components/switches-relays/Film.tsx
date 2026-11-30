@@ -4,7 +4,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, Scene, Svg, Sym, T, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, BatteryV, FG, Ground, LoopFlow, MUTED, POWER, VOLT, integ } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const FIELD = trace.fourth
 const GOOD = trace.good
@@ -529,7 +528,6 @@ function Warn({ t, b, rise }: { t: number; b: Record<string, number>; rise: Rise
 
 export const film: FilmDef = {
   title: "开关、继电器与保护元件",
-  audio,
   timing,
   poster: 6.9,
   Stage,

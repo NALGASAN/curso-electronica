@@ -3,7 +3,6 @@ import { FilmPlayer } from "../../FilmPlayer"
 import { Draw, M, Scene, Svg, T, V, enter, glide, span, type FilmDef, type StageProps } from "../../kit"
 import { AMP, Box, GOOD, HArrow, HEAT, LINE, MUTED, Outro, VOLT, riseFn, rnd, sceneO } from "../shared"
 import timing from "./timing.json"
-import audio from "./audio.mp3"
 
 const ACC = trace.second
 const GYR = trace.third
@@ -540,7 +539,6 @@ function Encoder({ t, b, still }: StageProps) {
 
 export const film: FilmDef = {
   title: "运动与位置传感器",
-  audio,
   timing,
   poster: 4.0,
   Stage,
