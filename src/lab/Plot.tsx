@@ -7,7 +7,7 @@ import { useWidth } from "./hooks"
 export interface Axis {
   min: number
   max: number
-  /** Quantity and unit: "时间 (ms)". */
+  /** Quantity and unit: "tiempo (ms)". */
   label?: string
   /** Logarithmic axis (min > 0). */
   log?: boolean
@@ -244,7 +244,7 @@ export function Plot({
           ))}
           {hx != null && (
             <span className="tabular ml-auto">
-              {x.label ? `${x.label.replace(/\s*[（(].*$/, "")} ` : "x "}
+              {x.label ? `${x.label.replace(/\s*[(（].*$/, "")} ` : "x "}
               {fx(hx)}
             </span>
           )}

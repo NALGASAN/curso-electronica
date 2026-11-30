@@ -44,7 +44,7 @@ export function Figure({ caption, children }: { caption?: React.ReactNode; child
   )
 }
 
-/** Sections register here so the lesson page can list them ("本页内容"). */
+/** Sections register here so the lesson page can list them ("En esta página"). */
 export const TocContext = React.createContext<{ register: (id: string, text: string) => () => void } | null>(null)
 
 function textOf(node: React.ReactNode): string {

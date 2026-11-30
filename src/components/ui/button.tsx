@@ -8,8 +8,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { Tooltip } from "@/components/ui/tooltip"
 
 /*
- * One primary per region. Labels are verb + object ("新建项目"), never
- * "确定" / "提交". Destructive is for the final, irreversible step only.
+ * One primary per region. Labels are verb + object ("Nuevo proyecto"), never
+ * "Aceptar" / "Enviar". Destructive is for the final, irreversible step only.
  */
 export const buttonVariants = cva(
   [

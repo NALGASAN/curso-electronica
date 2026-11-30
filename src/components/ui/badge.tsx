@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 /*
  * Status and short labels. Colour carries meaning, text always says it too.
  * One fixed vocabulary per project: e.g. 进行中 = info, 已完成 = success,
- * 需处理 = warning, 失败 = danger, 草稿/已归档 = neutral.
+ * 需处理 = warning, Falló = danger, 草稿/已归档 = neutral.
  */
 export const badgeVariants = cva(
   "inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-sm px-1.5 text-caption font-medium [&_svg]:size-3",

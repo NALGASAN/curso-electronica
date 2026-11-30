@@ -34,7 +34,7 @@ function renderShell(url = "/") {
   )
 }
 
-const toggle = () => screen.getByRole("radiogroup", { name: "外观" })
+const toggle = () => screen.getByRole("radiogroup", { name: "Apariencia" })
 const option = (name: string) => within(toggle()).getByRole("radio", { name })
 const isOn = (name: string) => option(name).getAttribute("aria-checked") === "true"
 
@@ -77,28 +77,28 @@ describe("sidebar footer", () => {
     expect(author.getAttribute("href")).toBe(AUTHOR.url)
     expect(author.getAttribute("target")).toBe("_blank")
     expect(author.getAttribute("rel")).toContain("noreferrer")
-    expect(author.closest("p")?.textContent).toContain("作者")
+    expect(author.closest("p")?.textContent).toContain("Curso original de")
   })
 
   it("offers light and dark only, no follow-the-system option", () => {
     renderShell()
     const names = within(toggle()).getAllByRole("radio").map((r) => r.textContent)
-    expect(names).toEqual(["浅色", "深色"])
+    expect(names).toEqual(["Claro", "Oscuro"])
   })
 
   it("follows the OS when nothing has been picked", () => {
     osDark = true
     renderShell()
-    expect(isOn("深色")).toBe(true)
-    expect(isOn("浅色")).toBe(false)
+    expect(isOn("Oscuro")).toBe(true)
+    expect(isOn("Claro")).toBe(false)
     expect(localStorage.getItem("appearance")).toBeNull()
   })
 
   it("keeps following the OS when it changes while the page is open", () => {
     renderShell()
-    expect(isOn("浅色")).toBe(true)
+    expect(isOn("Claro")).toBe(true)
     setOs(true)
-    expect(isOn("深色")).toBe(true)
+    expect(isOn("Oscuro")).toBe(true)
     expect(document.documentElement.classList.contains("dark")).toBe(true)
     expect(localStorage.getItem("appearance")).toBeNull()
   })
@@ -107,35 +107,35 @@ describe("sidebar footer", () => {
     localStorage.setItem("appearance", "light")
     renderShell()
     setOs(true)
-    expect(isOn("浅色")).toBe(true)
+    expect(isOn("Claro")).toBe(true)
     expect(document.documentElement.classList.contains("dark")).toBe(false)
   })
 
   it("remembers a pick that differs from the OS, and hands back to the OS when the pick matches it", () => {
     osDark = false
     renderShell()
-    expect(isOn("浅色")).toBe(true)
+    expect(isOn("Claro")).toBe(true)
 
-    act(() => fireEvent.click(option("深色")))
+    act(() => fireEvent.click(option("Oscuro")))
     expect(localStorage.getItem("appearance")).toBe("dark")
     expect(document.documentElement.classList.contains("dark")).toBe(true)
-    expect(isOn("深色")).toBe(true)
+    expect(isOn("Oscuro")).toBe(true)
 
-    act(() => fireEvent.click(option("浅色")))
+    act(() => fireEvent.click(option("Claro")))
     expect(localStorage.getItem("appearance")).toBeNull()
     expect(document.documentElement.classList.contains("dark")).toBe(false)
-    expect(isOn("浅色")).toBe(true)
+    expect(isOn("Claro")).toBe(true)
   })
 })
 
 describe("page title", () => {
   it("names the page in the browser tab", () => {
     renderShell("/learn/basics/ohms-law")
-    expect(document.title).toBe("欧姆定律 · Ohmwork")
+    expect(document.title).toBe("Ley de Ohm · Ohmwork")
   })
 
   it("says so when there is no such page", () => {
     renderShell("/learn/basics/nope")
-    expect(document.title).toBe("没有这个页面 · Ohmwork")
+    expect(document.title).toBe("Página no encontrada · Ohmwork")
   })
 })

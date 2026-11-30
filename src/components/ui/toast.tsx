@@ -9,7 +9,7 @@ import { Spinner } from "@/components/ui/spinner"
  * looking, or offer Undo. Rules:
  *   - success: 4s, only when the result isn't already visible on screen
  *   - undo:    8s, for reversible actions done without a confirm dialog
- *   - info with an action: 8s (已更新到 0.7.6 · 查看更新内容)
+ *   - info with an action: 8s (已更新到 0.7.6 · Ver novedades)
  *   - error:   stays until closed, with Retry when possible. Errors that
  *              belong to a field or a section are shown there, not here.
  *   - prompt:  stays until closed or acted on, for something waiting on the
@@ -97,7 +97,7 @@ export const notify = Object.assign((message: React.ReactNode) => toast(message,
   success: (message: React.ReactNode) => toast.success(message, { duration: 4000 }),
   /**
    * Neutral fact the user should know (同步将在后台完成). With an `action` it stays 8s, like undo,
-   * so there is time to take it (已更新到 0.7.6 · 查看更新内容).
+   * so there is time to take it (已更新到 0.7.6 · Ver novedades).
    */
   info: (message: React.ReactNode, opts?: { action?: Action }) =>
     toast.info(message, { duration: opts?.action ? 8000 : 4000, action: opts?.action && act(opts.action) }),

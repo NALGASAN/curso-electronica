@@ -44,6 +44,8 @@ function sitePages(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages project site: https://nalgasan.github.io/curso-electronica/
+  base: process.env.VITEST ? "/" : "/curso-electronica/",
   plugins: [
     // Lessons are MDX: prose + formulas ($…$ via KaTeX) + live React widgets.
     {

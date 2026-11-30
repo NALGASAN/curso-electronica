@@ -42,25 +42,25 @@ describe("tools page", () => {
 
   it("renders the colour-code reader at /tools/color-code", () => {
     const { container } = renderAt("/tools/color-code")
-    expect(title()).toContain("电阻色环")
+    expect(title()).toContain("Código de colores de resistencias")
     expect(container.querySelector("[data-lab]")).not.toBeNull()
-    expect(screen.getByText("色环读数器")).toBeTruthy()
-    expect(screen.getByRole("link", { name: "电阻色环" }).getAttribute("aria-current")).toBe("page")
+    expect(screen.getByText("Lector de código de colores")).toBeTruthy()
+    expect(screen.getByRole("link", { name: "Código de colores de resistencias" }).getAttribute("aria-current")).toBe("page")
   })
 
   it("renders the Ohm's law calculator at /tools/ohm", () => {
     renderAt("/tools/ohm")
-    expect(title()).toContain("欧姆定律与功率")
-    expect(screen.getByLabelText("电压")).toHaveProperty("value", "5")
+    expect(title()).toContain("Ley de Ohm y potencia")
+    expect(screen.getByLabelText("tensión")).toHaveProperty("value", "5")
     expect(screen.getByText("5 mA")).toBeTruthy()
-    expect(screen.getByRole("link", { name: "欧姆定律" }).getAttribute("href")).toBe("/learn/basics/ohms-law")
+    expect(screen.getByRole("link", { name: "Ley de Ohm" }).getAttribute("href")).toBe("/learn/basics/ohms-law")
   })
 
   it("shows the empty state for an unknown tool", () => {
     renderAt("/tools/no-such-tool")
-    expect(screen.getByText("找不到这个工具")).toBeTruthy()
+    expect(screen.getByText("No se encontró la herramienta")).toBeTruthy()
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "回到工具箱" }))
+      fireEvent.click(screen.getByRole("button", { name: "Volver a herramientas" }))
     })
     expect(path).toBe("/tools")
   })
@@ -69,14 +69,14 @@ describe("tools page", () => {
     for (const tool of TOOLS) {
       const { container } = renderAt(`/tools/${tool.id}`)
       expect(title(), tool.id).toContain(tool.title)
-      expect(container.textContent, tool.id).not.toMatch(/NaN|undefined|\[object Object\]|找不到这个工具/)
+      expect(container.textContent, tool.id).not.toMatch(/NaN|undefined|\[object Object\]|No se encontró la herramienta/)
       cleanup()
     }
   })
 
   it("shows the list at /tools on a narrow screen and opens the first tool on a wide one", () => {
     renderAt("/tools")
-    expect(title()).toEqual(["工具箱"])
+    expect(title()).toEqual(["Herramientas"])
     expect(path).toBe("/tools")
     cleanup()
 
@@ -85,27 +85,27 @@ describe("tools page", () => {
     )
     renderAt("/tools")
     expect(path).toBe("/tools/color-code")
-    expect(title()).toContain("电阻色环")
+    expect(title()).toContain("Código de colores de resistencias")
   })
 
   it("keeps typed values when switching tools", () => {
     renderAt("/tools/ohm")
     act(() => {
-      fireEvent.change(screen.getByLabelText("电阻"), { target: { value: "2k" } })
+      fireEvent.change(screen.getByLabelText("Resistencia"), { target: { value: "2k" } })
     })
     expect(screen.getByText("2.5 mA")).toBeTruthy()
     act(() => {
-      fireEvent.click(screen.getByRole("link", { name: "分压器" }))
+      fireEvent.click(screen.getByRole("link", { name: "Divisor de tensión" }))
     })
-    expect(title()).toContain("分压器")
+    expect(title()).toContain("Divisor de tensión")
     act(() => {
-      fireEvent.click(screen.getByRole("link", { name: "欧姆定律与功率" }))
+      fireEvent.click(screen.getByRole("link", { name: "Ley de Ohm y potencia" }))
     })
-    expect(screen.getByLabelText("电阻")).toHaveProperty("value", "2k")
+    expect(screen.getByLabelText("Resistencia")).toHaveProperty("value", "2k")
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "恢复初始值" }))
+      fireEvent.click(screen.getByRole("button", { name: "Restablecer" }))
     })
-    expect(screen.getByLabelText("电阻")).toHaveProperty("value", "1k")
+    expect(screen.getByLabelText("Resistencia")).toHaveProperty("value", "1k")
   })
 
   it("steps through the tools with ↓ / ↑ and J / K, but not while typing", () => {

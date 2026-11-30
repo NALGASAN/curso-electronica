@@ -121,7 +121,7 @@ export function ColorCodeLab({ keepAs }: { keepAs?: string }) {
 
   return (
     <Lab
-      title="色环读数器"
+      title="Lector de código de colores"
       hint="先选 4 环还是 5 环，再给每一环选颜色。试着拼出 5 kΩ，看看会怎样。"
       onReset={() => {
         setCount("4")

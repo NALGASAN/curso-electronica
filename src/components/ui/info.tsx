@@ -23,7 +23,7 @@ export function Info({
   className,
 }: {
   children: React.ReactNode
-  /** Accessible name of the ⓘ; defaults to 「说明」. */
+  /** Accessible name of the ⓘ; defaults to 「Descripción」. */
   label?: string
   side?: "top" | "right" | "bottom" | "left"
   align?: "start" | "center" | "end"

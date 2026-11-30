@@ -18,7 +18,7 @@ export interface TimingSpan {
   /** Slots [from, to) this label covers. */
   from: number
   to: number
-  /** Keep it short: "起始", "D0", "ACK". */
+  /** Keep it short: "inicio", "D0", "ACK". */
   label: string
   /** Tint the span across all rows. */
   highlight?: boolean
@@ -76,7 +76,7 @@ export function Timing({
 
   return (
     <div ref={ref} className={cn("w-full min-w-0 overflow-x-auto", className)}>
-      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={ariaLabel ?? `时序图：${signals.map((s) => s.label).join("、")}`} className="block select-none">
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={ariaLabel ?? `Diagrama de tiempos: ${signals.map((s) => s.label).join(", ")}`} className="block select-none">
         {cursor != null && (
           <defs>
             <clipPath id={clipId}>

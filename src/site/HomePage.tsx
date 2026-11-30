@@ -12,9 +12,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 const OhmsLawLab = React.lazy(() => import("@/widgets/basics/OhmsLawLab").then((m) => ({ default: m.OhmsLawLab })))
 
 const SHORTCUTS = [
-  { to: "/tools", icon: Calculator, title: "工具箱", text: "色环、分压、限流电阻、滤波器……常用的计算器都在这里。" },
-  { to: "/symbols", icon: Shapes, title: "符号速查", text: "原理图上的符号长什么样、叫什么、引脚怎么分。" },
-  { to: "/glossary", icon: BookA, title: "术语表", text: "遇到没见过的词和缩写，来这里查一句话解释。" },
+  { to: "/tools", icon: Calculator, title: "Herramientas", text: "Código de colores, divisores, resistencias para LED, filtros… las calculadoras de uso diario están acá." },
+  { to: "/symbols", icon: Shapes, title: "Símbolos", text: "Cómo son los símbolos del esquemático, cómo se llaman y cómo se reparten los pines." },
+  { to: "/glossary", icon: BookA, title: "Glosario", text: "Si aparece una palabra o sigla que no conocés, buscala acá." },
 ]
 
 export function HomePage() {
@@ -25,14 +25,14 @@ export function HomePage() {
     <Page width="wide">
       <div className="grid items-start gap-x-12 gap-y-8 pb-4 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-10">
         <div>
-          <h1 className="text-display font-semibold sm:text-hero">动手拨一拨，电路就看懂了</h1>
+          <h1 className="text-display font-semibold sm:text-hero">Mové un control y el circuito se entiende</h1>
           <p className="mt-4 max-w-md text-reading text-muted-foreground">
-            每个概念都配一个能拖、能调、会动的小实验。从电压电流讲到传感器、射频和 PCB 设计，{LESSONS.length} 节课，一步一步来。
+            Cada concepto viene con un experimento que podés arrastrar, ajustar y ver en movimiento. De la tensión y la corriente a los sensores, RF y diseño de PCB: {LESSONS.length} lecciones, paso a paso.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button asChild variant="primary" size="lg">
               <Link to={lessonPath(next.key)}>
-                {progress.started ? `继续学习：${next.lesson.title}` : "开始第一课"}
+                {progress.started ? `Seguir con: ${next.lesson.title}` : "Empezar la primera lección"}
                 <ArrowRight />
               </Link>
             </Button>
@@ -40,9 +40,9 @@ export function HomePage() {
           {progress.started ? (
             <div className="mt-8 max-w-sm">
               <div className="mb-1.5 flex justify-between text-small text-muted-foreground">
-                <span id="home-progress">学习进度</span>
+                <span id="home-progress">Tu progreso</span>
                 <span className="tabular">
-                  {progress.count} / {progress.total} 课
+                  {progress.count} / {progress.total} lecciones
                 </span>
               </div>
               <Progress value={progress.count} max={progress.total} aria-labelledby="home-progress" />
@@ -50,9 +50,9 @@ export function HomePage() {
           ) : (
             <dl className="mt-8 flex gap-8 text-small text-muted-foreground">
               {[
-                [String(STAGES.length), "个阶段"],
-                [String(LESSONS.length), "节课"],
-                [`约 ${Math.round(minutes / 60)}`, "小时"],
+                [String(STAGES.length), "etapas"],
+                [String(LESSONS.length), "lecciones"],
+                [`aprox. ${Math.round(minutes / 60)}`, "horas"],
               ].map(([n, label]) => (
                 <div key={label}>
                   <dt className="tabular text-title-lg font-semibold text-foreground">{n}</dt>
@@ -102,7 +102,7 @@ export function HomePage() {
         </Section>
       ))}
 
-      <Section title="随手查">
+      <Section title="Consulta rápida">
         <div className="grid gap-3 sm:grid-cols-3">
           {SHORTCUTS.map((s) => (
             <Link key={s.to} to={s.to} className="rounded-lg border p-4 transition-colors duration-(--duration-fast) hover:border-input hover:bg-accent">

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ohmwork.linjiejim.com/sitemap.xml
+Sitemap: https://nalgasan.github.io/curso-electronica/sitemap.xml

@@ -12,9 +12,9 @@ import { TOOLS, toolPath } from "./tools.ts"
 
 export const SITE = {
   name: "Ohmwork",
-  origin: "https://ohmwork.linjiejim.com",
-  title: "Ohmwork · 交互式电子电路学堂",
-  description: "Ohmwork：用可以动手拨弄的仿真和动画学电子电路。从电压电流到传感器、射频与 PCB 设计，循序渐进。",
+  origin: "https://nalgasan.github.io/curso-electronica",
+  title: "Ohmwork en español · Curso interactivo de electrónica",
+  description: "Ohmwork en español: aprendé electrónica con simulaciones y animaciones que podés manipular. De la tensión y la corriente a sensores, RF y diseño de PCB, paso a paso.",
   /** 1200 × 630, made by scripts/og-image.mjs */
   image: "/og.png",
 }
@@ -35,32 +35,32 @@ export const SITE_PAGES: PageMeta[] = [
     {
       path: chapterPath(chapter.id),
       title: `${chapter.title} · ${SITE.name}`,
-      description: `${chapter.summary}共 ${chapter.lessons.length} 节课，每节配一个能动手调的交互仿真。`,
+      description: `${chapter.summary} ${chapter.lessons.length} lecciones, cada una con una simulación interactiva.`,
     },
     ...LESSONS.filter((l) => l.chapter === chapter).map(({ key, lesson }) => ({
       path: lessonPath(key),
       title: `${lesson.title} · ${SITE.name}`,
-      description: `${lesson.summary}「${chapter.title}」一章，${lesson.level}，约 ${lesson.minutes} 分钟，边拖边看的交互仿真。`,
+      description: `${lesson.summary} Capítulo "${chapter.title}", nivel ${lesson.level}, unos ${lesson.minutes} minutos, con simulación interactiva.`,
     })),
   ]),
   {
     path: "/tools",
-    title: `工具箱 · ${SITE.name}`,
-    description: `电子电路常用计算器：${TOOLS.map((t) => t.title).join("、")}。`,
+    title: `Herramientas · ${SITE.name}`,
+    description: `Calculadoras de electrónica: ${TOOLS.map((t) => t.title).join(", ")}.`,
   },
   ...TOOLS.map((t) => {
     const lesson = t.lesson && lessonTitle(t.lesson)
     return {
       path: toolPath(t.id),
-      title: `${t.title} · 工具箱 · ${SITE.name}`,
-      description: `${t.title}：Ohmwork 工具箱里的在线计算器，改参数马上出结果。${lesson ? `原理见「${lesson}」一课。` : ""}`,
+      title: `${t.title} · Herramientas · ${SITE.name}`,
+      description: `${t.title}: calculadora en línea de Ohmwork; cambiás un parámetro y ves el resultado al instante.${lesson ? ` Se explica en la lección "${lesson}".` : ""}`,
     }
   }),
-  { path: "/symbols", title: `符号速查 · ${SITE.name}`, description: "原理图上的常见符号：长什么样、位号用什么字母、怎么读。" },
-  { path: "/glossary", title: `术语表 · ${SITE.name}`, description: "电子电路课程里出现的名词和缩写，每个一两句话，附讲它的那一课。" },
+  { path: "/symbols", title: `Símbolos · ${SITE.name}`, description: "Los símbolos más comunes del esquemático: cómo son, qué letra de designador usan y cómo se leen." },
+  { path: "/glossary", title: `Glosario · ${SITE.name}`, description: "Los términos y siglas del curso, cada uno en una o dos frases, con la lección donde se explica." },
 ]
 
-export const NOT_FOUND_TITLE = `没有这个页面 · ${SITE.name}`
+export const NOT_FOUND_TITLE = `Página no encontrada · ${SITE.name}`
 
 const byPath = new Map(SITE_PAGES.map((p) => [p.path, p]))
 

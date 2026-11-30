@@ -10,7 +10,7 @@ import { Kbd } from "@/components/ui/kbd"
  * Command palette: ⌘K / Ctrl+K anywhere, the one top-anchored dialog.
  * 640×480, 120 from the top; the box keeps its size while results change,
  * only the list scrolls. Phones: full width under the safe area, shorter so
- * the keyboard fits. Groups are headed (页面、操作、最近); an item is a verb or
+ * the keyboard fits. Groups are headed (Páginas, 操作, 最近); an item is a verb or
  * a place, with an optional icon, hint and shortcut. Choosing runs the item and
  * closes the palette; Esc closes it; focus returns to whatever had it before ⌘K.
  * Search and jump only — no forms inside; an item that needs input opens its

@@ -26,7 +26,7 @@ export function Lab({
   hint?: React.ReactNode
   /** Extra icon buttons in the title bar (a PlayButton, say). */
   actions?: React.ReactNode
-  /** Shows a "恢复初始值" button. */
+  /** Shows a "Restablecer" button. */
   onReset?: () => void
   className?: string
   children: React.ReactNode
@@ -41,7 +41,7 @@ export function Lab({
           <figcaption className="min-w-0 flex-1 truncate text-small font-medium">{title}</figcaption>
           {actions}
           {onReset && (
-            <IconButton label="恢复初始值" size="icon-sm" onClick={onReset} className="text-muted-foreground">
+            <IconButton label="Restablecer" size="icon-sm" onClick={onReset} className="text-muted-foreground">
               <RotateCcw />
             </IconButton>
           )}
@@ -86,7 +86,7 @@ export function Readout({ label, value, color, sub }: { label: React.ReactNode; 
   )
 }
 
-/** A sentence that explains the current state in plain words ("电流太大，LED 会烧毁"). */
+/** A sentence that explains the current state in plain words ("Demasiada corriente: el LED se quema"). */
 export function LabNote({ tone = "neutral", children }: { tone?: "neutral" | "good" | "warn" | "bad"; children: React.ReactNode }) {
   const color = { neutral: "text-muted-foreground", good: "text-success", warn: "text-warning", bad: "text-destructive" }[tone]
   return (
@@ -211,7 +211,7 @@ export function ControlField({ label, className, children }: { label: React.Reac
 /** Play / pause for a looping animation. Put it in <Lab actions>. */
 export function PlayButton({ playback }: { playback: Playback }) {
   return (
-    <IconButton label={playback.playing ? "暂停动画" : "播放动画"} size="icon-sm" onClick={playback.toggle} className="text-muted-foreground">
+    <IconButton label={playback.playing ? "Pausar animación" : "Reproducir animación"} size="icon-sm" onClick={playback.toggle} className="text-muted-foreground">
       {playback.playing ? <Pause /> : <Play />}
     </IconButton>
   )
