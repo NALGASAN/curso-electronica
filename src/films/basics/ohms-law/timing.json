@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "这一课只讲一个公式，它是整门课里用得最多的一个。",
+   "text": "Esta lección trata de una sola fórmula: la que más vas a usar en todo el curso.",
    "start": 0.9,
    "end": 4.69
   },
   {
    "id": "loop",
-   "text": "把一只电阻接到电池两端，电压推着电流，从电阻里流过。",
+   "text": "Conectamos una resistencia a una pila: la tensión empuja la corriente a través de la resistencia.",
    "start": 5.29,
    "end": 10.53
   },
   {
    "id": "vup",
-   "text": "电压加倍，推得更用力，电流也跟着加倍。",
+   "text": "Si la tensión se duplica, empuja más fuerte y la corriente también se duplica.",
    "start": 11.03,
    "end": 14.78
   },
   {
    "id": "rup",
-   "text": "换成两倍的电阻，路变窄了，电流就只剩一半。",
+   "text": "Con el doble de resistencia, el camino se angosta y la corriente queda en la mitad.",
    "start": 15.28,
    "end": 19.49
   },
   {
    "id": "law",
-   "text": "一八二七年，欧姆把这个关系写成了一个公式：电流，等于电压除以电阻。",
+   "text": "En 1827, Ohm escribió esta relación como fórmula: la corriente es igual a la tensión dividida por la resistencia.",
    "start": 20.19,
    "end": 27.03
   },
   {
    "id": "forms",
-   "text": "把公式变一变形，就有三种写法。知道任意两个量，就能求出第三个。",
+   "text": "Despejando se obtienen tres formas. Si conocés dos magnitudes, calculás la tercera.",
    "start": 27.93,
    "end": 34.88
   },
   {
    "id": "example",
-   "text": "举个例子：五伏的电源，接一只一千欧的电阻，电流就是五毫安。",
+   "text": "Un ejemplo: una fuente de 5 V con una resistencia de 1 kΩ da una corriente de 5 mA.",
    "start": 35.68,
    "end": 41.51
   },
   {
    "id": "trick",
-   "text": "口算有个窍门：伏特除以千欧，得到的直接就是毫安。",
+   "text": "Un truco para calcular de cabeza: volts divididos por kiloohms dan directamente miliamperes.",
    "start": 42.31,
    "end": 47.97
   },
   {
    "id": "graph",
-   "text": "把电压和电流画成图，是一条过原点的直线。电阻越小，线越陡。",
+   "text": "Si graficás tensión y corriente, obtenés una recta que pasa por el origen. Cuanto menor la resistencia, más empinada.",
    "start": 48.67,
    "end": 54.88
   },
   {
    "id": "outro",
-   "text": "下面，拖动滑块，自己验证一下。",
+   "text": "Ahora mové los controles de abajo y comprobalo vos.",
    "start": 55.48,
    "end": 58.28
   }
@@ -104,62 +104,52 @@
   {
    "start": 0.9,
    "end": 4.69,
-   "text": "这一课只讲一个公式，它是整门课里用得最多的一个。"
+   "text": "Esta lección trata de una sola fórmula: la que más vas a usar en todo el curso."
   },
   {
    "start": 5.29,
    "end": 10.53,
-   "text": "把一只电阻接到电池两端，电压推着电流，从电阻里流过。"
+   "text": "Conectamos una resistencia a una pila: la tensión empuja la corriente a través de la resistencia."
   },
   {
    "start": 11.03,
    "end": 14.78,
-   "text": "电压加倍，推得更用力，电流也跟着加倍。"
+   "text": "Si la tensión se duplica, empuja más fuerte y la corriente también se duplica."
   },
   {
    "start": 15.28,
    "end": 19.49,
-   "text": "换成两倍的电阻，路变窄了，电流就只剩一半。"
+   "text": "Con el doble de resistencia, el camino se angosta y la corriente queda en la mitad."
   },
   {
    "start": 20.19,
    "end": 27.03,
-   "text": "1827 年，欧姆把这个关系写成了一个公式：电流等于电压除以电阻。"
+   "text": "En 1827, Ohm escribió esta relación como fórmula: la corriente es igual a la tensión dividida por la resistencia."
   },
   {
    "start": 27.93,
-   "end": 30.72,
-   "text": "把公式变一变形，就有三种写法。"
-  },
-  {
-   "start": 31.8,
    "end": 34.88,
-   "text": "知道任意两个量，就能求出第三个。"
+   "text": "Despejando se obtienen tres formas. Si conocés dos magnitudes, calculás la tercera."
   },
   {
    "start": 35.68,
    "end": 41.51,
-   "text": "举个例子：5 V 的电源，接一只 1 kΩ 的电阻，电流就是 5 mA。"
+   "text": "Un ejemplo: una fuente de 5 V con una resistencia de 1 kΩ da una corriente de 5 mA."
   },
   {
    "start": 42.31,
    "end": 47.97,
-   "text": "口算有个窍门：伏特除以千欧，得到的直接就是毫安。"
+   "text": "Un truco para calcular de cabeza: volts divididos por kiloohms dan directamente miliamperes."
   },
   {
    "start": 48.67,
-   "end": 52.39,
-   "text": "把电压和电流画成图，是一条过原点的直线。"
-  },
-  {
-   "start": 53.21,
    "end": 54.88,
-   "text": "电阻越小，线越陡。"
+   "text": "Si graficás tensión y corriente, obtenés una recta que pasa por el origen. Cuanto menor la resistencia, más empinada."
   },
   {
    "start": 55.48,
    "end": 58.28,
-   "text": "下面，拖动滑块，自己验证一下。"
+   "text": "Ahora mové los controles de abajo y comprobalo vos."
   }
  ]
 }

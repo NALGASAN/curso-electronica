@@ -5,7 +5,7 @@
  */
 export const zh = {
   /** BCP 47 tag for Intl (dates, numbers): lib/format.ts */
-  locale: "zh-CN",
+  locale: "es-AR",
   close: "Cerrar",
   cancel: "Cancelar",
   retry: "Reintentar",

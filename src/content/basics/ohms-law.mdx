@@ -1,94 +1,94 @@
 import { OhmsLawLab } from "@/widgets/basics/OhmsLawLab"
 
-上一课的结论是：电压越高电流越大，电阻越大电流越小。1827 年，德国物理学家欧姆把它定量地写了出来。这是整门课里用得最多的一个公式。
+La lección anterior terminó con dos reglas: a más tensión, más corriente; a más resistencia, menos corriente. En 1827, el físico alemán Georg Ohm las escribió en forma cuantitativa. Es la fórmula que más vas a usar en todo el curso.
 
-## 一个公式，三种写法
+## Una fórmula, tres formas
 
-流过电阻的电流，等于它两端的电压除以它的阻值：
+La corriente que pasa por una resistencia es igual a la tensión entre sus extremos dividida por su valor:
 
 $$
 I = \frac{V}{R}
 $$
 
-把它变形，就得到另外两种写法。知道其中任意两个量，就能求出第三个：
+Despejando se obtienen las otras dos formas. Si conocés dos de las magnitudes, calculás la tercera:
 
-| 想求 | 公式 | 一句话 |
+| Para calcular | Fórmula | En palabras |
 | --- | --- | --- |
-| 电流 | $I = V / R$ | 电压除以电阻 |
-| 电压 | $V = I \times R$ | 电流乘以电阻 |
-| 电阻 | $R = V / I$ | 电压除以电流 |
+| Corriente | $I = V / R$ | tensión dividida por resistencia |
+| Tensión | $V = I \times R$ | corriente por resistencia |
+| Resistencia | $R = V / I$ | tensión dividida por corriente |
 
-单位配套使用：伏特（V）、安培（A）、欧姆（Ω）。
+Las unidades van juntas: volts (V), amperes (A) y ohms (Ω).
 
-## 动手验证
+## Probalo
 
 <OhmsLawLab />
 
-留意右边的图。横轴是电压，纵轴是电流，这条线叫电阻的**伏安特性曲线**。
+Mirá el gráfico de la derecha. El eje horizontal es la tensión y el vertical, la corriente. Esta línea es la **curva tensión-corriente** (o característica V-I) de la resistencia.
 
-- 它是一条过原点的直线：电压翻倍，电流也翻倍。
-- 电阻越小，线越陡；电阻越大，线越平。直线的斜率就是 $1/R$。
-- 圆点是电路现在所处的状态，叫**工作点**。
+- Es una recta que pasa por el origen: si la tensión se duplica, la corriente también.
+- Cuanto menor es la resistencia, más empinada es la recta; cuanto mayor, más plana. La pendiente es $1/R$.
+- El punto marca el estado actual del circuito: es el **punto de trabajo**.
 
-## 算几个真实的例子
+## Algunos ejemplos reales
 
-**例 1：** 5 V 电源直接接一只 1 kΩ 电阻，电流是多少？
+**Ejemplo 1:** una fuente de 5 V conectada directamente a una resistencia de 1 kΩ. ¿Cuánta corriente circula?
 
 $$
 I = \frac{5\ \text{V}}{1000\ \Omega} = 0.005\ \text{A} = 5\ \text{mA}
 $$
 
-**例 2：** 想让 3.3 V 的电源只流出 1 mA，要串多大的电阻？
+**Ejemplo 2:** querés que una fuente de 3.3 V entregue solo 1 mA. ¿Qué resistencia ponés en serie?
 
 $$
 R = \frac{3.3\ \text{V}}{0.001\ \text{A}} = 3300\ \Omega = 3.3\ \text{k}\Omega
 $$
 
-**例 3：** 测得一只 100 Ω 电阻上流过 50 mA，它两端的电压是多少？
+**Ejemplo 3:** por una resistencia de 100 Ω circulan 50 mA. ¿Qué tensión hay entre sus extremos?
 
 $$
 V = 0.05\ \text{A} \times 100\ \Omega = 5\ \text{V}
 $$
 
-<Tip title="口算窍门">
-伏特除以千欧，结果直接就是毫安：5 V ÷ 1 kΩ = 5 mA，3.3 V ÷ 10 kΩ = 0.33 mA。电路里绝大多数电阻是千欧级的，这样算最快。
+<Tip title="Truco para calcular de cabeza">
+Volts divididos por kiloohms dan directamente miliamperes: 5 V ÷ 1 kΩ = 5 mA, 3.3 V ÷ 10 kΩ = 0.33 mA. La gran mayoría de las resistencias de un circuito son de kiloohms, así que es la forma más rápida.
 </Tip>
 
 <Quiz
-  question="电压保持不变，把电阻换成原来的 2 倍，电流会怎样？"
-  options={["变成原来的 2 倍", "变成原来的一半", "不变"]}
+  question="Con la tensión fija, si la resistencia se duplica, ¿qué pasa con la corriente?"
+  options={["Se duplica", "Se reduce a la mitad", "No cambia"]}
   answer={1}
-  explain="I = V / R，分母翻倍，电流减半。"
+  explain="I = V / R: si el denominador se duplica, la corriente se reduce a la mitad."
 />
 
-## 电阻上的电压降
+## La caída de tensión en una resistencia
 
-欧姆定律还可以反过来读：只要有电流流过电阻，电阻两端就一定有电压，大小是 $I \times R$。这个电压叫**压降**。
+La ley de Ohm también se lee al revés: siempre que circula corriente por una resistencia, aparece una tensión entre sus extremos, de valor $I \times R$. Esa tensión se llama **caída de tensión**.
 
-这个读法很实用。比如一根很长的细导线有 0.5 Ω 的电阻，流过 2 A 时，光是导线上就掉了 1 V。给电机、LED 灯带供电时电压不够，常常就是线太细太长。
+Esta lectura es muy útil. Por ejemplo, un cable largo y fino de 0.5 Ω, con 2 A, ya pierde 1 V en el propio cable. Cuando a un motor o a una tira de LED "no le llega la tensión", muchas veces el problema es un cable demasiado fino o demasiado largo.
 
-## 它不是万能的
+## No sirve para todo
 
-欧姆定律只对**线性元件**成立，也就是伏安特性是直线的元件。电阻器是，一段导线也是。
+La ley de Ohm solo vale para **componentes lineales**, es decir, los que tienen una curva tensión-corriente recta. Una resistencia lo es; un tramo de cable, también.
 
-很多元件不是：
+Muchos componentes no lo son:
 
-- **二极管和 LED**：电压低时几乎不导通，过了某个门槛电流急剧上升。
-- **白炽灯丝**：越热电阻越大，曲线会弯。
-- **三极管、MOSFET**：电流还受第三个引脚控制。
+- **Diodos y LED**: casi no conducen con tensión baja, y pasado cierto umbral la corriente sube de golpe.
+- **Filamento de lámpara incandescente**: cuanto más caliente, más resistencia; la curva se dobla.
+- **Transistores y MOSFET**: la corriente también depende de un tercer terminal.
 
-对这些元件，不能直接套 $I = V/R$，但可以对电路里和它们串在一起的电阻使用。后面的课程里会反复用到这个技巧。
+A estos componentes no se les puede aplicar $I = V/R$ directamente, pero sí a las resistencias que van en serie con ellos. Vas a usar este truco una y otra vez en el resto del curso.
 
 <Quiz
-  question="一只电阻两端电压 9 V，流过电流 3 mA，它的阻值是？"
+  question="Una resistencia tiene 9 V entre sus extremos y circulan 3 mA. ¿Cuánto vale?"
   options={["3 Ω", "27 kΩ", "3 kΩ"]}
   answer={2}
-  explain="R = V / I = 9 V ÷ 3 mA = 3 kΩ。伏特除以毫安，结果是千欧。"
+  explain="R = V / I = 9 V ÷ 3 mA = 3 kΩ. Volts divididos por miliamperes dan kiloohms."
 />
 
-## 小结
+## Resumen
 
-- 欧姆定律：$I = V / R$，也可以写成 $V = IR$ 或 $R = V / I$。
-- 电阻的伏安特性是一条过原点的直线，斜率是 $1/R$。
-- 电流流过电阻会产生**压降** $IR$。
-- 它只适用于线性元件。二极管、三极管这类器件要用别的办法分析。
+- Ley de Ohm: $I = V / R$, que también se escribe $V = IR$ o $R = V / I$.
+- La curva tensión-corriente de una resistencia es una recta que pasa por el origen, con pendiente $1/R$.
+- La corriente que pasa por una resistencia produce una **caída de tensión** $IR$.
+- Solo vale para componentes lineales. Los diodos y transistores se analizan de otra forma.

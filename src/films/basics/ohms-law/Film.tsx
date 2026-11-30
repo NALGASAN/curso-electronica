@@ -9,7 +9,7 @@ const AMP = trace.current
 const MUTED = "var(--muted-foreground)"
 
 /*
- * 欧姆定律, 60 s. Scenes, each keyed to the words that introduce it:
+ * Ley de Ohm, 60 s. Scenes, each keyed to the words that introduce it:
  *   title → a battery-and-resistor loop with live readouts (V ×2 → I ×2; R ×2 → I ÷2)
  *   → the formula assembles → it moves aside into three forms beside the V/I·R triangle
  *   → a worked example → the volts-over-kilohms trick → the I–V line → "try it below".
@@ -30,7 +30,7 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title} dy={lift(b.loop - 0.45)}>
         <T x={50} y={22} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          欧姆定律
+          Ley de Ohm
         </T>
         <T x={50} y={36} size={4.8} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1)}>
           <span className="inline-flex items-center gap-[0.28em]">
@@ -51,7 +51,7 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={example}>
         <T x={50} y={12} size={2.6} color={MUTED} o={enter(t, b.example)}>
-          举个例子
+          Un ejemplo
         </T>
         <T x={50} y={28} size={6.4}>
           <span className="inline-flex items-center gap-[0.3em]">
@@ -89,23 +89,23 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={trick}>
         <T x={50} y={11} size={2.6} o={enter(t, b.trick)} className="rounded-full border border-input px-[0.9em] py-[0.45em] text-muted-foreground">
-          口算窍门
+          Truco de cálculo
         </T>
         <T x={50} y={25} size={7}>
           <span className="inline-flex items-center gap-[0.32em]">
-            <Piece o={enter(t, b.tV)} word="伏特">
+            <Piece o={enter(t, b.tV)} word="volts">
               <M c={VOLT}>V</M>
             </Piece>
             <Piece o={enter(t, b.tV + 0.25)}>
               <M>÷</M>
             </Piece>
-            <Piece o={enter(t, b.tK)} word="千欧">
+            <Piece o={enter(t, b.tK)} word="kiloohms">
               <M>kΩ</M>
             </Piece>
             <Piece o={enter(t, b.tmA - 0.15)}>
               <M>=</M>
             </Piece>
-            <Piece o={enter(t, b.tmA)} word="毫安">
+            <Piece o={enter(t, b.tmA)} word="miliamperes">
               <M c={AMP} className="font-semibold">
                 mA
               </M>
@@ -126,10 +126,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的滑块
+          Mové los controles del simulador de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -252,11 +252,11 @@ function Circuit({ t, b, still }: StageProps) {
         I
       </T>
 
-      <Row y={18} label="电压" letter="V" color={VOLT} o={bat} value={`${Math.round(volts)} V`} badge={{ text: "×2", o: span(t, b.v2, b.r2 - 0.3) }} />
-      <Row y={28} label="电阻" letter="R" o={r} value={`${kohm % 1 > 0.02 && kohm % 1 < 0.98 ? kohm.toFixed(1) : Math.round(kohm)} kΩ`} badge={{ text: "×2", o: enter(t, b.r2) }} />
+      <Row y={18} label="Tensión" letter="V" color={VOLT} o={bat} value={`${Math.round(volts)} V`} badge={{ text: "×2", o: span(t, b.v2, b.r2 - 0.3) }} />
+      <Row y={28} label="Resistencia" letter="R" o={r} value={`${kohm % 1 > 0.02 && kohm % 1 < 0.98 ? kohm.toFixed(1) : Math.round(kohm)} kΩ`} badge={{ text: "×2", o: enter(t, b.r2) }} />
       <Row
         y={38}
-        label="电流"
+        label="Corriente"
         letter="I"
         color={AMP}
         o={dots}
@@ -316,7 +316,7 @@ function Law({ t, b, still }: StageProps) {
         o={span(t, b.law - 0.1, b.forms)}
         dy={rise(b.law - 0.1)}
       >
-        1827 年 · 欧姆
+        1827 · Georg Ohm
       </T>
       <T x={50} y={33} size={2.6} color={MUTED} o={span(t, b.law + 0.4, b.write - 0.3, 0.4, 0.3)}>
         Georg Simon Ohm
@@ -329,7 +329,7 @@ function Law({ t, b, still }: StageProps) {
         <span className="inline-flex items-center gap-[0.28em]">
           <span className="relative" style={{ opacity: enter(t, b.lawI) }}>
             <V c={AMP}>I</V>
-            {words > 0.01 && <span style={{ opacity: words }}><Sub>电流</Sub></span>}
+            {words > 0.01 && <span style={{ opacity: words }}><Sub>Corriente</Sub></span>}
           </span>
           <span style={{ opacity: enter(t, b.lawI + 0.2) }}>
             <M>=</M>
@@ -338,13 +338,13 @@ function Law({ t, b, still }: StageProps) {
             top={
               <span className="relative" style={{ opacity: enter(t, b.lawV) }}>
                 <V c={VOLT}>V</V>
-                {words > 0.01 && <span style={{ opacity: words }}><Sub side="right">电压</Sub></span>}
+                {words > 0.01 && <span style={{ opacity: words }}><Sub side="right">Tensión</Sub></span>}
               </span>
             }
             bottom={
               <span className="relative" style={{ opacity: enter(t, b.lawR) }}>
                 <V>R</V>
-                {words > 0.01 && <span style={{ opacity: words }}><Sub side="right">电阻</Sub></span>}
+                {words > 0.01 && <span style={{ opacity: words }}><Sub side="right">Resistencia</Sub></span>}
               </span>
             }
             bar={enter(t, b.lawR - 0.25, 0.4)}
@@ -429,10 +429,10 @@ function Graph({ t, b }: Pick<StageProps, "t" | "b">) {
         })}
       </Svg>
       <T x={81.5} y={OY} size={2.4} anchor="start" color={MUTED} o={enter(t, b.axes + 0.4)}>
-        电压 <V c={VOLT}>V</V>
+        Tensión <V c={VOLT}>V</V>
       </T>
       <T x={OX} y={6.2} size={2.4} color={MUTED} o={enter(t, b.axes + 0.4)}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       {(
         [
@@ -467,7 +467,7 @@ function Graph({ t, b }: Pick<StageProps, "t" | "b">) {
 }
 
 export const film: FilmDef = {
-  title: "欧姆定律",
+  title: "Ley de Ohm",
   timing,
   poster: 3.4,
   Stage,

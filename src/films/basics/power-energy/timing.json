@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "欧姆定律回答不了两个问题：电阻会不会烫坏，电池能撑多久。",
+   "text": "La ley de Ohm no responde dos preguntas: ¿se quema la resistencia? ¿cuánto dura la batería?",
    "start": 0.9,
    "end": 6.21
   },
   {
    "id": "conv",
-   "text": "电能变成热、光或转动，转换得多快，就是功率，单位是瓦特。",
+   "text": "La energía eléctrica se convierte en calor, luz o giro. Qué tan rápido lo hace es la potencia, y se mide en watts.",
    "start": 6.91,
    "end": 14.12
   },
   {
    "id": "form",
-   "text": "功率等于电压乘以电流：五伏、两安，就是十瓦。",
+   "text": "La potencia es la tensión por la corriente: 5 V y 2 A dan 10 W.",
    "start": 14.92,
    "end": 19.7
   },
   {
    "id": "forms",
-   "text": "放在电阻上，还有两种写法：电流平方乘电阻，电压平方除以电阻。",
+   "text": "En una resistencia hay dos formas más: corriente al cuadrado por resistencia, y tensión al cuadrado dividida por resistencia.",
    "start": 20.5,
    "end": 27.31
   },
   {
    "id": "rated",
-   "text": "每只电阻都有额定功率，热散不出去，就会烧坏。",
+   "text": "Cada resistencia tiene una potencia nominal: si el calor no se disipa, se quema.",
    "start": 28.11,
    "end": 32.42
   },
   {
    "id": "square",
-   "text": "功率随电压的平方增长：电压翻倍，功率变成四倍。",
+   "text": "La potencia crece con el cuadrado de la tensión: si la tensión se duplica, la potencia se multiplica por cuatro.",
    "start": 33.12,
    "end": 38.73
   },
   {
    "id": "energy",
-   "text": "功率乘以时间，就是能量。一瓦用一小时，是一瓦时。",
+   "text": "Potencia por tiempo es energía. Un watt durante una hora es un watt-hora.",
    "start": 39.63,
    "end": 44.69
   },
   {
    "id": "cap",
-   "text": "电池的容量是毫安时，乘上电压，才是能量。",
+   "text": "La capacidad de una batería está en miliampere-hora; multiplicada por la tensión, da la energía.",
    "start": 45.49,
    "end": 49.42
   },
   {
    "id": "life",
-   "text": "三千毫安时的电池，一百毫安能用三十小时，十微安能用几十年。",
+   "text": "Una batería de 3000 mAh dura 30 horas a 100 mA, y décadas a 10 μA.",
    "start": 50.22,
    "end": 56.72
   },
   {
    "id": "outro",
-   "text": "下面两个实验台：拖电压，看电阻烧不烧；调电流，看电池撑多久。",
+   "text": "Abajo hay dos simuladores: mové la tensión para ver si se quema la resistencia, y la corriente para ver cuánto dura la batería.",
    "start": 57.42,
    "end": 63.53
   }
@@ -111,57 +111,52 @@
   {
    "start": 0.9,
    "end": 6.21,
-   "text": "欧姆定律回答不了两个问题：电阻会不会烫坏，电池能撑多久。"
+   "text": "La ley de Ohm no responde dos preguntas: ¿se quema la resistencia? ¿cuánto dura la batería?"
   },
   {
    "start": 6.91,
    "end": 14.12,
-   "text": "电能变成热、光或转动，转换得多快，就是功率，单位是瓦特。"
+   "text": "La energía eléctrica se convierte en calor, luz o giro. Qué tan rápido lo hace es la potencia, y se mide en watts."
   },
   {
    "start": 14.92,
    "end": 19.7,
-   "text": "功率等于电压乘以电流：5 V、2 A，就是 10 W。"
+   "text": "La potencia es la tensión por la corriente: 5 V y 2 A dan 10 W."
   },
   {
    "start": 20.5,
    "end": 27.31,
-   "text": "放在电阻上，还有两种写法：电流平方乘电阻，电压平方除以电阻。"
+   "text": "En una resistencia hay dos formas más: corriente al cuadrado por resistencia, y tensión al cuadrado dividida por resistencia."
   },
   {
    "start": 28.11,
    "end": 32.42,
-   "text": "每只电阻都有额定功率，热散不出去，就会烧坏。"
+   "text": "Cada resistencia tiene una potencia nominal: si el calor no se disipa, se quema."
   },
   {
    "start": 33.12,
    "end": 38.73,
-   "text": "功率随电压的平方增长：电压翻倍，功率变成四倍。"
+   "text": "La potencia crece con el cuadrado de la tensión: si la tensión se duplica, la potencia se multiplica por cuatro."
   },
   {
    "start": 39.63,
-   "end": 41.67,
-   "text": "功率乘以时间，就是能量。"
-  },
-  {
-   "start": 42.32,
    "end": 44.69,
-   "text": "1 W 用一小时，是 1 Wh。"
+   "text": "Potencia por tiempo es energía. Un watt durante una hora es un watt-hora."
   },
   {
    "start": 45.49,
    "end": 49.42,
-   "text": "电池的容量是 mAh，乘上电压，才是能量。"
+   "text": "La capacidad de una batería está en miliampere-hora; multiplicada por la tensión, da la energía."
   },
   {
    "start": 50.22,
    "end": 56.72,
-   "text": "3000 mAh 的电池，100 mA 能用 30 小时，10 μA 能用几十年。"
+   "text": "Una batería de 3000 mAh dura 30 horas a 100 mA, y décadas a 10 μA."
   },
   {
    "start": 57.42,
    "end": 63.53,
-   "text": "下面两个实验台：拖电压，看电阻烧不烧；调电流，看电池撑多久。"
+   "text": "Abajo hay dos simuladores: mové la tensión para ver si se quema la resistencia, y la corriente para ver cuánto dura la batería."
   }
  ]
 }

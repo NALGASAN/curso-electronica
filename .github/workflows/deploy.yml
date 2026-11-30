@@ -1,6 +1,6 @@
-# GitHub Pages: https://ohmwork.linjiejim.com
+# GitHub Pages: https://nalgasan.github.io/curso-electronica/
 # Pull requests run the checks only; a push to main also deploys.
-# Custom domain, DNS and HTTPS are set once on the repo (see README → 部署).
+# Source: Settings → Pages → GitHub Actions.
 name: Deploy
 
 on:

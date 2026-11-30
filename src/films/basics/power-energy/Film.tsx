@@ -8,7 +8,7 @@ import timing from "./timing.json"
 const ENERGY = trace.third
 
 /*
- * 功率与能量, 65 s. Scenes, each keyed to the words that introduce it:
+ * Potencia y energía, 65 s. Scenes, each keyed to the words that introduce it:
  *   title → two questions (will it burn? how long will it last?) as P and E cards
  *   → electric energy becomes heat / light / motion: "how fast" is power
  *   → P = V × I with 5 V × 2 A = 10 W → the two other forms on the resistor
@@ -66,14 +66,14 @@ function Stage({ t, b, still }: StageProps) {
 
 function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at: number, d?: number) => number }) {
   const cards = [
-    { x: 29, letter: "P", word: "功率", q: "电阻会烫坏吗？", color: POWER, at: b.hot },
-    { x: 71, letter: "E", word: "能量", q: "电池能撑多久？", color: ENERGY, at: b.batt },
+    { x: 29, letter: "P", word: "Potencia", q: "¿Se quema la resistencia?", color: POWER, at: b.hot },
+    { x: 71, letter: "E", word: "Energía", q: "¿Cuánto dura la batería?", color: ENERGY, at: b.batt },
   ]
   const frame = enter(t, b.intro + 1.0, 0.6)
   return (
     <>
       <T x={50} y={12} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        功率与能量
+        Potencia y energía
       </T>
       <Svg>
         {cards.map((c) => (
@@ -103,14 +103,14 @@ function Convert({ t, b, still }: StageProps) {
   const wave = (at: number, i: number) => (still ? 1 : 0.45 + 0.55 * Math.sin(t * 4 + i * 1.7)) * enter(t, at, 0.4)
   const spin = still ? 0 : t * 3
   const tiles: { x: number; word: string; at: number }[] = [
-    { x: 20, word: "变成热", at: b.heat },
-    { x: 50, word: "变成光", at: b.light },
-    { x: 80, word: "变成转动", at: b.spin },
+    { x: 20, word: "se vuelve calor", at: b.heat },
+    { x: 50, word: "se vuelve luz", at: b.light },
+    { x: 80, word: "se vuelve giro", at: b.spin },
   ]
   return (
     <>
       <T x={50} y={9} size={3.4} color={MUTED} o={enter(t, b.conv - 0.1, 0.5)}>
-        电能
+        Energía eléctrica
       </T>
       <Svg>
         <path d="M50 12.5 V15" opacity={enter(t, b.conv, 0.4)} stroke={MUTED} strokeWidth={0.25} />
@@ -147,10 +147,10 @@ function Convert({ t, b, still }: StageProps) {
         </T>
       ))}
       <T x={26} y={49} size={3.6} anchor="start" o={enter(t, b.pwr, 0.45)}>
-        转换得多快：功率 <V c={POWER}>P</V>
+        Qué tan rápido se convierte: potencia <V c={POWER}>P</V>
       </T>
       <T x={94} y={49} size={3.2} anchor="end" weight={600} color={POWER} o={enter(t, b.watt, 0.45)}>
-        单位 瓦特（W）
+        Unidad: watt (W)
       </T>
     </>
   )
@@ -165,21 +165,21 @@ function Formula({ t, b, rise }: { t: number; b: Record<string, number>; rise: (
         <span className="inline-flex items-center gap-[0.3em]">
           <span className="relative" style={{ opacity: enter(t, b.pf - 0.1, 0.4) }}>
             <V c={POWER}>P</V>
-            <Sub>功率</Sub>
+            <Sub>Potencia</Sub>
           </span>
           <span style={{ opacity: enter(t, b.pf + 0.2, 0.4) }}>
             <M>=</M>
           </span>
           <span className="relative" style={{ opacity: enter(t, b.fv, 0.4) }}>
             <V c={VOLT}>V</V>
-            <Sub>电压</Sub>
+            <Sub>Tensión</Sub>
           </span>
           <span style={{ opacity: enter(t, b.fv + 0.2, 0.4) }}>
             <M>×</M>
           </span>
           <span className="relative" style={{ opacity: enter(t, b.fi, 0.4) }}>
             <V c={AMP}>I</V>
-            <Sub>电流</Sub>
+            <Sub>Corriente</Sub>
           </span>
         </span>
       </T>
@@ -212,9 +212,9 @@ function Formula({ t, b, rise }: { t: number; b: Record<string, number>; rise: (
 
 function Forms({ t, b }: Pick<StageProps, "t" | "b">) {
   const rows = [
-    { y: 15, at: b.forms, note: "任何元件都能用" },
-    { y: 29, at: b.ir, note: "导线、串联的电阻发多少热" },
-    { y: 43, at: b.vr, note: "电阻直接接在已知电压上" },
+    { y: 15, at: b.forms, note: "sirve para cualquier componente" },
+    { y: 29, at: b.ir, note: "cuánto calienta un cable o una resistencia en serie" },
+    { y: 43, at: b.vr, note: "resistencia sobre una tensión conocida" },
   ]
   return (
     <>
@@ -311,10 +311,10 @@ function Parabola({ t, b }: Pick<StageProps, "t" | "b">) {
         <circle cx={px(10)} cy={py(1)} r={2.4} stroke={POWER} strokeWidth={0.4} opacity={over} />
       </Svg>
       <T x={px(10) + 7} y={OY} size={2.4} anchor="start" color={MUTED} o={axes}>
-        电压 <V c={VOLT}>V</V>
+        Tensión <V c={VOLT}>V</V>
       </T>
       <T x={OX} y={6.5} size={2.4} color={MUTED} o={axes}>
-        功率 <V c={POWER}>P</V>
+        Potencia <V c={POWER}>P</V>
       </T>
       <T x={px(5)} y={OY + 2.8} size={2} color={MUTED} o={axes} className="tabular">
         5 V
@@ -326,10 +326,10 @@ function Parabola({ t, b }: Pick<StageProps, "t" | "b">) {
         1 W
       </T>
       <T x={px(10) + 3} y={py(0.25)} size={2.6} anchor="start" color={MUTED} o={enter(t, b.rate, 0.5)}>
-        额定 1/4 W
+        Nominal 1/4 W
       </T>
       <T x={OX + 3} y={15} size={3.4} anchor="start" weight={600} color={POWER} o={zone}>
-        烧坏
+        Se quema
       </T>
       <T x={px(volts) - 2.5} y={py(pw) - 2.8} size={2.6} anchor="end" color={MUTED} o={marker} className="tabular">
         {Math.round(volts)} V · {pw < 0.995 ? `${Math.round(pw * 1000)} mW` : "1 W"}
@@ -371,7 +371,7 @@ function Energy({ t, b, rise }: { t: number; b: Record<string, number>; rise: (a
         <span className="inline-flex items-center gap-[0.3em]">
           <span className="relative" style={{ opacity: enter(t, b.eng - 0.1, 0.45) }}>
             <V c={ENERGY}>E</V>
-            <Sub>能量</Sub>
+            <Sub>Energía</Sub>
           </span>
           <span style={{ opacity: enter(t, b.eng + 0.2, 0.4) }}>
             <M>=</M>
@@ -384,7 +384,7 @@ function Energy({ t, b, rise }: { t: number; b: Record<string, number>; rise: (a
           </span>
           <span className="relative" style={{ opacity: enter(t, b.time, 0.4) }}>
             <V>t</V>
-            <Sub>时间</Sub>
+            <Sub>Tiempo</Sub>
           </span>
         </span>
       </T>
@@ -392,7 +392,7 @@ function Energy({ t, b, rise }: { t: number; b: Record<string, number>; rise: (a
         <span className="inline-flex items-center gap-[0.3em] tabular">
           <M c={POWER}>1 W</M>
           <M>×</M>
-          <M>1 小时</M>
+          <M>1 hora</M>
           <span style={{ opacity: enter(t, b.wh - 0.3, 0.4) }}>
             <M>=</M>
           </span>
@@ -427,14 +427,14 @@ function Capacity({ t, b }: Pick<StageProps, "t" | "b">) {
         <span className="inline-flex items-center gap-[0.3em] tabular">
           <span className="relative" style={{ opacity: enter(t, b.mah, 0.4) }}>
             <M c={AMP}>3000 mAh</M>
-            <Sub>容量</Sub>
+            <Sub>Capacidad</Sub>
           </span>
           <span style={{ opacity: enter(t, b.cv - 0.2, 0.4) }}>
             <M>×</M>
           </span>
           <span className="relative" style={{ opacity: enter(t, b.cv, 0.4) }}>
             <M c={VOLT}>3.7 V</M>
-            <Sub>电压</Sub>
+            <Sub>Tensión</Sub>
           </span>
           <span style={{ opacity: enter(t, b.cen - 0.3, 0.4) }}>
             <M>≈</M>
@@ -454,13 +454,13 @@ function Capacity({ t, b }: Pick<StageProps, "t" | "b">) {
 
 function Life({ t, b }: Pick<StageProps, "t" | "b">) {
   const rows = [
-    { y: 25, label: "100 mA", value: "约 30 小时", len: 14, at: b.c100, vAt: b.h30 },
-    { y: 42, label: "10 μA", value: "几十年（约 34 年）", len: 56, at: b.c10, vAt: b.yrs },
+    { y: 25, label: "100 mA", value: "unas 30 horas", len: 14, at: b.c100, vAt: b.h30 },
+    { y: 42, label: "10 μA", value: "décadas (unos 34 años)", len: 56, at: b.c10, vAt: b.yrs },
   ]
   return (
     <>
       <T x={50} y={10} size={3.4} color={MUTED} o={enter(t, b.life - 0.1, 0.5)}>
-        一块 <M className="tabular">3000 mAh</M> 的电池
+        Una batería de <M className="tabular">3000 mAh</M>
       </T>
       <Svg>
         {/* empty tracks while the battery is named, filled on each current */}
@@ -494,16 +494,16 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
   return (
     <>
       <T x={50} y={17} size={6} weight={600} o={enter(t, b.outro - 0.25, 0.5)} dy={rise(b.outro - 0.25)}>
-        动手试试
+        Probalo
       </T>
       <T x={50} y={26} size={2.8} color={MUTED} o={enter(t, b.outro + 0.4, 0.5)}>
-        用下面的两个实验台
+        Usá los dos simuladores de abajo
       </T>
       <T x={30} y={36} size={2.8} color={VOLT} className={chip} o={enter(t, b.d1 - 0.1, 0.5)} dy={rise(b.d1, 1)}>
-        拖电压：电阻烧不烧
+        Tensión: ¿se quema la resistencia?
       </T>
       <T x={70} y={36} size={2.8} color={AMP} className={chip} o={enter(t, b.d2 - 0.1, 0.5)} dy={rise(b.d2, 1)}>
-        调电流：电池撑多久
+        Corriente: ¿cuánto dura la batería?
       </T>
       <Svg>
         <g opacity={enter(t, b.d1 + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -515,7 +515,7 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 }
 
 export const film: FilmDef = {
-  title: "功率与能量",
+  title: "Potencia y energía",
   timing,
   poster: 6.4,
   Stage,

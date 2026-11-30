@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "再复杂的电路，连接方式也只有两种：串联和并联。",
+   "text": "Por complicado que sea un circuito, solo hay dos formas de conectar: en serie y en paralelo.",
    "start": 0.9,
    "end": 5.82
   },
   {
    "id": "sA",
-   "text": "串联，是首尾相接，电流只有一条路可走。",
+   "text": "En serie, los componentes van uno a continuación del otro y la corriente tiene un solo camino.",
    "start": 6.52,
    "end": 10.87
   },
   {
    "id": "sB",
-   "text": "所以电流处处相同，电压按阻值来分。",
+   "text": "Por eso la corriente es la misma en todos lados, y la tensión se reparte según el valor.",
    "start": 11.47,
    "end": 14.65
   },
   {
    "id": "sC",
-   "text": "等效电阻是各电阻相加：一千加两千加三千，就是六千欧。",
+   "text": "La resistencia equivalente es la suma: 1 k más 2 k más 3 k da 6 kΩ.",
    "start": 15.25,
    "end": 21.04
   },
   {
    "id": "pA",
-   "text": "并联，是两端分别接在一起，电流可以分成几条路。",
+   "text": "En paralelo, los extremos se conectan entre sí y la corriente se puede dividir en varios caminos.",
    "start": 21.84,
    "end": 26.59
   },
   {
    "id": "pB",
-   "text": "每条路的电压相同，电流各走各的，阻值小的走得多。",
+   "text": "Cada camino tiene la misma tensión; la corriente va por su cuenta, y por la de menor valor pasa más.",
    "start": 27.19,
    "end": 31.69
   },
   {
    "id": "pC",
-   "text": "总电阻比最小的那只还要小，因为多了一条路。",
+   "text": "La resistencia total es menor que la más chica, porque hay un camino más.",
    "start": 32.39,
    "end": 36.21
   },
   {
    "id": "trick",
-   "text": "口算窍门：两只一样的电阻并联，阻值正好减半。",
+   "text": "Truco: dos resistencias iguales en paralelo dan exactamente la mitad.",
    "start": 37.01,
    "end": 42.14
   },
   {
    "id": "brk",
-   "text": "串联断开一处，全都没电；并联断开一只，其他照常。",
+   "text": "En serie, si se corta un punto, se apaga todo; en paralelo, si se corta una, las demás siguen.",
    "start": 42.94,
    "end": 48.29
   },
   {
    "id": "outro",
-   "text": "下面的实验台，切到并联，看总电阻是不是比最小的还小。",
+   "text": "En el simulador de abajo, pasá a paralelo y fijate si la total es menor que la más chica.",
    "start": 48.99,
    "end": 54.39
   }
@@ -102,52 +102,52 @@
   {
    "start": 0.9,
    "end": 5.82,
-   "text": "再复杂的电路，连接方式也只有两种：串联和并联。"
+   "text": "Por complicado que sea un circuito, solo hay dos formas de conectar: en serie y en paralelo."
   },
   {
    "start": 6.52,
    "end": 10.87,
-   "text": "串联，是首尾相接，电流只有一条路可走。"
+   "text": "En serie, los componentes van uno a continuación del otro y la corriente tiene un solo camino."
   },
   {
    "start": 11.47,
    "end": 14.65,
-   "text": "所以电流处处相同，电压按阻值来分。"
+   "text": "Por eso la corriente es la misma en todos lados, y la tensión se reparte según el valor."
   },
   {
    "start": 15.25,
    "end": 21.04,
-   "text": "等效电阻是各电阻相加：1 k 加 2 k 加 3 k，就是 6 kΩ。"
+   "text": "La resistencia equivalente es la suma: 1 k más 2 k más 3 k da 6 kΩ."
   },
   {
    "start": 21.84,
    "end": 26.59,
-   "text": "并联，是两端分别接在一起，电流可以分成几条路。"
+   "text": "En paralelo, los extremos se conectan entre sí y la corriente se puede dividir en varios caminos."
   },
   {
    "start": 27.19,
    "end": 31.69,
-   "text": "每条路的电压相同，电流各走各的，阻值小的走得多。"
+   "text": "Cada camino tiene la misma tensión; la corriente va por su cuenta, y por la de menor valor pasa más."
   },
   {
    "start": 32.39,
    "end": 36.21,
-   "text": "总电阻比最小的那只还要小，因为多了一条路。"
+   "text": "La resistencia total es menor que la más chica, porque hay un camino más."
   },
   {
    "start": 37.01,
    "end": 42.14,
-   "text": "口算窍门：两只一样的电阻并联，阻值正好减半。"
+   "text": "Truco: dos resistencias iguales en paralelo dan exactamente la mitad."
   },
   {
    "start": 42.94,
    "end": 48.29,
-   "text": "串联断开一处，全都没电；并联断开一只，其他照常。"
+   "text": "En serie, si se corta un punto, se apaga todo; en paralelo, si se corta una, las demás siguen."
   },
   {
    "start": 48.99,
    "end": 54.39,
-   "text": "下面的实验台，切到并联，看总电阻是不是比最小的还小。"
+   "text": "En el simulador de abajo, pasá a paralelo y fijate si la total es menor que la más chica."
   }
  ]
 }

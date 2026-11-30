@@ -1,113 +1,117 @@
 import { KclNodeLab } from "@/widgets/basics/KclNodeLab"
 import { VoltageDividerLab } from "@/widgets/basics/VoltageDividerLab"
 
-手头只有 5 V，芯片的引脚却只能接 3.3 V；想用单片机量一块 12 V 的电池，它的 ADC（把电压读成数字的输入口）最多只认 3.3 V。这类问题用两只电阻就能解决，这个电路叫**分压器**。讲它之前，先把上一课的串并联规律升级成两条到处都能用的定律。
+Tenés 5 V, pero el pin del chip solo admite 3.3 V. O querés medir una batería de 12 V con un microcontrolador cuyo ADC (la entrada que convierte una tensión en un número) acepta como máximo 3.3 V. Estos problemas se resuelven con dos resistencias, en un circuito llamado **divisor de tensión**. Antes de verlo, vamos a convertir las reglas de serie y paralelo de la lección anterior en dos leyes que sirven en cualquier circuito.
 
-## 基尔霍夫电流定律（KCL）
+## Ley de corrientes de Kirchhoff (LCK)
 
-**流进一个节点的电流之和，等于流出这个节点的电流之和。**
+**La suma de las corrientes que entran a un nodo es igual a la suma de las que salen.**
 
-**节点**是几根导线接在一起的那个点。电荷不会在节点上堆积，也不会凭空冒出来，所以进多少就出多少。
+Un **nodo** es el punto donde se unen varios cables. Las cargas no se acumulan en el nodo ni aparecen de la nada: lo que entra, sale.
 
-**例：** 5 mA 流进一个节点，一条支路流走 3 mA，另一条支路上一定是 $5 - 3 = 2\ \text{mA}$。
+**Ejemplo:** entran 5 mA a un nodo y por una rama salen 3 mA; por la otra tienen que salir $5 - 3 = 2\ \text{mA}$.
 
 <KclNodeLab />
 
-上一课说「并联的总电流等于各支路电流之和」，就是 KCL 用在并联电路上。
+Lo que dijimos en la lección anterior, "en paralelo, la corriente total es la suma de las ramas", es la LCK aplicada a un circuito en paralelo.
 
-## 基尔霍夫电压定律（KVL）
+## Ley de tensiones de Kirchhoff (LTK)
 
-**沿任意一个闭合回路走一圈，升高的电压之和，等于降低的电压之和。**
+**Al recorrer cualquier lazo cerrado, la suma de las subidas de tensión es igual a la suma de las caídas.**
 
-像爬山：从山脚出发，不管怎么绕，回到原地时上的坡和下的坡一样多。电池让电位升高，电阻让电位降低。
+Es como caminar por una montaña: salís del pie y, des la vuelta que des, al volver al mismo punto subiste lo mismo que bajaste. La pila sube el potencial; las resistencias lo bajan.
 
-**例：** 上一课的 6 V 电池接 1 kΩ、2 kΩ、3 kΩ 串联，三只电阻上的压降是 1 V、2 V、3 V，$6 = 1 + 2 + 3$。
+**Ejemplo:** la pila de 6 V de la lección anterior con 1 kΩ, 2 kΩ y 3 kΩ en serie: las caídas son 1 V, 2 V y 3 V, y $6 = 1 + 2 + 3$.
 
-| 定律 | 管什么 | 一句话 |
+| Ley | Qué rige | En una frase |
 | --- | --- | --- |
-| KCL | 一个节点上的电流 | 流进的等于流出的 |
-| KVL | 一个回路上的电压 | 升高的等于降低的 |
+| LCK | las corrientes en un nodo | lo que entra es igual a lo que sale |
+| LTK | las tensiones en un lazo | lo que sube es igual a lo que baja |
 
-这两条定律对任何电路都成立，里面是电阻、二极管还是三极管都一样。
+Las dos leyes valen para cualquier circuito, tenga resistencias, diodos o transistores.
 
-## 分压器
+<Note title="Siglas en inglés">
+En hojas de datos y bibliografía en inglés vas a ver KCL (Kirchhoff's current law) y KVL (Kirchhoff's voltage law). Son las mismas leyes.
+</Note>
 
-两只电阻串联接在输入电压 $V_{\text{in}}$ 上，从中间引出一根线，就是分压器。输出电压 $V_{\text{out}}$ 是下面那只电阻 $R_2$ 两端的电压。
+## El divisor de tensión
 
-串联电流是 $I = V_{\text{in}} / (R_1 + R_2)$，$R_2$ 上的压降是 $I \times R_2$，所以：
+Dos resistencias en serie conectadas a una tensión de entrada $V_{\text{in}}$, con un cable que sale del punto medio: eso es un divisor de tensión. La tensión de salida $V_{\text{out}}$ es la que hay sobre la resistencia de abajo, $R_2$.
+
+La corriente en serie es $I = V_{\text{in}} / (R_1 + R_2)$ y la caída en $R_2$ es $I \times R_2$; entonces:
 
 $$
 V_{\text{out}} = V_{\text{in}} \times \frac{R_2}{R_1 + R_2}
 $$
 
-**例：** $V_{\text{in}}$ = 5 V，$R_1$ = 10 kΩ，$R_2$ = 20 kΩ：
+**Ejemplo:** $V_{\text{in}}$ = 5 V, $R_1$ = 10 kΩ, $R_2$ = 20 kΩ:
 
 $$
 V_{\text{out}} = 5\ \text{V} \times \frac{20}{10 + 20} \approx 3.33\ \text{V}
 $$
 
-| 情况 | 输出 |
+| Caso | Salida |
 | --- | --- |
-| $R_1 = R_2$ | 正好是输入的一半 |
-| $R_2$ 远大于 $R_1$ | 接近 $V_{\text{in}}$ |
-| $R_2$ 远小于 $R_1$ | 接近 0 |
-| 两只电阻同时放大 10 倍 | 不变，输出只看比值 |
+| $R_1 = R_2$ | exactamente la mitad de la entrada |
+| $R_2$ mucho mayor que $R_1$ | cerca de $V_{\text{in}}$ |
+| $R_2$ mucho menor que $R_1$ | cerca de 0 |
+| las dos resistencias multiplicadas por 10 | no cambia: la salida solo depende de la relación |
 
 <VoltageDividerLab />
 
-电路图上能直接读出两条定律。KVL：$R_1$ 上的压降加上 $V_{\text{out}}$，等于 $V_{\text{in}}$。KCL：接上负载后，$I_1 = I_2 + I_L$。
+En el esquema se pueden leer las dos leyes. LTK: la caída en $R_1$ más $V_{\text{out}}$ es igual a $V_{\text{in}}$. LCK: con la carga conectada, $I_1 = I_2 + I_L$.
 
-## 负载效应
+## Efecto de carga
 
-分压公式有个前提：输出端什么都不接（**空载**），不往外流电流。一旦接上**负载**（任何从输出端取电的东西），负载电阻 $R_L$ 就和 $R_2$ 并联，下半部分的电阻变小，$V_{\text{out}}$ 跟着下降。这叫**负载效应**。
+La fórmula del divisor supone que a la salida no hay nada conectado (**en vacío**), es decir, que no sale corriente. Apenas conectás una **carga** (cualquier cosa que tome corriente de la salida), su resistencia $R_L$ queda en paralelo con $R_2$: la parte de abajo baja su resistencia y $V_{\text{out}}$ cae. Esto se llama **efecto de carga**.
 
-**例：** 上面的分压器接一个 10 kΩ 的负载。20 kΩ 和 10 kΩ 并联是 6.67 kΩ：
+**Ejemplo:** al divisor de arriba le conectamos una carga de 10 kΩ. 20 kΩ en paralelo con 10 kΩ da 6.67 kΩ:
 
 $$
 V_{\text{out}} = 5\ \text{V} \times \frac{6.67}{10 + 6.67} = 2\ \text{V}
 $$
 
-3.33 V 掉到了 2 V。在实验台上打开「接上负载」，能看到同样的数字。
+Los 3.33 V bajaron a 2 V. Si activás "Conectar carga" en el simulador, vas a ver los mismos números.
 
-<Tip title="10 倍规则">
-负载电阻至少是 $R_2$ 的 10 倍时，输出被拉低不到 10%，一般可以接受。
+<Tip title="La regla del 10">
+Si la carga es al menos 10 veces mayor que $R_2$, la salida baja menos de un 10 %, lo que en general es aceptable.
 
-更准确的说法：对负载来说，分压器像一个内阻等于 $R_1$、$R_2$ 并联值的电源。负载比这个内阻大得越多，输出越稳。
+Dicho con más precisión: para la carga, el divisor se comporta como una fuente con resistencia interna igual al paralelo de $R_1$ y $R_2$. Cuanto más grande sea la carga respecto de esa resistencia interna, más estable es la salida.
 </Tip>
 
 <Quiz
-  question="10 kΩ + 10 kΩ 的分压器把 5 V 分成 2.5 V。在输出端再接一个 10 kΩ 的负载，输出电压会怎样？"
-  options={["仍然是 2.5 V", "降到约 1.67 V", "升到约 3.33 V"]}
+  question="Un divisor de 10 kΩ + 10 kΩ convierte 5 V en 2.5 V. Si a la salida le conectás una carga de 10 kΩ, ¿qué pasa con la tensión de salida?"
+  options={["Sigue en 2.5 V", "Baja a unos 1.67 V", "Sube a unos 3.33 V"]}
   answer={1}
-  explain="负载和 R2 并联后是 5 kΩ，Vout = 5 V × 5 ÷ (10 + 5) ≈ 1.67 V。"
+  explain="La carga en paralelo con R2 da 5 kΩ, y Vout = 5 V × 5 ÷ (10 + 5) ≈ 1.67 V."
 />
 
-## 用在哪，不能用在哪
+## Dónde se usa y dónde no
 
-| 用途 | 做法 |
+| Uso | Cómo |
 | --- | --- |
-| ADC 采样电池电压 | 3 节锂电池串联，充满是 12.6 V。用 30 kΩ 和 10 kΩ 分成 1/4，得到 3.15 V，在 3.3 V 以内 |
-| 电位器 | 滑动触点把一条电阻分成两段，就是比例可调的分压器。音量旋钮用的就是它 |
-| 电平转换 | 5 V 的信号经 10 kΩ 和 20 kΩ 分成 3.33 V，送给 3.3 V 的输入引脚。只适合单向、低速的信号 |
+| Medir la tensión de una batería con el ADC | 3 celdas de litio en serie dan 12.6 V con carga completa. Con 30 kΩ y 10 kΩ se divide por 4: 3.15 V, dentro de los 3.3 V |
+| Potenciómetro | el cursor parte una resistencia en dos tramos: es un divisor de relación ajustable. Es lo que hay en una perilla de volumen |
+| Adaptar niveles | una señal de 5 V pasa por 10 kΩ y 20 kΩ y queda en 3.33 V para una entrada de 3.3 V. Solo sirve para señales lentas y en un solo sentido |
 
-这些用法的共同点：后面接的是 ADC 或芯片的输入引脚，几乎不取电流，负载效应可以忽略。
+Todos estos usos tienen algo en común: lo que va después es un ADC o una entrada de chip, que casi no toma corriente, así que el efecto de carga es despreciable.
 
-阻值取太小费电，取太大容易受干扰，也更怕负载。常用范围是 1 kΩ 到 100 kΩ。
+Con valores muy bajos se desperdicia energía; con valores muy altos, el divisor capta más ruido y sufre más con la carga. El rango habitual va de 1 kΩ a 100 kΩ.
 
-<Warn title="分压器不能当电源用">
-想用分压器从 5 V 分出 3.3 V 给模块供电，行不通。模块的耗电一变，它的等效电阻就变，输出电压跟着乱跳。把两只电阻取得很小能减轻这个问题，但电阻自己会白白耗掉大量的电，还会发烫。给电路供电要用稳压器，比如 AMS1117-3.3。
+<Warn title="Un divisor no sirve como fuente de alimentación">
+Querer sacar 3.3 V de 5 V con un divisor para alimentar un módulo no funciona. Cuando cambia el consumo del módulo, cambia su resistencia equivalente y la tensión de salida salta. Con resistencias muy bajas el problema se reduce, pero las propias resistencias desperdician mucha energía y calientan. Para alimentar un circuito se usa un regulador, por ejemplo un AMS1117-3.3.
 </Warn>
 
 <Quiz
-  question="R1 = 30 kΩ，R2 = 10 kΩ，输入 12 V，空载时输出是多少？"
+  question="Con R1 = 30 kΩ, R2 = 10 kΩ y 12 V de entrada, ¿cuánto vale la salida en vacío?"
   options={["3 V", "4 V", "9 V"]}
   answer={0}
-  explain="Vout = 12 V × 10 ÷ (30 + 10) = 3 V。9 V 是 R1 上的压降，把 R1 和 R2 弄反就会得到它。"
+  explain="Vout = 12 V × 10 ÷ (30 + 10) = 3 V. 9 V es la caída en R1: es lo que obtenés si confundís R1 con R2."
 />
 
-## 小结
+## Resumen
 
-- **KCL**：流进节点的电流等于流出的电流。**KVL**：沿回路走一圈，升高的电压等于降低的电压。
-- **分压器**：$V_{\text{out}} = V_{\text{in}} \times R_2 / (R_1 + R_2)$，输出只取决于两只电阻的比值。
-- 接上负载后，$R_L$ 和 $R_2$ 并联，输出被拉低。负载电阻要比 $R_2$ 大 10 倍以上。
-- 分压器适合给 ADC 和输入引脚提供电压，不能用来给负载供电。
+- **LCK**: la corriente que entra a un nodo es igual a la que sale. **LTK**: al recorrer un lazo, lo que sube es igual a lo que baja.
+- **Divisor de tensión**: $V_{\text{out}} = V_{\text{in}} \times R_2 / (R_1 + R_2)$; la salida solo depende de la relación entre las dos resistencias.
+- Con carga, $R_L$ queda en paralelo con $R_2$ y la salida baja. La carga tiene que ser más de 10 veces mayor que $R_2$.
+- El divisor sirve para dar tensión a un ADC o a una entrada; no sirve para alimentar una carga.

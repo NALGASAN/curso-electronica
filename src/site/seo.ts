@@ -84,7 +84,7 @@ export function pageHtml(html: string, page: PageMeta | undefined): string {
         `<link rel="canonical" href="${esc(url!)}" />`,
         `<meta property="og:type" content="${page.path.startsWith("/learn/") ? "article" : "website"}" />`,
         `<meta property="og:site_name" content="${SITE.name}" />`,
-        `<meta property="og:locale" content="zh_CN" />`,
+        `<meta property="og:locale" content="es_AR" />`,
         `<meta property="og:url" content="${esc(url!)}" />`,
         `<meta property="og:title" content="${esc(title)}" />`,
         `<meta property="og:description" content="${esc(description)}" />`,

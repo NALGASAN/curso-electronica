@@ -10,8 +10,8 @@ const MUTED = "var(--muted-foreground)"
 const LINE = "var(--border)"
 
 /*
- * 电压、电流与电阻, 62 s. Scenes, each keyed to the words that introduce it:
- *   title → three cards fill in (电流 I, 电压 V, 电阻 R)
+ * Tensión, corriente y resistencia, 62 s. Scenes, each keyed to the words that introduce it:
+ *   title → three cards fill in (Corriente I, Tensión V, Resistencia R)
  *   → current: free electrons jiggle, then drift; more charge per second = bigger reading
  *   → voltage: a loop whose charges stand still until the battery pushes; the 1.5 V gauge between + and −
  *   → resistance: a clear lane and a lane full of obstacles, the charges crawl through it
@@ -83,15 +83,15 @@ function Stage({ t, b, still }: StageProps) {
 
 function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at: number, d?: number) => number }) {
   const cards = [
-    { x: 21, letter: "I", word: "电流", color: AMP, at: b.iI },
-    { x: 50, letter: "V", word: "电压", color: VOLT, at: b.iV },
-    { x: 79, letter: "R", word: "电阻", color: undefined, at: b.iR },
+    { x: 21, letter: "I", word: "Corriente", color: AMP, at: b.iI },
+    { x: 50, letter: "V", word: "Tensión", color: VOLT, at: b.iV },
+    { x: 79, letter: "R", word: "Resistencia", color: undefined, at: b.iR },
   ]
   const frame = enter(t, b.intro + 1.2, 0.6)
   return (
     <>
       <T x={50} y={12} size={7.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        电压、电流与电阻
+        Tensión, corriente y resistencia
       </T>
       <Svg>
         {cards.map((c) => (
@@ -147,22 +147,22 @@ function Current({ t, b, still }: StageProps) {
         <path d="M70 12 V36" stroke={MUTED} strokeWidth={0.28} strokeDasharray="1 1" opacity={cross} />
       </Svg>
       <T x={26} y={39.5} size={2.6} color={MUTED} o={enter(t, b.elec, 0.5)}>
-        导线里的自由电子
+        Electrones libres en el cable
       </T>
       <T x={70} y={39.5} size={2.6} color={MUTED} o={cross}>
-        每秒流过这里的电荷
+        Carga que pasa por acá cada segundo
       </T>
       <T x={65} y={9} size={3.6} font="var" color={AMP} o={enter(t, b.curI, 0.5)}>
         I
       </T>
       <T x={34} y={48} size={2.8} anchor="end" color={MUTED} o={enter(t, b.curI + 0.8)}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={37} y={48} size={5} anchor="start" weight={600} color={AMP} o={enter(t, b.curI + 0.8)} className="tabular">
         {Math.round(amps)} A
       </T>
       <T x={92} y={48} size={2.8} anchor="end" color={MUTED} o={enter(t, b.amp)}>
-        单位：安培（A）
+        Unidad: ampere (A)
       </T>
     </>
   )
@@ -269,7 +269,7 @@ function Voltage({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={g.L - 5} y={g.mid} size={3.2} anchor="end" color={MUTED} o={enter(t, b.voltV, 0.45)}>
-        电压 <V c={VOLT}>V</V>
+        Tensión <V c={VOLT}>V</V>
       </T>
       <T x={g.L + 3.2} y={20.5} size={3} color={VOLT} o={pts} weight={600}>
         +
@@ -278,10 +278,10 @@ function Voltage({ t, b, still }: StageProps) {
         −
       </T>
       <T x={60} y={11.5} size={2.6} anchor="start" color={MUTED} o={pts}>
-        正极 · 高
+        Positivo · alto
       </T>
       <T x={60} y={43} size={2.6} anchor="start" color={MUTED} o={pts}>
-        负极 · 低
+        Negativo · bajo
       </T>
       <T x={79} y={27.5} size={5.6} anchor="start" weight={600} color={VOLT} o={enter(t, b.v15, 0.5)} className="tabular">
         1.5 V
@@ -322,16 +322,16 @@ function Resistance({ t, b, still }: StageProps) {
         {lane(42, phaseB, 7, still ? 0 : 0.5 + shake)}
       </Svg>
       <T x={8} y={10.5} size={2.8} anchor="start" color={MUTED} o={enter(t, b.res - 0.1, 0.5)}>
-        铜导线：几乎不阻碍
+        Cable de cobre: casi no se opone
       </T>
       <T x={8} y={31.5} size={2.8} anchor="start" color={MUTED} o={enter(t, b.block, 0.5)}>
-        材料里的原子挡着路
+        Los átomos del material estorban el paso
       </T>
       <T x={42} y={31.5} size={3.4} anchor="start" o={enter(t, b.resR, 0.45)}>
-        电阻 <V>R</V>
+        Resistencia <V>R</V>
       </T>
       <T x={92} y={31.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.ohm, 0.45)}>
-        单位：欧姆（Ω）
+        Unidad: ohm (Ω)
       </T>
     </>
   )
@@ -384,9 +384,9 @@ function Water({ t, b, still }: StageProps) {
           <path d="M66 41.5 H71 M69.6 40.3 L71 41.5 L69.6 42.7" opacity={enter(t, b.pipe + 0.1)} />
         </g>
       </Svg>
-      {row(21.5, b.pump, "水泵", <>电池 · <V c={VOLT}>V</V></>)}
-      {row(31.5, b.wflow, "水流", <>电流 · <V c={AMP}>I</V></>)}
-      {row(41.5, b.pipe, "细管子", <>电阻 · <V>R</V></>)}
+      {row(21.5, b.pump, "Bomba", <>Pila · <V c={VOLT}>V</V></>)}
+      {row(31.5, b.wflow, "Caudal", <>Corriente · <V c={AMP}>I</V></>)}
+      {row(41.5, b.pipe, "Caño fino", <>Resistencia · <V>R</V></>)}
     </>
   )
 }
@@ -434,14 +434,14 @@ function Closed({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={31} y={50} size={2.8} color={MUTED} o={enter(t, b.closed, 0.45) * (1 - enter(t, b.cut - 0.1, 0.3))}>
-        闭合回路
+        Circuito cerrado
       </T>
       <T x={31} y={50} size={2.8} color={MUTED} o={enter(t, b.cut, 0.45)}>
-        回路断开
+        Circuito abierto
       </T>
-      <Readout y={18} label="电压" letter="V" color={VOLT} o={rowO(b.loop - 0.2)} value="5 V" />
-      <Readout y={28} label="电阻" letter="R" o={rowO(b.loop)} value="1 kΩ" />
-      <Readout y={38} label="电流" letter="I" color={AMP} o={rowO(b.closed)} value={`${Math.round(mA)} mA`} />
+      <Readout y={18} label="Tensión" letter="V" color={VOLT} o={rowO(b.loop - 0.2)} value="5 V" />
+      <Readout y={28} label="Resistencia" letter="R" o={rowO(b.loop)} value="1 kΩ" />
+      <Readout y={38} label="Corriente" letter="I" color={AMP} o={rowO(b.closed)} value={`${Math.round(mA)} mA`} />
       <Svg>
         <g stroke={LINE} strokeWidth={0.12}>
           <path d="M62 23 H90" opacity={rowO(b.loop)} />
@@ -488,7 +488,7 @@ function Rules({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={8} size={2.8} color={MUTED} o={enter(t, b.rule - 0.2, 0.5)}>
-        两条规律
+        Dos reglas
       </T>
       <Svg>
         <path d="M50 14 V46" stroke={LINE} strokeWidth={0.2} opacity={right} />
@@ -502,22 +502,22 @@ function Rules({ t, b }: Pick<StageProps, "t" | "b">) {
         {arrow(75, enter(t, b.ilow - 0.2, 0.4))}
       </Svg>
       <T x={14} y={47.5} size={2.8} color={MUTED} o={left}>
-        电压 <V c={VOLT}>V</V>
+        Tensión <V c={VOLT}>V</V>
       </T>
       <T x={36} y={47.5} size={2.8} color={MUTED} o={left}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={64} y={47.5} size={2.8} color={MUTED} o={right}>
-        电阻 <V>R</V>
+        Resistencia <V>R</V>
       </T>
       <T x={86} y={47.5} size={2.8} color={MUTED} o={right}>
-        电流 <V c={AMP}>I</V>
+        Corriente <V c={AMP}>I</V>
       </T>
       <T x={25} y={24} size={3} weight={600} color={AMP} o={enter(t, b.ihigh, 0.4)}>
-        越大
+        Más grande
       </T>
       <T x={75} y={24} size={3} weight={600} color={AMP} o={enter(t, b.ilow, 0.4)}>
-        越小
+        Más chica
       </T>
     </>
   )
@@ -530,19 +530,19 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
   return (
     <>
       <T x={50} y={17} size={6} weight={600} o={enter(t, b.outro - 0.25, 0.5)} dy={rise(b.outro - 0.25)}>
-        动手试试
+        Probalo
       </T>
       <T x={50} y={26} size={2.8} color={MUTED} o={enter(t, b.outro + 0.4, 0.5)}>
-        用下面的实验台
+        Usá el simulador de abajo
       </T>
       <T x={25} y={36} size={3} color={VOLT} className={chip} o={enter(t, b.drag, 0.5)} dy={rise(b.drag, 1)}>
-        电压滑块
+        Control de tensión
       </T>
       <T x={50} y={36} size={3} className={chip} o={enter(t, b.drag + 0.9, 0.5)} dy={rise(b.drag + 0.9, 1)}>
-        电阻滑块
+        Control de resistencia
       </T>
       <T x={75} y={36} size={3} color={AMP} className={chip} o={enter(t, b.sw - 0.2, 0.5)} dy={rise(b.sw - 0.2, 1)}>
-        断开开关
+        AbiertoInterruptor
       </T>
       <Svg>
         <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -554,7 +554,7 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 }
 
 export const film: FilmDef = {
-  title: "电压、电流与电阻",
+  title: "Tensión, corriente y resistencia",
   timing,
   poster: 7.0,
   Stage,

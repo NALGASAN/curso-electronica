@@ -89,19 +89,19 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at
   return (
     <>
       <T x={50} y={12} size={6.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        分压器与基尔霍夫定律
+        Divisor de tensión y leyes de Kirchhoff
       </T>
       <T x={17} y={31} size={6.4} weight={600} color={VOLT} o={enter(t, b.v5, 0.4)} dy={rise(b.v5, 1)} className="tabular">
         <M>5 V</M>
       </T>
       <T x={17} y={38.5} size={2.8} color={MUTED} o={enter(t, b.v5 + 0.1, 0.4)}>
-        电源
+        Fuente
       </T>
       <T x={83} y={31} size={6.4} weight={600} color={VOLT} o={enter(t, b.v33, 0.4)} dy={rise(b.v33, 1)} className="tabular">
         <M>3.3 V</M>
       </T>
       <T x={83} y={38.5} size={2.8} color={MUTED} o={enter(t, b.v33 + 0.1, 0.4)}>
-        引脚最多承受
+        Lo máximo que aguanta el pin
       </T>
       <Svg>
         <Draw d={`M30 31 H36 ${zig(36, 31, 48, 31, 5, 1.6)} ${zig(52, 31, 64, 31, 5, 1.6)} M48 31 H52 M64 31 H70`} p={pair} />
@@ -166,10 +166,10 @@ function Build({ t, b, still }: StageProps) {
         <sub style={{ fontSize: "0.6em" }}>out</sub>
       </T>
       <T x={x + 38} y={NODE + 6} size={2.6} anchor="start" color={MUTED} o={enter(t, b.out, 0.45)}>
-        输出
+        Salida
       </T>
       <T x={x + 10.5} y={(R2A + R2B) / 2} size={2.8} anchor="start" color={VOLT} o={low}>
-        <Rn n="2" c={VOLT} /> 上的电压
+        Tensión en <Rn n="2" c={VOLT} />
       </T>
     </>
   )
@@ -186,7 +186,7 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
           <span className="relative" style={{ opacity: enter(t, b.vo - 0.1, 0.4) }}>
             <V c={VOLT}>V</V>
             <sub style={{ fontSize: "0.6em" }}>out</sub>
-            <Sub>输出电压</Sub>
+            <Sub>Tensión de salida</Sub>
           </span>
           <span style={{ opacity: enter(t, b.vo + 0.3, 0.4) }}>
             <M>=</M>
@@ -194,7 +194,7 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
           <span className="relative" style={{ opacity: enter(t, b.vi, 0.4) }}>
             <V c={VOLT}>V</V>
             <sub style={{ fontSize: "0.6em" }}>in</sub>
-            <Sub>输入电压</Sub>
+            <Sub>Tensión de entrada</Sub>
           </span>
           <span style={{ opacity: enter(t, b.vi + 0.3, 0.4) }}>
             <M>×</M>
@@ -215,7 +215,7 @@ function Formula({ t, b }: Pick<StageProps, "t" | "b">) {
         <Rn n="2" c={VOLT} />
       </T>
       <T x={50} y={48.5} size={2.8} color={MUTED} o={enter(t, b.ratio + 0.9, 0.5)}>
-        <Rn n="2" /> 占总电阻的比例
+        Fracción de la resistencia total que es <Rn n="2" />
       </T>
     </>
   )
@@ -293,7 +293,7 @@ function Kvl({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={9} size={2.8} color={MUTED} o={enter(t, b.kvl - 0.1, 0.5)}>
-        沿回路走一圈
+        Recorriendo el lazo
       </T>
       <Svg>
         <path d={`M12 ${BASE} H88`} stroke={LINE} strokeWidth={0.25} opacity={enter(t, b.kvl - 0.1, 0.5)} />
@@ -313,7 +313,7 @@ function Kvl({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>5 V</M>
       </T>
       <T x={28} y={15} size={3} color={MUTED} o={enter(t, b.lap + 0.3, 0.4)}>
-        电池升高
+        La pila sube
       </T>
       <T x={78} y={BASE - 5 * VS + h1 / 2} size={3} anchor="start" color={VOLT} weight={600} o={enter(t, b.k167, 0.4)} className="tabular">
         <span className="inline-flex items-center gap-[0.3em]">
@@ -326,7 +326,7 @@ function Kvl({ t, b }: Pick<StageProps, "t" | "b">) {
         </span>
       </T>
       <T x={68} y={15} size={3} color={MUTED} o={enter(t, b.k167, 0.4)}>
-        电阻降低
+        Las resistencias bajan
       </T>
       <T x={48} y={32} size={7} o={enter(t, b.k5 - 0.1, 0.4)}>
         <M>=</M>
@@ -357,7 +357,7 @@ function Kcl({ t, b, still }: StageProps) {
         <Flow x0={nodeX} y0={41} x1={90} y1={41} phase={outBase * 2 * 1.2 + 11} o={enter(t, b.outc, 0.4)} />
       </Svg>
       <T x={nodeX} y={36} size={2.8} anchor="start" color={MUTED} o={enter(t, b.node, 0.4)} dy={0}>
-        <span style={{ marginLeft: "3.5cqw" }}>节点</span>
+        <span style={{ marginLeft: "3.5cqw" }}>Nodo</span>
       </T>
       <T x={28} y={24.5} size={4} weight={600} color={AMP} o={enter(t, b.inn, 0.4)} className="tabular">
         <M>5 mA</M>
@@ -405,7 +405,7 @@ function Load({ t, b, still }: StageProps) {
         <M>20 kΩ</M>
       </T>
       <T x={x + 34} y={(R2A + R2B) / 2 - 2.8} size={2.8} anchor="start" o={loadP}>
-        负载 <V>R</V>
+        Carga <V>R</V>
         <sub style={{ fontSize: "0.6em" }}>L</sub>
       </T>
       <T x={x + 34} y={(R2A + R2B) / 2 + 2.8} size={2.8} anchor="start" o={loadP} className="tabular">
@@ -415,14 +415,14 @@ function Load({ t, b, still }: StageProps) {
         <M>20 kΩ ∥ 10 kΩ ≈ 6.67 kΩ</M>
       </T>
       <T x={78} y={15} size={2.6} anchor="start" color={MUTED} o={enter(t, b.ld, 0.5)}>
-        输出 <V c={VOLT}>V</V>
+        Salida <V c={VOLT}>V</V>
         <sub style={{ fontSize: "0.6em" }}>out</sub>
       </T>
       <T x={95} y={24} size={5.4} anchor="end" weight={600} color={VOLT} o={enter(t, b.ld, 0.5)} className="tabular">
         <M>{vout.toFixed(2)} V</M>
       </T>
       <T x={95} y={31} size={3} anchor="end" weight={600} color={BAD} o={enter(t, b.drop + 0.4, 0.5)}>
-        <M>↓</M> 被拉低
+        <M>↓</M> baja
       </T>
     </>
   )
@@ -468,7 +468,7 @@ function Ten({ t, b }: Pick<StageProps, "t" | "b">) {
         3.33 V
       </T>
       <T x={GX + 1} y={gy(4) - 4} size={2.4} anchor="start" color={MUTED} o={axes}>
-        输出 <V c={VOLT}>V</V>
+        Salida <V c={VOLT}>V</V>
         <sub style={{ fontSize: "0.6em" }}>out</sub>
       </T>
       {([1, 10, 100] as const).map((r) => (
@@ -477,19 +477,19 @@ function Ten({ t, b }: Pick<StageProps, "t" | "b">) {
         </T>
       ))}
       <T x={gx(100) + 6} y={GY} size={2.4} anchor="start" color={MUTED} o={axes}>
-        负载 ÷ <Rn n="2" />
+        Carga ÷ <Rn n="2" />
       </T>
       <T x={gx(1)} y={gy(3.33) - 3} size={2.4} color={MUTED} o={enter(t, b.ten, 0.5)}>
-        空载
+        En vacío
       </T>
       <T x={gx(10) + 1.5} y={gy(vOut(10)) + 11} size={3} weight={600} anchor="start" o={mark}>
-        十倍
+        Diez veces
       </T>
       <T x={90} y={22} size={4.2} weight={600} color={GOOD} o={band}>
-        基本稳住
+        Casi estable
       </T>
       <T x={90} y={29} size={2.8} color={MUTED} o={enter(t, b.tenx + 0.3, 0.5)} className="tabular">
-        只低 3%
+        Solo 3 % menos
       </T>
     </>
   )
@@ -499,8 +499,8 @@ function Ten({ t, b }: Pick<StageProps, "t" | "b">) {
 
 function Use({ t, b }: Pick<StageProps, "t" | "b">) {
   const cards = [
-    { x: 27, ok: true, title: "给读数的引脚", sub: "12 V 电池 → 3 V，送进 ADC", at: b.adc, text: b.use - 0.1 },
-    { x: 73, ok: false, title: "给模块供电", sub: "耗电一变，输出就乱跳", at: b.nopow - 0.3, text: b.nopow - 1.2 },
+    { x: 27, ok: true, title: "A un pin de lectura", sub: "Batería de 12 V → 3 V, al ADC", at: b.adc, text: b.use - 0.1 },
+    { x: 73, ok: false, title: "Para alimentar un módulo", sub: "si cambia el consumo, la salida salta", at: b.nopow - 0.3, text: b.nopow - 1.2 },
   ]
   return (
     <>
@@ -535,16 +535,16 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
   return (
     <>
       <T x={50} y={17} size={6} weight={600} o={enter(t, b.outro - 0.25, 0.5)} dy={rise(b.outro - 0.25)}>
-        动手试试
+        Probalo
       </T>
       <T x={50} y={26} size={2.8} color={MUTED} o={enter(t, b.outro + 0.4, 0.5)}>
-        用下面的两个实验台
+        Usá los dos simuladores de abajo
       </T>
       <T x={30} y={36} size={2.8} color={AMP} className={chip} o={enter(t, b.d1 - 0.1, 0.5)} dy={rise(b.d1, 1)}>
-        节点实验台：电流定律
+        Simulador del nodo: ley de corrientes
       </T>
       <T x={70} y={36} size={2.8} color={VOLT} className={chip} o={enter(t, b.d2 - 0.1, 0.5)} dy={rise(b.d2, 1)}>
-        分压器实验台
+        Simulador del divisor de tensión
       </T>
       <Svg>
         <g opacity={enter(t, b.d1 + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -556,7 +556,7 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
 }
 
 export const film: FilmDef = {
-  title: "分压器与基尔霍夫定律",
+  title: "Divisor de tensión y leyes de Kirchhoff",
   timing,
   poster: 6.4,
   Stage,

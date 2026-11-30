@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "所有电路，都靠三个量来描述：电流、电压、电阻。",
+   "text": "Todo circuito se describe con tres magnitudes: corriente, tensión y resistencia.",
    "start": 0.9,
    "end": 7.0
   },
   {
    "id": "cur",
-   "text": "金属导线里有自由电子，它们朝一个方向流动，就是电流。",
+   "text": "En un cable metálico hay electrones libres; cuando se mueven en un mismo sentido, eso es la corriente.",
    "start": 7.7,
    "end": 12.41
   },
   {
    "id": "unit",
-   "text": "每秒流过的电荷越多，电流越大，单位是安培。",
+   "text": "Cuanta más carga pasa por segundo, mayor es la corriente. Se mide en amperes.",
    "start": 13.01,
    "end": 17.29
   },
   {
    "id": "volt",
-   "text": "电荷不会自己动，得有东西推它，这个推力就是电压。",
+   "text": "Las cargas no se mueven solas: algo tiene que empujarlas. Ese empuje es la tensión.",
    "start": 18.09,
    "end": 23.06
   },
   {
    "id": "volt2",
-   "text": "电压永远是两点之间的量：电池正极比负极高一点五伏。",
+   "text": "La tensión siempre es entre dos puntos: el positivo de la pila está 1.5 V por encima del negativo.",
    "start": 23.66,
    "end": 28.63
   },
   {
    "id": "res",
-   "text": "电荷穿过材料，总会被阻碍，这种阻碍叫电阻，单位是欧姆。",
+   "text": "Al atravesar un material, las cargas siempre encuentran oposición. Esa oposición es la resistencia, y se mide en ohms.",
    "start": 29.43,
    "end": 35.92
   },
   {
    "id": "water",
-   "text": "用水来想象：水泵是电池，水流是电流，细管子是电阻。",
+   "text": "Pensalo con agua: la bomba es la pila, el caudal es la corriente y el caño fino es la resistencia.",
    "start": 36.72,
    "end": 42.54
   },
   {
    "id": "loop",
-   "text": "电流只在闭合的回路里流动，断开一处，电流就归零。",
+   "text": "La corriente solo circula por un lazo cerrado: si se corta en un punto, cae a cero.",
    "start": 43.34,
    "end": 47.68
   },
   {
    "id": "rule",
-   "text": "实验会告诉你：电压越高，电流越大；电阻越大，电流越小。",
+   "text": "El experimento te va a mostrar: a más tensión, más corriente; a más resistencia, menos corriente.",
    "start": 48.48,
    "end": 54.63
   },
   {
    "id": "outro",
-   "text": "下面的实验台，拖动电压和电阻滑块，再试着断开开关。",
+   "text": "En el simulador de abajo, mové la tensión y la resistencia, y después probá abrir el interruptor.",
    "start": 55.23,
    "end": 60.37
   }
@@ -107,52 +107,52 @@
   {
    "start": 0.9,
    "end": 7.0,
-   "text": "所有电路，都靠三个量来描述：电流、电压、电阻。"
+   "text": "Todo circuito se describe con tres magnitudes: corriente, tensión y resistencia."
   },
   {
    "start": 7.7,
    "end": 12.41,
-   "text": "金属导线里有自由电子，它们朝一个方向流动，就是电流。"
+   "text": "En un cable metálico hay electrones libres; cuando se mueven en un mismo sentido, eso es la corriente."
   },
   {
    "start": 13.01,
    "end": 17.29,
-   "text": "每秒流过的电荷越多，电流越大，单位是安培。"
+   "text": "Cuanta más carga pasa por segundo, mayor es la corriente. Se mide en amperes."
   },
   {
    "start": 18.09,
    "end": 23.06,
-   "text": "电荷不会自己动，得有东西推它，这个推力就是电压。"
+   "text": "Las cargas no se mueven solas: algo tiene que empujarlas. Ese empuje es la tensión."
   },
   {
    "start": 23.66,
    "end": 28.63,
-   "text": "电压永远是两点之间的量：电池正极比负极高 1.5 V。"
+   "text": "La tensión siempre es entre dos puntos: el positivo de la pila está 1.5 V por encima del negativo."
   },
   {
    "start": 29.43,
    "end": 35.92,
-   "text": "电荷穿过材料，总会被阻碍，这种阻碍叫电阻，单位是欧姆。"
+   "text": "Al atravesar un material, las cargas siempre encuentran oposición. Esa oposición es la resistencia, y se mide en ohms."
   },
   {
    "start": 36.72,
    "end": 42.54,
-   "text": "用水来想象：水泵是电池，水流是电流，细管子是电阻。"
+   "text": "Pensalo con agua: la bomba es la pila, el caudal es la corriente y el caño fino es la resistencia."
   },
   {
    "start": 43.34,
    "end": 47.68,
-   "text": "电流只在闭合的回路里流动，断开一处，电流就归零。"
+   "text": "La corriente solo circula por un lazo cerrado: si se corta en un punto, cae a cero."
   },
   {
    "start": 48.48,
    "end": 54.63,
-   "text": "实验会告诉你：电压越高，电流越大；电阻越大，电流越小。"
+   "text": "El experimento te va a mostrar: a más tensión, más corriente; a más resistencia, menos corriente."
   },
   {
    "start": 55.23,
    "end": 60.37,
-   "text": "下面的实验台，拖动电压和电阻滑块，再试着断开开关。"
+   "text": "En el simulador de abajo, mové la tensión y la resistencia, y después probá abrir el interruptor."
   }
  ]
 }

@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "只有五伏，引脚却只认三点三伏。两只电阻，就能解决。",
+   "text": "Tenés 5 V, pero el pin solo admite 3.3 V. Con dos resistencias se resuelve.",
    "start": 0.9,
    "end": 7.1
   },
   {
    "id": "build",
-   "text": "两只电阻串联，从中间引出一根线，输出就是下面那只上的电压。",
+   "text": "Dos resistencias en serie y un cable desde el medio: la salida es la tensión sobre la de abajo.",
    "start": 7.8,
    "end": 12.87
   },
   {
    "id": "form",
-   "text": "输出电压，等于输入电压，乘以下面电阻占总电阻的比例。",
+   "text": "La tensión de salida es la de entrada por la fracción de la resistencia total que representa la de abajo.",
    "start": 13.67,
    "end": 18.57
   },
   {
    "id": "ex",
-   "text": "五伏，一万欧加两万欧，输出就是三点三三伏。",
+   "text": "Con 5 V, 10 kΩ y 20 kΩ, la salida da 3.33 V.",
    "start": 19.37,
    "end": 24.11
   },
   {
    "id": "kvl",
-   "text": "沿回路走一圈，升高的等于降低的：一点六七加三点三三，是五伏。",
+   "text": "Al recorrer el lazo, lo que sube es igual a lo que baja: 1.67 más 3.33 dan 5 V.",
    "start": 24.91,
    "end": 32.29
   },
   {
    "id": "kcl",
-   "text": "另一条定律管节点：流进节点的电流，等于流出的电流。",
+   "text": "La otra ley es para los nodos: la corriente que entra a un nodo es igual a la que sale.",
    "start": 33.09,
    "end": 37.45
   },
   {
    "id": "ld",
-   "text": "输出一接上负载，负载就和下面的电阻并联，输出被拉低。",
+   "text": "Cuando conectás una carga a la salida, queda en paralelo con la resistencia de abajo y la salida baja.",
    "start": 38.25,
    "end": 43.48
   },
   {
    "id": "ten",
-   "text": "负载电阻至少是下面那只的十倍，输出才基本稳得住。",
+   "text": "La carga tiene que ser al menos diez veces la resistencia de abajo para que la salida se mantenga.",
    "start": 44.28,
    "end": 48.65
   },
   {
    "id": "use",
-   "text": "分压器适合给读数的引脚用，不能拿来给模块供电。",
+   "text": "El divisor sirve para un pin de lectura, no para alimentar un módulo.",
    "start": 49.45,
    "end": 53.4
   },
   {
    "id": "outro",
-   "text": "下面，先在节点实验台验证电流定律，再试试分压器。",
+   "text": "Abajo, primero comprobá la ley de corrientes en el simulador del nodo y después probá el divisor.",
    "start": 54.1,
    "end": 58.78
   }
@@ -107,58 +107,53 @@
  "captions": [
   {
    "start": 0.9,
-   "end": 4.35,
-   "text": "只有 5 V，引脚却只认 3.3 V。"
-  },
-  {
-   "start": 5.36,
    "end": 7.1,
-   "text": "两只电阻，就能解决。"
+   "text": "Tenés 5 V, pero el pin solo admite 3.3 V. Con dos resistencias se resuelve."
   },
   {
    "start": 7.8,
    "end": 12.87,
-   "text": "两只电阻串联，从中间引出一根线，输出就是下面那只上的电压。"
+   "text": "Dos resistencias en serie y un cable desde el medio: la salida es la tensión sobre la de abajo."
   },
   {
    "start": 13.67,
    "end": 18.57,
-   "text": "输出电压，等于输入电压，乘以下面电阻占总电阻的比例。"
+   "text": "La tensión de salida es la de entrada por la fracción de la resistencia total que representa la de abajo."
   },
   {
    "start": 19.37,
    "end": 24.11,
-   "text": "5 V，10 kΩ 加 20 kΩ，输出就是 3.33 V。"
+   "text": "Con 5 V, 10 kΩ y 20 kΩ, la salida da 3.33 V."
   },
   {
    "start": 24.91,
    "end": 32.29,
-   "text": "沿回路走一圈，升高的等于降低的：1.67 加 3.33，是 5 V。"
+   "text": "Al recorrer el lazo, lo que sube es igual a lo que baja: 1.67 más 3.33 dan 5 V."
   },
   {
    "start": 33.09,
    "end": 37.45,
-   "text": "另一条定律管节点：流进节点的电流，等于流出的电流。"
+   "text": "La otra ley es para los nodos: la corriente que entra a un nodo es igual a la que sale."
   },
   {
    "start": 38.25,
    "end": 43.48,
-   "text": "输出一接上负载，负载就和下面的电阻并联，输出被拉低。"
+   "text": "Cuando conectás una carga a la salida, queda en paralelo con la resistencia de abajo y la salida baja."
   },
   {
    "start": 44.28,
    "end": 48.65,
-   "text": "负载电阻至少是下面那只的十倍，输出才基本稳得住。"
+   "text": "La carga tiene que ser al menos diez veces la resistencia de abajo para que la salida se mantenga."
   },
   {
    "start": 49.45,
    "end": 53.4,
-   "text": "分压器适合给读数的引脚用，不能拿来给模块供电。"
+   "text": "El divisor sirve para un pin de lectura, no para alimentar un módulo."
   },
   {
    "start": 54.1,
    "end": 58.78,
-   "text": "下面，先在节点实验台验证电流定律，再试试分压器。"
+   "text": "Abajo, primero comprobá la ley de corrientes en el simulador del nodo y después probá el divisor."
   }
  ]
 }

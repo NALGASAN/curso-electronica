@@ -31,30 +31,30 @@ export function SeriesParallelLab() {
   const biggest = parts.reduce((a, b) => (b.r > a.r ? b : a))
   const smallest = parts.reduce((a, b) => (b.r < a.r ? b : a))
   const allEqual = biggest.r === smallest.r
-  const count = three ? "三" : "两"
+  const count = three ? "tres" : "dos"
   const sum = <Tex>{`${parts.map((p) => tex.si(p.r, "Ω")).join(" + ")} = ${tex.si(req, "Ω")}`}</Tex>
 
   let note: React.ReactNode
   if (series) {
     note = allEqual ? (
       <>
-        串联：同一股 {formatSI(total, "A")} 的电流依次流过每只电阻。{count}只电阻一样大，6 V 被平分，每只 {formatSI(p1.v, "V")}。等效电阻 {sum}。
+        Serie: la misma corriente de {formatSI(total, "A")} pasa por cada resistencia, una tras otra. Las {count} resistencias son iguales, así que los 6 V se reparten en partes iguales: {formatSI(p1.v, "V")} cada una. Resistencia equivalente: {sum}.
       </>
     ) : (
       <>
-        串联：同一股 {formatSI(total, "A")} 的电流依次流过每只电阻。{biggest.name} 最大，分到的电压最多（{formatSI(biggest.v, "V")}）。等效电阻 {sum}。
+        Serie: la misma corriente de {formatSI(total, "A")} pasa por cada resistencia, una tras otra. {biggest.name} es la mayor y se lleva más tensión ({formatSI(biggest.v, "V")}). Resistencia equivalente: {sum}.
       </>
     )
   } else {
     note = allEqual
-      ? `并联：每只电阻两端都是 6 V。${count}只相同的电阻并联，电流平分，等效电阻 ${formatSI(req, "Ω")} 正好是单只的${three ? "三分之一" : "一半"}。`
-      : `并联：每只电阻两端都是 6 V。${smallest.name} 最小，流过的电流最大（${formatSI(smallest.i, "A")}）。等效电阻 ${formatSI(req, "Ω")}，比最小的 ${smallest.name}（${formatSI(smallest.r, "Ω")}）还小。`
+      ? `Paralelo: todas las resistencias tienen 6 V. Son ${count} resistencias iguales en paralelo: la corriente se reparte en partes iguales y la equivalente, ${formatSI(req, "Ω")}, es justo ${three ? "un tercio" : "la mitad"} de una sola.`
+      : `Paralelo: todas las resistencias tienen 6 V. ${smallest.name} es la menor y lleva la mayor corriente (${formatSI(smallest.i, "A")}). La equivalente, ${formatSI(req, "Ω")}, es menor incluso que la más chica, ${smallest.name} (${formatSI(smallest.r, "Ω")}).`
   }
 
   return (
     <Lab
-      title="串联与并联实验台"
-      hint="切换接法，再拖动阻值。蓝点越快电流越大，橙色数字是每只电阻两端的电压。"
+      title="Simulador de serie y paralelo"
+      hint="Cambiá la conexión y mové los valores. Cuanto más rápidos los puntos azules, más corriente; los números naranjas son la tensión en cada resistencia."
       onReset={() => {
         setMode("series")
         setThree(true)
@@ -71,7 +71,7 @@ export function SeriesParallelLab() {
              * One loop. Battery (30, 110): + at (30, 80), − at (30, 140). Top wire y = 50, return wire y = 170, right side x = 320.
              * R1 (100, 50): 70…130. R2 (190, 50): 160…220. R3 (280, 50): 250…310. Name and value above, voltage and current below.
              */
-            <Schematic width={340} height={190} label={`${count}只电阻串联后接在 6 V 电池上`}>
+            <Schematic width={340} height={190} label={`${count} resistencias en serie conectadas a una pila de 6 V`}>
               <Wire points={[[30, 80], [30, 50], [70, 50]]} current={total} scale={SCALE} />
               <Wire points={[[130, 50], [160, 50]]} current={total} scale={SCALE} />
               {three ? (
@@ -95,7 +95,7 @@ export function SeriesParallelLab() {
                 </React.Fragment>
               ))}
               <Label x={175} y={157} color={trace.current}>
-                回路电流 I = {formatSI(total, "A")}
+                Corriente del lazo I = {formatSI(total, "A")}
               </Label>
             </Schematic>
           ) : (
@@ -104,7 +104,7 @@ export function SeriesParallelLab() {
              * Branches at x = 100, 180, 260: resistor (x, 110) with terminals (x, 80) and (x, 140).
              * Four lines of text right of each branch (x + 14 … x + 66), clear of the next branch at x + 73.
              */
-            <Schematic width={340} height={190} label={`${count}只电阻并联后接在 6 V 电池上`}>
+            <Schematic width={340} height={190} label={`${count} resistencias en paralelo conectadas a una pila de 6 V`}>
               <Label x={65} y={38} color={trace.current}>
                 I = {formatSI(total, "A")}
               </Label>
@@ -153,8 +153,8 @@ export function SeriesParallelLab() {
           )}
           {/* how the shared quantity is split: voltage in series, current in parallel */}
           <div className="min-w-0">
-            <p className="text-small font-medium">{series ? "电源的 6 V 怎么分" : `总电流 ${formatSI(total, "A")} 怎么分`}</p>
-            <p className="text-caption text-muted-foreground">{series ? "阻值越大，分到的电压越多。" : "阻值越小，分到的电流越多。"}</p>
+            <p className="text-small font-medium">{series ? "Cómo se reparten los 6 V de la fuente" : `Cómo se reparte la corriente total de ${formatSI(total, "A")}`}</p>
+            <p className="text-caption text-muted-foreground">{series ? "Cuanto mayor el valor, más tensión se lleva." : "Cuanto menor el valor, más corriente se lleva."}</p>
             <ul className="mt-3 grid gap-2.5">
               {parts.map((p) => {
                 const share = series ? p.v / V : p.i / total
@@ -175,26 +175,26 @@ export function SeriesParallelLab() {
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="接法">
+        <ControlField label="Conexión">
           <Segmented
-            aria-label="接法"
+            aria-label="Conexión"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "series", label: "串联" },
-              { value: "parallel", label: "并联" },
+              { value: "series", label: "Serie" },
+              { value: "parallel", label: "Paralelo" },
             ]}
           />
         </ControlField>
-        <SwitchField label="接入第三只电阻 R3" checked={three} onChange={setThree} />
-        <SliderField label="电阻 R1" value={r1} onChange={setR1} min={100} max={10000} log snap="E24" unit="Ω" />
-        <SliderField label="电阻 R2" value={r2} onChange={setR2} min={100} max={10000} log snap="E24" unit="Ω" />
-        <SliderField label="电阻 R3" value={r3} onChange={setR3} min={100} max={10000} log snap="E24" unit="Ω" disabled={!three} />
+        <SwitchField label="Agregar una tercera resistencia R3" checked={three} onChange={setThree} />
+        <SliderField label="Resistencia R1" value={r1} onChange={setR1} min={100} max={10000} log snap="E24" unit="Ω" />
+        <SliderField label="Resistencia R2" value={r2} onChange={setR2} min={100} max={10000} log snap="E24" unit="Ω" />
+        <SliderField label="Resistencia R3" value={r3} onChange={setR3} min={100} max={10000} log snap="E24" unit="Ω" disabled={!three} />
       </LabControls>
       <LabReadouts>
-        <Readout label="电源电压" value={formatSI(V, "V")} color={trace.voltage} />
-        <Readout label={series ? "等效电阻 = 各电阻相加" : "等效电阻 = 倒数相加再取倒数"} value={formatSI(req, "Ω")} />
-        <Readout label="总电流 = 电压 ÷ 等效电阻" value={formatSI(total, "A")} color={trace.current} />
+        <Readout label="Tensión de la fuente" value={formatSI(V, "V")} color={trace.voltage} />
+        <Readout label={series ? "Resistencia equivalente = suma de las resistencias" : "Resistencia equivalente = inversa de la suma de las inversas"} value={formatSI(req, "Ω")} />
+        <Readout label="Corriente total = tensión ÷ resistencia equivalente" value={formatSI(total, "A")} color={trace.current} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

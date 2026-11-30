@@ -1,129 +1,129 @@
 import { PowerLab } from "@/widgets/basics/PowerLab"
 import { BatteryLifeLab } from "@/widgets/basics/BatteryLifeLab"
 
-欧姆定律能算出电流有多大，却回答不了两个更实际的问题：这只电阻会不会烫坏，这块电池能撑多久。前一个归**功率**管，后一个归**能量**管。
+La ley de Ohm te dice cuánta corriente circula, pero no contesta dos preguntas más prácticas: ¿se quema esta resistencia? ¿cuánto dura esta batería? La primera es un tema de **potencia**; la segunda, de **energía**.
 
-## 功率：每秒转换多少能量
+## Potencia: cuánta energía se convierte por segundo
 
-电流流过电阻，电能变成热；流过 LED，变成光；流过电机，变成转动。**功率**描述这种转换有多快，用 $P$ 表示，单位是**瓦特**（W），简称「瓦」。
+Cuando la corriente pasa por una resistencia, la energía eléctrica se convierte en calor; por un LED, en luz; por un motor, en giro. La **potencia** dice qué tan rápido ocurre esa conversión. Se escribe $P$ y se mide en **watts** (W).
 
-功率等于电压乘以电流：
+La potencia es la tensión por la corriente:
 
 $$
 P = V \times I
 $$
 
-**例：** 手机充电器输出 5 V、2 A，功率是 $5\ \text{V} \times 2\ \text{A} = 10\ \text{W}$。
+**Ejemplo:** un cargador de celular que entrega 5 V y 2 A da una potencia de $5\ \text{V} \times 2\ \text{A} = 10\ \text{W}$.
 
-| 场景 | 电压 × 电流 | 功率 |
+| Caso | Tensión × corriente | Potencia |
 | --- | --- | --- |
-| 一颗指示灯 LED | 2 V × 20 mA | 40 mW |
-| 手机充电 | 5 V × 2 A | 10 W |
-| 电热水壶 | 220 V × 8 A | 约 1800 W |
+| LED indicador | 2 V × 20 mA | 40 mW |
+| Carga de celular | 5 V × 2 A | 10 W |
+| Pava eléctrica | 220 V × 8 A | unos 1800 W |
 
-## 电阻上的功率：三种写法
+## Potencia en una resistencia: tres formas
 
-把欧姆定律代进 $P = VI$，消掉电压或电流，就得到另外两种写法：
+Si reemplazás la ley de Ohm en $P = VI$ y eliminás la tensión o la corriente, obtenés otras dos formas:
 
-| 已知 | 公式 | 常见用法 |
+| Conocés | Fórmula | Uso típico |
 | --- | --- | --- |
-| 电压和电流 | $P = VI$ | 任何元件都能用 |
-| 电流和电阻 | $P = I^2R$ | 算导线、串在回路里的电阻发多少热 |
-| 电压和电阻 | $P = V^2/R$ | 电阻直接接在已知电压上 |
+| Tensión y corriente | $P = VI$ | sirve para cualquier componente |
+| Corriente y resistencia | $P = I^2R$ | cuánto calienta un cable o una resistencia en serie |
+| Tensión y resistencia | $P = V^2/R$ | una resistencia conectada a una tensión conocida |
 
-**例 1：** 5 V 接一只 100 Ω 电阻，电流是 50 mA。三种写法结果一样：
+**Ejemplo 1:** 5 V sobre una resistencia de 100 Ω dan 50 mA. Las tres formas dan lo mismo:
 
 $$
 P = 5 \times 0.05 = 0.05^2 \times 100 = \frac{5^2}{100} = 0.25\ \text{W}
 $$
 
-**例 2：** 上一课那根 0.5 Ω 的细导线流过 2 A，线上白白发热 $2^2 \times 0.5 = 2\ \text{W}$。
+**Ejemplo 2:** el cable fino de 0.5 Ω de la lección anterior, con 2 A, disipa inútilmente $2^2 \times 0.5 = 2\ \text{W}$.
 
-电阻消耗的功率全部变成热。注意公式里的平方：电压翻倍，功率变成 4 倍。
+Toda la potencia que consume una resistencia se convierte en calor. Ojo con el cuadrado de la fórmula: si la tensión se duplica, la potencia se multiplica por 4.
 
-## 额定功率：电阻能扛多少
+## Potencia nominal: cuánto aguanta una resistencia
 
-热散不出去，电阻就会烧坏。每只电阻都有**额定功率**：能长期承受而不损坏的最大功率。它主要看个头，个头越大散热越好。
+Si el calor no se disipa, la resistencia se quema. Cada resistencia tiene una **potencia nominal**: la máxima que soporta en forma continua sin dañarse. Depende sobre todo del tamaño: cuanto más grande, mejor disipa.
 
-| 电阻 | 额定功率 |
+| Resistencia | Potencia nominal |
 | --- | --- |
-| 0402 贴片 | 1/16 W |
-| 0603 贴片 | 1/10 W |
-| 0805 贴片 | 1/8 W |
-| 1206 贴片 | 1/4 W |
-| 常见的直插电阻 | 1/4 W |
+| SMD 0402 | 1/16 W |
+| SMD 0603 | 1/10 W |
+| SMD 0805 | 1/8 W |
+| SMD 1206 | 1/4 W |
+| Resistencia de inserción común | 1/4 W |
 
-选电阻时先算功率，再对照这张表。经验做法是让实际功率不超过额定值的一半。
+Para elegir una resistencia, primero calculá la potencia y después compará con esta tabla. La regla práctica es que la potencia real no pase de la mitad de la nominal.
 
 <PowerLab />
 
-实验台一开始就是例 1 的情况：250 mW，正好压在 1/4 W 的线上。右边的曲线是抛物线，不是直线：把电压从 5 V 拉到 10 V，功率从 250 mW 跳到 1 W，是额定值的 4 倍。供电电压一升高，原来没事的电阻就可能烧掉，原因就在这个平方上。
+El simulador arranca en el caso del ejemplo 1: 250 mW, justo en el límite de 1/4 W. La curva de la derecha es una parábola, no una recta: si subís la tensión de 5 V a 10 V, la potencia salta de 250 mW a 1 W, cuatro veces la nominal. Por ese cuadrado, una resistencia que andaba bien se puede quemar cuando sube la tensión de alimentación.
 
 <Quiz
-  question="一只 1 kΩ 的 1/4 W 电阻接在 12 V 上，会怎样？"
-  options={["功率 0.144 W，没超过额定值，能用", "功率 1.44 W，很快烧毁", "功率 12 mW，几乎不发热"]}
+  question="Una resistencia de 1 kΩ y 1/4 W se conecta a 12 V. ¿Qué pasa?"
+  options={["Disipa 0.144 W, no supera la nominal y se puede usar", "Disipa 1.44 W y se quema enseguida", "Disipa 12 mW y casi no calienta"]}
   answer={0}
-  explain="P = V² / R = 144 ÷ 1000 = 0.144 W，是 1/4 W 的 58%。能用，但已经过半，摸上去会发热。"
+  explain="P = V² / R = 144 ÷ 1000 = 0.144 W, el 58 % de 1/4 W. Se puede usar, pero ya pasa de la mitad: al tocarla se siente tibia."
 />
 
-<Warn title="短路为什么危险">
-用导线把电源的正负极直接连起来，叫短路。回路里只剩导线和电池内部的一点点电阻，按 $P = V^2/R$，功率大得惊人，导线和电池会迅速发烫。锂电池短路可能起火甚至爆炸，做实验时别让正负极碰在一起。
+<Warn title="Por qué es peligroso un cortocircuito">
+Conectar el positivo y el negativo de una fuente directamente con un cable es un cortocircuito. En el lazo solo queda el cable y la pequeñísima resistencia interna de la batería; según $P = V^2/R$, la potencia es enorme y el cable y la batería se calientan muy rápido. Una batería de litio en cortocircuito puede incendiarse o hasta explotar: no dejes que se toquen los bornes cuando experimentes.
 </Warn>
 
-## 能量：功率乘以时间
+## Energía: potencia por tiempo
 
-功率是「多快」，**能量**是「一共多少」：
+La potencia es "qué tan rápido"; la **energía** es "cuánto en total":
 
 $$
 E = P \times t
 $$
 
-功率用瓦、时间用秒，能量的单位是**焦耳**（J）。日常更常用**瓦时**（Wh）：1 W 持续 1 小时，等于 3600 J。电费单上的「度」就是千瓦时（kWh）。
+Con la potencia en watts y el tiempo en segundos, la energía se mide en **joules** (J). En la vida diaria se usa más el **watt-hora** (Wh): 1 W durante 1 hora, igual a 3600 J. La factura de luz cobra en kilowatt-hora (kWh).
 
-**例：** 1800 W 的水壶烧 5 分钟，用电 $1.8\ \text{kW} \times \frac{5}{60}\ \text{h} = 0.15\ \text{kWh}$，也就是 0.15 度。
+**Ejemplo:** una pava de 1800 W funcionando 5 minutos consume $1.8\ \text{kW} \times \frac{5}{60}\ \text{h} = 0.15\ \text{kWh}$.
 
-## 电池能撑多久
+## Cuánto dura una batería
 
-电池上标的 **mAh**（毫安时）是容量，等于电流乘以时间。3000 mAh 的意思是：以 3000 mA 放电能放 1 小时，以 100 mA 放电能放 30 小时。
-
-$$
-\text{续航时间} \approx \frac{\text{容量}}{\text{平均电流}}
-$$
-
-mAh 里没有电压，所以电压不同的电池不能直接比 mAh。乘上电压才是能量：
+Los **mAh** (miliampere-hora) que figuran en una batería son su capacidad: corriente por tiempo. 3000 mAh significa que puede entregar 3000 mA durante 1 hora, o 100 mA durante 30 horas.
 
 $$
-\text{能量 (Wh)} = \text{容量 (Ah)} \times \text{电压 (V)}
+\text{autonomía} \approx \frac{\text{capacidad}}{\text{corriente media}}
 $$
 
-**例：** 10000 mAh 的充电宝，电芯电压 3.7 V，能量是 $10\ \text{Ah} \times 3.7\ \text{V} = 37\ \text{Wh}$。
+Los mAh no incluyen la tensión, así que no sirven para comparar baterías de tensiones distintas. Multiplicados por la tensión dan la energía:
 
-| 电池 | 电压 | 典型容量 | 能量 |
+$$
+\text{energía (Wh)} = \text{capacidad (Ah)} \times \text{tensión (V)}
+$$
+
+**Ejemplo:** un power bank de 10000 mAh con celdas de 3.7 V tiene $10\ \text{Ah} \times 3.7\ \text{V} = 37\ \text{Wh}$.
+
+| Batería | Tensión | Capacidad típica | Energía |
 | --- | --- | --- | --- |
-| CR2032 纽扣电池 | 3 V | 约 220 mAh | 约 0.66 Wh |
-| 5 号碱性电池 | 1.5 V | 约 2500 mAh | 约 3.75 Wh |
-| 18650 锂电池 | 3.7 V | 约 3000 mAh | 约 11 Wh |
-| 10000 mAh 充电宝 | 3.7 V | 10000 mAh | 37 Wh |
+| Pila botón CR2032 | 3 V | unos 220 mAh | unos 0.66 Wh |
+| Pila alcalina AA | 1.5 V | unos 2500 mAh | unos 3.75 Wh |
+| Celda de litio 18650 | 3.7 V | unos 3000 mAh | unos 11 Wh |
+| Power bank de 10000 mAh | 3.7 V | 10000 mAh | 37 Wh |
 
 <BatteryLifeLab />
 
-把负载电流从 100 mA 一路拖到 10 μA，算出来的续航从一天多变成几十年。靠电池供电的设备大部分时间都在休眠，就是这个道理。
+Si llevás la corriente de carga de 100 mA hasta 10 μA, la autonomía calculada pasa de poco más de un día a varias décadas. Por eso los equipos a batería pasan la mayor parte del tiempo dormidos.
 
-<Tip title="估算要打折">
-算出来的是理想值。电压掉到一定程度设备就关机了，稳压电路有损耗，低温和老化也会让容量缩水。实际续航按计算值的七八成估，比较稳妥。
+<Tip title="Estimá con descuento">
+El resultado es un valor ideal. El equipo se apaga cuando la tensión baja de cierto nivel, el regulador tiene pérdidas, y el frío y el envejecimiento reducen la capacidad. Es más seguro estimar la autonomía real en un 70–80 % del valor calculado.
 </Tip>
 
 <Quiz
-  question="一块 2000 mAh 的电池给平均耗电 50 mA 的电路供电，理论上能用多久？"
-  options={["4 小时", "40 小时", "100 小时"]}
+  question="Una batería de 2000 mAh alimenta un circuito que consume en promedio 50 mA. ¿Cuánto dura en teoría?"
+  options={["4 horas", "40 horas", "100 horas"]}
   answer={1}
-  explain="续航 ≈ 容量 ÷ 平均电流 = 2000 mAh ÷ 50 mA = 40 小时。"
+  explain="Autonomía ≈ capacidad ÷ corriente media = 2000 mAh ÷ 50 mA = 40 horas."
 />
 
-## 小结
+## Resumen
 
-- **功率**是能量转换的快慢：$P = VI$，单位瓦特（W）。
-- 电阻上还可以写成 $P = I^2R = V^2/R$。电压翻倍，功率变 4 倍。
-- 电阻有**额定功率**（0603 是 1/10 W，直插常见 1/4 W），实际功率别超过它的一半。
-- **能量** = 功率 × 时间，常用单位 Wh。电池的能量 = 容量（Ah）× 电压。
-- 续航 ≈ 容量 ÷ 平均电流，实际按七八成估。
+- La **potencia** es la velocidad de conversión de energía: $P = VI$, en watts (W).
+- En una resistencia también vale $P = I^2R = V^2/R$. Si la tensión se duplica, la potencia se multiplica por 4.
+- Las resistencias tienen una **potencia nominal** (1/10 W en 0603, 1/4 W en las de inserción comunes); la potencia real no debería pasar de la mitad.
+- **Energía** = potencia × tiempo, en Wh. La energía de una batería = capacidad (Ah) × tensión.
+- Autonomía ≈ capacidad ÷ corriente media; en la práctica, estimá un 70–80 %.
