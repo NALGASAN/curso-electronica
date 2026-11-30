@@ -43,52 +43,52 @@ type Tag = Group | Net
 
 const STEPS: { name: string; tags: Tag[]; note: React.ReactNode }[] = [
   {
-    name: "全图",
+    name: "Todo",
     tags: [],
-    note: "一块最小系统板：USB 供电，单片机读一个按键、点一颗 LED，再通过 I²C 读温湿度传感器。点「下一步」，按顺序把它读一遍。",
+    note: "Una placa mínima: alimentación por USB, un micro que lee un pulsador, prende un LED y lee un sensor de temperatura y humedad por I²C. Tocá «Siguiente» para leerla en orden.",
   },
   {
-    name: "找电源",
+    name: "Alimentación",
     tags: ["power", "3V3"],
-    note: "从接口读起：J1 的 VBUS 送进 5 V，U1（AMS1117-3.3）把它稳成 3.3 V，C1、C2 是它的输入、输出电容。图上另外 5 个写着 3V3 的电源符号都是这一路，不用画线连过去。",
+    note: "Se empieza por el conector: el VBUS de J1 trae 5 V, U1 (AMS1117-3.3) los regula a 3.3 V, y C1 y C2 son sus capacitores de entrada y salida. Los otros 5 símbolos 3V3 del plano son esta misma red, sin cables dibujados.",
   },
   {
-    name: "找地",
+    name: "Masa",
     tags: ["GND"],
-    note: "10 个接地符号全是同一个网络 GND。J1、U1 的地脚和每只电容的一端都接在上面。",
+    note: "Los 10 símbolos de masa son una sola red, GND. Ahí van las masas de J1 y U1 y una pata de cada capacitor.",
   },
   {
-    name: "找主芯片",
+    name: "Chip principal",
     tags: ["mcu"],
-    note: "U2 是单片机 CH32V003，全图的中心。VDD 接 3V3，VSS 接地，C3（100 nF）紧挨着 VDD 去耦。其余引脚接到哪，看引脚上挂的标号。",
+    note: "U2 es el micro CH32V003, el centro del plano. VDD va a 3V3 y VSS a masa; C3 (100 nF) desacopla pegado a VDD. Adónde va cada pin, lo dicen sus etiquetas.",
   },
   {
-    name: "看输入",
+    name: "Entradas",
     tags: ["input"],
-    note: "按键 SW1 接在 PC3 和地之间，R3（10 kΩ）把 PC3 上拉到 3V3：松开读到 1，按下读到 0。离得近，所以直接画线。",
+    note: "El pulsador SW1 va entre PC3 y masa, y R3 (10 kΩ) lleva PC3 a 3V3: suelto lee 1, apretado lee 0. Están cerca, así que va con cable.",
   },
   {
-    name: "看输出",
+    name: "Salidas",
     tags: ["output"],
     note: (
       <>
-        PC4 挂着标号 LED，右上角有一个同名标号，接 R4 和 D1。PC4 输出高电平时 LED 亮，R4 限流：
-        <Tex>{String.raw`(3.3 - 2)\,\mathrm{V} / 1\,\mathrm{k\Omega} \approx 1.3\,\mathrm{mA}`}</Tex>。
+        PC4 lleva la etiqueta LED, y arriba a la derecha hay otra igual conectada a R4 y D1. Con PC4 en alto se prende el LED; R4 limita la corriente:
+        <Tex>{String.raw`(3.3 - 2)\,\mathrm{V} / 1\,\mathrm{k\Omega} \approx 1.3\,\mathrm{mA}`}</Tex>.
       </>
     ),
   },
   {
-    name: "看通信",
+    name: "Comunicación",
     tags: ["comm"],
-    note: "PC2、PC1 挂着 SCL、SDA，和右下角传感器 U3（AHT20）的同名引脚相连。R1、R2（4.7 kΩ）是 I²C 的上拉，C4 给 U3 去耦。R2 的线跨过 SDA 时没有圆点：这两根线不相连。",
+    note: "PC2 y PC1 llevan SCL y SDA, conectados a los pines del mismo nombre del sensor U3 (AHT20) abajo a la derecha. R1 y R2 (4.7 kΩ) son las pull-up de I²C y C4 desacopla U3. El cable de R2 cruza SDA sin punto: esos dos cables no se conectan.",
   },
 ]
 
 const NET_NOTES: Record<Net, string> = {
-  "3V3": "3V3 出现在 6 个电源符号上：U1 的输出、R3、U2、上拉电阻、C4 和 U3。名字相同，就是同一个网络。",
-  GND: "10 个接地符号是同一个网络。原理图上地线几乎从不连成一根长线，各画各的符号。",
-  SDA: "SDA 出现在两个标号上：U2 的 PC1 和 U3 的 SDA 脚，R1 把这根线上拉到 3V3。两个标号之间没有画线，但它们是通的。",
-  SCL: "SCL 出现在两个标号上：U2 的 PC2 和 U3 的 SCL 脚，R2 是它的上拉。R2 往下走时跨过了 SDA，交叉处没有圆点，两根线不相连。",
+  "3V3": "3V3 aparece en 6 símbolos: salida de U1, R3, U2, las pull-up, C4 y U3. Mismo nombre, misma red.",
+  GND: "Los 10 símbolos de masa son una sola red. En un esquemático la masa casi nunca se dibuja como un cable largo: cada uno lleva su símbolo.",
+  SDA: "SDA aparece en dos etiquetas: PC1 de U2 y el pin SDA de U3; R1 lleva la línea a 3V3. No hay cable entre las etiquetas, pero están conectadas.",
+  SCL: "SCL aparece en dos etiquetas: PC2 de U2 y el pin SCL de U3; R2 es su pull-up. R2 baja cruzando SDA, el cruce no tiene punto y los cables no se conectan.",
 }
 
 const HL = trace.second
@@ -125,15 +125,15 @@ export function SchematicWalkLab() {
 
   return (
     <Lab
-      title="读一张完整的原理图"
-      hint="按「下一步」按顺序读图，相关的部分会亮起来；或者选一个网络名，看它在图上出现在哪几处。"
+      title="Leer un esquemático completo"
+      hint="Tocá «Siguiente» para leer en orden, y se resalta la parte correspondiente; o elegí un nombre de red y mirá dónde aparece."
       onReset={() => {
         setStep(0)
         setNet(null)
       }}
     >
       <LabStage>
-        <Schematic width={520} height={390} label="最小系统板原理图：Micro USB 输入 5 V，AMS1117-3.3 稳压，CH32V003 单片机带按键、LED，并通过 I²C 连接 AHT20 温湿度传感器">
+        <Schematic width={520} height={390} label="Esquemático de placa mínima: 5 V por Micro USB, regulador AMS1117-3.3, micro CH32V003 con pulsador y LED, y sensor AHT20 de temperatura y humedad por I²C">
           {/* ---------- power ---------- */}
           <Layer on={lit(["power"])}>
             <Chip {...J1} />
@@ -178,7 +178,7 @@ export function SchematicWalkLab() {
             <Wire points={[[380, 50], [390, 50]]} />
             <Resistor x={420} y={50} label="R4" value="1 kΩ" />
             <Wire points={[[450, 50], [470, 50]]} />
-            <Led x={470} y={80} rot={90} label="D1" value="红色" labelSide="left" />
+            <Led x={470} y={80} rot={90} label="D1" value="Rojo" labelSide="left" />
           </Layer>
           <Layer on={lit(["output", "GND"])}>
             <Ground x={470} y={110} color={c("GND")} />
@@ -272,19 +272,19 @@ export function SchematicWalkLab() {
         </Schematic>
       </LabStage>
       <LabControls>
-        <ControlField label={`读图步骤 ${step + 1} / ${STEPS.length}：${STEPS[step].name}`}>
+        <ControlField label={`Paso ${step + 1} / ${STEPS.length}: ${STEPS[step].name}`}>
           <Button size="sm" disabled={step === 0 && net == null} onClick={() => go(net ? step : step - 1)}>
             <ChevronLeft aria-hidden />
-            上一步
+            Anterior
           </Button>
           <Button size="sm" disabled={step === STEPS.length - 1 && net == null} onClick={() => go(net ? step : step + 1)}>
-            下一步
+            Siguiente
             <ChevronRight aria-hidden />
           </Button>
         </ControlField>
-        <ControlField label="高亮一个网络">
+        <ControlField label="Resaltar una red">
           <Segmented<Net | "">
-            aria-label="网络名"
+            aria-label="Red"
             size="sm"
             value={net ?? ""}
             onValueChange={(v) => v && setNet(v)}

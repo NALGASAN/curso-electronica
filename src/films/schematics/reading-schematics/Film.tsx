@@ -6,7 +6,7 @@ import { AMP, FG, GOOD, Hl, MUTED, SECOND, VOLT, riseAt } from "../shared"
 import timing from "./timing.json"
 
 /*
- * 原理图怎么读, ~55 s. Scenes, each keyed to its line:
+ * Cómo se lee un esquemático, ~55 s. Scenes, each keyed to its line:
  *   title → connections only (schematic vs board) → net labels join → crossings with / without a dot
  *   → one small board, read block by block (power, ground, MCU, input, output, I²C) with the drawing habits
  *   → R3 on the schematic, in the BOM, on the silkscreen → "walk it, pick SDA".
@@ -25,10 +25,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={19} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          原理图怎么读
+          Cómo se lee un esquemático
         </T>
         <T x={50} y={28.5} size={2.8} color={MUTED} o={enter(t, b.intro + 1.0)}>
-          按功能，一块一块读
+          Por función, bloque a bloque
         </T>
         <Svg>
           <g opacity={enter(t, b.intro + 1.2)}>
@@ -68,10 +68,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={16} size={6} weight={600} dy={rise(b.outro)}>
-          走一遍这块板
+          Recorré esta placa
         </T>
         <T x={50} y={24} size={2.8} color={MUTED} o={enter(t, b.sda - 0.4)} dy={rise(b.sda - 0.4, 1)}>
-          选 SDA，看那根没画的线
+          Elegí SDA y mirá el cable que no está
         </T>
         <Svg>
           <path d="M37 36 H63" stroke={SECOND} strokeWidth={0.3} strokeDasharray="1.2 1" opacity={enter(t, b.sda)} />
@@ -105,13 +105,13 @@ function Conn({ t, b, still }: StageProps) {
   const rise = (at: number, d = 1.2) => riseAt(t, at, still, d)
   const sch = enter(t, b.conn, 0.5)
   const wire = enter(t, b.links - 0.1, 0.6)
-  // the board comes in on "不画它们在板子上的", so the far-apart parts are seen while it is said
+  // the board comes in on "No dibuja su ubicación en la placa", so the far-apart parts are seen while it is said
   const board = enter(t, b.pos - 1.5, 0.6)
   const trace = enter(t, b.pos - 1.0, 1.2)
   return (
     <>
       <T x={25} y={13} size={2.6} color={MUTED} o={sch}>
-        原理图
+        Esquemático
       </T>
       <Svg>
         <Sym x={12} y={30} scale={0.26} opacity={sch}>
@@ -131,10 +131,10 @@ function Conn({ t, b, still }: StageProps) {
         <Draw d="M64 20.7 C72 20.7 74 38 85 39" p={trace} stroke={AMP} strokeWidth={0.5} />
       </Svg>
       <T x={25} y={44} size={2.6} o={enter(t, b.links)} color={AMP} weight={600}>
-        挨在一起，相连
+        Juntos y conectados
       </T>
       <T x={75} y={13} size={2.6} color={MUTED} o={board}>
-        电路板
+        Placa
       </T>
       <T x={63} y={26} size={2.4} o={board}>
         R1
@@ -143,7 +143,7 @@ function Conn({ t, b, still }: StageProps) {
         U1
       </T>
       <T x={75} y={49} size={2.6} o={enter(t, b.pos - 0.2)} dy={rise(b.pos - 0.2, 1)} weight={600}>
-        实际隔得很远
+        En realidad, lejos
       </T>
     </>
   )
@@ -174,10 +174,10 @@ function Labels({ t, b, still }: StageProps) {
         <path d="M44 28 C48 22 52 22 56 28" stroke={SECOND} strokeWidth={0.3} strokeDasharray="1.2 1" opacity={join * (still ? 0.8 : pulse)} />
       </Svg>
       <T x={20} y={17} size={2.6} weight={600} o={chips}>
-        单片机
+        Micro
       </T>
       <T x={80} y={17} size={2.6} weight={600} o={chips}>
-        传感器
+        Sensor
       </T>
       <Tag x={34.5} y={28} o={lab} anchor="start">
         SDA
@@ -186,16 +186,16 @@ function Labels({ t, b, still }: StageProps) {
         SDA
       </Tag>
       <T x={50} y={40} size={2.6} color={MUTED} o={span(t, b.far, b.lab + 0.6, 0.4, 0.3)} dy={rise(b.far, 1)}>
-        隔得远，中间一根线都没有
+        Lejos, sin ningún cable
       </T>
       <T x={50} y={40} size={2.8} weight={600} color={SECOND} o={enter(t, b.join)} dy={rise(b.join, 1)}>
-        同名网络标号，就是同一个网络
+        Misma etiqueta, misma red
       </T>
       <T x={20} y={46} size={2.4} color={MUTED} o={enter(t, b.far + 0.3)}>
-        PC1 是引脚名
+        PC1 es el nombre del pin
       </T>
       <T x={80} y={46} size={2.4} color={MUTED} o={enter(t, b.far + 0.3)}>
-        SDA 是网络名
+        SDA es la red
       </T>
     </>
   )
@@ -223,16 +223,16 @@ function Cross({ t, b, still }: StageProps) {
         <Hl x={69} y={24} w={12} h={12} o={no} color={MUTED} />
       </Svg>
       <T x={25} y={50} size={3.2} weight={600} color={GOOD} o={dot} dy={rise(b.dot, 1)}>
-        有圆点：相连
+        Con punto: conectados
       </T>
       <T x={75} y={50} size={3.2} weight={600} color={MUTED} o={no} dy={rise(b.nodot, 1)}>
-        没有圆点：跨过去
+        Sin punto: pasa por encima
       </T>
       <T x={25} y={11} size={2.6} color={MUTED} o={l}>
-        交叉
+        Cruce
       </T>
       <T x={75} y={11} size={2.6} color={MUTED} o={r}>
-        交叉
+        Cruce
       </T>
     </>
   )
@@ -317,7 +317,7 @@ function Board({ t, b, still }: StageProps) {
       </Svg>
 
       <T x={2.5} y={RAIL + 5.2} size={2.4} weight={600} anchor="start" color={VOLT} o={hl(0)}>
-        电源
+        Alimentación
       </T>
       <T x={2.5} y={30.5} size={2.2} color={MUTED} o={parts} anchor="start">
         USB 5V
@@ -329,19 +329,19 @@ function Board({ t, b, still }: StageProps) {
         GND
       </T>
       <T x={50} y={51} size={2.4} weight={600} color={FG} o={hl(1) * (1 - enter(t, b.lr - 0.1, 0.3))}>
-        地：每个芯片都要接
+        Masa: todos los chips
       </T>
       <T x={44} y={15.8} size={2.4} weight={600} color={AMP} o={hl(2)}>
-        主芯片
+        Chip principal
       </T>
       <T x={24} y={40} size={2.4} weight={600} color={GOOD} o={hl(3)}>
-        输入
+        Entradas
       </T>
       <T x={73} y={26} size={2.4} weight={600} color={GOOD} o={hl(4)}>
-        输出
+        Salidas
       </T>
       <T x={90.5} y={32} size={2.4} weight={600} color={SECOND} o={hl(5)}>
-        通信
+        Comunicación
       </T>
       <T x={61} y={23.8} size={2.4} weight={600} color={SECOND} o={sda} anchor="start">
         SDA
@@ -350,13 +350,13 @@ function Board({ t, b, still }: StageProps) {
         SDA
       </T>
       <T x={50} y={52} size={2.4} color={MUTED} o={habits} dy={rise(b.lr, 0.8)}>
-        信号 左进右出
+        Señal: entra a la izquierda, sale a la derecha
       </T>
       <T x={62} y={3.8} size={2.4} weight={600} color={VOLT} o={up} dy={rise(b.up, 0.8)}>
-        电源在上
+        Alimentación arriba
       </T>
       <T x={93.5} y={GND} size={2.4} weight={600} o={up} dy={rise(b.up, 0.8)}>
-        地在下
+        Masa abajo
       </T>
     </>
   )
@@ -394,19 +394,19 @@ function Bom({ t, b, still }: StageProps) {
         10k
       </T>
       <T x={18} y={13} size={2.6} color={MUTED} o={sch}>
-        原理图
+        Esquemático
       </T>
       <T x={50} y={13} size={2.6} color={MUTED} o={row} dy={rise(b.bomRow, 1)}>
-        物料清单
+        Lista de materiales
       </T>
       <T x={39} y={22.5} size={2.2} color={MUTED} o={row}>
-        位号
+        Designador
       </T>
       <T x={50} y={22.5} size={2.2} color={MUTED} o={row}>
-        阻值
+        Valor
       </T>
       <T x={61} y={22.5} size={2.2} color={MUTED} o={row}>
-        封装
+        Encapsulado
       </T>
       <T x={39} y={30} size={3.2} weight={600} color={VOLT} o={row}>
         R3
@@ -418,20 +418,20 @@ function Bom({ t, b, still }: StageProps) {
         0603
       </T>
       <T x={83} y={13} size={2.6} color={MUTED} o={pcb} dy={rise(b.pcb - 0.2, 1)}>
-        电路板丝印
+        Serigrafía de la placa
       </T>
       <T x={83} y={36.6} size={2.4} weight={600} color={VOLT} o={pcb}>
         R3
       </T>
       <T x={50} y={49} size={2.6} color={MUTED} o={enter(t, b.pcb + 0.2)} dy={rise(b.pcb + 0.2, 1)}>
-        三处靠同一个位号对应
+        Los tres se cruzan por el designador
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "原理图怎么读",
+  title: "Cómo se lee un esquemático",
   timing,
   poster: 3.6,
   Stage,

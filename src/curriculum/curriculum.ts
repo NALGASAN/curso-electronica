@@ -195,7 +195,7 @@ export const STAGES: Stage[] = [
         summary: "Desarmar un esquemático desconocido en bloques que ya conocés.",
         icon: ScanSearch,
         lessons: [
-          { slug: "symbols", title: "símbolos esquemáticos", summary: "Los símbolos más comunes, y la diferencia entre la norma china (GB) y la estadounidense.", level: "Inicial", minutes: 10, keywords: ["symbol", "símbolos", "designador", "norma GB", "IEC", "ANSI"] },
+          { slug: "symbols", title: "Símbolos esquemáticos", summary: "Los símbolos más comunes, y la diferencia entre la norma IEC y la estadounidense (ANSI).", level: "Inicial", minutes: 10, keywords: ["symbol", "símbolos", "designador", "IEC", "ANSI"] },
           { slug: "reading-schematics", title: "Cómo leer un esquemático", summary: "Etiquetas de red, símbolos de alimentación, buses: leer siguiendo la señal.", level: "Básico", minutes: 12, keywords: ["schematic", "net label", "etiqueta de red", "símbolo de alimentación", "diagrama en bloques", "flujo de señal"] },
           { slug: "common-blocks", title: "Circuitos típicos", summary: "Desacople, reset, cristal, adaptación de niveles, protección contra inversión: reconocerlos a simple vista.", level: "Básico", minutes: 14, keywords: ["decoupling", "desacople", "circuito de reset", "adaptador de niveles", "protección contra inversión de polaridad", "ESD", "LED indicador", "circuito de autoprogramación"] },
           { slug: "datasheets", title: "Leer hojas de datos", summary: "Valores máximos, valores típicos y curvas: por dónde empezar.", level: "Básico", minutes: 10, keywords: ["datasheet", "hoja de datos", "valores máximos absolutos", "valor típico", "especificaciones", "pinout"] },

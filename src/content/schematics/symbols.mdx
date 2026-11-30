@@ -3,122 +3,122 @@ import { SymbolStylesFigure } from "@/widgets/schematics/SymbolStylesFigure"
 import { SymbolVariantsFigure } from "@/widgets/schematics/SymbolVariantsFigure"
 import { PowerGroundFigure } from "@/widgets/schematics/PowerGroundFigure"
 
-前面每一课都在用原理图，但每次只看三五个元件。真实产品的原理图上有几十上百个元件，还夹着大量缩写和记号。这一章教你把一张陌生的原理图拆开读懂。先从最基本的认起：符号、位号和数值。
+Todas las lecciones anteriores usaron esquemáticos, pero de a tres o cinco componentes. El esquemático de un producto real tiene decenas o cientos de componentes, mezclados con muchas siglas y marcas. Este capítulo te enseña a desarmar y entender un esquemático desconocido. Empezamos por lo más básico: símbolos, designadores y valores.
 
-## 符号画的是功能，不是外形
+## El símbolo dibuja la función, no la forma
 
-一只米粒大的贴片电阻、一只带引线的插件电阻、一块手指粗的水泥电阻，在原理图上是同一个符号。原理图只回答两件事：这是什么器件，它接在哪里。长什么样、多大、用什么封装，交给 PCB 和物料清单去管。
+Una resistencia SMD del tamaño de un grano de arroz, una de patas para agujero pasante y una de cemento del grosor de un dedo tienen el mismo símbolo en el esquemático. El esquemático responde solo dos cosas: qué componente es y dónde está conectado. La forma, el tamaño y el encapsulado quedan para la PCB y la lista de materiales.
 
-每个符号旁边一般有两行字：**位号**（R1）说明它是哪一只，**数值**（10k）说明它是多大。所有符号的样子可以随时去[符号速查](/symbols)页翻。
+Al lado de cada símbolo suele haber dos textos: el **designador** (R1) dice cuál es, y el **valor** (10k) dice cuánto vale. Todos los símbolos se pueden consultar en la página de [símbolos](/symbols).
 
-## 先认一遍
+## Primero, reconocelos
 
 <SymbolQuizLab />
 
-容易混的几组靠细节区分：二极管看竖线的形状（直线、折角、S 形、外加箭头），三极管和 MOSFET 看基极是一根粗线还是隔着一道缝的栅极，NPN 和 PNP 看箭头朝外还是朝里。
+Los grupos que se confunden se distinguen por detalles: el diodo, por la forma de la raya (recta, con codos, en S o con flechas agregadas); el transistor bipolar y el MOSFET, por si la base es una línea gruesa o una compuerta separada por una ranura; NPN y PNP, por si la flecha apunta hacia afuera o hacia adentro.
 
-## 位号：一个字母说明是什么
+## Designador: una letra dice qué es
 
-| 字母 | 器件 | 例子 |
+| Letra | Componente | Ejemplo |
 | --- | --- | --- |
-| R | 电阻 | R1 10k |
-| C | 电容 | C3 100n |
-| L | 电感 | L1 4.7 μH |
-| D | 二极管、LED | D1 SS34 |
-| Q | 三极管、MOSFET | Q1 S8050 |
-| U | 集成电路 | U1 STM32F103 |
-| J、P | 连接器、排针 | J1 USB |
-| SW | 开关、按键 | SW1 |
-| Y | 晶振 | Y1 8 MHz |
-| F | 保险丝 | F1 500 mA |
-| TP | 测试点 | TP1 |
-| BT | 电池 | BT1 CR2032 |
-| K | 继电器 | K1 |
+| R | Resistencia | R1 10k |
+| C | Capacitor | C3 100n |
+| L | Inductor | L1 4.7 μH |
+| D | Diodo, LED | D1 SS34 |
+| Q | Transistor, MOSFET | Q1 S8050 |
+| U | Circuito integrado | U1 STM32F103 |
+| J, P | Conector, tira de pines | J1 USB |
+| SW | Interruptor, pulsador | SW1 |
+| Y | Cristal | Y1 8 MHz |
+| F | Fusible | F1 500 mA |
+| TP | Punto de prueba | TP1 |
+| BT | Batería | BT1 CR2032 |
+| K | Relé | K1 |
 
-字母后面的数字是同类器件的编号。物料清单（BOM）和 PCB 上的丝印都用同一个位号，在三者之间对照全靠它。个别字母各家习惯不同，比如晶振也有人写 X，磁珠常写 FB。
+El número después de la letra numera los componentes del mismo tipo. La lista de materiales (BOM) y la serigrafía de la PCB usan el mismo designador: es lo que permite cruzar los tres. Algunas letras varían según la costumbre: hay quien escribe X para el cristal, y la ferrita suele ser FB.
 
-## 数值的写法
+## Cómo se escriben los valores
 
-原理图上的数值经常省掉单位，还会把小数点换成字母：
+En el esquemático el valor muchas veces va sin unidad, y la coma decimal se reemplaza por una letra:
 
-| 写法 | 意思 | 说明 |
+| Escrito | Significa | Nota |
 | --- | --- | --- |
-| 4k7 | 4.7 kΩ | 前缀字母占小数点的位置，图纸印糊了也不会把 4.7k 看成 47k |
-| 2R2 | 2.2 Ω | R 当小数点用 |
-| 0R | 0 Ω | 零欧电阻，当跳线或预留的选择开关用 |
-| 100n | 100 nF | 电容省掉 F |
-| 10u/16V | 10 μF，耐压 16 V | 需要时把耐压、精度写在后面 |
-| NC、DNP | 不焊 | 预留位置，生产时空着 |
+| 4k7 | 4.7 kΩ | La letra del prefijo ocupa el lugar de la coma: aunque el plano se imprima borroso, no se confunde 4.7k con 47k |
+| 2R2 | 2.2 Ω | La R hace de coma |
+| 0R | 0 Ω | Resistencia de cero ohms: puente o selector reservado |
+| 100n | 100 nF | En capacitores se omite la F |
+| 10u/16V | 10 μF, 16 V de tensión máxima | Si hace falta, se agregan tensión y tolerancia |
+| NC, DNP | No se suelda | Lugar reservado, queda vacío en producción |
 
 <Quiz
-  question="原理图上一只电阻标着 2K2，它的阻值是？"
+  question="Una resistencia del esquemático dice 2K2. ¿Cuánto vale?"
   options={["22 Ω", "2.2 kΩ", "22 kΩ"]}
   answer={1}
-  explain="K 占的是小数点的位置：2K2 = 2.2 kΩ。同理 4R7 = 4.7 Ω，1M5 = 1.5 MΩ。"
+  explain="La K ocupa el lugar de la coma: 2K2 = 2.2 kΩ. Del mismo modo, 4R7 = 4.7 Ω y 1M5 = 1.5 MΩ."
 />
 
-## 极性和 1 号引脚
+## Polaridad y pin 1
 
-有极性的器件接反就不工作，有的还会损坏。原理图上这样标：
+Un componente con polaridad no funciona al revés, y algunos se rompen. En el esquemático se marca así:
 
-- **电解电容**：「+」号一侧接高电位。
-- **二极管、LED**：三角形指向的竖线一端是负极，对应实物丝印上的那道杠。
-- **电池**：长线是正极。
-- **芯片**：原理图上的引脚按功能排列，跟实物的位置无关，引脚旁的小数字才是引脚号。实物上用圆点或缺口标出 1 号脚。
+- **Capacitor electrolítico**: el lado con «+» va a la tensión más alta.
+- **Diodo, LED**: la raya a la que apunta el triángulo es el negativo, y corresponde a la franja de la serigrafía o del componente.
+- **Batería**: la raya larga es el positivo.
+- **Chip**: en el esquemático los pines se ordenan por función, sin relación con su posición física; el numerito al lado de cada pin es su número. En el componente real, un punto o una muesca marca el pin 1.
 
-符号的引脚号和封装的焊盘号必须一一对上。这一步出错，原理图看着全对，板子却是错的。
+Los números de pin del símbolo y los números de pad de la huella tienen que coincidir uno a uno. Si eso falla, el esquemático parece perfecto y la placa sale mal.
 
-## 国标和美标
+## ANSI e IEC
 
-同一个器件，不同标准画法不同。最常碰到的是电阻：
+Un mismo componente se dibuja distinto según la norma. El caso más común es la resistencia:
 
-<Figure caption="同一只电阻的两种画法，意思完全一样">
+<Figure caption="Dos formas de dibujar la misma resistencia; significan exactamente lo mismo">
 <SymbolStylesFigure />
 </Figure>
 
-| 器件 | 美标（ANSI） | 国标、IEC |
+| Componente | ANSI (EE. UU.) | IEC (Europa, IRAM, China) |
 | --- | --- | --- |
-| 电阻 | 折线 | 空心矩形 |
-| 电解电容 | 一块直板加一块弯板 | 两块板，标「+」 |
-| 逻辑门 | 与门、或门各有特定外形 | 统一画矩形，里面写 & 或 ≥1 |
+| Resistencia | Zigzag | Rectángulo vacío |
+| Capacitor electrolítico | Una placa recta y una curva | Dos placas, con «+» |
+| Compuerta lógica | AND y OR con forma propia | Todas rectángulos, con & o ≥1 adentro |
 
-国内教材和国标图纸用矩形，芯片厂的参考设计和开源硬件多用折线，两种都要认得。本站一律画折线。
+Los libros y planos con norma IEC usan el rectángulo; las notas de aplicación de los fabricantes de chips y el hardware abierto usan mucho el zigzag. Hay que reconocer los dos. Este sitio usa siempre el zigzag.
 
-## 同一个器件，几种画法
+## Un componente, varias formas de dibujarlo
 
-<Figure caption="MOSFET 画不画体二极管；一颗双运放拆成两个单元">
+<Figure caption="MOSFET con o sin diodo de cuerpo; un amplificador doble dividido en dos unidades">
 <SymbolVariantsFigure />
 </Figure>
 
-- **MOSFET** 的简化画法省掉了体二极管，完整画法把它画出来。体二极管在功率 MOSFET 里总是存在，画不画都在。
-- **多单元器件**：一颗 LM358 里有两个运放，原理图上常拆成 U1A、U1B 分开画在用到的地方，电源脚有时再单独画成一个单元。它们在板上是同一颗芯片。
-- **大芯片**按功能拆成几块：电源一块、GPIO 一块、调试接口一块。
+- El **MOSFET** simplificado omite el diodo de cuerpo; el completo lo dibuja. En un MOSFET de potencia, el diodo de cuerpo está siempre, se dibuje o no.
+- **Componentes de varias unidades**: un LM358 tiene dos amplificadores, y el esquemático suele separarlos en U1A y U1B, cada uno donde se usa; a veces los pines de alimentación van en una unidad aparte. En la placa son el mismo chip.
+- Los **chips grandes** se dividen por función: un bloque de alimentación, uno de GPIO, uno de depuración.
 
 <Quiz
-  question="原理图上有 U3A 和 U3B 两个运放符号，板上要焊几颗芯片？"
-  options={["两颗", "一颗", "三颗，还有一个电源单元"]}
+  question="El esquemático tiene dos símbolos de amplificador, U3A y U3B. ¿Cuántos chips se sueldan?"
+  options={["Dos", "Uno", "Tres, contando una unidad de alimentación"]}
   answer={1}
-  explain="位号相同（U3），后面的字母只是同一颗芯片里的第几个单元。"
+  explain="El designador es el mismo (U3); la letra final solo indica qué unidad del chip es."
 />
 
-## 电源和地的符号
+## Símbolos de alimentación y masa
 
-<Figure caption="电源符号和几种地">
+<Figure caption="Símbolos de alimentación y varios tipos de masa">
 <PowerGroundFigure />
 </Figure>
 
-**电源符号**是一小段横线加名字（3V3、5V、VCC、VBAT）。名字相同的电源符号全部连在一起，不必画线。地也一样：所有 GND 是同一个网络。
+El **símbolo de alimentación** es una rayita con un nombre (3V3, 5V, VCC, VBAT). Todos los símbolos de alimentación con el mismo nombre están conectados entre sí, sin dibujar cables. Con la masa pasa lo mismo: todos los GND son una misma red.
 
-有的板子把地分开命名：**AGND**（模拟地）给 ADC 和传感器，**PGND**（功率地）给大电流回路。名字不同就是不同的网络，通常只在一点用 0 Ω 电阻或磁珠连起来。**机壳地**接金属外壳和屏蔽层。
+Algunas placas separan las masas con nombres distintos: **AGND** (masa analógica) para el ADC y los sensores, **PGND** (masa de potencia) para el lazo de corriente alta. Nombre distinto es red distinta; en general se unen en un solo punto con una resistencia de 0 Ω o una ferrita. La **masa de chasis** va al gabinete metálico y a los blindajes.
 
-<Warn title="名字差一个字也不连">
-3V3 和 3.3V、GND 和 Gnd，在 EDA 软件里是两个网络。画图时名字要统一，读图时看到两种写法要留心：它们可能本来就没连上。
+<Warn title="Una letra de diferencia y ya no se conectan">
+3V3 y 3.3V, o GND y Gnd, son dos redes distintas para el programa de EDA. Al dibujar, unificá los nombres; al leer, si ves dos escrituras, desconfiá: quizás nunca se conectaron.
 </Warn>
 
-## 小结
+## Resumen
 
-- 符号表示功能和连接，不表示外形和位置。
-- 位号的字母说明器件种类（R、C、L、D、Q、U、J、SW、Y、F、TP、BT、K），原理图、BOM、PCB 靠位号对应。
-- 4k7、2R2、100n：前缀字母或 R 当小数点；0R 是零欧电阻，NC、DNP 是不焊。
-- 电阻有美标折线和国标矩形两种画法；MOSFET 可能省略体二极管；多单元器件拆成 U1A、U1B。
-- 同名的电源符号、地符号都连在一起；名字不同就不连。
+- El símbolo representa función y conexiones, no forma ni posición.
+- La letra del designador indica el tipo (R, C, L, D, Q, U, J, SW, Y, F, TP, BT, K); esquemático, BOM y PCB se cruzan por el designador.
+- 4k7, 2R2, 100n: la letra del prefijo o la R hacen de coma; 0R es una resistencia de cero ohms, NC y DNP significan no soldar.
+- La resistencia se dibuja en zigzag (ANSI) o como rectángulo (IEC); el MOSFET puede omitir el diodo de cuerpo; un componente de varias unidades se divide en U1A, U1B.
+- Los símbolos de alimentación y masa con el mismo nombre están conectados; con nombres distintos, no.

@@ -1,121 +1,121 @@
 import { DatasheetCheckLab } from "@/widgets/schematics/DatasheetCheckLab"
 import { DeratingFigure } from "@/widgets/schematics/DeratingFigure"
 
-原理图上每个元件的接法和取值，最终都来自它的**数据手册**（datasheet，也叫规格书）。手册动辄几十页，不用从头读：几乎所有手册都按同一个结构写，知道去哪一节找什么，几分钟就能查到要的数。
+Cómo se conecta y cuánto vale cada componente de un esquemático sale, al final, de su **hoja de datos** (datasheet). Una hoja de datos puede tener decenas de páginas, pero no hace falta leerla de punta a punta: casi todas siguen la misma estructura, y si sabés en qué sección buscar, encontrás el dato en pocos minutos.
 
-## 手册的固定结构
+## La estructura fija de la hoja de datos
 
-| 章节 | 看什么 |
+| Sección | Qué buscar |
 | --- | --- |
-| 首页：特性、应用、典型应用电路 | 这颗芯片能不能用，最简单怎么接 |
-| 引脚定义 | 每个脚叫什么、干什么，封装的引脚图 |
-| 极限参数（Absolute Maximum Ratings） | 绝对不能碰的线 |
-| 推荐工作条件（Recommended Operating Conditions） | 正常工作的范围 |
-| 电气特性（Electrical Characteristics） | 各项指标的最小值、典型值、最大值和测试条件 |
-| 典型特性曲线 | 参数怎么随温度、电压、电流变化 |
-| 应用信息 | 外围元件怎么选、PCB 怎么布 |
-| 封装尺寸 | 画 PCB 封装用的机械图 |
+| Portada: características, aplicaciones, circuito típico | Si el chip sirve y cómo se conecta en lo más simple |
+| Pines | Nombre y función de cada pin, dibujo del encapsulado |
+| Valores máximos absolutos (Absolute Maximum Ratings) | Los límites que nunca se tocan |
+| Condiciones de operación recomendadas (Recommended Operating Conditions) | El rango de funcionamiento normal |
+| Características eléctricas (Electrical Characteristics) | Mínimo, típico y máximo de cada parámetro, con sus condiciones de ensayo |
+| Curvas típicas | Cómo cambian los parámetros con la temperatura, la tensión y la corriente |
+| Información de aplicación | Cómo elegir los componentes externos y cómo rutear la PCB |
+| Dimensiones del encapsulado | Plano mecánico para dibujar la huella |
 
-初选时读首页、引脚定义和典型应用电路就够了；真要设计，再去电气特性和应用信息里抠细节。
+Para una primera selección alcanza con la portada, los pines y el circuito típico; para diseñar en serio, se va al detalle en características eléctricas e información de aplicación.
 
-## 极限参数不是工作参数
+## Los máximos absolutos no son parámetros de trabajo
 
-**极限参数**是「超过就可能损坏」的线，不是「可以长期工作到这里」。顶着它工作，功能不保证，寿命也会受影响。
+Los **valores máximos absolutos** son la línea de «si te pasás, se puede romper», no «se puede trabajar hasta acá». Trabajando justo ahí no se garantiza el funcionamiento y se acorta la vida útil.
 
-正常设计只看**推荐工作条件**。比如一颗 LDO 的输入电压，极限参数写 15 V，推荐工作条件写 12 V：12 V 以内各项指标有保证；12–15 V 之间不一定马上坏，但手册什么都不保证；超过 15 V 可能当场损坏。
+El diseño normal mira solo las **condiciones de operación recomendadas**. Por ejemplo, un LDO dice 15 V como máximo absoluto de entrada y 12 V como máximo recomendado: hasta 12 V todos los parámetros están garantizados; entre 12 y 15 V puede que no se rompa enseguida, pero la hoja no garantiza nada; por encima de 15 V se puede romper en el acto.
 
-## 最小值、典型值、最大值
+## Mínimo, típico y máximo
 
-电气特性表的每个参数通常有三列。**典型值**是多数芯片在常温下的表现，不保证；**最小值**和**最大值**才是厂家保证的边界。
+Cada parámetro de la tabla de características eléctricas suele tener tres columnas. El **típico** es lo que hace la mayoría de los chips a temperatura ambiente, sin garantía; el **mínimo** y el **máximo** son los límites que el fabricante garantiza.
 
-设计按**最坏情况**，取对你不利的那一头：算 LDO 压差用最大值，算电池续航用静态电流的最大值。
+Se diseña para el **peor caso**, con el extremo que te perjudica: para la caída del LDO usás el máximo; para la duración de la batería, el máximo de la corriente de reposo.
 
-<Warn title="典型值靠不住">
-按典型值设计的电路，桌上那几块板子大概率能用；量产一千块，总有一批芯片落在最大值附近。
+<Warn title="El típico no es confiable">
+Un circuito diseñado con valores típicos probablemente ande en las placas de tu mesa; si fabricás mil, siempre hay una tanda de chips cerca del máximo.
 </Warn>
 
-## 测试条件里的陷阱
+## Las trampas de las condiciones de ensayo
 
-每个数字旁边都有测试条件，条件变了，数字就不算数：
+Cada número tiene al lado sus condiciones de ensayo; si cambian las condiciones, el número deja de valer:
 
-- 电气特性大多在结温 25 °C 下测，高温下压差、漏电流、导通电阻都会变大。
-- MOSFET 的导通电阻常标在 $V_{GS} = 10\ \text{V}$ 下。3.3 V 引脚直接驱动，导通电阻会大不少，有的管子几乎打不开。
-- 热阻 $\theta_{JA}$ 在铜皮不小的标准测试板上测得。你的板子铜皮少，芯片会更热。
+- La mayoría de las características se miden con 25 °C de juntura; en caliente aumentan la caída, la fuga y la resistencia de conducción.
+- La resistencia de conducción del MOSFET suele estar dada con $V_{GS} = 10\ \text{V}$. Manejado directo desde un pin de 3.3 V, la resistencia sube bastante, y algunos casi no se encienden.
+- La resistencia térmica $\theta_{JA}$ se mide en una placa estándar con bastante cobre. Si tu placa tiene menos cobre, el chip calienta más.
 
-## 对着手册查一遍设计
+## Revisar un diseño contra la hoja de datos
 
-下面是一份简化的教学手册，器件是虚构的，参数仿照 AMS1117 这一类 LDO。查一个设计要过五关：极限参数、推荐范围、压差、电流、结温。结温沿用「线性稳压器」一课的算法，再加上静态电流的发热：
+Abajo hay una hoja de datos didáctica simplificada; el componente es inventado y sus parámetros imitan a un LDO tipo AMS1117. Para revisar un diseño hay que pasar cinco controles: máximos absolutos, rango recomendado, caída, corriente y temperatura de juntura. La juntura se calcula como en la lección «Reguladores lineales», sumando el calor de la corriente de reposo:
 
 $$
 P = (V_{IN} - V_{OUT}) \times I_{OUT} + V_{IN} \times I_Q, \qquad T_J = T_A + P \times \theta_{JA}
 $$
 
-输入 5 V、负载 0.5 A、环境 40 °C，静态电流按最大值 10 mA：
+Con 5 V de entrada, 0.5 A de carga, 40 °C de ambiente y la corriente de reposo máxima de 10 mA:
 
 $$
 P = 1.7\ \text{V} \times 0.5\ \text{A} + 5\ \text{V} \times 0.01\ \text{A} = 0.9\ \text{W}, \qquad T_J = 40 + 0.9 \times 90 = 121\ ^{\circ}\text{C}
 $$
 
-离推荐上限 125 °C 只剩 4 °C。
+Quedan apenas 4 °C hasta el máximo recomendado de 125 °C.
 
 <DatasheetCheckLab />
 
-试着把输入降到 4.5 V：按最大压差算不够，切到「典型值」却显示够用，这正是不能按典型值设计的原因。回到 5 V 输入、把电流加到 0.6 A，结温超出推荐范围；再把输入调到 12 V，发热翻了好几倍，结温远远超过极限。
+Probá bajar la entrada a 4.5 V: con la caída máxima no alcanza, pero si cambiás a «Típico» parece alcanzar; por eso no se diseña con valores típicos. Volvé a 5 V y subí la corriente a 0.6 A: la juntura sale del rango recomendado. Llevá la entrada a 12 V: el calor se multiplica y la juntura pasa de lejos el máximo absoluto.
 
 <Quiz
-  question="一颗 LDO 的压差典型值 1.1 V、最大值 1.3 V，输出 3.3 V。保证所有芯片都能稳住输出，输入至少要多少？"
+  question="Un LDO tiene una caída típica de 1.1 V y máxima de 1.3 V, con salida de 3.3 V. Para que todos los chips regulen, ¿cuánta entrada mínima hace falta?"
   options={["4.4 V", "4.6 V", "3.3 V"]}
   answer={1}
-  explain="按最坏情况：3.3 V + 1.3 V = 4.6 V。按典型值算出来的 4.4 V，只保证一部分芯片能用。"
+  explain="Peor caso: 3.3 V + 1.3 V = 4.6 V. Los 4.4 V calculados con el típico solo garantizan que funcione una parte de los chips."
 />
 
-## 曲线图怎么读
+## Cómo leer las curvas
 
-典型特性曲线把表格里的一个数字展开成一整条线。先看三样：两根轴各是什么量、是不是**对数坐标**、图下写的测试条件。对数坐标上相邻两条主刻度差 10 倍，1、10、100 等距排开，读数时数清在第几格。
+Las curvas típicas convierten un número de la tabla en una línea entera. Primero mirá tres cosas: qué magnitud va en cada eje, si la escala es **logarítmica** y las condiciones de ensayo escritas debajo. En escala logarítmica, dos divisiones principales vecinas difieren 10 veces: 1, 10 y 100 quedan a la misma distancia, así que contá bien en qué división estás.
 
-**降额曲线**告诉你环境越热，器件能承受的功率越小。对这颗 LDO，允许的发热是 $(T_{J,max} - T_A) / \theta_{JA}$：
+La **curva de reducción de potencia** (derating) dice cuánto menos puede disipar el componente cuanto más calor hace. En este LDO, el calor permitido es $(T_{J,max} - T_A) / \theta_{JA}$:
 
-<Figure caption="教学用 LDO 的降额曲线（θJA = 90 °C/W）">
+<Figure caption="Curva de reducción del LDO didáctico (θJA = 90 °C/W)">
 <DeratingFigure />
 </Figure>
 
-25 °C 时能散 1.1 W，40 °C 时只剩 0.94 W，到 125 °C 降到零。实验台的默认工况发热 0.9 W，正好贴着这条线。
+A 25 °C disipa 1.1 W; a 40 °C, solo 0.94 W; a 125 °C llega a cero. El caso inicial del banco disipa 0.9 W, justo pegado a esta línea.
 
-## 降额和余量
+## Reducción y margen
 
-工程上不让元件在额定值上工作，要留出余量，这叫**降额**。常见的经验值：
+En ingeniería no se hace trabajar un componente en su valor nominal: se deja margen, y eso se llama **reducción** (derating). Valores prácticos comunes:
 
-| 元件 | 怎么留余量 |
+| Componente | Cómo dejar margen |
 | --- | --- |
-| 电容耐压 | 取工作电压的 1.5–2 倍；陶瓷电容加了直流电压后容量还会下降 |
-| 电阻功率 | 实际功耗不超过额定功率的一半 |
-| 电流 | 稳压器、MOSFET、连接器的电流留 20–30% 余量 |
-| 结温 | 最热的工况下仍比推荐上限低 10–20 °C |
+| Tensión de capacitores | 1.5 a 2 veces la tensión de trabajo; además, el cerámico pierde capacidad con tensión continua aplicada |
+| Potencia de resistencias | La disipación real no pasa de la mitad de la nominal |
+| Corriente | Reguladores, MOSFET y conectores con 20–30 % de margen |
+| Temperatura de juntura | En el peor caso, 10–20 °C por debajo del máximo recomendado |
 
 <Quiz
-  question="一颗芯片的极限参数写着电源电压 6 V，推荐工作条件写着最大 5.5 V。用 6 V 长期供电行不行？"
-  options={["行，没超过极限参数", "不行，要在推荐工作条件以内，并留出余量", "行，只要散热好"]}
+  question="Un chip dice 6 V de alimentación como máximo absoluto y 5.5 V como máximo recomendado. ¿Se puede alimentar con 6 V en forma permanente?"
+  options={["Sí, no pasa el máximo absoluto", "No, hay que quedarse en las condiciones recomendadas y con margen", "Sí, si disipa bien"]}
   answer={1}
-  explain="极限参数是损坏的边界，不是工作电压。6 V 正好顶在边界上，任何一点波动都会越线；推荐的 5.5 V 才是能保证性能的上限。"
+  explain="El máximo absoluto es el límite de daño, no la tensión de trabajo. 6 V está justo en el borde y cualquier fluctuación lo pasa; los 5.5 V recomendados son el máximo con rendimiento garantizado."
 />
 
-## 去哪找手册，怎么找替代料
+## Dónde buscar hojas de datos y reemplazos
 
-- **原厂官网**：版本最新，勘误也在这里。
-- **立创商城**：国产器件齐全，常有中文手册，能看库存和价格。
-- **DigiKey、Mouser**：进口器件齐全，参数筛选好用。
+- **El sitio del fabricante**: la versión más nueva y las erratas.
+- **LCSC**: muchos componentes chinos, con stock y precio a la vista.
+- **DigiKey, Mouser**: gran surtido internacional y buenos filtros por parámetro.
 
-找替代料按这个顺序对比：
+Para buscar un reemplazo, compará en este orden:
 
-| 先看 | 再看 |
+| Primero | Después |
 | --- | --- |
-| 封装和引脚排列能否直接换（pin-to-pin） | 推荐工作条件覆盖你的工况 |
-| 关键参数：稳压器看压差、静态电流，MOSFET 看耐压、导通电阻和驱动电压 | 工作温度范围；稳压器对输出电容的要求 |
+| Si encapsulado y pines son intercambiables directo (pin-to-pin) | Si las condiciones recomendadas cubren tu caso |
+| Parámetros clave: en reguladores, caída y corriente de reposo; en MOSFET, tensión, resistencia de conducción y tensión de manejo | Rango de temperatura; qué capacitor de salida pide el regulador |
 
-## 小结
+## Resumen
 
-- 手册结构固定：首页、引脚、极限参数、推荐工作条件、电气特性、曲线、应用信息、封装。
-- 极限参数是损坏的边界；设计只在推荐工作条件内进行。
-- 典型值不保证，按最大值、最小值算最坏情况。
-- 每个数字都有测试条件：温度、驱动电压、测试板都会改变结果。
-- 结温 $T_J = T_A + P \times \theta_{JA}$；元件要降额使用，留出余量。
+- La hoja de datos tiene estructura fija: portada, pines, máximos absolutos, condiciones recomendadas, características eléctricas, curvas, aplicación y encapsulado.
+- Los máximos absolutos son el límite de daño; se diseña dentro de las condiciones recomendadas.
+- El típico no está garantizado: el peor caso se calcula con máximos y mínimos.
+- Cada número tiene condiciones de ensayo: temperatura, tensión de manejo y placa de prueba cambian el resultado.
+- Juntura $T_J = T_A + P \times \theta_{JA}$; los componentes se usan con reducción y margen.

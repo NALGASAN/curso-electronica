@@ -1,4 +1,4 @@
-/** Small drawing helpers shared by the widgets of the 读懂原理图 chapter. */
+/** Small drawing helpers shared by the widgets of the 读懂Esquemático chapter. */
 
 /**
  * A net label drawn as a flag (the "global label" of KiCad / 立创 EDA). The

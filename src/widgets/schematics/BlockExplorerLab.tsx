@@ -53,8 +53,8 @@ interface Block {
 const BLOCKS: Block[] = [
   {
     value: "decouple",
-    label: "去耦电容",
-    alt: "芯片的 VDD 脚接 3.3 V，旁边并着 100 nF 和 10 μF 两只电容到地",
+    label: "Capacitores de desacople",
+    alt: "El pin VDD del chip va a 3.3 V, con dos capacitores a masa al lado, de 100 nF y 10 μF",
     width: 330,
     height: 170,
     /*
@@ -72,50 +72,50 @@ const BLOCKS: Block[] = [
         <Ground x={100} y={100} />
         <Capacitor x={170} y={70} rot={90} label="C1" value="100 nF" />
         <Ground x={170} y={100} />
-        <Chip x={280} y={100} w={80} h={60} top={["VDD"]} bottom={["GND"]} label="U1" sub="芯片" />
+        <Chip x={280} y={100} w={80} h={60} top={["VDD"]} bottom={["GND"]} label="U1" sub="Chip" />
         <Ground x={280} y={144} />
       </>
     ),
-    why: "芯片内部翻转时会在几纳秒里抽一大口电流，远处的稳压器来不及送。贴在电源脚旁的电容先把电荷垫上。",
-    without: "电源脚上出现毛刺和跌落：程序跑飞、莫名复位、ADC 读数乱跳。",
+    why: "Cuando el chip conmuta por dentro, pide un pico de corriente en pocos nanosegundos y el regulador lejano no llega. El capacitor pegado al pin pone primero la carga.",
+    without: "Aparecen picos y caídas en la alimentación: el programa se cuelga, hay resets raros y el ADC salta.",
     values: [
-      ["小电容", "每个电源脚一只 100 nF，紧贴引脚"],
-      ["大电容", "每组电源一只 10 μF 左右"],
-      ["类型", "X7R 或 X5R 陶瓷电容"],
+      ["Capacitor chico", "Un 100 nF por pin de alimentación, pegado al pin"],
+      ["Capacitor grande", "Unos 10 μF por grupo de alimentación"],
+      ["Tipo", "Cerámico X7R o X5R"],
     ],
   },
   {
     value: "reset",
-    label: "复位电路",
-    alt: "3.3 V 经 10 kΩ 电阻接到单片机的 NRST 脚，NRST 对地接 100 nF 电容，电容两端并一个复位按键",
+    label: "Circuito de reset",
+    alt: "3.3 V por una resistencia de 10 kΩ al pin NRST del micro; NRST con un capacitor de 100 nF a masa y un pulsador de reset en paralelo con el capacitor",
     width: 320,
     height: 172,
     draw: (
       <PinNode
         rail="3V3"
         pin="NRST"
-        title="U1 单片机"
+        title="U1 micro"
         upper={<Resistor x={80} y={60} rot={90} label="R1" value="10 kΩ" labelSide="left" />}
         lower={<Capacitor x={80} y={120} rot={90} label="C1" value="100 nF" labelSide="left" />}
-        parallel={<Switch x={150} y={120} rot={90} label="SW1" value="复位键" />}
+        parallel={<Switch x={150} y={120} rot={90} label="SW1" value="Reset" />}
       />
     ),
     why: (
       <>
-        上电时电容从 0 V 开始充电，NRST 先保持一段低电平（<Tex>{String.raw`\tau = RC = 1\,\mathrm{ms}`}</Tex>），等电源稳了才放开复位。按下按键把电容短路，就是手动复位。
+        Al encender, el capacitor se carga desde 0 V y NRST se queda un rato en bajo (<Tex>{String.raw`\tau = RC = 1\,\mathrm{ms}`}</Tex>), y el reset se suelta cuando la alimentación ya está estable. Apretar el pulsador pone el capacitor en corto: es el reset manual.
       </>
     ),
-    without: "电源上升得慢时，芯片可能在电压还不够的时候就开始跑，偶尔上电不启动。",
+    without: "Si la alimentación sube despacio, el chip puede arrancar antes de tener tensión suficiente y a veces no inicia.",
     values: [
-      ["R", "10 kΩ（很多单片机内部已有上拉，可以省掉）"],
+      ["R", "10 kΩ (muchos micros ya traen pull-up interna y se puede omitir)"],
       ["C", "100 nF"],
-      ["注意", "51 单片机是高电平复位：电容接电源，电阻接地"],
+      ["Ojo", "El 8051 se resetea con nivel alto: el capacitor va a la alimentación y la resistencia a masa"],
     ],
   },
   {
     value: "crystal",
-    label: "晶振电路",
-    alt: "8 MHz 晶振接在单片机的 OSC_IN 和 OSC_OUT 之间，两端各有一只 20 pF 电容到地",
+    label: "Circuito del cristal",
+    alt: "Cristal de 8 MHz entre OSC_IN y OSC_OUT del micro, con un capacitor de 20 pF a masa en cada extremo",
     width: 320,
     height: 196,
     /*
@@ -128,7 +128,7 @@ const BLOCKS: Block[] = [
       <>
         <Chip x={160} y={50} w={160} h={40} bottom={["OSC_IN", "OSC_OUT"]} pitch={80} />
         <Label x={160} y={22}>
-          U1 单片机
+          U1 micro
         </Label>
         <Wire points={[[120, 84], [120, 110], [130, 110]]} />
         <Wire points={[[200, 84], [200, 110], [190, 110]]} />
@@ -141,47 +141,47 @@ const BLOCKS: Block[] = [
         <Ground x={200} y={170} />
       </>
     ),
-    why: "晶体和芯片里的反相放大器一起组成振荡器，两只负载电容让它稳定地振在标称频率上。",
-    without: "负载电容不对，频率会偏，起振慢甚至不起振。不接外部晶振也能用芯片内部的 RC 振荡器，但它的精度一般只有 1% 左右，USB 和精确计时不够用。",
+    why: "El cristal y el amplificador inversor del chip forman el oscilador; los dos capacitores de carga lo hacen oscilar estable en la frecuencia nominal.",
+    without: "Con capacitores de carga incorrectos la frecuencia se corre, arranca lento o no arranca. Sin cristal externo se puede usar el oscilador RC interno, pero su exactitud suele ser de 1 %: no alcanza para USB ni para medir tiempo con precisión.",
     values: [
-      ["晶振", "8 MHz、12 MHz 常见；32.768 kHz 给实时时钟"],
+      ["Cristal", "Comunes 8 MHz y 12 MHz; 32.768 kHz para el reloj de tiempo real"],
       [
-        "负载电容",
+        "Capacitores de carga",
         <>
-          <Tex>{String.raw`C \approx 2 \times (C_L - C_s)`}</Tex>，常见 10–22 pF
+          <Tex>{String.raw`C \approx 2 \times (C_L - C_s)`}</Tex>, típico 10–22 pF
         </>,
       ],
-      ["布局", "晶振和电容紧贴芯片，下面不走别的线"],
+      ["Disposición", "Cristal y capacitores pegados al chip, sin otras pistas debajo"],
     ],
   },
   {
     value: "button",
-    label: "按键输入",
-    alt: "3.3 V 经 10 kΩ 上拉电阻接到单片机的 PA0 脚，PA0 经按键接地，按键两端可选并一只 100 nF 电容",
+    label: "Entrada de pulsador",
+    alt: "3.3 V por una pull-up de 10 kΩ al pin PA0 del micro; PA0 a masa por el pulsador, con un 100 nF opcional en paralelo",
     width: 320,
     height: 172,
     draw: (
       <PinNode
         rail="3V3"
         pin="PA0"
-        title="U1 单片机"
+        title="U1 micro"
         upper={<Resistor x={80} y={60} rot={90} label="R1" value="10 kΩ" labelSide="left" />}
         lower={<Switch x={80} y={120} rot={90} label="SW1" labelSide="left" />}
-        parallel={<Capacitor x={150} y={120} rot={90} label="C1" value="100 nF 可选" />}
+        parallel={<Capacitor x={150} y={120} rot={90} label="C1" value="100 nF opcional" />}
       />
     ),
-    why: "上拉电阻给引脚一个默认的高电平，按下按键把引脚接到地，变成低电平。",
-    without: "引脚悬空，读数随干扰乱跳。",
+    why: "La pull-up le da al pin un nivel alto por defecto; al apretar, el pulsador lo lleva a masa y queda en bajo.",
+    without: "El pin queda al aire y la lectura salta con cualquier interferencia.",
     values: [
-      ["上拉", "10 kΩ，或打开芯片的内部上拉"],
-      ["消抖电容", "可选 100 nF，软件里仍要消抖"],
-      ["读数", "松开读到 1，按下读到 0"],
+      ["Pull-up", "10 kΩ, o activar la pull-up interna"],
+      ["Capacitor antirrebote", "100 nF opcional; igual hace falta antirrebote por software"],
+      ["Lectura", "Suelto lee 1, apretado lee 0"],
     ],
   },
   {
     value: "reverse",
-    label: "电源防反接",
-    alt: "两种防反接：上面在输入和输出之间串一只肖特基二极管；下面串一只 P 沟道 MOSFET，漏极接输入，源极接输出，栅极接地，体二极管从输入指向输出",
+    label: "Protección contra inversión",
+    alt: "Dos protecciones: arriba, un diodo Schottky en serie entre entrada y salida; abajo, un MOSFET canal P en serie, drenador a la entrada, fuente a la salida, compuerta a masa, con el diodo de cuerpo de la entrada a la salida",
     width: 340,
     height: 222,
     /*
@@ -194,7 +194,7 @@ const BLOCKS: Block[] = [
     draw: (
       <>
         <Label x={10} y={16} anchor="start" size={12} muted>
-          方案一：串肖特基二极管
+          Opción 1: Schottky en serie
         </Label>
         <Port x={30} y={40} label="VIN" side="top" />
         <Wire points={[[30, 40], [130, 40]]} />
@@ -203,12 +203,12 @@ const BLOCKS: Block[] = [
         <Port x={300} y={40} label="VOUT" side="top" />
 
         <Label x={10} y={112} anchor="start" size={12} muted>
-          方案二：P-MOS
+          Opción 2: P-MOS
         </Label>
         <Port x={30} y={150} label="VIN" side="top" />
         <Wire points={[[30, 150], [130, 150]]} />
         <Mosfet x={160} y={164} rot={270} type="p" />
-        <Diode x={160} y={120} label="体二极管" />
+        <Diode x={160} y={120} label="Diodo de cuerpo" />
         <Wire points={[[130, 150], [130, 120]]} />
         <Wire points={[[190, 120], [190, 150]]} />
         <Junction x={130} y={150} />
@@ -226,20 +226,20 @@ const BLOCKS: Block[] = [
     ),
     why: (
       <>
-        电源接反时把后面的电路断开。串二极管最简单；P-MOS 正接时先由体二极管导通，栅源电压随即把管子打开，压降只剩 <Tex>{String.raw`I \times R_{DS(on)}`}</Tex>；接反时管子和体二极管都不通。
+        Si la alimentación se invierte, desconecta el resto del circuito. El diodo en serie es lo más simple; en el P-MOS bien conectado conduce primero el diodo de cuerpo, la tensión compuerta-fuente enciende el transistor y la caída queda en <Tex>{String.raw`I \times R_{DS(on)}`}</Tex>; invertido, ni el transistor ni el diodo de cuerpo conducen.
       </>
     ),
-    without: "电池或适配器一插反，芯片和电解电容直接损坏。",
+    without: "Si la batería o el adaptador se conectan al revés, el chip y los electrolíticos se rompen directamente.",
     values: [
-      ["二极管", "SS34 肖特基，压降 0.3–0.5 V"],
-      ["P-MOS", "AO3401，1 A 时压降约 0.05 V"],
-      ["栅极", "输入超过栅极耐压（AO3401 是 12 V）时，栅极加稳压管和电阻"],
+      ["Diodo", "Schottky SS34, caída de 0.3–0.5 V"],
+      ["P-MOS", "AO3401, caída de unos 0.05 V con 1 A"],
+      ["Compuerta", "Si la entrada supera la tensión máxima de compuerta (12 V en el AO3401), agregá un zener y una resistencia en la compuerta"],
     ],
   },
   {
     value: "level",
-    label: "电平转换",
-    alt: "BSS138 双向电平转换：源极接 3.3 V 侧信号，经 10 kΩ 上拉到 3.3 V；漏极接 5 V 侧信号，经 10 kΩ 上拉到 5 V；栅极接 3.3 V",
+    label: "Adaptador de niveles",
+    alt: "Adaptador bidireccional con BSS138: fuente a la señal de 3.3 V con pull-up de 10 kΩ a 3.3 V; drenador a la señal de 5 V con pull-up de 10 kΩ a 5 V; compuerta a 3.3 V",
     width: 330,
     height: 156,
     /*
@@ -268,47 +268,47 @@ const BLOCKS: Block[] = [
         </Label>
       </>
     ),
-    why: "两边各有上拉。3.3 V 侧拉低时管子导通，把 5 V 侧也拉低；5 V 侧拉低时，体二极管先把 3.3 V 侧拉到约 0.7 V，管子随即导通。两边都不拉时，各自被上拉到自己的电压。",
-    without: "5 V 器件的高电平直接进 3.3 V 引脚可能损坏引脚；3.3 V 的高电平又可能不够 5 V 器件认。",
+    why: "Hay una pull-up de cada lado. Si el lado de 3.3 V baja, el transistor conduce y baja también el de 5 V; si baja el de 5 V, el diodo de cuerpo primero lleva el de 3.3 V a unos 0.7 V y el transistor conduce. Si nadie baja la línea, cada lado queda en su tensión.",
+    without: "El alto de un componente de 5 V puede dañar un pin de 3.3 V; y el alto de 3.3 V puede no alcanzar para que el de 5 V lo lea.",
     values: [
-      ["MOS 管", "BSS138 或 2N7002"],
-      ["上拉", "两侧各 4.7–10 kΩ"],
-      ["适用", "I²C 这类开漏、双向信号，几百 kHz 以内"],
+      ["MOSFET", "BSS138 o 2N7002"],
+      ["Pull-up", "4.7–10 kΩ de cada lado"],
+      ["Sirve para", "Señales bidireccionales de colector abierto como I²C, hasta unos cientos de kHz"],
     ],
   },
   {
     value: "divider",
-    label: "电池电压采样",
-    alt: "电池电压经两只 100 kΩ 电阻分压后接到单片机的 ADC 脚，ADC 脚对地并一只 100 nF 电容",
+    label: "Medición de tensión de batería",
+    alt: "La tensión de batería pasa por un divisor de dos 100 kΩ al pin ADC del micro, con 100 nF a masa en ese pin",
     width: 320,
     height: 172,
     draw: (
       <PinNode
         rail="VBAT"
         pin="ADC"
-        title="U1 单片机"
+        title="U1 micro"
         upper={<Resistor x={80} y={60} rot={90} label="R1" value="100 kΩ" labelSide="left" />}
         lower={<Resistor x={80} y={120} rot={90} label="R2" value="100 kΩ" labelSide="left" />}
         parallel={<Capacitor x={150} y={120} rot={90} label="C1" value="100 nF" />}
       />
     ),
-    why: "单片机的 ADC 量程到 3.3 V 为止，测不了 4.2 V 的锂电池。两只相同的电阻分掉一半，电池电压等于读数乘 2。",
-    without: "直接接上，超出量程的部分读不出来，还可能损坏引脚。",
+    why: "El ADC del micro llega hasta 3.3 V y no puede medir los 4.2 V de una batería de litio. Dos resistencias iguales la dividen por la mitad: la batería vale la lectura por 2.",
+    without: "Conectada directo, lo que pasa del rango no se lee y el pin se puede dañar.",
     values: [
       [
-        "电阻",
+        "Resistencias",
         <>
-          两只 100 kΩ，一直耗电 <Tex>{String.raw`4.2\,\mathrm{V} / 200\,\mathrm{k\Omega} = 21\,\mathrm{\mu A}`}</Tex>
+          Dos de 100 kΩ, consumen siempre <Tex>{String.raw`4.2\,\mathrm{V} / 200\,\mathrm{k\Omega} = 21\,\mathrm{\mu A}`}</Tex>
         </>,
       ],
-      ["电容", "100 nF，ADC 采样时由它就近供电荷"],
-      ["换算", <Tex>{String.raw`V_{\mathrm{BAT}} = V_{\mathrm{ADC}} \times \frac{R_1 + R_2}{R_2}`}</Tex>],
+      ["Capacitor", "100 nF, entrega la carga de cerca mientras el ADC muestrea"],
+      ["Conversión", <Tex>{String.raw`V_{\mathrm{BAT}} = V_{\mathrm{ADC}} \times \frac{R_1 + R_2}{R_2}`}</Tex>],
     ],
   },
   {
     value: "relay",
-    label: "继电器驱动",
-    alt: "单片机引脚经 1 kΩ 电阻驱动 S8050 三极管，三极管接在继电器线圈和地之间，线圈两端反向并联续流二极管",
+    label: "Manejo de relé",
+    alt: "El pin del micro maneja un transistor S8050 por una resistencia de 1 kΩ; el transistor va entre la bobina del relé y masa, y la bobina lleva un diodo en antiparalelo",
     width: 280,
     height: 226,
     /*
@@ -328,7 +328,7 @@ const BLOCKS: Block[] = [
         <Wire points={[[50, 160], [56, 160]]} />
         <Junction x={160} y={50} />
         <Junction x={160} y={110} />
-        <Inductor x={160} y={80} rot={90} label="K1" value="继电器线圈" />
+        <Inductor x={160} y={80} rot={90} label="K1" value="Bobina del relé" />
         <Diode x={100} y={80} rot={270} label="D1" value="1N4148" labelSide="left" />
         <Bjt x={146} y={160} label="Q1" value="S8050" />
         <Resistor x={86} y={160} label="R1" value="1 kΩ" />
@@ -336,12 +336,12 @@ const BLOCKS: Block[] = [
         <Ground x={160} y={200} />
       </>
     ),
-    why: "引脚只能给几毫安，继电器线圈要几十毫安。引脚经电阻驱动三极管，由三极管去开关线圈。",
-    without: "引脚直接接线圈带不动，还可能烧坏；没有续流二极管，关断瞬间线圈产生的反向高压会击穿三极管。",
+    why: "El pin da unos pocos miliamperes y la bobina pide decenas. El pin maneja un transistor por una resistencia, y el transistor conmuta la bobina.",
+    without: "Conectado directo al pin no alcanza y lo puede quemar; sin diodo, al cortar, la bobina genera una tensión inversa alta que perfora el transistor.",
     values: [
-      ["三极管", "S8050，或 AO3400 这类 MOSFET"],
-      ["基极电阻", "1 kΩ"],
-      ["续流二极管", "1N4148 或 1N4007，负极接电源"],
+      ["Transistor", "S8050, o un MOSFET tipo AO3400"],
+      ["Resistencia de base", "1 kΩ"],
+      ["Diodo de rueda libre", "1N4148 o 1N4007, cátodo a la alimentación"],
     ],
   },
 ]
@@ -351,10 +351,10 @@ export function BlockExplorerLab() {
   const [value, setValue] = React.useState(BLOCKS[0].value)
   const block = BLOCKS.find((b) => b.value === value) ?? BLOCKS[0]
   return (
-    <Lab title="单元电路图鉴" hint="从下拉框里选一个单元电路，看它长什么样、为什么要有它、通常取什么值。" onReset={() => setValue(BLOCKS[0].value)}>
+    <Lab title="Catálogo de bloques típicos" hint="Elegí un bloque de la lista y mirá cómo es, por qué existe y qué valores suele tener." onReset={() => setValue(BLOCKS[0].value)}>
       <LabControls columns={1}>
-        <ControlField label="单元电路">
-          <Select aria-label="单元电路" className="w-full max-w-64" value={value} onValueChange={setValue} options={BLOCKS.map((b) => ({ value: b.value, label: b.label }))} />
+        <ControlField label="Bloque">
+          <Select aria-label="Bloque" className="w-full max-w-64" value={value} onValueChange={setValue} options={BLOCKS.map((b) => ({ value: b.value, label: b.label }))} />
         </ControlField>
       </LabControls>
       <LabStage>
@@ -365,16 +365,16 @@ export function BlockExplorerLab() {
       <div aria-live="polite" className="grid gap-x-8 gap-y-3 px-4 py-3 text-small @xl:grid-cols-2">
         <dl className="flex flex-col gap-3">
           <div>
-            <dt className="text-caption text-faint-foreground">为什么要有它</dt>
+            <dt className="text-caption text-faint-foreground">Por qué existe</dt>
             <dd className="mt-0.5">{block.why}</dd>
           </div>
           <div>
-            <dt className="text-caption text-faint-foreground">不加会怎样</dt>
+            <dt className="text-caption text-faint-foreground">Qué pasa si falta</dt>
             <dd className="mt-0.5 text-warning">{block.without}</dd>
           </div>
         </dl>
         <div>
-          <p className="text-caption text-faint-foreground">典型取值</p>
+          <p className="text-caption text-faint-foreground">Valores típicos</p>
           <dl className="mt-1 divide-y">
             {block.values.map(([k, v]) => (
               <div key={k} className="flex gap-3 py-1.5">

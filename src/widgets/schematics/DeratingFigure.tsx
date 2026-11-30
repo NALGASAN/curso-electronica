@@ -11,14 +11,14 @@ export function DeratingFigure() {
   return (
     <Plot
       height={220}
-      x={{ min: -40, max: 150, label: "环境温度 TA (°C)" }}
-      y={{ min: 0, max: 2.2, label: "允许的发热 (W)" }}
+      x={{ min: -40, max: 150, label: "Temperatura ambiente TA (°C)" }}
+      y={{ min: 0, max: 2.2, label: "Calor permitido (W)" }}
       series={[
-        { fn: allowed(125), label: "结温不超过 125 °C（推荐）", color: trace.power },
-        { fn: allowed(150), label: "结温不超过 150 °C（极限）", color: trace.ref, dashed: true },
+        { fn: allowed(125), label: "Juntura ≤ 125 °C (recomendada)", color: trace.power },
+        { fn: allowed(150), label: "Juntura ≤ 150 °C (máximo)", color: trace.ref, dashed: true },
       ]}
-      markers={[{ x: 40, y: allowed(125)(40), label: "40 °C 时约 0.94 W", color: trace.power }]}
-      ariaLabel="降额曲线：环境温度越高，稳压器允许的发热越小，按推荐结温 125 °C 计，25 °C 时约 1.1 W，125 °C 时降到 0"
+      markers={[{ x: 40, y: allowed(125)(40), label: "A 40 °C, unos 0.94 W", color: trace.power }]}
+      ariaLabel="Curva de reducción: cuanto más temperatura ambiente, menos calor permite el regulador; con juntura recomendada de 125 °C, unos 1.1 W a 25 °C y 0 a 125 °C"
     />
   )
 }

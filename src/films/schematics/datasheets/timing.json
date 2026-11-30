@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "数据手册几十页，不用从头读，知道去哪一节找什么就行。",
+   "text": "Una hoja de datos tiene decenas de páginas; no hace falta leerla entera, solo saber en qué sección buscar.",
    "start": 0.9,
    "end": 5.94
   },
   {
    "id": "struct",
-   "text": "手册的结构固定：首页、引脚、极限参数、电气特性、曲线，最后是封装。",
+   "text": "La estructura es fija: portada, pines, máximos absolutos, características eléctricas, curvas y al final el encapsulado.",
    "start": 6.54,
    "end": 14.3
   },
   {
    "id": "abs",
-   "text": "极限参数是超过就会坏的线，不是能长期工作的线。",
+   "text": "Los máximos absolutos son el límite de daño, no un valor para trabajar en forma permanente.",
    "start": 15.0,
    "end": 19.7
   },
   {
    "id": "rec",
-   "text": "设计只看推荐工作条件：十二伏以内，各项指标才有保证。",
+   "text": "Se diseña con las condiciones recomendadas: hasta doce voltios, los parámetros están garantizados.",
    "start": 20.4,
    "end": 26.33
   },
   {
    "id": "mtm",
-   "text": "电气特性有三列：最小、典型、最大。典型值不保证，要按最坏情况算。",
+   "text": "Las características eléctricas tienen tres columnas: mínimo, típico y máximo. El típico no está garantizado: se calcula el peor caso.",
    "start": 27.03,
    "end": 34.55
   },
   {
    "id": "calc",
-   "text": "输出三点三伏，压差最大一点三伏，输入至少要四点六伏。",
+   "text": "Salida de tres coma tres voltios, caída máxima de uno coma tres: la entrada mínima es cuatro coma seis voltios.",
    "start": 35.25,
    "end": 40.8
   },
   {
    "id": "cond",
-   "text": "每个数字旁边都有测试条件：条件一变，数字就不算数了。",
+   "text": "Cada número tiene sus condiciones de ensayo: si cambian, el número deja de valer.",
    "start": 41.5,
    "end": 46.8
   },
   {
    "id": "tj",
-   "text": "结温等于环境温度，加上发热乘热阻。一百二十一度，离上限只剩四度。",
+   "text": "La juntura es la temperatura ambiente más el calor por la resistencia térmica. Ciento veintiún grados: quedan cuatro hasta el máximo.",
    "start": 47.5,
    "end": 54.52
   },
   {
    "id": "derate",
-   "text": "环境越热，能散掉的功率越少，所以元件要降额，留出余量。",
+   "text": "Cuanto más calor hace, menos potencia se puede disipar: los componentes se usan con reducción y margen.",
    "start": 55.22,
    "end": 61.02
   },
   {
    "id": "outro",
-   "text": "下面的实验台，把输入降到四点五伏，再切到典型值，看看会怎样。",
+   "text": "Abajo, bajá la entrada a cuatro coma cinco voltios, pasá a «Típico» y mirá qué pasa.",
    "start": 61.72,
    "end": 67.72
   }
@@ -104,62 +104,52 @@
   {
    "start": 0.9,
    "end": 5.94,
-   "text": "数据手册几十页，不用从头读，知道去哪一节找什么就行。"
+   "text": "Una hoja de datos tiene decenas de páginas; no hace falta leerla entera, solo saber en qué sección buscar."
   },
   {
    "start": 6.54,
    "end": 14.3,
-   "text": "手册的结构固定：首页、引脚、极限参数、电气特性、曲线，最后是封装。"
+   "text": "La estructura es fija: portada, pines, máximos absolutos, características eléctricas, curvas y al final el encapsulado."
   },
   {
    "start": 15.0,
    "end": 19.7,
-   "text": "极限参数是超过就会坏的线，不是能长期工作的线。"
+   "text": "Los máximos absolutos son el límite de daño, no un valor para trabajar en forma permanente."
   },
   {
    "start": 20.4,
    "end": 26.33,
-   "text": "设计只看推荐工作条件：12 V 以内，各项指标才有保证。"
+   "text": "Se diseña con las condiciones recomendadas: hasta doce voltios, los parámetros están garantizados."
   },
   {
    "start": 27.03,
-   "end": 30.78,
-   "text": "电气特性有三列：最小、典型、最大。"
-  },
-  {
-   "start": 31.75,
    "end": 34.55,
-   "text": "典型值不保证，要按最坏情况算。"
+   "text": "Las características eléctricas tienen tres columnas: mínimo, típico y máximo. El típico no está garantizado: se calcula el peor caso."
   },
   {
    "start": 35.25,
    "end": 40.8,
-   "text": "输出 3.3 V，压差最大 1.3 V，输入至少要 4.6 V。"
+   "text": "Salida de tres coma tres voltios, caída máxima de uno coma tres: la entrada mínima es cuatro coma seis voltios."
   },
   {
    "start": 41.5,
    "end": 46.8,
-   "text": "每个数字旁边都有测试条件：条件一变，数字就不算数了。"
+   "text": "Cada número tiene sus condiciones de ensayo: si cambian, el número deja de valer."
   },
   {
    "start": 47.5,
-   "end": 50.78,
-   "text": "结温等于环境温度，加上发热乘热阻。"
-  },
-  {
-   "start": 51.86,
    "end": 54.52,
-   "text": "121 °C，离上限只剩 4 °C。"
+   "text": "La juntura es la temperatura ambiente más el calor por la resistencia térmica. Ciento veintiún grados: quedan cuatro hasta el máximo."
   },
   {
    "start": 55.22,
    "end": 61.02,
-   "text": "环境越热，能散掉的功率越少，所以元件要降额，留出余量。"
+   "text": "Cuanto más calor hace, menos potencia se puede disipar: los componentes se usan con reducción y margen."
   },
   {
    "start": 61.72,
    "end": 67.72,
-   "text": "下面的实验台，把输入降到 4.5 V，再切到典型值，看看会怎样。"
+   "text": "Abajo, bajá la entrada a cuatro coma cinco voltios, pasá a «Típico» y mirá qué pasa."
   }
  ]
 }

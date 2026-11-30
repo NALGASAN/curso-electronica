@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "前面每一课都在看原理图，这一课，先把图上的记号认全。",
+   "text": "Todas las lecciones usaron esquemáticos; en esta aprendemos a reconocer todas sus marcas.",
    "start": 0.9,
    "end": 5.79
   },
   {
    "id": "shape",
-   "text": "米粒大的贴片电阻，带引脚的插件电阻，在原理图里是同一个符号。",
+   "text": "Una resistencia SMD del tamaño de un grano de arroz y una de patas tienen el mismo símbolo.",
    "start": 6.39,
    "end": 12.72
   },
   {
    "id": "tag",
-   "text": "符号旁边有两行字：位号说明是哪一只，数值说明有多大。",
+   "text": "Al lado del símbolo hay dos textos: el designador dice cuál es y el valor dice cuánto vale.",
    "start": 13.42,
    "end": 18.18
   },
   {
    "id": "letters",
-   "text": "位号的字母看种类：R 是电阻，C 是电容，D 是二极管，U 是芯片。",
+   "text": "La letra del designador dice el tipo: R resistencia, C capacitor, D diodo, U chip.",
    "start": 18.88,
    "end": 27.69
   },
   {
    "id": "value",
-   "text": "数值常把小数点换成字母：四K七，就是四点七千欧。",
+   "text": "El valor suele cambiar la coma por una letra: cuatro K siete son cuatro coma siete kiloohms.",
    "start": 28.39,
    "end": 35.09
   },
   {
    "id": "polar",
-   "text": "有极性的器件要看方向：二极管的竖线是负极，电解电容的加号是正极。",
+   "text": "Los componentes con polaridad tienen sentido: en el diodo la raya es el negativo, en el electrolítico el más es el positivo.",
    "start": 35.79,
    "end": 42.66
   },
   {
    "id": "std",
-   "text": "电阻有两种画法：折线是美标，空心矩形是国标，两种都要认得。",
+   "text": "La resistencia se dibuja de dos formas: zigzag en la norma estadounidense y rectángulo en la IEC. Hay que reconocer las dos.",
    "start": 43.36,
    "end": 49.23
   },
   {
    "id": "same",
-   "text": "名字相同的电源符号和地符号，不画线，也连在一起。",
+   "text": "Los símbolos de alimentación y de masa con el mismo nombre están conectados sin cable.",
    "start": 49.93,
    "end": 54.13
   },
   {
    "id": "diff",
-   "text": "但三V三和三点三V，差一个字，就是两个网络。",
+   "text": "Pero 3V3 y 3.3V, con una letra de diferencia, son dos redes distintas.",
    "start": 54.73,
    "end": 58.95
   },
   {
    "id": "outro",
-   "text": "下面的测验里，认一认这些符号，看你能认对几个。",
+   "text": "En la prueba de abajo, reconocé estos símbolos y fijate cuántos acertás.",
    "start": 59.65,
    "end": 63.87
   }
@@ -102,52 +102,52 @@
   {
    "start": 0.9,
    "end": 5.79,
-   "text": "前面每一课都在看原理图，这一课，先把图上的记号认全。"
+   "text": "Todas las lecciones usaron esquemáticos; en esta aprendemos a reconocer todas sus marcas."
   },
   {
    "start": 6.39,
    "end": 12.72,
-   "text": "米粒大的贴片电阻，带引脚的插件电阻，在原理图里是同一个符号。"
+   "text": "Una resistencia SMD del tamaño de un grano de arroz y una de patas tienen el mismo símbolo."
   },
   {
    "start": 13.42,
    "end": 18.18,
-   "text": "符号旁边有两行字：位号说明是哪一只，数值说明有多大。"
+   "text": "Al lado del símbolo hay dos textos: el designador dice cuál es y el valor dice cuánto vale."
   },
   {
    "start": 18.88,
    "end": 27.69,
-   "text": "位号的字母看种类：R 是电阻，C 是电容，D 是二极管，U 是芯片。"
+   "text": "La letra del designador dice el tipo: R resistencia, C capacitor, D diodo, U chip."
   },
   {
    "start": 28.39,
    "end": 35.09,
-   "text": "数值常把小数点换成字母：4k7，就是 4.7 kΩ。"
+   "text": "El valor suele cambiar la coma por una letra: cuatro K siete son cuatro coma siete kiloohms."
   },
   {
    "start": 35.79,
    "end": 42.66,
-   "text": "有极性的器件要看方向：二极管的竖线是负极，电解电容的加号是正极。"
+   "text": "Los componentes con polaridad tienen sentido: en el diodo la raya es el negativo, en el electrolítico el más es el positivo."
   },
   {
    "start": 43.36,
    "end": 49.23,
-   "text": "电阻有两种画法：折线是美标，空心矩形是国标，两种都要认得。"
+   "text": "La resistencia se dibuja de dos formas: zigzag en la norma estadounidense y rectángulo en la IEC. Hay que reconocer las dos."
   },
   {
    "start": 49.93,
    "end": 54.13,
-   "text": "名字相同的电源符号和地符号，不画线，也连在一起。"
+   "text": "Los símbolos de alimentación y de masa con el mismo nombre están conectados sin cable."
   },
   {
    "start": 54.73,
    "end": 58.95,
-   "text": "但 3V3 和 3.3V，差一个字，就是两个网络。"
+   "text": "Pero 3V3 y 3.3V, con una letra de diferencia, son dos redes distintas."
   },
   {
    "start": 59.65,
    "end": 63.87,
-   "text": "下面的测验里，认一认这些符号，看你能认对几个。"
+   "text": "En la prueba de abajo, reconocé estos símbolos y fijate cuántos acertás."
   }
  ]
 }

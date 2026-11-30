@@ -1,104 +1,104 @@
 import { NetLabelFigure } from "@/widgets/schematics/NetLabelFigure"
 import { SchematicWalkLab } from "@/widgets/schematics/SchematicWalkLab"
 
-认得每个符号，还不等于读得懂一张图。一块单片机板子有几十个元件，从左上角一个个看下去很快就迷路。这一课讲两件事：图上的记号是什么意思，按什么顺序读。
+Reconocer cada símbolo no alcanza para entender un plano. Una placa con microcontrolador tiene decenas de componentes, y si los mirás uno por uno desde la esquina de arriba a la izquierda te perdés enseguida. Esta lección cubre dos cosas: qué significan las marcas del plano y en qué orden se lee.
 
-## 原理图只画连接关系
+## El esquemático solo dibuja conexiones
 
-原理图表达的是「谁和谁相连」，不表达元件在板子上的位置。图上挨着的两个元件，板子上可能隔着十厘米；一根线画得多长、拐几个弯，也没有任何意义。
+El esquemático dice «quién está conectado con quién», no dónde está cada componente en la placa. Dos componentes vecinos en el plano pueden estar a diez centímetros en la placa; lo largo que se dibuje un cable o cuántas vueltas dé no significa nada.
 
-所以画图的人按功能分块、按信号流向排列，怎么好读怎么摆。读图时别去想「它在板子哪里」，只看它连到哪里。
+Por eso quien dibuja agrupa por función y ordena según el recorrido de la señal, como sea más fácil de leer. Al leer, no pienses «dónde está en la placa»: mirá solo a qué se conecta.
 
-## 网络标号：不画线也相连
+## Etiquetas de red: conectados sin cable
 
-电气上连在一起的所有点合起来叫一个**网络**（net），每个网络有一个名字。**网络标号**就是贴在线上的这个名字：名字相同的标号属于同一个网络，即使中间一根线都没画。
+Todos los puntos eléctricamente unidos forman una **red** (net), y cada red tiene un nombre. La **etiqueta de red** es ese nombre pegado a un cable: las etiquetas con el mismo nombre son la misma red, aunque no haya ni un cable dibujado entre ellas.
 
-<Figure caption="上下两种画法，电气上完全一样">
+<Figure caption="Las dos formas, arriba y abajo, son eléctricamente idénticas">
 <NetLabelFigure />
 </Figure>
 
-隔得远的信号用标号连，图面就不会被长线和交叉线挤满。上一课的电源符号和地符号，其实就是特殊的网络标号。
+Unir señales lejanas con etiquetas evita que el plano se llene de cables largos y cruces. Los símbolos de alimentación y masa de la lección anterior son, en realidad, etiquetas de red especiales.
 
-原理图上常见的记号：
+Marcas comunes en un esquemático:
 
-| 记号 | 意思 |
+| Marca | Significa |
 | --- | --- |
-| 同名的网络标号 | 相连 |
-| 同名的电源符号、地符号 | 全部相连 |
-| 交叉的两根线，交点有圆点 | 相连 |
-| 交叉的两根线，没有圆点 | 不相连，只是跨过去 |
-| 引脚末端画一个叉 | NC（no connect），故意不接 |
-| TP 加一个小圆圈 | 测试点：板上留一块焊盘，给万用表、示波器探头用 |
-| 一根粗线，分支上各有标号 | 总线：一组同类信号，如 D0–D7 |
-| 带箭头的标号，旁边写页码 | 跨页连接：信号接到另一页图纸 |
+| Etiquetas de red con el mismo nombre | Conectadas |
+| Símbolos de alimentación o masa con el mismo nombre | Todos conectados |
+| Dos cables que se cruzan con un punto | Conectados |
+| Dos cables que se cruzan sin punto | No conectados, solo pasan por encima |
+| Una cruz en la punta de un pin | NC (no connect), sin conectar a propósito |
+| TP con un circulito | Punto de prueba: un pad en la placa para el multímetro o la punta del osciloscopio |
+| Una línea gruesa con etiquetas en cada rama | Bus: un grupo de señales del mismo tipo, como D0–D7 |
+| Etiqueta con flecha y número de hoja | Conexión entre hojas: la señal sigue en otra hoja |
 
-多页的原理图里，只在本页有效的局部标号不会跨页，要跨页得用全局标号或端口。各家 EDA 软件的规则略有不同，读图时留意标号的形状。
+En un esquemático de varias hojas, una etiqueta local vale solo en su hoja; para pasar a otra se usa una etiqueta global o un puerto. Cada programa de EDA tiene reglas algo distintas: al leer, fijate en la forma de la etiqueta.
 
-<Tip title="好图纸不画十字连接">
-四根线交在一点、再点一个圆点，印糊了就分不清连没连。规范的画法是把相连的线错开成两个 T 形，各点一个圆点；十字交叉只用来表示「不相连」。
+<Tip title="Un buen plano no usa cruces conectados">
+Si cuatro cables se juntan en un punto con un punto encima, impreso borroso no se sabe si están unidos. Lo correcto es separar la unión en dos T, cada una con su punto; el cruce en X se reserva para «no conectado».
 </Tip>
 
 <Quiz
-  question="两根线十字交叉，交点上没有圆点。它们相连吗？"
-  options={["相连", "不相连", "看线的颜色"]}
+  question="Dos cables se cruzan en X y no hay punto en el cruce. ¿Están conectados?"
+  options={["Sí", "No", "Depende del color"]}
   answer={1}
-  explain="没有圆点的交叉只是一根线从另一根上面跨过去。相连的地方一定有圆点，规范的图纸还会把它画成 T 形。"
+  explain="Un cruce sin punto es un cable que pasa por encima del otro. Donde hay conexión siempre hay punto, y en un plano prolijo se dibuja como T."
 />
 
-## 按功能块读
+## Leer por bloques funcionales
 
-拿到一张图，按这个顺序过一遍：
+Con un plano nuevo, recorrelo en este orden:
 
-| 顺序 | 找什么 | 为什么 |
+| Orden | Qué buscar | Por qué |
 | --- | --- | --- |
-| 1 | 电源从哪进来，变成了几路电压 | 每个芯片在什么电压下工作，全看这里 |
-| 2 | 地 | 确认每个芯片和接口都接了地 |
-| 3 | 主芯片 | 全图的中心，其他部分都围着它 |
-| 4 | 输入 | 按键、传感器、ADC：信号从哪里进来 |
-| 5 | 输出 | LED、继电器、电机：芯片控制什么 |
-| 6 | 通信 | I²C、SPI、UART：芯片和谁说话 |
+| 1 | Por dónde entra la alimentación y en cuántas tensiones se convierte | De acá sale con qué tensión trabaja cada chip |
+| 2 | La masa | Confirmar que cada chip y cada conector tienen masa |
+| 3 | El chip principal | Es el centro del plano; todo gira a su alrededor |
+| 4 | Entradas | Pulsadores, sensores, ADC: por dónde entran las señales |
+| 5 | Salidas | LED, relés, motores: qué controla el chip |
+| 6 | Comunicación | I²C, SPI, UART: con quién habla el chip |
 
-下面是一块完整的小板子：USB 供电，AMS1117-3.3 稳压，单片机读一个按键、点一颗 LED，再通过 I²C 读一颗温湿度传感器。
+Abajo hay una placa chica completa: alimentación por USB, regulador AMS1117-3.3, un microcontrolador que lee un pulsador, prende un LED y lee un sensor de temperatura y humedad por I²C.
 
 <SchematicWalkLab />
 
-一步步走下来，这张图就变成了五六个认识的小块。每一块单独看都很简单，前面的课里都讲过。选「SDA」再看一遍：单片机和传感器之间一根线都没画，它们靠两个同名标号连在一起。
+Recorrido paso a paso, el plano se vuelve cinco o seis bloques conocidos. Cada uno, visto por separado, es simple y ya lo vimos en lecciones anteriores. Elegí «SDA» y miralo de nuevo: entre el micro y el sensor no hay ni un cable dibujado; se conectan por dos etiquetas con el mismo nombre.
 
 <Quiz
-  question="在上面的图里，单片机的 PC1 和传感器 U3 的 SDA 脚之间没有画线。它们相连吗？"
-  options={["不相连，图上没画线", "相连，两边挂着同名的 SDA 标号", "要看 PCB 才知道"]}
+  question="En el plano de arriba no hay cable entre el PC1 del micro y el pin SDA del sensor U3. ¿Están conectados?"
+  options={["No, no hay cable dibujado", "Sí, los dos tienen la etiqueta SDA", "Hay que ver la PCB para saberlo"]}
   answer={1}
-  explain="同名网络标号就是相连。引脚名（PC1）说明是芯片的哪个脚，网络名（SDA）说明这根线是干什么的。"
+  explain="Etiquetas de red con el mismo nombre están conectadas. El nombre de pin (PC1) dice qué pata del chip es; el nombre de red (SDA) dice para qué sirve ese cable."
 />
 
-## 画图的习惯
+## Costumbres de dibujo
 
-大部分原理图遵守同样的习惯：
+La mayoría de los esquemáticos sigue las mismas costumbres:
 
-- **信号左进右出**：输入接口在左，输出在右，电路从左往右处理信号。
-- **电源在上，地在下**：电压高的画在上面，地符号朝下。
-- **一个功能一块**：电源、单片机、接口各占一块，常用虚线框起来写上标题。
-- **芯片旁的小电容**几乎都是去耦电容，100 nF 居多。
-- **引脚名和网络名不同**：PC1 是芯片的引脚名，SDA 是这根线的网络名。
+- **La señal entra por la izquierda y sale por la derecha**: los conectores de entrada a la izquierda, las salidas a la derecha, y el circuito procesa de izquierda a derecha.
+- **Alimentación arriba, masa abajo**: lo de mayor tensión arriba y los símbolos de masa apuntando hacia abajo.
+- **Un bloque por función**: alimentación, micro e interfaces, cada uno en su bloque, muchas veces con un recuadro punteado y un título.
+- **Los capacitores chicos al lado de un chip** son casi siempre de desacople, en su mayoría de 100 nF.
+- **El nombre de pin no es el nombre de red**: PC1 es el pin del chip; SDA, el nombre de la red.
 
-## 对照 BOM 和 PCB
+## Cruzar con la BOM y la PCB
 
-原理图、BOM、PCB 三者靠位号对应。原理图上看到 R3，在 BOM 里查到它是 10 kΩ、0603 封装，在 PCB 丝印上找到印着 R3 的那个位置。
+Esquemático, BOM y PCB se cruzan por el designador. Ves R3 en el plano, en la BOM figura como 10 kΩ en 0603, y en la serigrafía de la PCB está el lugar marcado R3.
 
-KiCad、立创 EDA 都支持**交叉探测**：在原理图里点一个元件，PCB 上同一个元件跟着高亮，调试时靠它从图纸找到板上的位置。标着 NC 或 DNP 的元件，板上空着是正常的。
+KiCad y EasyEDA tienen **selección cruzada**: hacés clic en un componente del esquemático y se resalta en la PCB; al depurar, así se pasa del plano al lugar en la placa. Un componente marcado NC o DNP vacío en la placa es normal.
 
-## 读开源硬件
+## Leer hardware abierto
 
-练读图最好的材料是公开的开发板原理图：Arduino Uno、树莓派 Pico、ESP32-DevKitC 都能在官网下载到。
+El mejor material para practicar son los esquemáticos públicos de placas de desarrollo: Arduino Uno, Raspberry Pi Pico y ESP32-DevKitC se descargan de sus sitios oficiales.
 
-- 先看首页的框图或目录，弄清分了几页、每页管什么。
-- 带着问题读：它怎么供电？程序怎么下载进去？哪些引脚引出来了？
-- 对照主芯片数据手册里的典型应用电路。开发板的大部分外围电路都是从那里照搬的。
+- Primero mirá el diagrama de bloques o el índice de la portada: cuántas hojas hay y qué tiene cada una.
+- Leé con preguntas: ¿cómo se alimenta? ¿cómo se carga el programa? ¿qué pines salen afuera?
+- Compará con el circuito típico de la hoja de datos del chip principal. Casi todo el circuito alrededor de una placa de desarrollo está copiado de ahí.
 
-## 小结
+## Resumen
 
-- 原理图只表达连接关系，元件在图上的位置和线的长短都没有意义。
-- 同名的网络标号、电源符号、地符号相连；交叉线有圆点才相连；NC 是故意不接。
-- 读图顺序：电源 → 地 → 主芯片 → 输入 → 输出 → 通信，把整张图拆成认识的小块。
-- 习惯上信号左进右出、电源在上地在下；芯片旁的小电容多半是去耦。
-- 原理图、BOM、PCB 靠位号互相对照。
+- El esquemático solo expresa conexiones; la posición en el plano y el largo de los cables no significan nada.
+- Etiquetas de red, alimentación y masa con el mismo nombre están conectadas; un cruce solo conecta si tiene punto; NC es sin conectar a propósito.
+- Orden de lectura: alimentación → masa → chip principal → entradas → salidas → comunicación; así el plano se divide en bloques conocidos.
+- Por costumbre la señal va de izquierda a derecha, alimentación arriba y masa abajo; los capacitores chicos junto a un chip suelen ser de desacople.
+- Esquemático, BOM y PCB se cruzan por el designador.

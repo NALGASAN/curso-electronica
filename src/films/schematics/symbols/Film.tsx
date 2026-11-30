@@ -6,7 +6,7 @@ import { FG, MUTED, POWER, SECOND, VOLT, riseAt } from "../shared"
 import timing from "./timing.json"
 
 /*
- * 原理图符号, ~60 s. Scenes, each keyed to its line:
+ * Símbolos esquemáticos, ~60 s. Scenes, each keyed to its line:
  *   title → real resistors turn into one symbol → R1 / 10k tags → designator letters
  *   → 4k7 → polarity (diode bar, capacitor +) → zigzag vs rectangle
  *   → same-named supply and ground join → 3V3 vs 3.3V do not → "try the quiz".
@@ -28,10 +28,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={19} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          原理图符号
+          Símbolos esquemáticos
         </T>
         <T x={50} y={28.5} size={2.8} color={MUTED} o={enter(t, b.intro + 1.0)}>
-          认全图上的记号
+          Reconocer las marcas del plano
         </T>
         <Svg>
           <g opacity={enter(t, b.intro + 1.2)}>
@@ -68,13 +68,13 @@ function Stage({ t, b, still }: StageProps) {
           R1
         </T>
         <T x={50} y={13} size={2.5} color={MUTED} o={enter(t, b.ref + 0.1)}>
-          位号：是哪一只
+          Designador: cuál es
         </T>
         <T x={50} y={41} size={5.2} weight={600} color={VOLT} o={enter(t, b.val)} dy={rise(b.val, 1)} className="tabular">
           10k
         </T>
         <T x={50} y={47.5} size={2.5} color={MUTED} o={enter(t, b.val + 0.1)}>
-          数值：有多大
+          Valor: cuánto vale
         </T>
       </Scene>
 
@@ -100,22 +100,22 @@ function Stage({ t, b, still }: StageProps) {
           </Sym>
         </Svg>
         <T x={27} y={39} size={4} weight={600} o={enter(t, b.zig)} dy={rise(b.zig, 1)}>
-          折线
+          Zigzag
         </T>
         <T x={27} y={45} size={2.5} color={MUTED} o={enter(t, b.zig + 0.1)}>
-          美标 ANSI
+          ANSI (EE. UU.)
         </T>
         <T x={73} y={39} size={4} weight={600} o={enter(t, b.iec)} dy={rise(b.iec, 1)}>
-          空心矩形
+          Rectángulo vacío
         </T>
         <T x={73} y={45} size={2.5} color={MUTED} o={enter(t, b.iec + 0.1)}>
-          国标 IEC
+          IEC
         </T>
         <T x={50} y={28} size={5} color={MUTED} o={enter(t, b.iec + 0.5)} font="math">
           =
         </T>
         <T x={50} y={12} size={2.6} color={MUTED} o={enter(t, b.std + 0.2)}>
-          同一只电阻的两种画法
+          La misma resistencia, dos dibujos
         </T>
       </Scene>
 
@@ -129,10 +129,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={17} size={6} weight={600} dy={rise(b.outro)}>
-          符号测验
+          Prueba de símbolos
         </T>
         <T x={50} y={25} size={2.8} color={MUTED} o={enter(t, b.quiz)} dy={rise(b.quiz, 1)}>
-          看你能认对几个
+          ¿Cuántos reconocés?
         </T>
         <Svg>
           <g opacity={enter(t, b.outro + 0.4)}>
@@ -194,16 +194,16 @@ function Shape({ t, b, still }: StageProps) {
         </Sym>
       </Svg>
       <T x={sx} y={21.6} size={3} weight={500} o={smd} dy={rise(b.smd)}>
-        贴片电阻
+        Resistencia SMD
       </T>
       <T x={sx} y={43} size={3} weight={500} o={tht} dy={rise(b.tht)}>
-        插件电阻
+        Resistencia de patas
       </T>
       <T x={78} y={38} size={3.4} weight={600} o={sym} dy={rise(b.sym)}>
-        同一个符号
+        El mismo símbolo
       </T>
       <T x={78} y={44} size={2.4} color={MUTED} o={enter(t, b.sym + 0.4)}>
-        只画功能，不画外形
+        Dibuja la función, no la forma
       </T>
     </>
   )
@@ -215,15 +215,15 @@ function Letters({ t, b, still }: StageProps) {
   const rise = (at: number, d = 1.2) => riseAt(t, at, still, d)
   const dim = (at: number) => Math.max(0.3 * enter(t, b.letters + 0.2), enter(t, at - 0.1))
   const cells = [
-    { x: 14, at: b.lR, letter: "R", name: "电阻" },
-    { x: 38, at: b.lC, letter: "C", name: "电容" },
-    { x: 62, at: b.lD, letter: "D", name: "二极管" },
-    { x: 86, at: b.lU, letter: "U", name: "芯片" },
+    { x: 14, at: b.lR, letter: "R", name: "Resistencias" },
+    { x: 38, at: b.lC, letter: "C", name: "Capacitor" },
+    { x: 62, at: b.lD, letter: "D", name: "Diodo" },
+    { x: 86, at: b.lU, letter: "U", name: "Chip" },
   ]
   return (
     <>
       <T x={50} y={11} size={2.6} color={MUTED} o={enter(t, b.letters + 0.1)}>
-        位号的字母，说明器件种类
+        La letra del designador dice qué es
       </T>
       <Svg>
         <Sym x={cells[0].x} y={26} scale={0.28} opacity={dim(cells[0].at)}>
@@ -263,7 +263,7 @@ function Value({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={11} size={2.6} color={MUTED} o={enter(t, b.value + 0.1)}>
-        数值的写法
+        Cómo se escribe el valor
       </T>
       <T x={50} y={21} size={7} font="math" o={enter(t, b.value + 0.2)} className="tabular">
         4<span style={{ color: dotHit > 0.5 ? VOLT : undefined }}>.</span>7 kΩ
@@ -277,7 +277,7 @@ function Value({ t, b, still }: StageProps) {
         4<span style={{ color: VOLT }}>k</span>7
       </T>
       <T x={50} y={48} size={2.6} color={MUTED} o={enter(t, b.k47 + 0.8)} dy={rise(b.k47 + 0.8, 1)}>
-        字母站在小数点的位置：印糊了也不会看错
+        La letra ocupa la coma: no se confunde impreso borroso
       </T>
     </>
   )
@@ -306,16 +306,16 @@ function Polar({ t, b, still }: StageProps) {
         <circle cx={cx - 12 * s} cy={y - 9 * s} r={2.3 * plus + 0.01} stroke={VOLT} strokeWidth={0.34} opacity={plus} />
       </Svg>
       <T x={dx} y={14} size={3.4} weight={600} o={enter(t, b.diode)} dy={rise(b.diode)}>
-        二极管
+        Diodo
       </T>
       <T x={dx + 4} y={40} size={2.8} color={SECOND} weight={600} o={bar} dy={rise(b.bar, 1)}>
-        竖线一端是负极
+        La raya es el negativo
       </T>
       <T x={cx} y={14} size={3.4} weight={600} o={enter(t, b.cap)} dy={rise(b.cap)}>
-        电解电容
+        Capacitor electrolítico
       </T>
       <T x={cx - 2} y={40} size={2.8} color={VOLT} weight={600} o={plus} dy={rise(b.plus, 1)}>
-        加号一端是正极
+        El «+» es el positivo
       </T>
     </>
   )
@@ -361,7 +361,7 @@ function Same({ t, b, still }: StageProps) {
         GND
       </T>
       <T x={50} y={32} size={3.4} weight={600} o={enter(t, b.join)} dy={rise(b.join)}>
-        名字相同，就是同一个网络
+        Mismo nombre, misma red
       </T>
     </>
   )
@@ -373,14 +373,14 @@ function Diff({ t, b, still }: StageProps) {
   const rise = (at: number, d = 1.2) => riseAt(t, at, still, d)
   const a = enter(t, b.a, 0.45)
   const c = enter(t, b.b, 0.45)
-  // the cross lands on "差一个字", a second before "两个网络" closes the line
+  // the cross lands on "Una letra de diferencia", a second before "Dos redes" closes the line
   const two = enter(t, b.b + 1.1, 0.5)
   const nets = enter(t, b.two - 0.2, 0.5)
   const s = 0.4
   return (
     <>
       <T x={50} y={11} size={2.6} color={MUTED} o={enter(t, b.diff + 0.1)}>
-        读图时留心
+        Atención al leer
       </T>
       <Svg>
         <Sym x={26} y={26} scale={s} opacity={a}>
@@ -402,20 +402,20 @@ function Diff({ t, b, still }: StageProps) {
         3.3V
       </T>
       <T x={26} y={42} size={2.6} color={MUTED} o={nets}>
-        网络 1
+        Red 1
       </T>
       <T x={74} y={42} size={2.6} color={MUTED} o={nets}>
-        网络 2
+        Red 2
       </T>
       <T x={50} y={48} size={3.2} weight={600} color={POWER} o={two} dy={rise(b.b + 1.1, 1)}>
-        差一个字，不会连上
+        Una letra de diferencia: no se conectan
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "原理图符号",
+  title: "Símbolos esquemáticos",
   timing,
   poster: 3.6,
   Stage,
