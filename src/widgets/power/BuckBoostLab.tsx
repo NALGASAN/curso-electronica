@@ -168,9 +168,9 @@ export function BuckBoostLab() {
   const xAxis = { min: 0, max: 2 * period, ticks: [0, 0.5, 1, 1.5, 2].map((n) => n * period), format: (v: number) => sig(v, 3) }
 
   const caption = {
-    on: buck ? "开关导通：输入给电感充能，电流上升" : "开关导通：电感接在输入两端，储存能量",
-    off: buck ? "开关关断：电感经二极管续流，电流下降" : "开关关断：电感把能量推向输出",
-    idle: "电感电流已经降到 0：只剩电容给负载供电",
+    on: buck ? "Cerrada: L se carga, I sube" : "Cerrada: L guarda energía",
+    off: buck ? "Abierta: L sigue por el diodo, I baja" : "Abierta: L empuja a la salida",
+    idle: "I = 0: solo el capacitor alimenta",
   }[phase]
 
   let tone: "neutral" | "good" | "warn" | "bad" = "good"
@@ -180,28 +180,28 @@ export function BuckBoostLab() {
     tone = runaway ? "bad" : "warn"
     note = (
       <>
-        负载电流太小，电感电流每个周期都掉到 0，进入断续模式。输出不再是{" "}
-        <Tex>{`${buck ? String.raw`D \times V_{\mathrm{in}}` : String.raw`\frac{V_{\mathrm{in}}}{1 - D}`} = ${tex.si(op.ideal, "V")}`}</Tex>，而是升到 {formatSI(op.vout, "V")}。
-        {runaway ? "没有反馈的 Boost 在轻载时输出会一路飙升，直到击穿开关管和电容。" : "真实芯片靠反馈自动把占空比调小，输出才稳得住。"}
+        La corriente de carga es muy chica: la del inductor llega a 0 en cada ciclo y entra en modo discontinuo. La salida ya no es{" "}
+        <Tex>{`${buck ? String.raw`D \times V_{\mathrm{in}}` : String.raw`\frac{V_{\mathrm{in}}}{1 - D}`} = ${tex.si(op.ideal, "V")}`}</Tex>, sino que sube a {formatSI(op.vout, "V")}.
+        {runaway ? "Un Boost sin realimentación, con poca carga, sube la salida sin parar hasta perforar la llave y el capacitor." : "Un chip real achica solo el ciclo de trabajo por realimentación, y así la salida se mantiene."}
       </>
     )
   } else if (!buck && d > 0.75) {
     tone = "warn"
-    note = `升压 ${sig(1 / (1 - d), 2)} 倍。公式里没算损耗：实际电路升到 4 倍以上效率就明显下降，而且电感电流 ${formatSI(op.iAvg, "A")} 远大于输出电流 ${formatSI(iOut, "A")}。`
+    note = `Eleva ${sig(1 / (1 - d), 2)} veces. La fórmula no incluye pérdidas: en la práctica, más allá de 4 veces la eficiencia cae bastante, y además la corriente del inductor, ${formatSI(op.iAvg, "A")}, es mucho mayor que la de salida, ${formatSI(iOut, "A")}.`
   } else if (rippleRatio > 0.6) {
     tone = "warn"
-    note = `纹波电流是平均电流的 ${percent(rippleRatio)}，偏大：峰值电流高，输出纹波也大。加大电感，或者提高开关频率。`
+    note = `El ripple de corriente es el ${percent(rippleRatio)} de la corriente media: demasiado. La corriente pico es alta y el ripple de salida también. Usá un inductor mayor o subí la frecuencia de conmutación.`
   } else if (rippleRatio < 0.1) {
     tone = "neutral"
-    note = `纹波只有平均电流的 ${percent(rippleRatio)}，很平，但电感选大了：体积、成本和响应速度都吃亏。`
+    note = `El ripple es apenas el ${percent(rippleRatio)} de la corriente media: muy plano, pero el inductor es demasiado grande y se pierde en tamaño, costo y velocidad de respuesta.`
   } else {
-    note = `纹波电流是平均电流的 ${percent(rippleRatio)}，在常用的 20%–40% 附近。选电感时，饱和电流要大于峰值 ${formatSI(op.iPeak, "A")}。`
+    note = `El ripple de corriente es el ${percent(rippleRatio)} de la corriente media, cerca del 20–40 % habitual. Al elegir el inductor, su corriente de saturación tiene que superar el pico de ${formatSI(op.iPeak, "A")}.`
   }
 
   return (
     <Lab
-      title="Buck / Boost 实验台"
-      hint="电路图用慢动作重放开关的两个状态。调占空比看输出电压，调电感和频率看电流纹波，再把负载电流拖到很小。"
+      title="Simulador Buck / Boost"
+      hint="El esquema repite en cámara lenta los dos estados de la llave. Ajustá el ciclo de trabajo para ver la tensión de salida, el inductor y la frecuencia para ver el ripple de corriente, y después bajá mucho la corriente de carga."
       actions={<PlayButton playback={playback} />}
       onReset={() => load("buck")}
     >
@@ -217,7 +217,7 @@ export function BuckBoostLab() {
            * Boost: inductor (90, 50): (60, 50), (120, 50); diode (190, 50): anode (160, 50), cathode (220, 50);
            *        switch (140, 110) vertical: (140, 80), (140, 140).
            */}
-          <Schematic width={340} height={212} label={buck ? "Buck 降压电路：开关、续流二极管、电感、输出电容和负载" : "Boost 升压电路：电感、接地的开关、二极管、输出电容和负载"}>
+          <Schematic width={340} height={212} label={buck ? "Buck reductor: llave, diodo de rueda libre, inductor, capacitor de salida y carga" : "Boost elevador: inductor, llave a masa, diodo, capacitor de salida y carga"}>
             {buck ? (
               <>
                 <Wire points={[[30, 80], [30, 50], [60, 50]]} current={iSwitch} scale={I_SCALE} />
@@ -229,9 +229,9 @@ export function BuckBoostLab() {
                 <Wire points={[[140, 170], [140, 140]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[140, 80], [140, 50]]} current={iDiode} scale={I_SCALE} />
                 <Switch x={90} y={50} closed={phase === "on"} />
-                <Label x={90} y={26}>开关</Label>
-                <Inductor x={190} y={50} label="电感" value={formatSI(l, "H")} />
-                <Diode x={140} y={110} rot={270} label="二极管" dim={phase !== "off"} />
+                <Label x={90} y={26}>Llave</Label>
+                <Inductor x={190} y={50} label="Inductor" value={formatSI(l, "H")} />
+                <Diode x={140} y={110} rot={270} label="Diodo" dim={phase !== "off"} />
               </>
             ) : (
               <>
@@ -243,24 +243,24 @@ export function BuckBoostLab() {
                 <Wire points={[[220, 50], [250, 50]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[250, 170], [140, 170]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[140, 170], [30, 170], [30, 140]]} current={iL} scale={I_SCALE} />
-                <Inductor x={90} y={50} label="电感" value={formatSI(l, "H")} />
+                <Inductor x={90} y={50} label="Inductor" value={formatSI(l, "H")} />
                 <Switch x={140} y={110} rot={90} closed={phase === "on"} />
                 <Label x={126} y={114} anchor="end">
-                  开关
+                  Llave
                 </Label>
-                <Diode x={190} y={50} label="二极管" dim={phase !== "off"} />
+                <Diode x={190} y={50} label="Diodo" dim={phase !== "off"} />
               </>
             )}
             <Wire points={[[250, 50], [320, 50], [320, 80]]} current={iOut} scale={I_SCALE} />
             <Wire points={[[320, 140], [320, 170], [250, 170]]} current={iOut} scale={I_SCALE} />
             <Wire points={[[250, 50], [250, 80]]} current={iCap} scale={I_SCALE} />
             <Wire points={[[250, 140], [250, 170]]} current={iCap} scale={I_SCALE} />
-            <Source kind="dc" x={30} y={110} rot={90} label="输入" value={formatSI(vin, "V")} />
-            <Capacitor x={250} y={110} rot={90} label="电容" labelSide="left" />
+            <Source kind="dc" x={30} y={110} rot={90} label="Entrada" value={formatSI(vin, "V")} />
+            <Capacitor x={250} y={110} rot={90} label="C" labelSide="left" />
             <Resistor x={320} y={110} rot={90} />
             {/* placed by hand, lower than the default, so the value clears the capacitor's plates */}
             <Label x={304} y={118} anchor="end">
-              负载
+              Carga
             </Label>
             <Label x={304} y={134} anchor="end" muted>
               {formatSI(iOut, "A")}
@@ -283,21 +283,21 @@ export function BuckBoostLab() {
             <Plot
               height={150}
               x={xAxis}
-              y={{ min: 0, max: vMax, label: "电压 (V)" }}
+              y={{ min: 0, max: vMax, label: "Tensión (V)" }}
               series={[
-                { points: node, step: true, label: "开关节点 SW", color: trace.voltage },
-                { points: [[0, op.vout], [2 * period, op.vout]], label: "输出", color: trace.second, dashed: true, width: 1.5 },
-                { points: [[0, vin], [2 * period, vin]], label: "输入", color: trace.ref, dashed: true, width: 1.5 },
+                { points: node, step: true, label: "Nodo de conmutación SW", color: trace.voltage },
+                { points: [[0, op.vout], [2 * period, op.vout]], label: "Salida", color: trace.second, dashed: true, width: 1.5 },
+                { points: [[0, vin], [2 * period, vin]], label: "Entrada", color: trace.ref, dashed: true, width: 1.5 },
               ]}
               lines={[{ x: cursor }]}
             />
             <Plot
               height={170}
-              x={{ ...xAxis, label: "时间 (μs)" }}
-              y={{ min: 0, max: iMax, label: "电感电流 (A)" }}
+              x={{ ...xAxis, label: "tiempo (μs)" }}
+              y={{ min: 0, max: iMax, label: "Corriente del inductor (A)" }}
               series={[
-                { points: current, label: "电感电流", color: trace.current },
-                { points: [[0, op.iAvg], [2 * period, op.iAvg]], label: "平均值", color: trace.ref, dashed: true, width: 1.5 },
+                { points: current, label: "Corriente del inductor", color: trace.current },
+                { points: [[0, op.iAvg], [2 * period, op.iAvg]], label: "Valor medio", color: trace.ref, dashed: true, width: 1.5 },
               ]}
               lines={[{ x: cursor }]}
               markers={[{ x: cursor, y: iL, color: trace.current }]}
@@ -306,31 +306,31 @@ export function BuckBoostLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="电路">
+        <ControlField label="Circuito">
           <Segmented
-            aria-label="电路"
+            aria-label="Circuito"
             value={mode}
             onValueChange={load}
             options={[
-              { value: "buck", label: "Buck 降压" },
-              { value: "boost", label: "Boost 升压" },
+              { value: "buck", label: "Buck reductor" },
+              { value: "boost", label: "Boost elevador" },
             ]}
           />
         </ControlField>
-        <SliderField label="占空比 D" value={d} onChange={setD} min={range.d[0]} max={range.d[1]} step={0.01} format={(v) => percent(v)} />
-        <SliderField label="输入电压" value={vin} onChange={setVin} min={range.vin[0]} max={range.vin[1]} step={0.1} unit="V" />
-        <SliderField label="电感 L" value={l} onChange={setL} min={2.2e-6} max={100e-6} log snap="E12" unit="H" />
-        <SliderField label="开关频率 f" value={f} onChange={setF} min={100e3} max={2e6} log unit="Hz" />
-        <SliderField label="负载电流" value={iOut} onChange={setIOut} min={0.05} max={3} step={0.05} unit="A" color={trace.current} />
+        <SliderField label="Ciclo de trabajo D" value={d} onChange={setD} min={range.d[0]} max={range.d[1]} step={0.01} format={(v) => percent(v)} />
+        <SliderField label="Tensión de entrada" value={vin} onChange={setVin} min={range.vin[0]} max={range.vin[1]} step={0.1} unit="V" />
+        <SliderField label="Inductor L" value={l} onChange={setL} min={2.2e-6} max={100e-6} log snap="E12" unit="H" />
+        <SliderField label="Frecuencia de conmutación f" value={f} onChange={setF} min={100e3} max={2e6} log unit="Hz" />
+        <SliderField label="Corriente de carga" value={iOut} onChange={setIOut} min={0.05} max={3} step={0.05} unit="A" color={trace.current} />
       </LabControls>
       <LabReadouts>
         <Readout
-          label="输出电压"
+          label="Tensión de salida"
           value={formatSI(op.vout, "V")}
           color={trace.voltage}
           sub={
             !op.ccm ? (
-              `理想公式给出 ${formatSI(op.ideal, "V")}`
+              `La fórmula ideal da ${formatSI(op.ideal, "V")}`
             ) : buck ? (
               <Tex>{String.raw`D \times V_{\mathrm{in}} = ${percent(d).replace("%", String.raw`\%`)} \times ${tex.si(vin, "V")}`}</Tex>
             ) : (
@@ -338,9 +338,9 @@ export function BuckBoostLab() {
             )
           }
         />
-        <Readout label="电感纹波电流 ΔI" value={formatSI(ripple, "A")} color={trace.current} sub={`平均电流 ${formatSI(op.iAvg, "A")}`} />
-        <Readout label="电感峰值电流" value={formatSI(op.iPeak, "A")} />
-        <Readout label="导通模式" value={op.ccm ? "连续" : "断续"} sub={op.ccm ? "电感电流始终大于 0" : "每个周期都掉到 0"} />
+        <Readout label="Ripple de corriente ΔI" value={formatSI(ripple, "A")} color={trace.current} sub={`Corriente media ${formatSI(op.iAvg, "A")}`} />
+        <Readout label="Corriente pico del inductor" value={formatSI(op.iPeak, "A")} />
+        <Readout label="Modo de conducción" value={op.ccm ? "Continuo" : "Discontinuo"} sub={op.ccm ? "la corriente del inductor nunca llega a 0" : "llega a 0 en cada ciclo"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

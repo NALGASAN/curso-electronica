@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "输入电压忽高忽低，芯片却要一条稳稳的三点三伏。",
+      "text": "La tensión de entrada sube y baja, pero el chip necesita 3.3 V firmes.",
       "caption": "输入电压忽高忽低，芯片却要一条稳稳的 3.3 V。",
       "beats": {
         "wob": "忽高忽低",
@@ -17,7 +17,7 @@
     },
     {
       "id": "idea",
-      "text": "线性稳压器像一只会自动调节的可变电阻，串在电源和负载之间。",
+      "text": "Un regulador lineal es como una resistencia variable que se ajusta sola, en serie entre la fuente y la carga.",
       "beats": {
         "reg": "可变电阻",
         "ser": "串在"
@@ -26,7 +26,7 @@
     },
     {
       "id": "adj",
-      "text": "输出偏高，它就把电阻调大；偏低，就调小。",
+      "text": "Si la salida está alta, sube la resistencia; si está baja, la baja.",
       "beats": {
         "up": "调大",
         "down": "调小"
@@ -35,7 +35,7 @@
     },
     {
       "id": "heat",
-      "text": "多出来的电压，全压在这只电阻上，变成了热。",
+      "text": "Toda la tensión que sobra queda sobre esa resistencia y se convierte en calor.",
       "beats": {
         "extra": "多出来",
         "heatw": "变成了热"
@@ -44,7 +44,7 @@
     },
     {
       "id": "formula",
-      "text": "发热，等于电压差，乘以电流。",
+      "text": "El calor es la diferencia de tensión por la corriente.",
       "caption": "发热 P = (Vin − Vout) × I，电压差乘以电流。",
       "beats": {
         "diff": "电压差",
@@ -54,7 +54,7 @@
     },
     {
       "id": "example",
-      "text": "十二伏降到三点三伏，电流半安，要烧掉四点三五瓦。",
+      "text": "De 12 V a 3.3 V con medio ampere, se queman 4.35 W.",
       "caption": "12 V 降到 3.3 V，电流 0.5 A，要烧掉 4.35 W。",
       "beats": {
         "e12": "十二伏",
@@ -65,7 +65,7 @@
     },
     {
       "id": "eff",
-      "text": "效率只有百分之二十七点五，其余全变成了热。",
+      "text": "La eficiencia es de solo 27.5 %; todo lo demás es calor.",
       "caption": "效率只有 27.5%，其余全变成了热。",
       "beats": {
         "effw": "百分之二十七点五",
@@ -75,7 +75,7 @@
     },
     {
       "id": "drop",
-      "text": "还有压差：输入至少要比输出高出一截，否则稳不住。",
+      "text": "Además está el dropout: la entrada tiene que superar a la salida en un margen, o no regula.",
       "beats": {
         "dropw": "压差",
         "gap": "高出一截",
@@ -85,7 +85,7 @@
     },
     {
       "id": "ldo",
-      "text": "压差很小的，叫低压差稳压器，用电池供电时最合适。",
+      "text": "Los de dropout muy bajo se llaman LDO, y son ideales con baterías.",
       "caption": "压差很小的，叫低压差稳压器（LDO），用电池供电时最合适。",
       "beats": {
         "ldow": "低压差稳压器"
@@ -94,7 +94,7 @@
     },
     {
       "id": "switch",
-      "text": "压差大、电流大，就该换开关电源了。",
+      "text": "Con mucha diferencia de tensión o mucha corriente, conviene una fuente conmutada.",
       "beats": {
         "big": "压差大",
         "sw": "开关电源"
@@ -103,7 +103,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台里，把输入电压往下拖，看发热怎么变。",
+      "text": "En el simulador de abajo, bajá la tensión de entrada y mirá cómo cambia el calor.",
       "beats": {
         "drag": "往下拖"
       }
@@ -251,5 +251,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

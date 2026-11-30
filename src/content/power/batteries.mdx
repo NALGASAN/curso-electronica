@@ -1,126 +1,126 @@
 import { BatteryLab } from "@/widgets/power/BatteryLab"
 import { ChargeLab } from "@/widgets/power/ChargeLab"
 
-离开插座的设备都靠电池。用电池绕不开四个问题：电压多少，能用多久，能放多大电流，怎么安全地充回去。这一课以最常用的锂离子电池为主线，把它们讲清楚。
+Todo equipo que se aleja del enchufe depende de una batería. Y con baterías siempre aparecen cuatro preguntas: qué tensión tiene, cuánto dura, cuánta corriente puede dar y cómo se recarga con seguridad. En esta lección las respondemos, tomando como eje la batería de ion de litio, la más usada.
 
-## 电池的种类和电压
+## Tipos de batería y tensión
 
-用完就扔的叫**一次电池**，能反复充电的叫**二次电池**。电池的电压由内部的化学体系决定，和个头大小无关：
+Las que se usan una vez y se tiran son **primarias** (pilas); las que se recargan, **secundarias**. La tensión la define la química interna, no el tamaño:
 
-| 类型 | 标称电压 | 能否充电 | 说明 |
+| Tipo | Tensión nominal | ¿Recargable? | Comentario |
 | --- | --- | --- | --- |
-| 碱性电池（5 号、7 号） | 1.5 V | 否 | 新电池约 1.6 V，用到 1.0 V 左右算没电 |
-| 镍氢电池 | 1.2 V | 是 | 可以替换碱性电池 |
-| 锂离子、锂聚合物 | 3.7 V | 是 | 充满 4.2 V，放电截止约 3.0 V |
-| 磷酸铁锂 | 3.2 V | 是 | 充满 3.65 V，更安全，寿命长 |
-| 纽扣电池 CR2032 | 3 V | 否 | 约 220 mAh，只能输出很小的电流 |
+| Alcalina (AA, AAA) | 1.5 V | no | nueva tiene unos 1.6 V; se considera agotada cerca de 1.0 V |
+| Níquel-metal hidruro (NiMH) | 1.2 V | sí | reemplaza a las alcalinas |
+| Ion de litio, polímero de litio | 3.7 V | sí | 4.2 V a plena carga, corte de descarga en unos 3.0 V |
+| Litio-ferrofosfato (LiFePO4) | 3.2 V | sí | 3.65 V a plena carga, más segura y de vida más larga |
+| Pila botón CR2032 | 3 V | no | unos 220 mAh, solo entrega corrientes muy chicas |
 
-「标称电压」是放电过程中的平均水平。一节锂电池实际在 4.2 V 到 3.0 V 之间变化，设计电路时两头都要照顾到。
+La "tensión nominal" es el promedio durante la descarga. Una celda de litio en realidad va de 4.2 V a 3.0 V, y al diseñar hay que contemplar los dos extremos.
 
-## 容量、能量和 C 率
+## Capacidad, energía y tasa C
 
-**容量**的单位是 mAh（毫安时）：2500 mAh 表示以 500 mA 放电能放 5 小时。
+La **capacidad** se mide en mAh (miliampere-hora): 2500 mAh significa que a 500 mA dura 5 horas.
 
-比较不同电压的电池要看**能量**，单位是 Wh（瓦时），等于容量乘以平均电压：
+Para comparar baterías de distinta tensión hay que mirar la **energía**, en Wh (watt-hora): capacidad por tensión media:
 
 $$
 2.5\ \text{Ah} \times 3.7\ \text{V} = 9.25\ \text{Wh}
 $$
 
-<Note title="充电宝的 10000 mAh">
-这个数字是按 3.7 V 的电芯算的，能量 37 Wh。升压到 5 V 输出，再扣掉转换损耗，实际能给出的只有 6000 多 mAh。
+<Note title="Los 10 000 mAh de un power bank">
+Ese número se calcula con celdas de 3.7 V: 37 Wh de energía. Al elevar a 5 V para la salida, y descontando las pérdidas de conversión, lo que realmente entrega son algo más de 6000 mAh.
 </Note>
 
-电流的大小常用 **C 率**来说：电流相对容量的倍数。对 2500 mAh 的电池：
+La corriente se suele expresar como **tasa C**: cuántas veces la capacidad. Para una batería de 2500 mAh:
 
-| C 率 | 电流 | 放完的时间 |
+| Tasa C | Corriente | Tiempo de descarga |
 | --- | --- | --- |
-| 0.2C | 0.5 A | 5 小时 |
-| 1C | 2.5 A | 1 小时 |
-| 2C | 5 A | 30 分钟 |
+| 0.2C | 0.5 A | 5 horas |
+| 1C | 2.5 A | 1 hora |
+| 2C | 5 A | 30 minutos |
 
-## 内阻和放电曲线
+## Resistencia interna y curva de descarga
 
-电池内部有电阻，叫**内阻** $r$。电流一流过，内阻上就有压降，所以带上负载以后，电池两端的电压（端电压）比空载时低：
+Una batería tiene resistencia adentro: la **resistencia interna** $r$. Apenas circula corriente, cae tensión en ella, así que con carga la tensión en bornes es menor que en vacío:
 
 $$
-V_{\text{端}} = V_{\text{空载}} - I \times r
+V_{\text{bornes}} = V_{\text{vacío}} - I \times r
 $$
 
-一节 18650 的内阻是几十毫欧。取 80 mΩ，放 2 A 时端电压掉 0.16 V，内阻上发热 $I^2 r = 0.32\ \text{W}$。
+Una 18650 tiene decenas de miliohms. Con 80 mΩ y 2 A, la tensión en bornes cae 0.16 V, y la resistencia interna disipa $I^2 r = 0.32\ \text{W}$.
 
 <BatteryLab />
 
-曲线的形状值得记住：开头从 4.2 V 较快地降下来，中间一大段比较平缓，接近放空时急剧下跌。到 3.0 V 必须停止放电。
+Vale la pena recordar la forma de la curva: al principio baja bastante rápido desde 4.2 V, en el medio tiene un tramo largo bastante plano, y cerca del final cae en picada. En 3.0 V hay que cortar la descarga.
 
-负载越重，整条曲线越往下沉，也就越早碰到截止线：电池里还有电，但取不出来了。把内阻调到 200 mΩ、电流调到 5 A，能放出的容量不到两成。
+Cuanto más pesada la carga, más baja toda la curva y antes toca la línea de corte: la batería todavía tiene carga, pero no se puede sacar. Con 200 mΩ de resistencia interna y 5 A, se aprovecha menos de un 20 % de la capacidad.
 
-<Tip title="纽扣电池带不动无线模块">
-CR2032 的内阻有十几欧甚至更高。无线模块发射时瞬间要十几毫安，内阻上一下掉零点几伏，单片机可能因此复位。常见的做法是在电池两端并一只 100 μF 左右的电容，由它来应付脉冲电流。
+<Tip title="Una pila botón no puede con un módulo inalámbrico">
+Una CR2032 tiene una resistencia interna de más de diez ohms. Cuando un módulo inalámbrico transmite, pide un pico de 10 o 20 mA; la caída en la resistencia interna es de varias décimas de volt y el microcontrolador puede resetearse. La solución habitual es un capacitor de unos 100 μF en paralelo con la pila, que se encarga de los picos.
 </Tip>
 
 <Quiz
-  question="一节 2000 mAh 的电池以 0.5C 放电，电流是多少，大约能放多久？"
-  options={["0.5 A，4 小时", "1 A，2 小时", "2 A，1 小时"]}
+  question="Una batería de 2000 mAh se descarga a 0.5C. ¿Qué corriente es y cuánto dura aproximadamente?"
+  options={["0.5 A, 4 horas", "1 A, 2 horas", "2 A, 1 hora"]}
   answer={1}
-  explain="0.5C 就是容量数值的一半：2000 mA × 0.5 = 1 A，2000 mAh ÷ 1 A = 2 小时。"
+  explain="0.5C es la mitad del valor de la capacidad: 2000 mA × 0.5 = 1 A, y 2000 mAh ÷ 1 A = 2 horas."
 />
 
-## 串联和并联
+## Serie y paralelo
 
-- 串联：电压相加，容量不变。3 节锂电池串联（3S）标称 11.1 V，充满 12.6 V。
-- 并联：容量相加，电压不变。2 节 2500 mAh 并联（2P）是 5000 mAh。
+- En serie: las tensiones se suman y la capacidad no cambia. Tres celdas de litio en serie (3S) tienen 11.1 V nominales y 12.6 V a plena carga.
+- En paralelo: las capacidades se suman y la tensión no cambia. Dos de 2500 mAh en paralelo (2P) dan 5000 mAh.
 
-串联的电池组里，各节的容量总有差别，充放电时个别电芯会先到极限。所以多串电池组要配带**均衡**功能的保护板或充电器。
+En un pack en serie, las capacidades de las celdas nunca son iguales, y al cargar o descargar alguna llega antes al límite. Por eso los packs de varias celdas en serie necesitan placa de protección o cargador con **balanceo**.
 
-## 充电：先恒流，再恒压
+## Carga: primero corriente constante, después tensión constante
 
-锂电池不能随便接个电源就充。标准流程叫 **CC/CV**（恒流恒压）：
+Una batería de litio no se carga con cualquier fuente. El procedimiento estándar es **CC/CV** (corriente constante / tensión constante):
 
-1. **恒流**：用固定的电流充，常用 0.5C，电池电压慢慢爬升。
-2. **恒压**：电压到 4.2 V 后保持不动，电流自己逐渐减小。
-3. **截止**：电流降到设定值的十分之一左右，认为充满，停止充电。
+1. **Corriente constante**: se carga con una corriente fija, típicamente 0.5C, y la tensión sube de a poco.
+2. **Tensión constante**: al llegar a 4.2 V, la tensión se mantiene fija y la corriente baja sola.
+3. **Fin de carga**: cuando la corriente cae a un décimo del valor fijado, se considera cargada y se corta.
 
 <ChargeLab />
 
-恒流阶段充得快，大部分电量在这一段充进去；恒压阶段只补最后一小截，却要花不少时间。手机「前面充得飞快，最后一点磨很久」就是这个原因。把充电电流加大，恒流阶段更早结束，总时间不会按比例缩短。
+La etapa de corriente constante es rápida y ahí entra la mayor parte de la carga; la de tensión constante solo completa el último tramo, pero lleva bastante tiempo. Por eso el celular "carga volando al principio y el final tarda una eternidad". Si subís la corriente de carga, la etapa de corriente constante termina antes, pero el tiempo total no baja en proporción.
 
 <Quiz
-  question="充电时电池电压刚升到 4.2 V，说明什么？"
-  options={["已经充满，可以拔掉", "恒流阶段结束，转入恒压，还要等电流降下来", "电池已经过充"]}
+  question="Durante la carga, la tensión de la batería acaba de llegar a 4.2 V. ¿Qué significa?"
+  options={["Ya está cargada y se puede desconectar", "Terminó la etapa de corriente constante y empieza la de tensión constante; falta que baje la corriente", "La batería está sobrecargada"]}
   answer={1}
-  explain="到 4.2 V 只是恒流阶段结束。之后电压保持 4.2 V，电流降到设定值的十分之一左右才算充满。"
+  explain="Llegar a 4.2 V solo marca el fin de la corriente constante. Después la tensión se mantiene en 4.2 V y la carga termina cuando la corriente baja a un décimo del valor fijado."
 />
 
-<Warn title="锂电池的安全">
-锂电池能量密度高，出事就是起火。四件事必须避免：
+<Warn title="Seguridad con baterías de litio">
+Las baterías de litio tienen mucha densidad de energía, y cuando fallan, se incendian. Hay que evitar cuatro cosas:
 
-- **过充**：单节超过 4.2 V（磷酸铁锂是 3.65 V）。
-- **过放**：放到约 2.5 V 以下，电芯会永久损坏，再充也有风险。
-- **短路**：瞬间电流可达几十安，导线烧红，电池喷火。
-- **穿刺、挤压、高温**：鼓包的电池不要再用。
+- **Sobrecarga**: más de 4.2 V por celda (3.65 V en LiFePO4).
+- **Sobredescarga**: por debajo de unos 2.5 V la celda se daña para siempre, y recargarla también es riesgoso.
+- **Cortocircuito**: la corriente puede llegar a decenas de amperes, los cables se ponen al rojo y la batería larga fuego.
+- **Perforación, aplastamiento, calor**: una batería inflada no se vuelve a usar.
 
-所以锂电池必须带**保护板**：过充、过放、过流、短路时切断回路。保护板是最后一道防线，不能代替正规的充电芯片。
+Por eso toda batería de litio tiene que llevar **placa de protección**: corta el circuito ante sobrecarga, sobredescarga, sobrecorriente o cortocircuito. La placa es la última barrera, no reemplaza a un integrado de carga como corresponde.
 </Warn>
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-### 充电芯片 TP4056
+### Integrado de carga TP4056
 
-单节锂电池最常见的充电方案：5 V 输入，自动完成恒流、恒压和截止，最大 1 A。充电电流由一只电阻设定：1.2 kΩ 对应 1 A，10 kΩ 对应约 130 mA。买来的模块默认是 1 A，给 200 mAh 的小电池用就是 5C，必须先把电阻换大。带保护的模块上另有一颗 DW01A 保护芯片和一对 MOSFET。
+Es la solución más común para cargar una celda de litio: entrada de 5 V, hace sola la corriente constante, la tensión constante y el corte, hasta 1 A. La corriente de carga se fija con una resistencia: 1.2 kΩ corresponde a 1 A y 10 kΩ, a unos 130 mA. Los módulos que se compran vienen en 1 A; para una batería de 200 mAh eso es 5C, así que primero hay que cambiar la resistencia por una mayor. Los módulos con protección traen además un integrado DW01A y un par de MOSFET.
 
-### 电量怎么知道
+### Cómo saber la carga
 
-最简单的办法是量电压。但放电曲线中间那一段太平，带负载时电压还会被内阻拉低，只能粗略估计。要准确就用专门的电量计芯片，比如 MAX17048、BQ27441。
+Lo más simple es medir la tensión. Pero el tramo del medio de la curva es demasiado plano, y con carga la resistencia interna además baja la tensión, así que solo da una estimación gruesa. Para medir bien se usa un integrado medidor de carga (fuel gauge), como el MAX17048 o el BQ27441.
 
-### USB 供电
+### Alimentación por USB
 
-USB 口提供 5 V，可以直接给 TP4056 这类芯片供电。电脑的 USB 2.0 接口标准电流是 500 mA，充电器通常能给 1–3 A。用 Type-C 接口取电，要在 CC1、CC2 两个引脚上各接一只 5.1 kΩ 电阻到地，Type-C 充电器检测到它们才会送出 5 V。更高的电压靠 **USB PD** 协议协商：9 V、15 V、20 V，最高 100 W（PD 3.1 扩展到 240 W）。
+Un puerto USB da 5 V y puede alimentar directamente un TP4056. Un puerto USB 2.0 de computadora da 500 mA estándar; un cargador, normalmente de 1 a 3 A. Para tomar energía de un conector Type-C, hay que poner una resistencia de 5.1 kΩ a masa en cada uno de los pines CC1 y CC2: el cargador Type-C recién entrega 5 V cuando las detecta. Tensiones mayores se negocian con el protocolo **USB PD**: 9 V, 15 V, 20 V, hasta 100 W (PD 3.1 llega a 240 W).
 
-## 小结
+## Resumen
 
-- 电池电压由化学体系决定：碱性 1.5 V，镍氢 1.2 V，锂离子标称 3.7 V（充满 4.2 V，截止约 3.0 V）。
-- 容量 mAh 说的是能放多久，能量 Wh 才能跨电压比较；C 率是电流相对容量的倍数。
-- 端电压 = 空载电压 − 电流 × 内阻。电流越大，能放出的容量越少。
-- 锂电池用恒流恒压充电，电压到 4.2 V 以后还要等电流降下来才算充满。
-- 锂电池必须有保护板，配正规的充电芯片，并按电池容量设定充电电流。
+- La tensión de una batería la define su química: alcalina 1.5 V, NiMH 1.2 V, ion de litio 3.7 V nominal (4.2 V cargada, corte en unos 3.0 V).
+- La capacidad en mAh dice cuánto dura; para comparar entre tensiones distintas se usa la energía en Wh. La tasa C es la corriente en veces la capacidad.
+- Tensión en bornes = tensión en vacío − corriente × resistencia interna. A más corriente, menos capacidad aprovechable.
+- Las baterías de litio se cargan con corriente constante y tensión constante; al llegar a 4.2 V hay que esperar que baje la corriente.
+- Una batería de litio necesita placa de protección y un integrado de carga como corresponde, con la corriente ajustada a su capacidad.

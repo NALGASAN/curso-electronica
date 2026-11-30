@@ -3,67 +3,67 @@
  "lines": [
   {
    "id": "intro",
-   "text": "输入电压忽高忽低，芯片却要一条稳稳的三点三伏。",
+   "text": "La tensión de entrada sube y baja, pero el chip necesita 3.3 V firmes.",
    "start": 0.9,
    "end": 5.98
   },
   {
    "id": "idea",
-   "text": "线性稳压器像一只会自动调节的可变电阻，串在电源和负载之间。",
+   "text": "Un regulador lineal es como una resistencia variable que se ajusta sola, en serie entre la fuente y la carga.",
    "start": 6.58,
    "end": 12.34
   },
   {
    "id": "adj",
-   "text": "输出偏高，它就把电阻调大；偏低，就调小。",
+   "text": "Si la salida está alta, sube la resistencia; si está baja, la baja.",
    "start": 13.04,
    "end": 17.59
   },
   {
    "id": "heat",
-   "text": "多出来的电压，全压在这只电阻上，变成了热。",
+   "text": "Toda la tensión que sobra queda sobre esa resistencia y se convierte en calor.",
    "start": 18.29,
    "end": 22.19
   },
   {
    "id": "formula",
-   "text": "发热，等于电压差，乘以电流。",
+   "text": "El calor es la diferencia de tensión por la corriente.",
    "start": 22.89,
    "end": 26.09
   },
   {
    "id": "example",
-   "text": "十二伏降到三点三伏，电流半安，要烧掉四点三五瓦。",
+   "text": "De 12 V a 3.3 V con medio ampere, se queman 4.35 W.",
    "start": 26.89,
    "end": 32.19
   },
   {
    "id": "eff",
-   "text": "效率只有百分之二十七点五，其余全变成了热。",
+   "text": "La eficiencia es de solo 27.5 %; todo lo demás es calor.",
    "start": 32.89,
    "end": 37.32
   },
   {
    "id": "drop",
-   "text": "还有压差：输入至少要比输出高出一截，否则稳不住。",
+   "text": "Además está el dropout: la entrada tiene que superar a la salida en un margen, o no regula.",
    "start": 38.02,
    "end": 42.74
   },
   {
    "id": "ldo",
-   "text": "压差很小的，叫低压差稳压器，用电池供电时最合适。",
+   "text": "Los de dropout muy bajo se llaman LDO, y son ideales con baterías.",
    "start": 43.44,
    "end": 48.42
   },
   {
    "id": "switch",
-   "text": "压差大、电流大，就该换开关电源了。",
+   "text": "Con mucha diferencia de tensión o mucha corriente, conviene una fuente conmutada.",
    "start": 49.12,
    "end": 52.32
   },
   {
    "id": "outro",
-   "text": "下面的实验台里，把输入电压往下拖，看发热怎么变。",
+   "text": "En el simulador de abajo, bajá la tensión de entrada y mirá cómo cambia el calor.",
    "start": 53.02,
    "end": 57.6
   }
@@ -107,57 +107,57 @@
   {
    "start": 0.9,
    "end": 5.98,
-   "text": "输入电压忽高忽低，芯片却要一条稳稳的 3.3 V。"
+   "text": "La tensión de entrada sube y baja, pero el chip necesita 3.3 V firmes."
   },
   {
    "start": 6.58,
    "end": 12.34,
-   "text": "线性稳压器像一只会自动调节的可变电阻，串在电源和负载之间。"
+   "text": "Un regulador lineal es como una resistencia variable que se ajusta sola, en serie entre la fuente y la carga."
   },
   {
    "start": 13.04,
    "end": 17.59,
-   "text": "输出偏高，它就把电阻调大；偏低，就调小。"
+   "text": "Si la salida está alta, sube la resistencia; si está baja, la baja."
   },
   {
    "start": 18.29,
    "end": 22.19,
-   "text": "多出来的电压，全压在这只电阻上，变成了热。"
+   "text": "Toda la tensión que sobra queda sobre esa resistencia y se convierte en calor."
   },
   {
    "start": 22.89,
    "end": 26.09,
-   "text": "发热 P = (Vin − Vout) × I，电压差乘以电流。"
+   "text": "El calor es la diferencia de tensión por la corriente."
   },
   {
    "start": 26.89,
    "end": 32.19,
-   "text": "12 V 降到 3.3 V，电流 0.5 A，要烧掉 4.35 W。"
+   "text": "De 12 V a 3.3 V con medio ampere, se queman 4.35 W."
   },
   {
    "start": 32.89,
    "end": 37.32,
-   "text": "效率只有 27.5%，其余全变成了热。"
+   "text": "La eficiencia es de solo 27.5 %; todo lo demás es calor."
   },
   {
    "start": 38.02,
    "end": 42.74,
-   "text": "还有压差：输入至少要比输出高出一截，否则稳不住。"
+   "text": "Además está el dropout: la entrada tiene que superar a la salida en un margen, o no regula."
   },
   {
    "start": 43.44,
    "end": 48.42,
-   "text": "压差很小的，叫低压差稳压器（LDO），用电池供电时最合适。"
+   "text": "Los de dropout muy bajo se llaman LDO, y son ideales con baterías."
   },
   {
    "start": 49.12,
    "end": 52.32,
-   "text": "压差大、电流大，就该换开关电源了。"
+   "text": "Con mucha diferencia de tensión o mucha corriente, conviene una fuente conmutada."
   },
   {
    "start": 53.02,
    "end": 57.6,
-   "text": "下面的实验台里，把输入电压往下拖，看发热怎么变。"
+   "text": "En el simulador de abajo, bajá la tensión de entrada y mirá cómo cambia el calor."
   }
  ]
 }

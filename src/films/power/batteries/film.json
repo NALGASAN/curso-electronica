@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "离开插座的设备，都靠电池。我们先看一节锂电池。",
+      "text": "Todo equipo lejos del enchufe depende de una batería. Empecemos con una celda de litio.",
       "beats": {
         "bat": "锂电池"
       },
@@ -15,7 +15,7 @@
     },
     {
       "id": "volt",
-      "text": "它的电压不是定值：充满四点二伏，放到三伏就该停。",
+      "text": "Su tensión no es fija: cargada tiene 4.2 V, y al bajar a 3 V hay que parar.",
       "caption": "它的电压不是定值：充满 4.2 V，放到 3 V 就该停。",
       "beats": {
         "full": "充满四点二伏",
@@ -25,7 +25,7 @@
     },
     {
       "id": "cap",
-      "text": "容量的单位是毫安时。两千五百毫安时，就是五百毫安放五小时。",
+      "text": "La capacidad se mide en miliampere-hora. 2500 mAh son 500 mA durante cinco horas.",
       "caption": "容量的单位是 mAh。2500 mAh，就是 500 mA 放 5 小时。",
       "beats": {
         "mah": "毫安时",
@@ -36,7 +36,7 @@
     },
     {
       "id": "rate",
-      "text": "电流常用倍率来说：一倍率一小时放完，二倍率半小时放完。",
+      "text": "La corriente se suele dar en tasa C: a 1C se vacía en una hora; a 2C, en media hora.",
       "caption": "电流常用倍率来说：1C 一小时放完，2C 半小时放完。",
       "beats": {
         "ratew": "倍率",
@@ -47,7 +47,7 @@
     },
     {
       "id": "res",
-      "text": "电池自己有内阻，电流一大，内阻上就掉电压，端电压被拉低。",
+      "text": "La batería tiene resistencia interna: con mucha corriente cae tensión en ella y baja la tensión en bornes.",
       "beats": {
         "ir": "内阻",
         "drop": "掉电压",
@@ -57,7 +57,7 @@
     },
     {
       "id": "curve",
-      "text": "放电曲线：开头降得快，中间很平缓，快放空时急剧下跌。",
+      "text": "La curva de descarga: al principio baja rápido, en el medio es muy plana y casi al final cae en picada.",
       "beats": {
         "c1": "开头",
         "c2": "中间",
@@ -67,7 +67,7 @@
     },
     {
       "id": "load",
-      "text": "负载越重，曲线越往下沉，电池里还有电，却提前取不出来了。",
+      "text": "Cuanto más pesada la carga, más baja la curva: la batería todavía tiene energía, pero ya no se puede sacar.",
       "beats": {
         "heavy": "负载越重",
         "stuck": "取不出来"
@@ -76,7 +76,7 @@
     },
     {
       "id": "cc",
-      "text": "充电分两段：先恒流，电压慢慢爬升。",
+      "text": "La carga tiene dos etapas: primero corriente constante, mientras la tensión sube de a poco.",
       "beats": {
         "ccw": "恒流",
         "climb": "爬升"
@@ -85,7 +85,7 @@
     },
     {
       "id": "cv",
-      "text": "到四点二伏改成恒压，电流慢慢减小，降到十分之一就停。",
+      "text": "Al llegar a 4.2 V pasa a tensión constante; la corriente baja y, cuando llega a un décimo, se corta.",
       "caption": "到 4.2 V 改成恒压，电流慢慢减小，降到十分之一就停。",
       "beats": {
         "cvw": "恒压",
@@ -96,7 +96,7 @@
     },
     {
       "id": "safe",
-      "text": "锂电池怕过充、过放和短路，要配保护板和正规的充电芯片。",
+      "text": "Las baterías de litio no toleran sobrecarga, sobredescarga ni cortocircuito: necesitan placa de protección y un integrado de carga.",
       "beats": {
         "over": "过充",
         "under": "过放",
@@ -107,7 +107,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台里，调内阻和电流，看能放出多少电。",
+      "text": "En el simulador de abajo, ajustá la resistencia interna y la corriente, y mirá cuánta energía sale.",
       "beats": {
         "drag": "调内阻"
       }
@@ -285,5 +285,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

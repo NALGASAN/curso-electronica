@@ -1,118 +1,118 @@
 import { LdoLab } from "@/widgets/power/LdoLab"
 
-整流滤波出来的直流带着纹波，电池的电压随电量一路下降，而单片机要的是稳稳的 3.3 V。把「差不多」的电压变成精确、稳定的电压，是**稳压器**的工作。最简单、最安静的一类叫线性稳压器。
+La continua que sale de rectificar y filtrar tiene ripple, y la tensión de una batería baja a medida que se descarga; pero un microcontrolador quiere 3.3 V firmes. Convertir una tensión "más o menos" en una tensión precisa y estable es tarea del **regulador**. El tipo más simple y silencioso es el regulador lineal.
 
-## 原理：一只自己会调的电阻
+## Principio: una resistencia que se ajusta sola
 
-在电源和负载之间串一只可变电阻，它和负载就组成了分压器。输入电压升高，就把电阻调大一点；负载电流变大，就把电阻调小一点。只要调得够快，输出就一直不变。
+Si ponés una resistencia variable en serie entre la fuente y la carga, forma un divisor con la carga. Si sube la entrada, aumentás un poco la resistencia; si la carga pide más corriente, la bajás un poco. Si ajustás lo bastante rápido, la salida no cambia.
 
-**线性稳压器**把这件事自动化了：
+El **regulador lineal** automatiza eso:
 
-- 「可变电阻」是一只晶体管，叫**调整管**。
-- 「调的人」是一只运放。它把输出电压（经过分压）和芯片内部一个很准的基准电压比较，输出偏高就把调整管关小，偏低就开大。
+- La "resistencia variable" es un transistor, el **transistor de paso**.
+- "Quien ajusta" es un operacional. Compara la tensión de salida (dividida) con una referencia muy precisa interna del chip: si la salida está alta, cierra el transistor; si está baja, lo abre.
 
-这正是学过的负反馈。由此直接得到三个特点：输出只能比输入低；输入电流约等于输出电流；多出来的电压全压在调整管上，变成热。
+Es la realimentación negativa que ya conocés. De ahí salen tres características: la salida solo puede ser menor que la entrada; la corriente de entrada es casi igual a la de salida; y toda la tensión que sobra queda sobre el transistor y se convierte en calor.
 
-## 压差：输入至少要高出多少
+## Dropout: cuánto más tiene que tener la entrada
 
-调整管开到最大，两端也还留着一点电压。输入必须比输出高出这一截，稳压器才调得动。这个最小值叫**压差**（dropout）。
+Con el transistor de paso abierto al máximo, todavía queda un poco de tensión sobre él. La entrada tiene que superar a la salida al menos en ese margen para que el regulador pueda regular. Ese mínimo es el **dropout** (caída mínima).
 
-| 类型 | 代表型号 | 压差 | 输出 5 V 时需要的输入 |
+| Tipo | Modelo representativo | Dropout | Entrada necesaria para 5 V |
 | --- | --- | --- | --- |
-| 78xx 系列 | 7805 | 约 2 V | 7 V 以上 |
-| 早期的低压差型号 | AMS1117 | 约 1.1 V | 6.1 V 以上 |
-| 新型 CMOS LDO | ME6211、RT9013 | 0.1–0.3 V | 5.3 V 以上 |
+| Serie 78xx | 7805 | unos 2 V | más de 7 V |
+| Primeros de baja caída | AMS1117 | unos 1.1 V | más de 6.1 V |
+| LDO CMOS modernos | ME6211, RT9013 | 0.1–0.3 V | más de 5.3 V |
 
-压差小的稳压器叫 **LDO**（low dropout，低压差稳压器）。输入一旦低于「输出 + 压差」，输出就稳不住，跟着输入一起往下掉。
+Los reguladores de dropout bajo se llaman **LDO** (low dropout). Si la entrada baja de "salida + dropout", la salida deja de regular y cae junto con la entrada.
 
-一个典型的坑：给单节锂电池供电的板子用 AMS1117-3.3。它需要 4.4 V 以上的输入，而锂电池充满也只有 4.2 V，全程都不够。换成压差 0.2 V 的 LDO，电池放到 3.5 V 之前都能稳住 3.3 V。
+Una trampa típica: usar un AMS1117-3.3 en una placa alimentada con una celda de litio. Necesita más de 4.4 V de entrada, y una celda de litio cargada tiene solo 4.2 V: nunca alcanza. Con un LDO de 0.2 V de dropout, se mantienen los 3.3 V hasta que la batería baja a 3.5 V.
 
-## 效率和发热
+## Eficiencia y calor
 
-调整管两端的电压是 $V_{in} - V_{out}$，流过的是负载电流 $I$，所以它的发热功率是
+La tensión sobre el transistor de paso es $V_{in} - V_{out}$ y por él pasa la corriente de carga $I$, así que disipa
 
 $$
 P = (V_{in} - V_{out}) \times I
 $$
 
-输入电流和输出电流几乎相等，效率就只取决于电压之比：
+Como la corriente de entrada y la de salida son casi iguales, la eficiencia solo depende de la relación de tensiones:
 
 $$
 \eta \approx \frac{V_{out}}{V_{in}}
 $$
 
-算一个：用 AMS1117 把 12 V 降到 3.3 V，负载 0.5 A。
+Un cálculo: un AMS1117 bajando de 12 V a 3.3 V con 0.5 A de carga.
 
 $$
-P = (12 - 3.3)\ \text{V} \times 0.5\ \text{A} = 4.35\ \text{W}, \qquad \eta \approx \frac{3.3}{12} = 27.5\%
+P = (12 - 3.3)\ \text{V} \times 0.5\ \text{A} = 4.35\ \text{W}, \qquad \eta \approx \frac{3.3}{12} = 27.5\ \%
 $$
 
-负载只拿到 1.65 W，却有 4.35 W 变成了热，而且要从一个指甲盖大的封装里散出去。封装的散热能力用**热阻** $\theta_{JA}$ 表示，单位是 °C/W：每发热 1 W，芯片内部比环境高出多少度。芯片内部的温度（结温）是
+La carga recibe 1.65 W, pero 4.35 W se convierten en calor, y hay que sacarlo de un encapsulado del tamaño de una uña. La capacidad de disipar de un encapsulado se expresa con su **resistencia térmica** $\theta_{JA}$, en °C/W: cuántos grados por encima del ambiente sube el interior del chip por cada watt. La temperatura interna (de juntura) es
 
 $$
 T_J = T_A + P \times \theta_{JA}
 $$
 
-$T_A$ 是环境温度。SOT-223 封装的热阻约 90 °C/W，代进去是 25 + 4.35 × 90 ≈ 417 °C。芯片到不了这个温度，它早就过热保护了。
+$T_A$ es la temperatura ambiente. Un SOT-223 tiene unos 90 °C/W: 25 + 4.35 × 90 ≈ 417 °C. El chip nunca llega a esa temperatura: mucho antes se apaga por protección térmica.
 
 <LdoLab />
 
-实验台的初始状态就是这个算例。把输入拖到 5 V，发热降到 0.85 W，结温约 102 °C，能用了。线性稳压器只适合压差小、电流小的场合。
+El simulador arranca con este ejemplo. Si bajás la entrada a 5 V, el calor baja a 0.85 W y la juntura queda en unos 102 °C: ahora sí se puede usar. El regulador lineal solo sirve con poca diferencia de tensión y poca corriente.
 
 <Quiz
-  question="用 7805 把 9 V 降到 5 V，负载电流 200 mA。稳压器自己发热多少？"
+  question="Un 7805 baja de 9 V a 5 V con 200 mA de carga. ¿Cuánto disipa el regulador?"
   options={["0.8 W", "1 W", "1.8 W"]}
   answer={0}
-  explain="(9 − 5) V × 0.2 A = 0.8 W。负载得到 5 V × 0.2 A = 1 W，输入总共 1.8 W。"
+  explain="(9 − 5) V × 0.2 A = 0.8 W. La carga recibe 5 V × 0.2 A = 1 W, y la entrada entrega 1.8 W en total."
 />
 
 <Quiz
-  question="单节锂电池（3.0–4.2 V）要给 3.3 V 的单片机供电，选哪种稳压器合适？"
-  options={["7805", "AMS1117-3.3（压差约 1.1 V）", "压差 0.2 V 左右的 LDO"]}
+  question="Una celda de litio (3.0–4.2 V) tiene que alimentar un microcontrolador de 3.3 V. ¿Qué regulador conviene?"
+  options={["7805", "AMS1117-3.3 (unos 1.1 V de dropout)", "Un LDO de unos 0.2 V de dropout"]}
   answer={2}
-  explain="输入必须高于「输出 + 压差」。AMS1117 要 4.4 V 以上，电池充满都不够；压差 0.2 V 的 LDO 只要 3.5 V。"
+  explain="La entrada tiene que superar “salida + dropout”. El AMS1117 necesita más de 4.4 V, y ni la batería cargada llega; un LDO de 0.2 V solo necesita 3.5 V."
 />
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-### 常见型号
+### Modelos comunes
 
-| 型号 | 最大电流 | 静态电流 | 特点 |
+| Modelo | Corriente máxima | Corriente de reposo | Características |
 | --- | --- | --- | --- |
-| 7805 | 1 A | 约 5 mA | 压差约 2 V，输入可到 35 V，TO-220 封装好散热 |
-| AMS1117-3.3 | 1 A | 约 5 mA | 压差约 1.1 V，5 V 转 3.3 V 的老面孔 |
-| HT7333 | 250 mA | 约 4 μA | 输入可到 12 V，电池设备常用 |
-| XC6206 | 200 mA | 约 1 μA | SOT-23 小封装，静态电流极低 |
-| ME6211 | 500 mA | 约 40 μA | 压差小，ESP32 小板上常见 |
-| RT9013 | 500 mA | 约 25 μA | 噪声低，适合给射频和模拟电路供电 |
+| 7805 | 1 A | unos 5 mA | dropout de 2 V, entrada de hasta 35 V, TO-220 fácil de disipar |
+| AMS1117-3.3 | 1 A | unos 5 mA | dropout de 1.1 V, el clásico para pasar de 5 V a 3.3 V |
+| HT7333 | 250 mA | unos 4 μA | entrada de hasta 12 V, común en equipos a batería |
+| XC6206 | 200 mA | alrededor de 1 μA | SOT-23 chico, corriente de reposo bajísima |
+| ME6211 | 500 mA | unos 40 μA | dropout bajo, común en placas chicas con ESP32 |
+| RT9013 | 500 mA | unos 25 μA | bajo ruido, bueno para alimentar RF y circuitos analógicos |
 
-后三种的输入耐压只有 6 V 左右，不能直接接 12 V。
+Los tres últimos solo aguantan unos 6 V de entrada: no se pueden conectar directo a 12 V.
 
-### 输入输出电容不能省
+### Los capacitores de entrada y salida no son opcionales
 
-稳压器内部是一个反馈环路，输出电容是环路的一部分，少了它输出可能振荡。按数据手册的推荐值，紧贴引脚各放一只：新型 LDO 一般是输入、输出各 1 μF 的陶瓷电容，AMS1117 的手册推荐输出端用 22 μF。有些老型号对输出电容的种类还有要求，换料之前先看手册。
+Adentro del regulador hay un lazo de realimentación, y el capacitor de salida es parte del lazo: sin él, la salida puede oscilar. Poné uno pegado a cada pin, con el valor que recomienda la hoja de datos: en los LDO modernos, en general 1 μF cerámico en la entrada y en la salida; la hoja de datos del AMS1117 recomienda 22 μF en la salida. Algunos modelos viejos exigen además cierto tipo de capacitor de salida: antes de cambiar un componente, leé la hoja de datos.
 
-### 静态电流
+### Corriente de reposo
 
-稳压器自己工作也要耗电，这部分叫**静态电流**，不管负载用不用电它都在流。AMS1117 约 5 mA：一节 2000 mAh 的电池光是养它，400 小时（不到 17 天）就空了。XC6206 只有约 1 μA，可以忽略。靠电池长期待机的设备，要选 μA 级的 LDO。
+El regulador también consume energía para funcionar: es la **corriente de reposo** (quiescente), y circula siempre, use o no corriente la carga. Un AMS1117 consume unos 5 mA: una batería de 2000 mAh solo para mantenerlo dura 400 horas (menos de 17 días). Un XC6206 consume alrededor de 1 μA: despreciable. Para equipos a batería que pasan mucho tiempo en espera, LDO de pocos μA.
 
-### LDO 还是 DC-DC
+### ¿LDO o DC-DC?
 
-**DC-DC**（开关电源）不靠烧掉多余的电压来降压，效率通常在 85% 以上，还能升压，下一课讲。
+Un **DC-DC** (fuente conmutada) no baja la tensión quemando lo que sobra: su eficiencia suele superar el 85 %, y además puede elevar tensión. Se ve en la próxima lección.
 
-| 情况 | 选择 |
+| Situación | Elección |
 | --- | --- |
-| 压差小（5 V 降到 3.3 V），电流在几百毫安以内 | LDO |
-| 给 ADC、射频、音频这类怕噪声的电路供电 | LDO |
-| 压差大或电流大，算下来发热超过 1 W 左右 | DC-DC |
-| 需要升压 | 只能用 DC-DC |
+| Poca diferencia (de 5 V a 3.3 V) y hasta unos cientos de mA | LDO |
+| Alimentar circuitos sensibles al ruido: ADC, RF, audio | LDO |
+| Mucha diferencia o mucha corriente, con más de 1 W de calor calculado | DC-DC |
+| Hace falta elevar la tensión | solo DC-DC |
 
-两者也常搭配：先用 DC-DC 把 12 V 高效地降到 5 V，再用 LDO 降到 3.3 V，顺便把开关噪声滤掉。
+Muchas veces se combinan: un DC-DC baja con eficiencia de 12 V a 5 V, y un LDO baja a 3.3 V y de paso filtra el ruido de conmutación.
 
-## 小结
+## Resumen
 
-- 线性稳压器是一只由负反馈自动调节的串联电阻，输出只能低于输入。
-- 输入要高于「输出 + 压差」；压差小的叫 LDO。
-- 发热 $P = (V_{in} - V_{out}) \times I$，效率约 $V_{out} / V_{in}$。先算发热和结温，再选封装。
-- 输入输出电容按手册配；电池设备要看静态电流。
-- 压差大、电流大或者要升压时，换 DC-DC。
+- Un regulador lineal es una resistencia en serie que se ajusta sola por realimentación negativa; la salida solo puede ser menor que la entrada.
+- La entrada tiene que superar "salida + dropout"; los de dropout bajo se llaman LDO.
+- Calor $P = (V_{in} - V_{out}) \times I$, eficiencia de aproximadamente $V_{out} / V_{in}$. Primero calculá el calor y la temperatura de juntura, después elegí el encapsulado.
+- Capacitores de entrada y salida según la hoja de datos; en equipos a batería, mirá la corriente de reposo.
+- Con mucha diferencia de tensión, mucha corriente o necesidad de elevar, pasá a DC-DC.

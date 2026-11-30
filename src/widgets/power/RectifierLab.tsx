@@ -149,18 +149,18 @@ export function RectifierLab() {
   let note: string
   if (!hasCap) {
     tone = "warn"
-    note = `没接滤波电容：输出是一串「馒头波」，每个周期都掉到 0 V，平均只有 ${formatSI(sim.avg, "V")}。${mode === "half" ? "半波整流还把整个负半周浪费掉了。" : "这样的电没法直接给芯片用。"}`
+    note = `Sin capacitor de filtro: la salida es una fila de “lomas” que cae a 0 V en cada ciclo, con apenas ${formatSI(sim.avg, "V")} de media. ${mode === "half" ? "Además, la media onda desperdicia todo el semiciclo negativo." : "Esto no se puede usar para alimentar un chip."}`
   } else if (sim.min < REGULATOR_MIN) {
     tone = "bad"
-    note = `纹波 ${formatSI(ripple, "V")}，谷底只剩 ${formatSI(sim.min, "V")}。后面如果接 5 V 稳压器（输入至少要 ${REGULATOR_MIN} V），谷底那一段它就稳不住了。换大电容，或者减小负载电流。`
+    note = `Ripple de ${formatSI(ripple, "V")}, con el valle en apenas ${formatSI(sim.min, "V")}. Si después va un regulador de 5 V (que necesita al menos ${REGULATOR_MIN} V), en los valles no va a poder regular. Usá un capacitor mayor o bajá la corriente de carga.`
   } else {
-    note = `纹波 ${formatSI(ripple, "V")}，谷底 ${formatSI(sim.min, "V")}，比 5 V 稳压器需要的 ${REGULATOR_MIN} V 高，够用。二极管只在 ${percent(sim.conduction)} 的时间里导通，给电容补电；其余时间负载全靠电容供电。`
+    note = `Ripple de ${formatSI(ripple, "V")}, valle en ${formatSI(sim.min, "V")}, por encima de los ${REGULATOR_MIN} V que necesita un regulador de 5 V: alcanza. Los diodos solo conducen el ${percent(sim.conduction)} del tiempo para recargar el capacitor; el resto del tiempo, la carga se alimenta solo del capacitor.`
   }
 
   return (
     <Lab
-      title="整流滤波实验台"
-      hint="切换整流方式，调滤波电容和负载，看输出波形。电路图里亮着的二极管是此刻正在导通的。"
+      title="Simulador de rectificación y filtrado"
+      hint="Cambiá el tipo de rectificador y ajustá el capacitor de filtro y la carga, y mirá la salida. En el esquema, los diodos encendidos son los que conducen en ese instante."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setMode("bridge")
@@ -180,7 +180,7 @@ export function RectifierLab() {
            *   source (90, 110) horizontal: (60, 110), (120, 110), joined to the column midpoints.
            * Half wave: source (40, 110) vertical: (40, 80), (40, 140); D1 (90, 40): (60, 40) → (120, 40).
            */}
-          <Schematic width={340} height={200} label={mode === "bridge" ? "变压器次级经四只二极管组成的整流桥，接滤波电容和负载" : "变压器次级经一只二极管半波整流，接滤波电容和负载"}>
+          <Schematic width={340} height={200} label={mode === "bridge" ? "Secundario del transformador con un puente de cuatro diodos, capacitor de filtro y carga" : "Secundario del transformador con un solo diodo de media onda, capacitor de filtro y carga"}>
             <Label x={260} y={30} color={trace.voltage}>
               {formatSI(vOut, "V")}
             </Label>
@@ -200,7 +200,7 @@ export function RectifierLab() {
                 <Diode x={140} y={70} rot={270} label="D2" dim={iNeg <= 0} />
                 <Diode x={40} y={150} rot={270} label="D3" labelSide="left" dim={iNeg <= 0} />
                 <Diode x={140} y={150} rot={270} label="D4" dim={iPos <= 0} />
-                <Source kind="ac" x={90} y={110} label="变压器次级" value="9 V 交流" />
+                <Source kind="ac" x={90} y={110} label="Secundario" value="9 V de alterna" />
                 <Label x={68} y={127} muted>
                   {positive ? "+" : "−"}
                 </Label>
@@ -218,7 +218,7 @@ export function RectifierLab() {
                 <Wire points={[[120, 40], [220, 40]]} current={iDiode} scale={I_SCALE} />
                 <Wire points={[[220, 180], [40, 180], [40, 140]]} current={iDiode} scale={I_SCALE} />
                 <Diode x={90} y={40} label="D1" dim={iDiode <= 0} />
-                <Source kind="ac" x={40} y={110} rot={90} label="变压器次级" value="9 V 交流" />
+                <Source kind="ac" x={40} y={110} rot={90} label="Secundario" value="9 V de alterna" />
                 <Label x={26} y={89} muted>
                   {positive ? "+" : "−"}
                 </Label>
@@ -232,19 +232,19 @@ export function RectifierLab() {
             <g opacity={hasCap ? undefined : 0.3}>
               <Wire points={[[220, 40], [220, 80]]} current={iCap} scale={I_SCALE} />
               <Wire points={[[220, 140], [220, 180]]} current={iCap} scale={I_SCALE} />
-              <Capacitor polarized x={220} y={110} rot={90} label="电容" value={hasCap ? formatSI(c, "F") : "不接"} labelSide="left" />
+              <Capacitor polarized x={220} y={110} rot={90} label="Capacitor" value={hasCap ? formatSI(c, "F") : "Sin capacitor"} labelSide="left" />
               <Junction x={220} y={40} />
               <Junction x={220} y={180} />
             </g>
-            <Resistor x={300} y={110} rot={90} label="负载" value={formatSI(r, "Ω")} labelSide="left" />
+            <Resistor x={300} y={110} rot={90} label="Carga" value={formatSI(r, "Ω")} labelSide="left" />
           </Schematic>
           <Plot
             height={230}
-            x={{ min: 0, max: 40, label: "时间 (ms)" }}
-            y={{ min: -14, max: 14, label: "电压 (V)" }}
+            x={{ min: 0, max: 40, label: "tiempo (ms)" }}
+            y={{ min: -14, max: 14, label: "Tensión (V)" }}
             series={[
-              { points: sim.input, label: "变压器次级", color: trace.ref, dashed: true, width: 1.5 },
-              { points: sim.output, label: hasCap ? "整流滤波后的输出" : "整流后的输出", color: trace.voltage },
+              { points: sim.input, label: "Secundario", color: trace.ref, dashed: true, width: 1.5 },
+              { points: sim.output, label: hasCap ? "Salida rectificada y filtrada" : "Salida rectificada", color: trace.voltage },
             ]}
             lines={[{ x: tMs }]}
             markers={[{ x: tMs, y: vOut, color: trace.voltage }]}
@@ -252,19 +252,19 @@ export function RectifierLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="整流方式">
+        <ControlField label="Rectificación">
           <Segmented
-            aria-label="整流方式"
+            aria-label="Rectificación"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "half", label: "半波" },
-              { value: "bridge", label: "桥式全波" },
+              { value: "half", label: "Media onda" },
+              { value: "bridge", label: "Puente (onda completa)" },
             ]}
           />
         </ControlField>
         <SliderField
-          label="滤波电容"
+          label="Capacitor de filtro"
           value={capIndex}
           onChange={setCapIndex}
           min={0}
@@ -272,30 +272,30 @@ export function RectifierLab() {
           step={1}
           format={(i) => {
             const uf = CAPS_UF[Math.min(CAPS_UF.length - 1, Math.max(0, Math.round(i)))]
-            return uf > 0 ? formatSI(uf * 1e-6, "F") : "不接"
+            return uf > 0 ? formatSI(uf * 1e-6, "F") : "Sin capacitor"
           }}
         />
-        <SliderField label="负载电阻" value={r} onChange={setR} min={10} max={1000} log snap="E12" unit="Ω" />
+        <SliderField label="Resistencia de carga" value={r} onChange={setR} min={10} max={1000} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="平均直流电压" value={formatSI(sim.avg, "V")} color={trace.voltage} />
+        <Readout label="Tensión continua media" value={formatSI(sim.avg, "V")} color={trace.voltage} />
         <Readout
-          label="纹波峰峰值"
+          label="Ripple pico a pico"
           value={formatSI(ripple, "V")}
           sub={
             !hasCap ? (
-              "没有电容，全幅波动"
+              "sin capacitor, oscila por completo"
             ) : estimate < sim.max ? (
               <>
-                估算 <Tex>{String.raw`I/(fC) \approx ${tex.si(estimate, "V")}`}</Tex>
+                Estimación <Tex>{String.raw`I/(fC) \approx ${tex.si(estimate, "V")}`}</Tex>
               </>
             ) : (
-              "电容太小，估算公式不适用"
+              "capacitor demasiado chico: la estimación no vale"
             )
           }
         />
-        <Readout label="谷底电压" value={formatSI(sim.min, "V")} />
-        <Readout label="平均负载电流" value={formatSI(iAvg, "A")} color={trace.current} />
+        <Readout label="Tensión del valle" value={formatSI(sim.min, "V")} />
+        <Readout label="Corriente media de carga" value={formatSI(iAvg, "A")} color={trace.current} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

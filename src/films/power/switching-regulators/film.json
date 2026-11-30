@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "线性稳压器把多余的电压烧成热，开关电源换了个思路。",
+      "text": "El regulador lineal quema como calor la tensión que sobra; la fuente conmutada cambia de idea.",
       "beats": {
         "burn": "烧成热",
         "newway": "换了个思路"
@@ -16,7 +16,7 @@
     },
     {
       "id": "chop",
-      "text": "让开关飞快地通断，一小份一小份地，把能量搬过去。",
+      "text": "Una llave conmuta muy rápido y lleva la energía de a pequeñas porciones.",
       "beats": {
         "chopw": "飞快地通断",
         "pack": "一小份"
@@ -25,7 +25,7 @@
     },
     {
       "id": "cool",
-      "text": "开关通的时候没有压降，断的时候没有电流，所以几乎不发热。",
+      "text": "Cerrada no tiene caída y abierta no tiene corriente, así que casi no calienta.",
       "beats": {
         "on": "通的时候",
         "off": "断的时候",
@@ -35,7 +35,7 @@
     },
     {
       "id": "square",
-      "text": "得到的是一串方波，电感和电容把它抹平成直流。",
+      "text": "Lo que sale es una cuadrada, y el inductor y el capacitor la alisan hasta dejarla continua.",
       "beats": {
         "sq": "方波",
         "lc": "电感",
@@ -45,7 +45,7 @@
     },
     {
       "id": "buck",
-      "text": "这就是降压电路。开关接通，电感储能，电流上升。",
+      "text": "Este es el reductor. Con la llave cerrada, el inductor guarda energía y la corriente sube.",
       "beats": {
         "buckw": "降压电路",
         "ion": "接通",
@@ -55,7 +55,7 @@
     },
     {
       "id": "buck2",
-      "text": "开关断开，电感放能，电流下降，从二极管继续流。",
+      "text": "Con la llave abierta, el inductor entrega energía, la corriente baja y sigue por el diodo.",
       "beats": {
         "ioff": "断开",
         "fall": "下降",
@@ -65,7 +65,7 @@
     },
     {
       "id": "duty",
-      "text": "接通的时间，占一个周期的比例，叫占空比。",
+      "text": "La fracción del período en que la llave está cerrada es el ciclo de trabajo.",
       "beats": {
         "dutyw": "占空比"
       },
@@ -73,7 +73,7 @@
     },
     {
       "id": "vout",
-      "text": "输出电压，等于占空比乘以输入电压。十二伏，占空比百分之四十二，就是五伏。",
+      "text": "La salida es el ciclo de trabajo por la entrada: 12 V con 42 % dan 5 V.",
       "caption": "输出电压等于占空比乘以输入电压：12 V × 42% ≈ 5 V。",
       "beats": {
         "d42": "占空比",
@@ -84,7 +84,7 @@
     },
     {
       "id": "boost",
-      "text": "元件换个位置，就能升压：三点七伏的锂电池，升到五伏。",
+      "text": "Con los componentes en otro orden se eleva: una celda de litio de 3.7 V sube a 5 V.",
       "caption": "元件换个位置，就能升压：3.7 V 的锂电池，升到 5 V。",
       "beats": {
         "boostw": "升压",
@@ -95,7 +95,7 @@
     },
     {
       "id": "eff",
-      "text": "效率能到百分之九十，代价是多出一些噪声。",
+      "text": "La eficiencia llega al 90 %; el precio es algo más de ruido.",
       "caption": "效率能到 90%，代价是多出一些噪声。",
       "beats": {
         "effw": "百分之九十",
@@ -105,7 +105,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台里，拖动占空比，看输出怎么变。",
+      "text": "En el simulador de abajo, mové el ciclo de trabajo y mirá cómo cambia la salida.",
       "beats": {
         "drag": "拖动"
       }
@@ -263,5 +263,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

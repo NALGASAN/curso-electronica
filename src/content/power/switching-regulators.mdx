@@ -1,129 +1,129 @@
 import { BuckBoostLab } from "@/widgets/power/BuckBoostLab"
 
-线性稳压器把多余的电压烧成热，12 V 降到 3.3 V 时效率只有 27.5%。**开关电源**（常叫 DC-DC）换了思路：让开关高速通断，用电感把能量一小份一小份地搬到输出端。效率能到 85%–95%，还能升压。代价是元件更多、噪声更大。
+Un regulador lineal quema como calor la tensión que sobra: de 12 V a 3.3 V, su eficiencia es de solo 27.5 %. La **fuente conmutada** (o DC-DC) cambia de idea: una llave conmuta muy rápido y un inductor lleva la energía a la salida de a pequeñas porciones. La eficiencia llega a 85–95 % y además puede elevar tensión. El costo: más componentes y más ruido.
 
-## 为什么开关几乎不发热
+## Por qué la llave casi no calienta
 
-器件的发热等于它两端的电压乘以流过的电流。
+Lo que calienta un componente es la tensión entre sus extremos por la corriente que lo atraviesa.
 
-- 开关完全导通：电流很大，但两端电压接近 0。
-- 开关完全关断：电压很高，但电流是 0。
+- Llave totalmente cerrada: mucha corriente, pero casi 0 V encima.
+- Llave totalmente abierta: mucha tensión, pero corriente 0.
 
-两种状态下乘积都接近 0。线性稳压器的调整管正好停在中间，既有压降又有电流，所以发烫。
+En los dos estados el producto es casi 0. El transistor de paso del regulador lineal está justo en el medio, con caída y con corriente: por eso calienta.
 
-只靠开关，得到的是一串方波。把方波变回平稳直流的是电感和电容：它们只储存和释放能量，理想情况下不消耗。
+Con la llave sola se obtiene una cuadrada. Lo que vuelve a convertirla en continua estable son el inductor y el capacitor: solo guardan y devuelven energía, e idealmente no la consumen.
 
-## Buck：降压
+## Buck: reductor
 
-Buck 电路有四个元件：开关、二极管、电感、输出电容。一个周期分成两段：
+El Buck tiene cuatro componentes: llave, diodo, inductor y capacitor de salida. Cada ciclo tiene dos tramos:
 
-| 阶段 | 电流路径 | 电感两端电压 | 电感电流 |
+| Tramo | Camino de la corriente | Tensión en el inductor | Corriente del inductor |
 | --- | --- | --- | --- |
-| 开关导通 | 输入 → 开关 → 电感 → 负载 | $V_{in} - V_{out}$ | 上升，电感储能 |
-| 开关关断 | 电感 → 负载 → 二极管 → 回到电感 | $-V_{out}$ | 下降，电感放能 |
+| Llave cerrada | entrada → llave → inductor → carga | $V_{in} - V_{out}$ | sube: el inductor guarda energía |
+| Llave abierta | inductor → carga → diodo → inductor | $-V_{out}$ | baja: el inductor entrega energía |
 
-关断的瞬间，电感电流不能突变，它要自己找路继续流。这条路就是二极管，所以它叫续流二极管。
+Al abrir la llave, la corriente del inductor no puede cambiar de golpe y tiene que encontrar un camino: ese camino es el diodo, que por eso es de rueda libre.
 
-稳定工作时，电流在一个周期里升多少就降多少。开关导通时间占整个周期的比例是**占空比** $D$，于是
+En régimen, la corriente sube en un ciclo lo mismo que baja. La fracción del período con la llave cerrada es el **ciclo de trabajo** $D$, así que
 
 $$
 (V_{in} - V_{out}) \cdot D = V_{out} \cdot (1 - D) \quad\Rightarrow\quad V_{out} = D \cdot V_{in}
 $$
 
-12 V 输入，占空比 42%，输出是 0.42 × 12 = 5.04 V。换个角度看也一样：开关节点是在 0 和 $V_{in}$ 之间跳的方波，电感和电容组成的低通滤波器取出了它的平均值。
+Con 12 V de entrada y 42 % de ciclo de trabajo, la salida es 0.42 × 12 = 5.04 V. Visto de otro modo: el nodo de la llave es una cuadrada que salta entre 0 y $V_{in}$, y el filtro pasabajos LC toma su valor medio.
 
-电感电流是一条围着负载电流上下摆的三角波，摆幅叫纹波电流：
+La corriente del inductor es un triángulo que oscila alrededor de la corriente de carga; la amplitud de esa oscilación es el ripple de corriente:
 
 $$
 \Delta I = \frac{(V_{in} - V_{out}) \cdot D}{L \cdot f}
 $$
 
-12 V 降到 5.04 V，电感 22 μH，开关频率 500 kHz：$\Delta I = 6.96 \times 0.42 \div (22\ \mu\text{H} \times 500\ \text{kHz}) \approx 0.27\ \text{A}$。
+De 12 V a 5.04 V, con 22 μH y 500 kHz de conmutación: $\Delta I = 6.96 \times 0.42 \div (22\ \mu\text{H} \times 500\ \text{kHz}) \approx 0.27\ \text{A}$.
 
 <BuckBoostLab />
 
-实验台里值得试的三件事：
+Tres cosas para probar en el simulador:
 
-- 调占空比，输出电压跟着变。输入电压变了，要改占空比才能把输出拉回来。真实芯片靠负反馈做这件事：比较输出和基准电压，自动调节占空比。
-- 电感越大、频率越高，电流纹波越小。
-- 把负载电流拖到很小，电感电流每个周期都会掉到 0，这叫**断续模式**，此时 $V_{out} = D \cdot V_{in}$ 不再成立。
+- Cambiá el ciclo de trabajo: la tensión de salida lo sigue. Si cambia la entrada, hay que corregir el ciclo de trabajo para volver a la salida deseada. Un chip real lo hace con realimentación negativa: compara la salida con una referencia y ajusta solo el ciclo de trabajo.
+- Cuanto mayor el inductor y la frecuencia, menor el ripple de corriente.
+- Con una corriente de carga muy chica, la corriente del inductor llega a 0 en cada ciclo: es el **modo discontinuo**, y ahí $V_{out} = D \cdot V_{in}$ ya no vale.
 
 <Quiz
-  question="Buck 电路输入 24 V，想得到 5 V，占空比大约是多少？"
-  options={["21%", "48%", "79%"]}
+  question="Un Buck tiene 24 V de entrada y querés 5 V. ¿Qué ciclo de trabajo hace falta aproximadamente?"
+  options={["21 %", "48 %", "79 %"]}
   answer={0}
-  explain="D = Vout ÷ Vin = 5 ÷ 24 ≈ 0.21。"
+  explain="D = Vout ÷ Vin = 5 ÷ 24 ≈ 0.21."
 />
 
-## Boost：升压
+## Boost: elevador
 
-同样的元件换个位置：电感在前，开关接地，二极管在后。把实验台切到 Boost 看两个阶段：
+Los mismos componentes en otro orden: el inductor adelante, la llave a masa y el diodo detrás. Pasá el simulador a Boost y mirá los dos tramos:
 
-- 开关导通：电感直接接在输入两端，电流上升储能；负载暂时由输出电容供电。
-- 开关关断：电感电流不能突变，电感上感应出的电压叠加在输入电压上，经二极管推向输出。所以输出比输入高。
+- Llave cerrada: el inductor queda conectado directo a la entrada, la corriente sube y guarda energía; la carga la alimenta el capacitor de salida.
+- Llave abierta: la corriente del inductor no puede cambiar de golpe; la tensión inducida en el inductor se suma a la de entrada y empuja a través del diodo hacia la salida. Por eso la salida supera a la entrada.
 
-同样用「升多少降多少」可以推出
+Con el mismo razonamiento, "sube lo mismo que baja", se obtiene
 
 $$
 V_{out} = \frac{V_{in}}{1 - D}
 $$
 
-一节锂电池 3.7 V，占空比 26%：3.7 ÷ 0.74 = 5 V。
+Una celda de litio de 3.7 V con 26 % de ciclo de trabajo: 3.7 ÷ 0.74 = 5 V.
 
-升压不是白来的：输入电流是输出电流的 $1/(1-D)$ 倍。公式里 $D$ 接近 1 时输出趋于无穷大，实际电路有损耗，升到 4–5 倍以上效率就很差了。
+Elevar no es gratis: la corriente de entrada es $1/(1-D)$ veces la de salida. En la fórmula, con $D$ cerca de 1 la salida tiende a infinito; en un circuito real hay pérdidas, y más allá de 4 o 5 veces la eficiencia es muy mala.
 
-输入可能高于也可能低于输出时（锂电池 3.0–4.2 V 要稳出 3.3 V），用把两种电路合在一起的 **Buck-Boost** 芯片。
+Cuando la entrada puede estar por encima o por debajo de la salida (una celda de litio de 3.0–4.2 V para una salida estable de 3.3 V), se usa un chip **Buck-Boost**, que combina los dos circuitos.
 
 <Quiz
-  question="Boost 电路输入 5 V，占空比 60%，理想输出电压是多少？"
+  question="Un Boost con 5 V de entrada y 60 % de ciclo de trabajo. ¿Cuál es la salida ideal?"
   options={["8 V", "12.5 V", "3 V"]}
   answer={1}
-  explain="Vout = Vin ÷ (1 − D) = 5 V ÷ 0.4 = 12.5 V。"
+  explain="Vout = Vin ÷ (1 − D) = 5 V ÷ 0.4 = 12.5 V."
 />
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-### 典型芯片
+### Chips típicos
 
-| 型号 | 类型 | 输入电压 | 开关频率 | 说明 |
+| Modelo | Tipo | Tensión de entrada | Frecuencia | Comentario |
 | --- | --- | --- | --- | --- |
-| LM2596 | Buck | 最高 40 V | 150 kHz | 3 A，老牌耐用，电感电容个头大 |
-| MP1584 | Buck | 4.5–28 V | 最高 1.5 MHz | 3 A，小模块上常见 |
-| TPS5430 | Buck | 5.5–36 V | 500 kHz | 3 A，工业设备常用 |
-| MT3608 | Boost | 2–24 V | 1.2 MHz | 输出最高 28 V，锂电池升 5 V 的小模块 |
+| LM2596 | Buck | hasta 40 V | 150 kHz | 3 A, clásico y robusto; inductor y capacitores grandes |
+| MP1584 | Buck | 4.5–28 V | hasta 1.5 MHz | 3 A, común en módulos chicos |
+| TPS5430 | Buck | 5.5–36 V | 500 kHz | 3 A, muy usado en equipos industriales |
+| MT3608 | Boost | 2–24 V | 1.2 MHz | salida de hasta 28 V; módulo chico para pasar de litio a 5 V |
 
-### 同步整流
+### Rectificación sincrónica
 
-续流二极管导通时有 0.3–0.5 V 的压降，输出电压越低，这份损耗占比越大。把二极管换成第二只 MOSFET，该续流时主动打开，压降只有几十毫伏，这叫**同步整流**。上表四款都要外接肖特基二极管；新一些的芯片大多把两只 MOSFET 都做在里面，外面只剩电感和电容。
+El diodo de rueda libre tiene 0.3–0.5 V de caída al conducir, y cuanto menor la tensión de salida, mayor la proporción de esa pérdida. Si se reemplaza el diodo por un segundo MOSFET que se enciende justo cuando hace falta, la caída es de apenas decenas de milivolts: eso es **rectificación sincrónica**. Los cuatro chips de la tabla necesitan un Schottky externo; la mayoría de los chips más nuevos integran los dos MOSFET, y afuera solo quedan el inductor y los capacitores.
 
-### 电感和电容怎么选
+### Cómo elegir inductor y capacitores
 
-- 电感量：让纹波电流落在负载电流的 20%–40%。太小纹波大，太大则体积和成本都上去。
-- 电感的**饱和电流**要大于峰值电流。电感一旦饱和，电感量骤降，电流会失控。
-- 频率越高，电感和电容可以越小；但每次开关都有损耗，频率太高效率会下降。
-- 输出电容用低 ESR 的陶瓷电容。Buck 的输出纹波电压约为 $\Delta I / (8 f C)$：0.27 A、500 kHz、22 μF 时只有 3 mV 左右。
+- Inductancia: que el ripple de corriente quede entre el 20 % y el 40 % de la corriente de carga. Muy chico, mucho ripple; muy grande, más tamaño y costo.
+- La **corriente de saturación** del inductor tiene que superar la corriente pico. Si el inductor se satura, la inductancia cae de golpe y la corriente se descontrola.
+- A mayor frecuencia, inductor y capacitores pueden ser más chicos; pero cada conmutación tiene pérdidas, y con demasiada frecuencia la eficiencia baja.
+- En la salida, capacitores cerámicos de baja ESR. El ripple de tensión de un Buck es de aproximadamente $\Delta I / (8 f C)$: con 0.27 A, 500 kHz y 22 μF, unos 3 mV.
 
-### 布局和噪声
+### Diseño de la placa y ruido
 
-开关节点的电压在几十纳秒内从 0 跳到 $V_{in}$，电流在开关、二极管和输入电容围成的回路里急剧切换。这个回路是主要的干扰源，画板时要让它的面积尽量小：输入电容紧贴芯片，开关节点的铜皮不要铺大，反馈走线远离电感。细节留到「布局、接地与 EMC」一课。
+La tensión del nodo de conmutación salta de 0 a $V_{in}$ en decenas de nanosegundos, y la corriente cambia bruscamente en el lazo que forman la llave, el diodo y el capacitor de entrada. Ese lazo es la principal fuente de interferencia: al diseñar la placa, su área tiene que ser lo más chica posible. Capacitor de entrada pegado al chip, poca área de cobre en el nodo de conmutación y la pista de realimentación lejos del inductor. Los detalles, en "Disposición, masa y EMC".
 
-噪声是开关电源的代价：输出上总有几十毫伏的开关纹波和尖峰。给 ADC、射频、音频供电时，常在后面再接一级 LDO。
+El ruido es el precio de la fuente conmutada: la salida siempre tiene decenas de milivolts de ripple de conmutación y picos. Para alimentar ADC, RF o audio, es común agregar después un LDO.
 
-### LDO 和 DC-DC 对比
+### LDO y DC-DC, lado a lado
 
-| 对比项 | LDO | DC-DC |
+| Aspecto | LDO | DC-DC |
 | --- | --- | --- |
-| 效率 | 约 $V_{out} / V_{in}$ | 85%–95% |
-| 升压 | 不能 | 能 |
-| 输出噪声 | 很低 | 有开关纹波 |
-| 外围元件 | 两只电容 | 电感、电容、反馈电阻，有的还要二极管 |
-| 面积和成本 | 小 | 较大 |
-| 适合 | 小电流、小压差、怕噪声的电路 | 大电流、大压差、电池供电、升压 |
+| Eficiencia | aproximadamente $V_{out} / V_{in}$ | 85 %–95 % |
+| Elevar tensión | no | sí |
+| Ruido de salida | muy bajo | ripple de conmutación |
+| Componentes externos | dos capacitores | inductor, capacitores, resistencias de realimentación y, a veces, diodo |
+| Tamaño y costo | chico | mayor |
+| Adecuado para | poca corriente, poca diferencia, circuitos sensibles al ruido | mucha corriente, mucha diferencia, baterías, elevar |
 
-## 小结
+## Resumen
 
-- 开关管要么全开要么全关，自身几乎不发热；电感和电容把方波抹平成直流。
-- Buck 降压：$V_{out} = D \cdot V_{in}$。Boost 升压：$V_{out} = V_{in} / (1 - D)$。
-- 电感电流是三角波，纹波 $\Delta I$ 与 $L \cdot f$ 成反比；负载太轻会进入断续模式。
-- 选电感看纹波比例和饱和电流；布局时让开关回路的面积尽量小。
-- 开关电源效率高、能升压，但有噪声；怕噪声的电路后面再接 LDO。
+- La llave está totalmente abierta o totalmente cerrada y casi no calienta; inductor y capacitor convierten la cuadrada en continua.
+- Buck reduce: $V_{out} = D \cdot V_{in}$. Boost eleva: $V_{out} = V_{in} / (1 - D)$.
+- La corriente del inductor es triangular, con ripple $\Delta I$ inversamente proporcional a $L \cdot f$; con muy poca carga entra en modo discontinuo.
+- Para el inductor, mirá la proporción de ripple y la corriente de saturación; en la placa, el lazo de conmutación con el área mínima.
+- La fuente conmutada es eficiente y puede elevar, pero tiene ruido: para circuitos sensibles, un LDO después.

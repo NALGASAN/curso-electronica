@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "墙上的插座给的是交流电，芯片要的却是直流电。",
+      "text": "El tomacorriente da alterna, pero los chips necesitan continua.",
       "beats": {
         "ac": "交流电",
         "dc": "直流电"
@@ -16,7 +16,7 @@
     },
     {
       "id": "flipping",
-      "text": "交流电的方向，每秒钟要来回变一百次，芯片可受不了。",
+      "text": "La alterna cambia de sentido cien veces por segundo, y un chip no lo soporta.",
       "caption": "交流电的方向，每秒钟要来回变 100 次，芯片可受不了。",
       "beats": {
         "hund": "一百次"
@@ -25,7 +25,7 @@
     },
     {
       "id": "xfmr",
-      "text": "第一步，变压器把两百二十伏降到九伏。",
+      "text": "Paso uno: un transformador baja de 220 V a 9 V.",
       "caption": "第一步，变压器把 220 V 降到 9 V。",
       "beats": {
         "xf": "变压器",
@@ -36,7 +36,7 @@
     },
     {
       "id": "diode",
-      "text": "第二步，二极管只许电流单向通过，反向的半周被挡住。",
+      "text": "Paso dos: el diodo solo deja pasar la corriente en un sentido, y el semiciclo inverso queda frenado.",
       "beats": {
         "di": "二极管",
         "blk": "挡住"
@@ -45,7 +45,7 @@
     },
     {
       "id": "bridge",
-      "text": "用四只二极管搭成桥，负的半周也被翻了上来。",
+      "text": "Con cuatro diodos en puente, el semiciclo negativo también se da vuelta hacia arriba.",
       "beats": {
         "br": "桥",
         "flip": "翻"
@@ -54,7 +54,7 @@
     },
     {
       "id": "bump",
-      "text": "方向统一了，却像一排馒头，每次都掉到零。",
+      "text": "El sentido ya es uno solo, pero parece una fila de lomas que cae a cero cada vez.",
       "beats": {
         "bun": "馒头",
         "zero": "掉到零"
@@ -63,7 +63,7 @@
     },
     {
       "id": "cap",
-      "text": "第三步，并上一只电容。波峰充电，波谷放电。",
+      "text": "Paso tres: un capacitor en paralelo. Se carga en los picos y se descarga en los valles.",
       "beats": {
         "capw": "电容",
         "chg": "充电",
@@ -73,7 +73,7 @@
     },
     {
       "id": "fill",
-      "text": "谷被填平，剩下的小起伏，叫纹波。",
+      "text": "Los valles se rellenan; la pequeña ondulación que queda es el ripple.",
       "beats": {
         "fillw": "填平",
         "rip": "纹波"
@@ -82,7 +82,7 @@
     },
     {
       "id": "calc",
-      "text": "纹波约等于负载电流，除以频率和电容。",
+      "text": "El ripple es aproximadamente la corriente de carga dividida por la frecuencia y la capacidad.",
       "beats": {
         "cI": "负载电流",
         "cF": "频率",
@@ -92,7 +92,7 @@
     },
     {
       "id": "more",
-      "text": "电容越大，纹波越小；负载越重，纹波越大。",
+      "text": "Con más capacidad, menos ripple; con más carga, más ripple.",
       "beats": {
         "bigC": "电容",
         "heavy": "负载越重"
@@ -101,7 +101,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台里，拖动电容和负载，看纹波怎么变。",
+      "text": "En el simulador de abajo, mové el capacitor y la carga y mirá cómo cambia el ripple.",
       "beats": {
         "drag": "拖动"
       }
@@ -262,5 +262,6 @@
       "gain": 0.1,
       "send": 0.65
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

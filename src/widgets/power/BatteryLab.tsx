@@ -75,21 +75,21 @@ export function BatteryLab() {
   let note: string
   if (dead) {
     tone = "bad"
-    note = `${formatSI(current, "A")} 流过 ${formatSI(r, "Ω")} 的内阻，压降就有 ${formatSI(sag, "V")}。一接上负载，端电压立刻低于 ${fixed(V_CUTOFF, 1)} V 的截止电压，保护板会马上切断，一点电也放不出来。`
+    note = `${formatSI(current, "A")} por una resistencia interna de ${formatSI(r, "Ω")} producen una caída de ${formatSI(sag, "V")}. Apenas se conecta la carga, la tensión en bornes queda por debajo del corte de ${fixed(V_CUTOFF, 1)} V, la placa de protección corta de inmediato y no sale nada de energía.`
   } else if (fraction < 0.9) {
     tone = "warn"
-    note = `内阻上的压降 ${formatSI(sag, "V")} 让端电压提前碰到截止线，只放出了标称容量的 ${percent(fraction)}。剩下的电还在电池里，只是这么大的电流取不出来。`
+    note = `La caída de ${formatSI(sag, "V")} en la resistencia interna hace que la tensión toque antes la línea de corte: solo sale el ${percent(fraction)} de la capacidad nominal. El resto sigue en la batería, pero con tanta corriente no se puede sacar.`
   } else if (cRate > 2) {
     tone = "warn"
-    note = `${sig(cRate, 2)}C 放电，超过了容量型电芯常见的 1C–2C 上限，要用动力型电芯才行。内阻发热 ${formatSI(heat, "W")}，电池会明显发烫。`
+    note = `Descarga a ${sig(cRate, 2)}C: más que el límite habitual de 1C–2C de las celdas de capacidad; hacen falta celdas de potencia. La resistencia interna disipa ${formatSI(heat, "W")} y la batería calienta bastante.`
   } else {
-    note = `带上负载后，端电压整体比空载低 ${formatSI(sag, "V")}（内阻发热 ${formatSI(heat, "W")}）。到 ${fixed(V_CUTOFF, 1)} V 截止时放出了标称容量的 ${percent(fraction)}。`
+    note = `Con carga, la tensión en bornes queda ${formatSI(sag, "V")} por debajo de la de vacío (la resistencia interna disipa ${formatSI(heat, "W")}). Al cortar en ${fixed(V_CUTOFF, 1)} V salió el ${percent(fraction)} de la capacidad nominal.`
   }
 
   return (
     <Lab
-      title="锂电池放电曲线"
-      hint="加大负载电流或内阻，看端电压曲线怎么整体下沉，又在哪里提前碰到 3.0 V 截止线。"
+      title="Curva de descarga de una batería de litio"
+      hint="Subí la corriente de carga o la resistencia interna y mirá cómo baja toda la curva de tensión en bornes y dónde toca antes la línea de corte de 3.0 V."
       onReset={() => {
         setCurrent(1)
         setCapacity(2500)
@@ -99,35 +99,35 @@ export function BatteryLab() {
       <LabStage>
         <Plot
           height={250}
-          x={{ min: 0, max: CAPACITY_MAX, label: "已放出的容量 (mAh)", ticks: [0, 1000, 2000, 3000, 4000, 5000], format: (v) => String(Math.round(v)) }}
-          y={{ min: 2.8, max: 4.4, label: "电压 (V)", format: (v) => fixed(v, 2) }}
+          x={{ min: 0, max: CAPACITY_MAX, label: "Capacidad entregada (mAh)", ticks: [0, 1000, 2000, 3000, 4000, 5000], format: (v) => String(Math.round(v)) }}
+          y={{ min: 2.8, max: 4.4, label: "Tensión (V)", format: (v) => fixed(v, 2) }}
           series={[
-            { points: sim.open, label: "空载电压（开路）", color: trace.ref, dashed: true, width: 1.5 },
-            { points: sim.loaded, label: "带负载的端电压", color: trace.voltage },
+            { points: sim.open, label: "Tensión en vacío (circuito abierto)", color: trace.ref, dashed: true, width: 1.5 },
+            { points: sim.loaded, label: "Tensión en bornes con carga", color: trace.voltage },
           ]}
-          lines={[{ y: V_CUTOFF, label: `截止电压 ${fixed(V_CUTOFF, 1)} V`, color: trace.power }]}
+          lines={[{ y: V_CUTOFF, label: `Corte ${fixed(V_CUTOFF, 1)} V`, color: trace.power }]}
           markers={dead ? [] : [{ x: sim.delivered, y: V_CUTOFF, label: `${Math.round(sim.delivered)} mAh`, color: trace.voltage }]}
         />
       </LabStage>
       <LabControls columns={3}>
         <SliderField
-          label="负载电流"
+          label="Corriente de carga"
           value={current}
           onChange={setCurrent}
           min={0.05}
           max={10}
           log
           color={trace.current}
-          format={(v) => `${formatSI(v, "A")}（${sig(v / (capacity / 1000), 2)}C）`}
+          format={(v) => `${formatSI(v, "A")} (${sig(v / (capacity / 1000), 2)}C)`}
         />
-        <SliderField label="电池容量" value={capacity} onChange={setCapacity} min={500} max={CAPACITY_MAX} step={100} format={(v) => `${Math.round(v)} mAh`} />
-        <SliderField label="电池内阻" value={r} onChange={setR} min={0.02} max={0.5} log unit="Ω" />
+        <SliderField label="Capacidad de la batería" value={capacity} onChange={setCapacity} min={500} max={CAPACITY_MAX} step={100} format={(v) => `${Math.round(v)} mAh`} />
+        <SliderField label="Resistencia interna" value={r} onChange={setR} min={0.02} max={0.5} log unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="续航时间" value={formatHours(hours)} />
-        <Readout label="放出的容量" value={`${Math.round(sim.delivered)} mAh`} sub={`标称容量的 ${percent(fraction)}`} />
-        <Readout label="平均电压" value={dead ? "—" : `${fixed(average, 2)} V`} color={trace.voltage} />
-        <Readout label="放出的能量" value={formatSI(sim.energy, "Wh")} sub="平均电压 × 容量" />
+        <Readout label="Autonomía" value={formatHours(hours)} />
+        <Readout label="Capacidad entregada" value={`${Math.round(sim.delivered)} mAh`} sub={`${percent(fraction)} de la capacidad nominal`} />
+        <Readout label="Tensión media" value={dead ? "—" : `${fixed(average, 2)} V`} color={trace.voltage} />
+        <Readout label="Energía entregada" value={formatSI(sim.energy, "Wh")} sub="tensión media × capacidad" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>
