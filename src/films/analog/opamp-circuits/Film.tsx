@@ -12,7 +12,7 @@ const MUTED = "var(--muted-foreground)"
 const LINE = "var(--border)"
 
 /*
- * 运放的常用电路, ~52 s. Scenes, each keyed to the words that introduce it:
+ * Circuitos típicos con operacional, ~52 s. Scenes, each keyed to the words that introduce it:
  *   title → "two resistors" decide the gain
  *   → inverting amplifier: virtual earth, the current through Rin and Rf, the output wave upside down and 4.7 times bigger
  *   → the same drawing becomes the non-inverting amplifier (5.7 times, in phase); a bigger input is clipped at the rails
@@ -38,10 +38,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          改动下面实验台的两只电阻
+          Cambiá las dos resistencias del simulador de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -67,13 +67,13 @@ function Title({ t, b, rise }: { t: number; b: StageProps["b"]; rise: (at: numbe
   return (
     <>
       <T x={50} y={13} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        运放的常用电路
+        Circuitos típicos con operacional
       </T>
       <T x={38} y={25} size={2.6} className={chip} o={enter(t, b.intro + 0.9)}>
-        虚短
+        V+ = V−
       </T>
       <T x={62} y={25} size={2.6} className={chip} o={enter(t, b.intro + 1.5)}>
-        虚断
+        I entrada = 0
       </T>
       <Svg>
         <g opacity={enter(t, b.two, 0.5)}>
@@ -249,16 +249,16 @@ function Amplifier({ t, b, still }: StageProps) {
         <Rn sub="in" />
       </T>
       <T x={9 + OFF} y={32} size={2.4} weight={600} color={VOLT} o={vg * inv} className="tabular">
-        虚地 0 V
+        Masa virtual 0 V
       </T>
       <T x={60 + OFF} y={34.5} size={2.4} font="var" o={wires}>
         Vout
       </T>
       <T x={84} y={8} size={3.2} weight={600} o={inv * enter(t, b.inv)}>
-        反相放大器
+        Amplificador inversor
       </T>
       <T x={84} y={8} size={3.2} weight={600} o={k}>
-        同相放大器
+        Amplificador no inversor
       </T>
       <T x={PX0} y={YIN - 4.6} size={2.2} anchor="start" font="var" color={VOLT} o={scope}>
         Vin
@@ -270,10 +270,10 @@ function Amplifier({ t, b, still }: StageProps) {
         Vout
       </T>
       <T x={PX1} y={YOUT - 12.6} size={2.2} anchor="end" weight={600} o={enter(t, b.neg) * inv * flipTag}>
-        反相
+        Inversor
       </T>
       <T x={PX1} y={YOUT - 12.6} size={2.2} anchor="end" weight={600} o={k * inphTag}>
-        同相
+        No inversor
       </T>
       <T x={PX0 - 0.8} y={YOUT - 5 * KV} size={1.8} anchor="end" color={VOLT} o={rails * k}>
         +5 V
@@ -282,7 +282,7 @@ function Amplifier({ t, b, still }: StageProps) {
         −5 V
       </T>
       <T x={81.5} y={50.5} size={2.6} o={enter(t, b.gainw + 0.3) * inv}>
-        <M>增益 = −R</M>
+        <M>Ganancia = −R</M>
         <M>
           <sub>f</sub>
         </M>
@@ -296,7 +296,7 @@ function Amplifier({ t, b, still }: StageProps) {
         </M>
       </T>
       <T x={81.5} y={50.5} size={2.6} o={enter(t, b.x57 - 0.2) * k}>
-        <M>增益 = 1 + R</M>
+        <M>Ganancia = 1 + R</M>
         <M>
           <sub>f</sub>
         </M>
@@ -310,7 +310,7 @@ function Amplifier({ t, b, still }: StageProps) {
         </M>
       </T>
       <T x={26 + OFF} y={50.5} size={2.4} color={MUTED} o={enter(t, b.clipw) * k}>
-        输出碰到电源，就被削平
+        Cuando la salida toca la alimentación, se recorta
       </T>
     </>
   )
@@ -352,13 +352,13 @@ function Bandwidth({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={GX1} y={50.2} size={2.2} anchor="end" color={MUTED} o={axes}>
-        频率
+        Frecuencia
       </T>
       <T x={GX0} y={7.6} size={2.2} color={MUTED} o={axes}>
-        增益
+        Ganancia
       </T>
       <T x={50} y={19} size={2.2} anchor="start" color={MUTED} o={open}>
-        开环增益
+        Ganancia a lazo abierto
       </T>
       <T x={GX0 - 1.6} y={gy(1)} size={2.2} anchor="end" weight={600} color={VOLT} o={l10} className="tabular">
         10
@@ -377,7 +377,7 @@ function Bandwidth({ t, b }: Pick<StageProps, "t" | "b">) {
 }
 
 export const film: FilmDef = {
-  title: "运放的常用电路",
+  title: "Circuitos típicos con operacional",
   timing,
   poster: 4.2,
   Stage,

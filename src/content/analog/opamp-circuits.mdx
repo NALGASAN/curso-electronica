@@ -1,109 +1,109 @@
 import { OpampGainLab } from "@/widgets/analog/OpampGainLab"
 import { GainBandwidthLab } from "@/widgets/analog/GainBandwidthLab"
 
-上一课的结论：有负反馈时，运放的两个输入端电压相等（虚短），而且不取电流（虚断）。这一课用这两条法则搭出最常用的几种电路。它们有一个共同点：增益只由外面的电阻决定，和运放本身几乎无关。
+Conclusión de la lección anterior: con realimentación negativa, las entradas de un operacional están a la misma tensión (cortocircuito virtual) y no toman corriente. En esta lección usamos esas dos reglas para armar los circuitos más comunes. Tienen algo en común: la ganancia la definen solo las resistencias externas, casi sin depender del operacional.
 
-## 反相放大器
+## Amplificador inversor
 
-信号经 $R_{in}$ 接到反相端，$R_f$ 从输出接回反相端，同相端接地。
+La señal entra por $R_{in}$ a la entrada inversora, $R_f$ va de la salida a la entrada inversora y la no inversora va a masa.
 
-- 同相端是 0 V，虚短让反相端也是 0 V。它没有接地，电压却钉在地电位，这一点叫**虚地**。
-- $R_{in}$ 两端是 $V_{in}$ 和 0 V，流过的电流是 $V_{in} / R_{in}$。
-- 虚断：这股电流进不了运放，只能全部流过 $R_f$，在上面产生压降。
+- La no inversora está en 0 V y, por cortocircuito virtual, la inversora también. No está conectada a masa, pero queda clavada en el potencial de masa: es una **masa virtual**.
+- En los extremos de $R_{in}$ hay $V_{in}$ y 0 V, así que circula $V_{in} / R_{in}$.
+- Por la corriente de entrada nula, esa corriente no puede entrar al operacional: pasa toda por $R_f$ y produce una caída en ella.
 
 $$
 V_{out} = -\frac{R_f}{R_{in}} \times V_{in}
 $$
 
-负号表示输出和输入**反相**：输入往上走，输出往下走。
+El signo negativo indica que la salida está **invertida** respecto de la entrada: si la entrada sube, la salida baja.
 
-算例：$R_{in}$ = 10 kΩ、$R_f$ = 47 kΩ，增益是 −4.7。输入 0.5 V，输出 −2.35 V。
+Ejemplo: con $R_{in}$ = 10 kΩ y $R_f$ = 47 kΩ, la ganancia es −4.7. Con 0.5 V de entrada, la salida es −2.35 V.
 
-## 同相放大器
+## Amplificador no inversor
 
-信号直接进同相端；$R_f$ 和 $R_{in}$ 组成分压器，把输出的一部分送回反相端。虚短要求反相端等于 $V_{in}$，也就是 $V_{out}$ 分压之后等于 $V_{in}$：
+La señal entra directo por la no inversora; $R_f$ y $R_{in}$ forman un divisor que devuelve una parte de la salida a la entrada inversora. El cortocircuito virtual exige que la inversora valga $V_{in}$, o sea, que $V_{out}$ dividida sea igual a $V_{in}$:
 
 $$
 V_{out} = \left(1 + \frac{R_f}{R_{in}}\right) \times V_{in}
 $$
 
-同样的两只电阻，增益是 1 + 4.7 = 5.7，输出和输入同相。去掉 $R_{in}$、把 $R_f$ 换成导线，就退化成上一课的电压跟随器。
+Con las mismas dos resistencias, la ganancia es 1 + 4.7 = 5.7 y la salida está en fase con la entrada. Si sacás $R_{in}$ y reemplazás $R_f$ por un cable, se reduce al seguidor de tensión de la lección anterior.
 
 <OpampGainLab />
 
-电路图里，反相和同相只是把「信号」和「地」对调了位置。再把输入幅度加大：输出一碰到 ±5 V 的电源轨就被削平，这叫**削顶**。削顶时虚短不再成立，公式也就失效了。
+En el esquema, inversor y no inversor solo intercambian de lugar "la señal" y "la masa". Subí la amplitud de entrada: apenas la salida toca los rieles de ±5 V, queda aplanada; eso es **recorte**. Mientras recorta, el cortocircuito virtual deja de valer y la fórmula ya no sirve.
 
 <Quiz
-  question="反相放大器，Rin = 2 kΩ，Rf = 20 kΩ，输入 +0.3 V 的直流电压，输出是多少？"
+  question="Amplificador inversor con Rin = 2 kΩ y Rf = 20 kΩ, y +0.3 V de continua a la entrada. ¿Cuánto vale la salida?"
   options={["+3 V", "−3 V", "+3.3 V"]}
   answer={1}
-  explain="增益 = −Rf / Rin = −10，输出 = −10 × 0.3 V = −3 V。+3.3 V 是同相接法的结果（增益 11）。"
+  explain="Ganancia = −Rf / Rin = −10; salida = −10 × 0.3 V = −3 V. +3.3 V sería el resultado no inversor (ganancia 11)."
 />
 
-## 加法器和差分放大
+## Sumador y amplificador diferencial
 
-**加法器**：在反相放大器的虚地上多接几路输入电阻，各路电流在这里汇合。用来混音，或者给信号叠加一个直流偏置。
+**Sumador**: en la masa virtual del inversor se conectan varias resistencias de entrada, y sus corrientes se juntan ahí. Sirve para mezclar audio o sumarle a una señal un nivel de continua.
 
 $$
 V_{out} = -R_f \times \left(\frac{V_1}{R_1} + \frac{V_2}{R_2}\right)
 $$
 
-**差分放大器**：四只电阻，两两相等，只放大两个输入之间的差。用来测电流检测电阻或电桥两端的小电压，同时抵消两根线上共有的干扰。
+**Amplificador diferencial**: cuatro resistencias, iguales de a pares, que amplifican solo la diferencia entre dos entradas. Sirve para medir la pequeña tensión sobre una resistencia de medición de corriente o un puente, y a la vez cancelar la interferencia común a los dos cables.
 
 $$
 V_{out} = \frac{R_2}{R_1} \times (V_2 - V_1)
 $$
 
-四种电路放在一起：
+Los cuatro circuitos juntos:
 
-| 电路 | 增益 | 输入阻抗 | 典型用途 |
+| Circuito | Ganancia | Impedancia de entrada | Uso típico |
 | --- | --- | --- | --- |
-| 反相放大 | $-R_f / R_{in}$ | 等于 $R_{in}$ | 放大、衰减、加法 |
-| 同相放大 | $1 + R_f / R_{in}$ | 极高 | 放大传感器等高阻信号 |
-| 电压跟随 | 1 | 极高 | 缓冲 |
-| 差分放大 | $R_2 / R_1$ | 由电阻决定 | 测两点之间的电压差 |
+| Inversor | $-R_f / R_{in}$ | igual a $R_{in}$ | amplificar, atenuar, sumar |
+| No inversor | $1 + R_f / R_{in}$ | altísima | amplificar señales de alta impedancia, como sensores |
+| Seguidor | 1 | altísima | buffer |
+| Diferencial | $R_2 / R_1$ | la fijan las resistencias | medir la diferencia de tensión entre dos puntos |
 
-## 单电源：给信号垫一个中点
+## Alimentación simple: montar la señal en un punto medio
 
-单片机系统往往只有 3.3 V 或 5 V 一个电源。运放的输出下不到 0 V 以下，交流信号的负半周会被整个削掉。
+Los sistemas con microcontrolador muchas veces tienen una sola alimentación, de 3.3 V o 5 V. La salida del operacional no puede bajar de 0 V, así que el semiciclo negativo de una señal alterna se recorta entero.
 
-办法是用两只相同的电阻（常用 100 kΩ，并一只电容滤波）从电源分出一半电压，当作信号的参考点；输入、输出各串一只电容隔开直流。5 V 供电时，信号就以 2.5 V 为中心上下摆动。这个中点在单电源电路里充当「地」，也常被叫作虚地。
+La solución: con dos resistencias iguales (típicamente 100 kΩ, con un capacitor en paralelo para filtrar) se toma la mitad de la alimentación como referencia de la señal, y en la entrada y la salida se pone un capacitor en serie para bloquear la continua. Con 5 V, la señal oscila alrededor de 2.5 V. Ese punto medio hace de "masa" en los circuitos con alimentación simple, y también se le dice masa virtual.
 
-## 运放不是理想的
+## El operacional no es ideal
 
-开环增益只在很低的频率上有 10 万倍，频率每高 10 倍，它就少 10 倍。结果是：增益 $G$ 定得越高，能用的频率范围（带宽 $f_c$）越窄，两者的乘积基本不变，叫**增益带宽积**（GBW）。
+La ganancia a lazo abierto solo es de 100 000 a muy baja frecuencia; cada vez que la frecuencia sube 10 veces, la ganancia baja 10 veces. El resultado: cuanto mayor es la ganancia $G$ que fijás, menor es el rango de frecuencias útil (el ancho de banda $f_c$), y el producto de los dos se mantiene casi constante: es el **producto ganancia-ancho de banda** (GBW).
 
 $$
 f_c \approx \frac{\text{GBW}}{G}
 $$
 
-算例：LM358 的 GBW 约 1 MHz。增益 10 倍时带宽 100 kHz，增益 100 倍时只剩 10 kHz。
+Ejemplo: el LM358 tiene un GBW de 1 MHz aproximadamente. Con ganancia 10, el ancho de banda es de 100 kHz; con ganancia 100, quedan solo 10 kHz.
 
 <GainBandwidthLab />
 
-另外三个参数，选型时要看一眼：
+Hay otros tres parámetros que conviene mirar al elegir:
 
-| 参数 | 含义 | 例子 |
+| Parámetro | Significado | Ejemplo |
 | --- | --- | --- |
-| **压摆率** | 输出电压变化的最快速度 | LM358 约 0.3 V/μs，输出 5 V 峰值的正弦波，10 kHz 左右就开始变成三角波 |
-| **轨到轨** | 输入或输出能不能到达电源轨 | LM358 的输出到不了正电源，LMV321 可以 |
-| **输入失调电压** | 两个输入端相等时输出也不为 0，等效于输入端串了一个小电压，会被一起放大 | LM358 约 2 mV，放大 100 倍就是 0.2 V |
+| **Slew rate** | la máxima velocidad de cambio de la tensión de salida | el LM358 tiene unos 0.3 V/μs: una senoidal de 5 V de pico se empieza a volver triangular cerca de 10 kHz |
+| **Rail-to-rail** | si la entrada o la salida llegan a los rieles | la salida del LM358 no llega al positivo; la del LMV321, sí |
+| **Tensión de offset de entrada** | con las entradas iguales, la salida no es 0: equivale a una pequeña tensión en serie con la entrada, que también se amplifica | el LM358 tiene unos 2 mV; amplificado 100 veces da 0.2 V |
 
 <Quiz
-  question="一只运放的增益带宽积是 3 MHz，接成增益 30 倍的放大器，带宽大约是多少？"
+  question="Un operacional tiene un producto ganancia-ancho de banda de 3 MHz y se arma un amplificador de ganancia 30. ¿Cuál es aproximadamente el ancho de banda?"
   options={["90 MHz", "3 MHz", "100 kHz"]}
   answer={2}
-  explain="带宽 ≈ GBW ÷ 增益 = 3 MHz ÷ 30 = 100 kHz。"
+  explain="Ancho de banda ≈ GBW ÷ ganancia = 3 MHz ÷ 30 = 100 kHz."
 />
 
-<Tip title="电阻怎么取">
-反馈电阻一般取 1 kΩ 到 100 kΩ。太小，运放要白白输出很大的电流；太大，噪声和输入电流造成的误差都会变大。需要 100 倍以上的增益时，分成两级比一级硬扛更好。
+<Tip title="Cómo elegir las resistencias">
+Las resistencias de realimentación suelen ir de 1 kΩ a 100 kΩ. Muy chicas obligan al operacional a entregar mucha corriente para nada; muy grandes aumentan los errores por ruido y por corriente de entrada. Si necesitás más de 100 de ganancia, mejor dos etapas que una sola forzada.
 </Tip>
 
-## 小结
+## Resumen
 
-- 反相放大：增益 $-R_f / R_{in}$，反相端是虚地，输入阻抗等于 $R_{in}$。
-- 同相放大：增益 $1 + R_f / R_{in}$，输入阻抗极高；增益为 1 时就是跟随器。
-- 输出超不出电源轨，超出的部分被削顶；单电源时要把信号垫到电源电压的一半。
-- 增益 × 带宽 ≈ GBW：增益越高，带宽越窄。
-- 压摆率、轨到轨、输入失调电压决定一只运放够不够用。
+- Inversor: ganancia $-R_f / R_{in}$; la entrada inversora es masa virtual y la impedancia de entrada es $R_{in}$.
+- No inversor: ganancia $1 + R_f / R_{in}$, con impedancia de entrada altísima; con ganancia 1 es un seguidor.
+- La salida no sale de los rieles y lo que se pasa se recorta; con alimentación simple hay que montar la señal en la mitad de la alimentación.
+- Ganancia × ancho de banda ≈ GBW: a más ganancia, menos ancho de banda.
+- Slew rate, rail-to-rail y tensión de offset definen si un operacional alcanza para tu uso.

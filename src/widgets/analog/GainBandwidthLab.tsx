@@ -29,8 +29,8 @@ export function GainBandwidthLab() {
 
   return (
     <Lab
-      title="增益越高，带宽越窄"
-      hint="把增益往上拖，看平坦的那一段怎么变短；再换一只更快的运放。"
+      title="Más ganancia, menos ancho de banda"
+      hint="Subí la ganancia y mirá cómo se acorta el tramo plano; después cambiá a un operacional más rápido."
       onReset={() => {
         setGain(100)
         setPart("LM358")
@@ -39,11 +39,11 @@ export function GainBandwidthLab() {
       <LabStage>
         <Plot
           height={250}
-          x={{ min: 10, max: 1e8, log: true, label: "频率 (Hz)" }}
-          y={{ min: -20, max: 120, label: "增益 (dB)", ticks: [-20, 0, 20, 40, 60, 80, 100, 120] }}
+          x={{ min: 10, max: 1e8, log: true, label: "Frecuencia (Hz)" }}
+          y={{ min: -20, max: 120, label: "Ganancia (dB)", ticks: [-20, 0, 20, 40, 60, 80, 100, 120] }}
           series={[
-            { fn: openLoop, label: "运放自己的开环增益", color: trace.ref, dashed: true },
-            { fn: closedLoop, label: "接成放大器后的增益", color: trace.voltage },
+            { fn: openLoop, label: "Ganancia a lazo abierto del operacional", color: trace.ref, dashed: true },
+            { fn: closedLoop, label: "Ganancia del amplificador armado", color: trace.voltage },
           ]}
           // the dot is the −3 dB point; its value is in the readout (a label here would sit on the open-loop line)
           markers={[{ x: fc, y: dbV(dc) - 3, color: trace.voltage }]}
@@ -51,10 +51,10 @@ export function GainBandwidthLab() {
         />
       </LabStage>
       <LabControls>
-        <SliderField label="设定的增益" value={gain} onChange={setGain} min={1} max={1000} log format={(v) => `${sig(v)} 倍`} color={trace.voltage} />
-        <ControlField label="运放型号">
+        <SliderField label="Ganancia fijada" value={gain} onChange={setGain} min={1} max={1000} log format={(v) => `${sig(v)} veces`} color={trace.voltage} />
+        <ControlField label="Modelo de operacional">
           <Segmented
-            aria-label="运放型号"
+            aria-label="Modelo de operacional"
             value={part}
             onValueChange={setPart}
             options={[
@@ -66,19 +66,19 @@ export function GainBandwidthLab() {
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="增益带宽积 GBW" value={formatSI(gbw, "Hz")} sub={part} />
-        <Readout label="设定的增益" value={`${sig(gain)} 倍`} sub={`${fixed(dbV(gain), 1)} dB`} />
-        <Readout label="带宽（−3 dB）" value={formatSI(fc, "Hz")} color={trace.voltage} sub="≈ GBW ÷ 增益" />
-        <Readout label="20 kHz 处的实际增益" value={`${sig(at20k)} 倍`} />
+        <Readout label="Producto ganancia-ancho de banda GBW" value={formatSI(gbw, "Hz")} sub={part} />
+        <Readout label="Ganancia fijada" value={`${sig(gain)} veces`} sub={`${fixed(dbV(gain), 1)} dB`} />
+        <Readout label="Ancho de banda (−3 dB)" value={formatSI(fc, "Hz")} color={trace.voltage} sub="≈ GBW ÷ ganancia" />
+        <Readout label="Ganancia real a 20 kHz" value={`${sig(at20k)} veces`} />
       </LabReadouts>
       <LabNote tone={audioOk ? "neutral" : "warn"}>
         {audioOk ? (
           <>
             <Tex>{String.raw`${tex.num(sig(gain))} \times ${tex.si(fc, "Hz")} \approx ${tex.si(gbw, "Hz")}`}</Tex>
-            ：增益和带宽的乘积基本不变。带宽内增益是平的，过了带宽就沿着开环增益那条线往下掉。
+            : el producto de ganancia por ancho de banda casi no cambia. Dentro del ancho de banda la ganancia es plana; pasado ese punto, cae siguiendo la recta de la ganancia a lazo abierto.
           </>
         ) : (
-          `带宽只剩 ${formatSI(fc, "Hz")}，够不到 20 kHz：音频的高音到这里只被放大 ${sig(at20k)} 倍，而不是 ${sig(gain)} 倍。换一只 GBW 更高的运放，或者分成两级放大。`
+          `El ancho de banda quedó en ${formatSI(fc, "Hz")}, no llega a 20 kHz: los agudos del audio se amplifican ahí solo ${sig(at20k)} veces y no ${sig(gain)}. Usá un operacional con más GBW o dividí la ganancia en dos etapas.`
         )}
       </LabNote>
     </Lab>

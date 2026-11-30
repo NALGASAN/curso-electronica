@@ -31,21 +31,21 @@ export function FollowerLab() {
   let note: string
   if (buffer && limited) {
     tone = "warn"
-    note = `${formatSI(rl, "Ω")} 的负载在 2.5 V 下要 ${formatSI(V_OPEN / rl, "A")}，超过了这只运放 20 mA 的输出能力，电压掉到 ${formatSI(v, "V")}。跟随器也不是什么都带得动。`
+    note = `Una carga de ${formatSI(rl, "Ω")} a 2.5 V pide ${formatSI(V_OPEN / rl, "A")}, más que los 20 mA que puede dar este operacional: la tensión cae a ${formatSI(v, "V")}. El seguidor tampoco puede con cualquier cosa.`
   } else if (buffer) {
     tone = "good"
-    note = `运放的输入端不取电流，分压点稳稳停在 2.5 V；输出端跟着它也是 2.5 V，负载要的 ${formatSI(iLoad, "A")} 全部由运放的电源提供。`
+    note = `La entrada del operacional no toma corriente y el divisor se queda firme en 2.5 V; la salida lo sigue y también da 2.5 V. Los ${formatSI(iLoad, "A")} que pide la carga salen todos de la alimentación del operacional.`
   } else if (drop > 0.05) {
     tone = "warn"
-    note = `负载和 R2 并联，下面这一臂从 10 kΩ 变成了 ${formatSI(parallel(R2, rl), "Ω")}，电压从 2.5 V 掉到 ${formatSI(v, "V")}（少了 ${percent(drop)}）。`
+    note = `La carga queda en paralelo con R2: la rama de abajo pasa de 10 kΩ a ${formatSI(parallel(R2, rl), "Ω")} y la tensión cae de 2.5 V a ${formatSI(v, "V")} (un ${percent(drop)} menos).`
   } else {
-    note = `负载比分压电阻大得多，只抽走 ${formatSI(iLoad, "A")}，电压只掉了 ${percent(drop, 1)}。负载越小，掉得越多。`
+    note = `La carga es mucho mayor que las resistencias del divisor y solo toma ${formatSI(iLoad, "A")}: la tensión cae apenas un ${percent(drop, 1)}. Cuanto menor la carga, más cae.`
   }
 
   return (
     <Lab
-      title="分压器带负载：直接接和加跟随器"
-      hint="先把负载电阻往小拖，看电压怎么掉下去；再打开跟随器。"
+      title="Divisor con carga: directo y con seguidor"
+      hint="Primero bajá la resistencia de carga y mirá cómo cae la tensión; después activá el seguidor."
       onReset={() => {
         setRl(1000)
         setBuffer(false)
@@ -59,7 +59,7 @@ export function FollowerLab() {
            * Follower: op-amp (150, 109), + on top → + (110, 95), − (110, 123), output (194, 109);
            * its supply pin meets the sloped top edge at (150, 94).
            */}
-          <Schematic width={300} height={196} label={buffer ? "分压器经过电压跟随器再接负载" : "分压器直接接负载"}>
+          <Schematic width={300} height={196} label={buffer ? "Divisor conectado a la carga a través de un seguidor de tensión" : "Divisor conectado directo a la carga"}>
             <Rail x={60} y={30} label="5 V" />
             <Resistor x={60} y={60} rot={90} label="R1" value="10 kΩ" labelSide="left" />
             <Wire points={[[60, 90], [60, 100]]} />
@@ -95,24 +95,24 @@ export function FollowerLab() {
           </Schematic>
           <Plot
             height={220}
-            x={{ min: 10, max: 1e6, log: true, label: "负载电阻 (Ω)" }}
-            y={{ min: 0, max: 3, label: "负载上的电压 (V)" }}
+            x={{ min: 10, max: 1e6, log: true, label: "Resistencia de carga (Ω)" }}
+            y={{ min: 0, max: 3, label: "Tensión en la carga (V)" }}
             series={[
-              { fn: direct, label: "直接接负载", color: trace.voltage, dashed: buffer },
-              { fn: buffered, label: "经过跟随器", color: trace.good, dashed: !buffer },
+              { fn: direct, label: "Carga directa", color: trace.voltage, dashed: buffer },
+              { fn: buffered, label: "Con seguidor", color: trace.good, dashed: !buffer },
             ]}
             markers={[{ x: rl, y: v, color }]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="负载电阻 RL" value={rl} onChange={setRl} min={10} max={1e6} log snap="E12" unit="Ω" />
-        <SwitchField label="接入电压跟随器" checked={buffer} onChange={setBuffer} hint="在分压点和负载之间加一级运放" />
+        <SliderField label="Resistencia de carga RL" value={rl} onChange={setRl} min={10} max={1e6} log snap="E12" unit="Ω" />
+        <SwitchField label="Agregar seguidor de tensión" checked={buffer} onChange={setBuffer} hint="un operacional entre el divisor y la carga" />
       </LabControls>
       <LabReadouts>
-        <Readout label="空载时的分压" value={formatSI(V_OPEN, "V")} />
-        <Readout label="负载上的电压" value={formatSI(v, "V")} color={color} />
-        <Readout label="从分压点抽走的电流" value={buffer ? "≈ 0" : formatSI(iLoad, "A")} color={trace.current} sub={buffer ? "运放输入端不取电流" : "全部流进负载"} />
+        <Readout label="Divisor en vacío" value={formatSI(V_OPEN, "V")} />
+        <Readout label="Tensión en la carga" value={formatSI(v, "V")} color={color} />
+        <Readout label="Corriente tomada del divisor" value={buffer ? "≈ 0" : formatSI(iLoad, "A")} color={trace.current} sub={buffer ? "la entrada del operacional no toma corriente" : "todo va a la carga"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

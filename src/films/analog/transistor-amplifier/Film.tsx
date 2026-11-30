@@ -12,7 +12,7 @@ const MUTED = "var(--muted-foreground)"
 const LINE = "var(--border)"
 
 /*
- * 三极管放大电路, ~53 s. Scenes, each keyed to the words that introduce it:
+ * Amplificadores con transistor, ~53 s. Scenes, each keyed to the words that introduce it:
  *   title → a small wave goes into a transistor, a big upside-down one comes out
  *   → the I–V curve: a tiny signal at zero bias does nothing; bias moves the dot to the steep middle
  *   → the load line: Q at the middle swings widest; slid to either end it flattens the output
@@ -32,10 +32,10 @@ function Stage({ t, b, still }: StageProps) {
   return (
     <>
       <Scene o={title}>
-        <T x={50} y={8.5} size={5.2} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          三极管放大电路
+        <T x={50} y={8.5} size={4.2} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
+          Amplificador con transistor
         </T>
-        <Demo t={t} still={still} growAt={b.amp - 0.8} inLabel="输入" outLabel="输出" show={enter(t, b.intro + 0.8)} />
+        <Demo t={t} still={still} growAt={b.amp - 0.8} inLabel="Entrada" outLabel="Salida" show={enter(t, b.intro + 0.8)} />
       </Scene>
       <Scene o={curve}>
         <Curve t={t} b={b} still={still} />
@@ -54,10 +54,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的偏置电压
+          Mové la polarización del simulador de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -159,22 +159,22 @@ function Curve({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={55} y={CY0 + 3.4} size={2.2} anchor="end" color={MUTED} o={axes}>
-        基极电压
+        V base
       </T>
       <T x={CX0} y={7.6} size={2.2} color={MUTED} o={axes}>
-        集电极电流
+        Corriente de colector
       </T>
       <T x={cx(0.655) - 3.5} y={cy(1.2)} size={2.2} anchor="end" weight={600} color={VOLT} o={enter(t, b.biasw, 0.4)} className="tabular">
-        偏置 0.65 V
+        Polarización 0.65 V
       </T>
       <T x={97} y={11.5} size={2.2} anchor="end" color={MUTED} o={sig}>
-        输入 几十毫伏
+        Entrada: decenas de mV
       </T>
       <T x={97} y={cy(0) + 3.4} size={2.2} anchor="end" color={MUTED} o={outShow}>
-        输出电流
+        Corriente de salida
       </T>
       <T x={80} y={cy(0) - 3} size={2.4} color={MUTED} o={outFlat * (1 - enter(t, b.biasw, 0.4))}>
-        几乎没有变化
+        Casi no cambia
       </T>
     </>
   )
@@ -227,22 +227,22 @@ function LoadLine({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={34} y={LY0 + 3.4} size={2.2} color={MUTED} o={axes}>
-        集射电压
+        V colector-emisor
       </T>
       <T x={LX0} y={7.6} size={2.2} color={MUTED} o={axes}>
-        集电极电流
+        Corriente de colector
       </T>
       <T x={lx(12)} y={LY0 + 3.4} size={2.4} weight={600} o={ends}>
-        截止
+        Corte
       </T>
       <T x={lx(0.2) + 2.2} y={ly(ISAT) - 3} size={2.4} weight={600} anchor="start" o={ends}>
-        饱和
+        Saturación
       </T>
       <T x={97} y={wy(12) - 3.4} size={2.2} anchor="end" color={MUTED} o={panel}>
-        输出电压
+        Tensión de salida
       </T>
       <T x={97} y={wy(0) + 4.2} size={2.2} anchor="end" weight={600} color={VOLT} o={clipTag * panel}>
-        波形被削平
+        Forma de onda recortada
       </T>
     </>
   )
@@ -256,9 +256,9 @@ function Biasing({ t, b }: Pick<StageProps, "t" | "b">) {
   const parts = enter(t, b.re, 0.5)
   const rew = enter(t, b.rew, 0.4)
   const rows = [
-    { y: 18, text: "温度升高，电流变大", at: b.stable - 1.6 },
-    { y: 31, text: "发射极电压升高，基极电压不变", at: b.stable },
-    { y: 44, text: "电流被压了回去", at: b.stable + 0.9 },
+    { y: 18, text: "Sube la temperatura, sube la corriente", at: b.stable - 1.6 },
+    { y: 31, text: "Sube el emisor, la base queda igual", at: b.stable },
+    { y: 44, text: "La corriente vuelve a bajar", at: b.stable + 0.9 },
   ]
   return (
     <>
@@ -296,13 +296,13 @@ function Biasing({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={12} y={7} size={2.2} anchor="end" color={MUTED} o={parts}>
-        电源
+        Alimentación
       </T>
       <T x={6} y={23.6} size={2.2} anchor="start" color={MUTED} o={parts}>
-        输入
+        Entrada
       </T>
       <T x={45.5} y={20.2} size={2.2} anchor="start" color={MUTED} o={parts}>
-        输出
+        Salida
       </T>
       <T x={9.4} y={13.6} size={2.4} anchor="end" o={parts}>
         <V>R</V>
@@ -321,7 +321,7 @@ function Biasing({ t, b }: Pick<StageProps, "t" | "b">) {
         <M>e</M>
       </T>
       <T x={76} y={9} size={2.6} o={rew} className="rounded-full border border-input px-[0.9em] py-[0.45em] text-muted-foreground">
-        负反馈
+        Realimentación negativa
       </T>
       {rows.map((r) => (
         <T key={r.y} x={76} y={r.y} size={2.5} o={enter(t, r.at, 0.4)}>
@@ -365,9 +365,9 @@ function Gain({ t, b, still }: StageProps) {
           </span>
         </span>
       </T>
-      <Demo t={t} still={still} growAt={b.rcre + 1.4} inLabel="输入 20 mV" outLabel="输出 200 mV" show={enter(t, b.gain + 0.2)} outAmp={11} />
+      <Demo t={t} still={still} growAt={b.rcre + 1.4} inLabel="Entrada 20 mV" outLabel="Salida 200 mV" show={enter(t, b.gain + 0.2)} outAmp={11} />
       <T x={83} y={46.5} size={2.4} color={MUTED} o={enter(t, b.rcre + 1.9)}>
-        反相，放大十倍
+        Invertida, diez veces mayor
       </T>
     </>
   )
@@ -379,9 +379,9 @@ function Configs({ t, b }: Pick<StageProps, "t" | "b">) {
   const S = 0.36
   const CY = 29
   const cols = [
-    { x: 20, name: "共射", sub: "增益大 · 反相", at: b.ce, inP: [-30, 0], outP: [14, -30] },
-    { x: 50, name: "共集", sub: "增益约 1 · 同相", at: b.cc, inP: [-30, 0], outP: [14, 30] },
-    { x: 80, name: "共基", sub: "高频 · 同相", at: b.cb, inP: [14, 30], outP: [14, -30] },
+    { x: 20, name: "Emisor común", sub: "Ganancia alta · invertida", at: b.ce, inP: [-30, 0], outP: [14, -30] },
+    { x: 50, name: "Colector común", sub: "Ganancia ≈ 1 · en fase", at: b.cc, inP: [-30, 0], outP: [14, 30] },
+    { x: 80, name: "Base común", sub: "Alta frecuencia · en fase", at: b.cb, inP: [14, 30], outP: [14, -30] },
   ] as const
   return (
     <>
@@ -415,14 +415,14 @@ function Configs({ t, b }: Pick<StageProps, "t" | "b">) {
         </React.Fragment>
       ))}
       <T x={50} y={51} size={2.2} color={MUTED} o={enter(t, b.cfg + 1.0, 0.4)}>
-        <span style={{ color: VOLT }}>●</span> 信号进　<span style={{ color: "var(--foreground)" }}>●</span> 信号出
+        <span style={{ color: VOLT }}>●</span> Entra la señal  <span style={{ color: "var(--foreground)" }}>●</span> Sale la señal
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "三极管放大电路",
+  title: "Amplificadores con transistor",
   timing,
   poster: 5.6,
   Stage,

@@ -1,120 +1,120 @@
 import { ComparatorLab } from "@/widgets/analog/ComparatorLab"
 import { FollowerLab } from "@/widgets/analog/FollowerLab"
 
-三极管能放大，但放大多少要看 β，而 β 随管子和温度变。**运算放大器**（简称运放）把几十只晶体管做进一颗芯片，增益高到可以当成无穷大，外面接两只电阻就能把增益定成想要的值。这一课认识它，并学会分析它的两条法则。
+Un transistor puede amplificar, pero cuánto amplifica depende de β, que cambia con cada transistor y con la temperatura. El **amplificador operacional** (u "operacional") mete decenas de transistores en un chip, con una ganancia tan alta que se puede tratar como infinita; con dos resistencias externas fijás la ganancia que quieras. En esta lección lo vas a conocer y vas a aprender las dos reglas para analizarlo.
 
-## 运放是什么
+## Qué es un operacional
 
-运放有五个引脚：两个输入端、一个输出端、正负两个电源脚。
+Un operacional tiene cinco pines: dos entradas, una salida y dos de alimentación (positiva y negativa).
 
-- **同相输入端**（+）：这里的电压升高，输出跟着升高。
-- **反相输入端**（−）：这里的电压升高，输出反而降低。
+- **Entrada no inversora** (+): si sube su tensión, sube la salida.
+- **Entrada inversora** (−): si sube su tensión, la salida baja.
 
-它只关心两个输入端之间的电压差，并把这个差放大很多倍：
+Solo le importa la diferencia de tensión entre las dos entradas, y la amplifica muchísimo:
 
 $$
 V_{out} = A \times (V_+ - V_-)
 $$
 
-$A$ 叫**开环增益**，通用运放在 10 万倍（100 dB）上下。
+$A$ es la **ganancia a lazo abierto**; en un operacional de uso general ronda las 100 000 veces (100 dB).
 
-算例：$V_+$ 比 $V_-$ 高 1 mV，按公式输出应该是 100 V。电源如果只有 ±5 V，输出就停在 +5 V，再也上不去。
+Ejemplo: si $V_+$ está 1 mV por encima de $V_-$, según la fórmula la salida debería ser 100 V. Si la alimentación es de solo ±5 V, la salida se queda en +5 V y no sube más.
 
-## 电源轨和输出摆幅
+## Rieles de alimentación y excursión de salida
 
-输出电压超不出电源。正、负电源电压是输出的天花板和地板，叫**电源轨**；输出顶在电源轨上动不了，叫输出**饱和**。
+La salida no puede superar la alimentación. Las tensiones de alimentación positiva y negativa son el techo y el piso de la salida: los **rieles**. Cuando la salida queda pegada a un riel sin poder moverse, está **saturada**.
 
-普通运放连电源轨都够不着：LM358 的输出最高只能到正电源以下约 1.5 V。能摆到离电源轨几十毫伏以内的，叫**轨到轨**运放，3.3 V、5 V 供电时要选这一种。
+Un operacional común ni siquiera llega a los rieles: la salida de un LM358 llega como máximo a unos 1.5 V por debajo de la alimentación positiva. Los que llegan a pocas decenas de milivolts del riel se llaman **rail-to-rail**; con alimentación de 3.3 V o 5 V, hay que elegir uno de estos.
 
-## 不接反馈：它是个比较器
+## Sin realimentación: es un comparador
 
-增益 10 万倍、电源 ±5 V，意味着输入差只要超过 ±50 μV，输出就饱和了。所以不接任何反馈（**开环**）时，输出实际上只有两种状态：
+Con 100 000 de ganancia y ±5 V de alimentación, basta una diferencia de entrada de más de ±50 μV para saturar la salida. Por eso, sin ninguna realimentación (**lazo abierto**), la salida en la práctica solo tiene dos estados:
 
-| 输入 | 输出 |
+| Entrada | Salida |
 | --- | --- |
-| $V_+$ 高于 $V_-$ | 顶到正电源轨 |
-| $V_+$ 低于 $V_-$ | 顶到负电源轨 |
+| $V_+$ mayor que $V_-$ | pegada al riel positivo |
+| $V_+$ menor que $V_-$ | pegada al riel negativo |
 
-这就是**比较器**：比较两个电压谁高，用输出的高低给出答案。
+Eso es un **comparador**: compara dos tensiones y contesta con el nivel alto o bajo de la salida cuál es mayor.
 
 <ComparatorLab />
 
-参考电压决定输出在哪里翻转；信号换到反相端，输出整个倒过来。把增益调到几十倍，输出就带上了输入的形状：增益极高，才会「非高即低」。
+La tensión de referencia define dónde conmuta la salida; si pasás la señal a la entrada inversora, la salida se invierte por completo. Si bajás la ganancia a unas decenas, la salida toma la forma de la entrada: solo con ganancia altísima es "o todo o nada".
 
 <Quiz
-  question="一只运放没有接反馈，电源 ±5 V。同相端 2.0 V，反相端 2.1 V，输出大约是多少？"
+  question="Un operacional sin realimentación, alimentado con ±5 V, tiene 2.0 V en la entrada no inversora y 2.1 V en la inversora. ¿Cuánto vale aproximadamente la salida?"
   options={["+5 V", "−5 V", "−0.1 V"]}
   answer={1}
-  explain="同相端比反相端低 0.1 V，乘以 10 万倍远远超出电源，输出顶在负电源轨 −5 V。"
+  explain="La no inversora está 0.1 V por debajo de la inversora; multiplicado por 100 000 supera de lejos la alimentación, y la salida queda pegada al riel negativo, −5 V."
 />
 
-## 负反馈：把输出接回反相端
+## Realimentación negativa: la salida vuelve a la entrada inversora
 
-想让运放老老实实地放大，要把输出送回反相输入端，这叫**负反馈**。
+Para que el operacional amplifique de forma ordenada, hay que llevar la salida de vuelta a la entrada inversora: eso es **realimentación negativa**.
 
-最简单的接法：输出直接连到反相端，信号从同相端进。假如输出比输入低了一点，$V_+$ 高于 $V_-$，这个差被放大，输出立刻升高；升过头了，$V_-$ 反超 $V_+$，输出又被拉回来。
+La conexión más simple: la salida directo a la entrada inversora y la señal por la no inversora. Si la salida queda un poco por debajo de la entrada, $V_+$ supera a $V_-$, esa diferencia se amplifica y la salida sube enseguida; si se pasa, $V_-$ supera a $V_+$ y la salida vuelve a bajar.
 
-运放并不知道该输出多少伏。它只是不停地调整，直到两个输入端的电压差缩到几十微伏。
+El operacional no "sabe" cuántos volts tiene que sacar. Solo se ajusta sin parar hasta que la diferencia entre sus entradas queda en unas decenas de microvolts.
 
-## 两条黄金法则
+## Dos reglas de oro
 
-带负反馈的运放电路，靠两条法则就能分析：
+Con realimentación negativa, un circuito con operacional se analiza con dos reglas:
 
-| 法则 | 内容 | 原因 |
+| Regla | Qué dice | Por qué |
 | --- | --- | --- |
-| **虚短** | 两个输入端电压相等：$V_+ = V_-$ | 增益极高，输出没饱和时，输入差只有几十微伏 |
-| **虚断** | 两个输入端不取电流 | 输入阻抗极高，流进去的电流只有 nA 甚至 pA 级 |
+| **Cortocircuito virtual** | las dos entradas están a la misma tensión: $V_+ = V_-$ | con ganancia altísima y sin saturar, la diferencia de entrada es de decenas de μV |
+| **Corriente de entrada nula** | las entradas no toman corriente | la impedancia de entrada es altísima: la corriente es de nA o incluso pA |
 
-<Warn title="虚短有前提">
-虚断几乎总是成立。虚短要同时满足两条：电路里有负反馈，并且输出没有顶到电源轨。开环的比较器不满足第一条，削顶的放大器不满足第二条，这时两个输入端的电压可以差得很远。
+<Warn title="El cortocircuito virtual tiene condiciones">
+La corriente de entrada nula vale casi siempre. El cortocircuito virtual necesita dos cosas a la vez: que haya realimentación negativa y que la salida no esté pegada a un riel. El comparador a lazo abierto no cumple la primera, y un amplificador que recorta no cumple la segunda: en esos casos, las dos entradas pueden estar a tensiones muy distintas.
 </Warn>
 
-## 电压跟随器
+## Seguidor de tensión
 
-上面那个「输出直连反相端」的电路叫**电压跟随器**。用虚短一步就得到结论：
+El circuito de recién, "salida directa a la entrada inversora", se llama **seguidor de tensión**. Con el cortocircuito virtual la conclusión sale en un paso:
 
 $$
 V_{out} = V_- = V_+ = V_{in}
 $$
 
-增益是 1，不放大电压，用处在别的地方。分压器那一课讲过，分压器一接负载，电压就被拉低。跟随器正好对症：
+La ganancia es 1: no amplifica tensión, su utilidad es otra. En la lección del divisor vimos que, al conectarle una carga, la tensión cae. El seguidor es justo el remedio:
 
-- **输入阻抗高**：输入端不取电流（虚断），分压点感觉不到后面有负载。
-- **输出阻抗低**：负载要的电流由运放的输出级从电源取。
+- **Impedancia de entrada alta**: la entrada no toma corriente, así que el divisor "no se entera" de que hay una carga.
+- **Impedancia de salida baja**: la corriente que pide la carga la saca la etapa de salida del operacional, desde la alimentación.
 
 <FollowerLab />
 
-5 V 经两只 10 kΩ 分出 2.5 V。直接接 1 kΩ 负载，R2 和负载并联只剩 909 Ω，电压掉到 0.42 V；打开跟随器，负载上稳稳是 2.5 V。这种用法叫**缓冲**。负载小到 100 Ω 时它也吃力：运放的输出电流只有几十毫安。
+5 V con dos resistencias de 10 kΩ dan 2.5 V. Con una carga de 1 kΩ conectada directamente, R2 en paralelo con la carga queda en 909 Ω y la tensión cae a 0.42 V; con el seguidor activado, la carga tiene 2.5 V estables. Este uso se llama **buffer**. Con una carga de 100 Ω también sufre: un operacional solo puede entregar unas decenas de mA.
 
 <Quiz
-  question="下面哪种情况下，「虚短」不成立？"
-  options={["运放接成电压跟随器，输出在电源范围内", "运放开环当比较器用", "输入的是交流信号"]}
+  question="¿En cuál de estos casos no vale el “cortocircuito virtual”?"
+  options={["Con el operacional como seguidor y la salida dentro de la alimentación", "Con el operacional a lazo abierto, como comparador", "Cuando la entrada es una señal alterna"]}
   answer={1}
-  explain="虚短靠负反馈把两个输入端拉到一起。开环时没有负反馈，两个输入端的电压想差多少就差多少。"
+  explain="El cortocircuito virtual existe porque la realimentación negativa junta las dos entradas. A lazo abierto no hay realimentación negativa y las entradas pueden estar a cualquier tensión."
 />
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-下一课用这两条法则搭放大电路。先认识几颗常见的芯片：
+En la próxima lección armamos amplificadores con estas dos reglas. Primero, algunos chips comunes:
 
-| 型号 | 特点 | 适合 |
+| Modelo | Características | Adecuado para |
 | --- | --- | --- |
-| LM358 | 双运放，3–32 V 单电源，输入范围包含 0 V，带宽约 1 MHz | 低速的通用场合 |
-| LMV321 | 单运放，2.7–5.5 V，轨到轨输出 | 3.3 V、5 V 的单片机系统 |
-| TL072 | 双运放，JFET 输入，输入电流 pA 级；常配 ±12 V 双电源 | 高阻抗信号源、音频 |
-| NE5532 | 双运放，低噪声，带宽约 10 MHz | 音频前级 |
-| LM393 | 双**比较器**，开集电极输出，要外接上拉电阻 | 电压比较、过零检测 |
+| LM358 | doble, alimentación simple de 3 a 32 V, la entrada admite 0 V, ancho de banda de 1 MHz aproximadamente | usos generales de baja velocidad |
+| LMV321 | simple, 2.7–5.5 V, salida rail-to-rail | sistemas con microcontrolador de 3.3 V o 5 V |
+| TL072 | doble, entrada JFET con corrientes de pA; típicamente con ±12 V | fuentes de señal de alta impedancia, audio |
+| NE5532 | doble, bajo ruido, ancho de banda de unos 10 MHz | preamplificadores de audio |
+| LM393 | doble **comparador**, salida a colector abierto, necesita pull-up | comparar tensiones, detectar cruces por cero |
 
-<Tip title="几条经验">
-- 每颗运放的电源脚旁放一只 100 nF 去耦电容。
-- 要比较电压，优先用 LM393 这类专用比较器：运放从饱和里退出来慢，翻转拖泥带水。
-- 双运放里没用到的那一只接成跟随器，同相端接一个固定电压，别让输入端悬空。
+<Tip title="Algunas reglas prácticas">
+- Cada operacional lleva un capacitor de desacople de 100 nF junto a la alimentación.
+- Para comparar tensiones, mejor un comparador dedicado como el LM393: un operacional tarda en salir de saturación y conmuta "arrastrando".
+- En un operacional doble, el que no uses conectalo como seguidor con la entrada no inversora a una tensión fija: nunca dejes entradas al aire.
 </Tip>
 
-## 小结
+## Resumen
 
-- 运放放大两个输入端的电压差，开环增益约 10 万倍；输出超不出电源轨。
-- 不接反馈时它是比较器：$V_+$ 高则输出高，$V_+$ 低则输出低。
-- 负反馈让运放自动把两个输入端的电压差调到接近 0。
-- 黄金法则：**虚短**（$V_+ = V_-$，需要负反馈且输出未饱和）和**虚断**（输入端不取电流）。
-- 电压跟随器增益为 1，输入阻抗高、输出阻抗低，用来做缓冲。
+- El operacional amplifica la diferencia de tensión entre sus entradas, con ganancia a lazo abierto de unas 100 000 veces; la salida no puede salir de los rieles.
+- Sin realimentación es un comparador: si $V_+$ es mayor, la salida va a alto; si es menor, a bajo.
+- La realimentación negativa hace que el operacional lleve solo la diferencia entre sus entradas casi a 0.
+- Reglas de oro: **cortocircuito virtual** ($V_+ = V_-$, con realimentación negativa y sin saturar) y **corriente de entrada nula**.
+- El seguidor de tensión tiene ganancia 1, impedancia de entrada alta y de salida baja: se usa como buffer.

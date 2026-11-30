@@ -10,7 +10,7 @@ const SAMPLES = 800
 type Feed = "plus" | "minus"
 
 const vin = (t: number) => AMP * Math.sin((TAU * t) / PERIOD)
-const gainText = (a: number) => (a >= 10000 ? `${sig(a / 10000)} 万倍` : `${sig(a)} 倍`)
+const gainText = (a: number) => (a >= 10000 ? `${sig(a / 10000)} × 10⁴ veces` : `${sig(a)} veces`)
 
 /** An op-amp with no feedback: Vout = A·(V+ − V−), clipped at the rails. With A ≈ 100 000 that is a comparator. */
 export function ComparatorLab() {
@@ -38,19 +38,19 @@ export function ComparatorLab() {
   let note: string
   if (gain < 1000) {
     tone = "warn"
-    note = `开环增益只有 ${gainText(gain)}：输入差要到 ±${formatSI(linear, "V")} 输出才顶到电源轨，波形还带着输入的形状。真实运放的增益在 10 万倍上下，这段过渡窄到看不见。`
+    note = `La ganancia a lazo abierto es de solo ${gainText(gain)}: la diferencia de entrada tiene que llegar a ±${formatSI(linear, "V")} para que la salida toque los rieles, y la forma de onda todavía tiene la forma de la entrada. Un operacional real tiene unas 100 000 veces, y esa transición es tan angosta que no se ve.`
   } else if (stuck) {
-    note = `参考电压${vref > 0 ? "高过了输入的最高点（+3 V）" : "低过了输入的最低点（−3 V）"}：两个输入端谁高谁低从不改变，输出一直停在 ${positive === 1 ? "+5 V" : "−5 V"}。`
+    note = `La referencia ${vref > 0 ? "supera el máximo de la entrada (+3 V)" : "está por debajo del mínimo de la entrada (−3 V)"}: cuál entrada es mayor nunca cambia, y la salida se queda en ${positive === 1 ? "+5 V" : "−5 V"}.`
   } else if (feed === "plus") {
-    note = `Vin 高于 ${fixed(vref, 1)} V 时，同相端（+）比反相端（−）高，输出跳到 +5 V；低于时掉到 −5 V。中间没有别的状态。`
+    note = `Cuando Vin supera ${fixed(vref, 1)} V, la no inversora (+) está por encima de la inversora (−) y la salida salta a +5 V; si está por debajo, cae a −5 V. No hay estados intermedios.`
   } else {
-    note = `信号换到了反相端（−）：Vin 高于 ${fixed(vref, 1)} V 时输出反而掉到 −5 V，低于时才是 +5 V。`
+    note = `La señal pasó a la entrada inversora (−): cuando Vin supera ${fixed(vref, 1)} V, la salida cae a −5 V, y solo por debajo pasa a +5 V.`
   }
 
   return (
     <Lab
-      title="开环运放当比较器"
-      hint="拖动参考电压，看输出在哪里翻转；再把开环增益调小，看它为什么不再像比较器。"
+      title="Operacional a lazo abierto como comparador"
+      hint="Mové la tensión de referencia y mirá dónde conmuta la salida; después bajá la ganancia a lazo abierto y mirá por qué deja de parecer un comparador."
       onReset={() => {
         setVref(1)
         setGain(100000)
@@ -63,7 +63,7 @@ export function ComparatorLab() {
            * Op-amp centre (134, 85): upper input (94, 71), lower input (94, 99), output (178, 85).
            * Supply pins leave the triangle's sloped edges at x = 134: top edge y ≈ 70, bottom edge y ≈ 100.
            */}
-          <Schematic width={262} height={156} label="没有反馈的运放：一个输入端接信号，另一个接参考电压">
+          <Schematic width={262} height={156} label="Operacional sin realimentación: una entrada a la señal y otra a la referencia">
             <Wire points={[[24, 71], [94, 71]]} />
             <Wire points={[[24, 99], [94, 99]]} />
             <Wire points={[[178, 85], [214, 85]]} />
@@ -87,35 +87,35 @@ export function ComparatorLab() {
           </Schematic>
           <Plot
             height={230}
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)" }}
-            y={{ min: -6, max: 6, label: "电压 (V)", ticks: [-5, -2.5, 0, 2.5, 5] }}
+            x={{ min: 0, max: WINDOW, label: "tiempo (ms)" }}
+            y={{ min: -6, max: 6, label: "Tensión (V)", ticks: [-5, -2.5, 0, 2.5, 5] }}
             series={[
-              { fn: vin, label: "输入 Vin", color: trace.voltage },
-              { fn: () => vref, label: "参考 Vref", color: trace.ref, dashed: true },
-              { points: output, label: "输出 Vout", color: trace.second },
+              { fn: vin, label: "Entrada Vin", color: trace.voltage },
+              { fn: () => vref, label: "Referencia Vref", color: trace.ref, dashed: true },
+              { points: output, label: "Salida Vout", color: trace.second },
             ]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="参考电压 Vref" value={vref} onChange={setVref} min={-4} max={4} step={0.1} format={(v) => `${fixed(v, 1)} V`} />
-        <SliderField label="开环增益 A" value={gain} onChange={setGain} min={1} max={1000000} log format={gainText} />
-        <ControlField label="信号 Vin 接到">
+        <SliderField label="Tensión de referencia Vref" value={vref} onChange={setVref} min={-4} max={4} step={0.1} format={(v) => `${fixed(v, 1)} V`} />
+        <SliderField label="Ganancia a lazo abierto A" value={gain} onChange={setGain} min={1} max={1000000} log format={gainText} />
+        <ControlField label="Vin conectada a">
           <Segmented
-            aria-label="信号接到哪个输入端"
+            aria-label="Entrada que recibe la señal"
             value={feed}
             onValueChange={setFeed}
             options={[
-              { value: "plus", label: "同相端 +" },
-              { value: "minus", label: "反相端 −" },
+              { value: "plus", label: "No inversora +" },
+              { value: "minus", label: "Inversora −" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="开环增益" value={gainText(gain)} sub={`${fixed(dbV(gain), 0)} dB`} />
-        <Readout label="不饱和的输入差" value={`±${formatSI(linear, "V")}`} sub="超出就顶到电源轨" />
-        <Readout label="输出为正的时间" value={percent(positive)} color={trace.second} />
+        <Readout label="Ganancia a lazo abierto" value={gainText(gain)} sub={`${fixed(dbV(gain), 0)} dB`} />
+        <Readout label="Diferencia sin saturar" value={`±${formatSI(linear, "V")}`} sub="más que eso, va al riel" />
+        <Readout label="Tiempo con salida positiva" value={percent(positive)} color={trace.second} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

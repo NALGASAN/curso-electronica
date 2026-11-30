@@ -70,22 +70,22 @@ export function Timer555Lab() {
   let tone: "neutral" | "warn" = "neutral"
   let note: string
   if (slow) {
-    note = `LED 每 ${formatSI(period, "s")} 闪一次：亮 ${formatSI(tHigh, "s")}（电容经 RA + RB 充电到 2/3 电源电压），灭 ${formatSI(tLow, "s")}（电容经 RB 放电到 1/3）。${period > 20 ? "周期很长，把 C 或电阻调小会快一些。" : ""}`
+    note = `El LED parpadea cada ${formatSI(period, "s")}: prendido ${formatSI(tHigh, "s")} (el capacitor se carga por RA + RB hasta 2/3 de la alimentación) y apagado ${formatSI(tLow, "s")} (se descarga por RB hasta 1/3). ${period > 20 ? "El período es muy largo: con C o las resistencias más chicas va más rápido." : ""}`
   } else if (freq <= 50) {
-    note = `每秒闪 ${fixed(freq, 0)} 次：肉眼还能看出在抖，屏幕已经演示不出来，图上的 LED 改为显示平均亮度。`
+    note = `Parpadea ${fixed(freq, 0)} veces por segundo: a simple vista todavía se nota el temblor, pero la pantalla ya no lo puede mostrar, así que el LED del dibujo muestra el brillo medio.`
   } else if (freq <= 20e3) {
-    note = `${hertz(freq)}：闪得比眼睛快，LED 看起来一直亮着，亮度大约是占空比 ${percent(duty)}。把输出接到喇叭上，就是一个 ${hertz(freq)} 的音调。`
+    note = `${hertz(freq)}: parpadea más rápido de lo que ve el ojo y el LED parece siempre prendido, con un brillo de alrededor del ciclo de trabajo, ${percent(duty)}. Conectado a un parlante, es un tono de ${hertz(freq)}.`
   } else if (freq <= 300e3) {
-    note = `${formatSI(freq, "Hz")}：已经超出人耳能听到的范围。红外遥控的 38 kHz 载波就可以这样产生。`
+    note = `${formatSI(freq, "Hz")}: ya está fuera del rango audible. Así se puede generar la portadora de 38 kHz de un control remoto infrarrojo.`
   } else {
     tone = "warn"
-    note = `${formatSI(freq, "Hz")}：接近经典 NE555 的极限（几百 kHz），实际输出的边沿会变形、频率也会偏。再快就该换别的振荡器了。`
+    note = `${formatSI(freq, "Hz")}: cerca del límite del NE555 clásico (cientos de kHz); en la práctica los flancos se deforman y la frecuencia se corre. Más rápido, conviene otro oscilador.`
   }
 
   return (
     <Lab
-      title="555 无稳态振荡器"
-      hint="调 RA、RB、C 改变频率和占空比。电容电压在 1/3 和 2/3 电源电压（两条虚线）之间来回，输出跟着翻转。"
+      title="555 astable"
+      hint="Ajustá RA, RB y C para cambiar la frecuencia y el ciclo de trabajo. La tensión del capacitor va y viene entre 1/3 y 2/3 de la alimentación (las líneas punteadas) y la salida conmuta con ella."
       actions={slow ? <PlayButton playback={playback} /> : undefined}
       onReset={() => {
         setRa(10e3)
@@ -100,7 +100,7 @@ export function Timer555Lab() {
            * RB (68, 130) down to the THR / TRIG node (68, 160), C (68, 190) to ground (68, 220).
            * Output: R (252, 130) from OUT (222, 130) to (282, 130), then the LED (282, 170) to ground (282, 200).
            */}
-          <Schematic width={310} height={244} label="555 接成无稳态振荡器，输出驱动一颗 LED">
+          <Schematic width={310} height={244} label="555 conectado como astable, con la salida manejando un LED">
             <Wire points={[[110, 40], [68, 40]]} current={live ? iFromRail : undefined} scale={iScale} />
             <Wire points={[[110, 40], [178, 40], PIN.VCC]} />
             <Wire points={[[148, 40], PIN.RST]} />
@@ -133,25 +133,25 @@ export function Timer555Lab() {
           </Schematic>
           <Plot
             height={240}
-            x={{ min: 0, max: span, label: `时间 (${unit})` }}
-            y={{ min: 0, max: 6, label: "电压 (V)", ticks: [0, VCC / 3, (2 * VCC) / 3, VCC] }}
+            x={{ min: 0, max: span, label: `tiempo (${unit})` }}
+            y={{ min: 0, max: 6, label: "Tensión (V)", ticks: [0, VCC / 3, (2 * VCC) / 3, VCC] }}
             series={[
-              { points: wave.cap, label: "电容电压", color: trace.voltage },
-              { points: wave.out, label: "输出（3 脚）", color: trace.second, step: true },
+              { points: wave.cap, label: "Tensión del capacitor", color: trace.voltage },
+              { points: wave.out, label: "Salida (pin 3)", color: trace.second, step: true },
             ]}
-            lines={[{ y: (2 * VCC) / 3 }, { y: VCC / 3 }, ...(slow ? [{ x: cursor / k, label: "现在" }] : [])]}
+            lines={[{ y: (2 * VCC) / 3 }, { y: VCC / 3 }, ...(slow ? [{ x: cursor / k, label: "Ahora" }] : [])]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="电阻 RA" value={ra} onChange={setRa} min={1e3} max={1e6} log snap="E12" unit="Ω" />
-        <SliderField label="电阻 RB" value={rb} onChange={setRb} min={1e3} max={1e6} log snap="E12" unit="Ω" />
-        <SliderField label="电容 C" value={c} onChange={setC} min={1e-9} max={100e-6} log snap="E12" unit="F" />
+        <SliderField label="Resistencia RA" value={ra} onChange={setRa} min={1e3} max={1e6} log snap="E12" unit="Ω" />
+        <SliderField label="Resistencia RB" value={rb} onChange={setRb} min={1e3} max={1e6} log snap="E12" unit="Ω" />
+        <SliderField label="Capacitor C" value={c} onChange={setC} min={1e-9} max={100e-6} log snap="E12" unit="F" />
       </LabControls>
       <LabReadouts>
-        <Readout label="频率" value={hertz(freq)} color={trace.second} />
-        <Readout label="周期" value={formatSI(period, "s")} />
-        <Readout label="占空比" value={percent(duty, 1)} sub={`高 ${formatSI(tHigh, "s")}，低 ${formatSI(tLow, "s")}`} />
+        <Readout label="Frecuencia" value={hertz(freq)} color={trace.second} />
+        <Readout label="Período" value={formatSI(period, "s")} />
+        <Readout label="Ciclo de trabajo" value={percent(duty, 1)} sub={`alto ${formatSI(tHigh, "s")}, bajo ${formatSI(tLow, "s")}`} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

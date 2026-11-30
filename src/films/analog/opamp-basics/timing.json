@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "运放，是模拟电路里最万能的一颗芯片。",
+   "text": "El amplificador operacional es el chip más versátil de los circuitos analógicos.",
    "start": 0.9,
    "end": 4.18
   },
   {
    "id": "five",
-   "text": "它有两个输入端，一个输出端，再加正负两个电源脚。",
+   "text": "Tiene dos entradas, una salida y dos pines de alimentación, positiva y negativa.",
    "start": 4.78,
    "end": 8.97
   },
   {
    "id": "diff",
-   "text": "它只做一件事：把两个输入端的电压差，放大十万倍。",
+   "text": "Hace una sola cosa: amplifica cien mil veces la diferencia de tensión entre sus entradas.",
    "start": 9.67,
    "end": 14.35
   },
   {
    "id": "rail",
-   "text": "但输出超不出电源电压，顶到头，就停住了。",
+   "text": "Pero la salida no puede superar la alimentación: cuando llega al tope, se queda ahí.",
    "start": 14.95,
    "end": 19.16
   },
   {
    "id": "open",
-   "text": "不接反馈，它就是比较器：哪边电压高，输出就倒向哪边。",
+   "text": "Sin realimentación es un comparador: la salida se va hacia el lado de la entrada mayor.",
    "start": 19.96,
    "end": 25.34
   },
   {
    "id": "fb",
-   "text": "想让它老老实实放大，就把输出接回反相输入端。",
+   "text": "Para que amplifique de forma ordenada, la salida se conecta de vuelta a la entrada inversora.",
    "start": 26.14,
    "end": 30.17
   },
   {
    "id": "short",
-   "text": "输出会不停地调整，直到两个输入端电压相等，这叫虚短。",
+   "text": "La salida se ajusta sin parar hasta que las dos entradas quedan a la misma tensión: es el cortocircuito virtual.",
    "start": 30.77,
    "end": 35.87
   },
   {
    "id": "brk",
-   "text": "还有虚断：输入端几乎不吃电流。",
+   "text": "Y la otra regla: las entradas casi no toman corriente.",
    "start": 36.47,
    "end": 39.52
   },
   {
    "id": "fol",
-   "text": "这叫电压跟随器：负载再重，输出的电压也稳稳不掉。",
+   "text": "Esto es un seguidor de tensión: por pesada que sea la carga, la tensión de salida no cae.",
    "start": 40.32,
    "end": 46.31
   },
   {
    "id": "outro",
-   "text": "下面先试比较器，拖动参考电压，看输出在哪里翻转。",
+   "text": "Abajo, probá primero el comparador: mové la referencia y mirá dónde conmuta la salida.",
    "start": 47.11,
    "end": 52.21
   }
@@ -98,52 +98,52 @@
   {
    "start": 0.9,
    "end": 4.18,
-   "text": "运放，是模拟电路里最万能的一颗芯片。"
+   "text": "El amplificador operacional es el chip más versátil de los circuitos analógicos."
   },
   {
    "start": 4.78,
    "end": 8.97,
-   "text": "它有两个输入端，一个输出端，再加正负两个电源脚。"
+   "text": "Tiene dos entradas, una salida y dos pines de alimentación, positiva y negativa."
   },
   {
    "start": 9.67,
    "end": 14.35,
-   "text": "它只做一件事：把两个输入端的电压差，放大 10 万倍。"
+   "text": "Hace una sola cosa: amplifica cien mil veces la diferencia de tensión entre sus entradas."
   },
   {
    "start": 14.95,
    "end": 19.16,
-   "text": "但输出超不出电源电压，顶到头，就停住了。"
+   "text": "Pero la salida no puede superar la alimentación: cuando llega al tope, se queda ahí."
   },
   {
    "start": 19.96,
    "end": 25.34,
-   "text": "不接反馈，它就是比较器：哪边电压高，输出就倒向哪边。"
+   "text": "Sin realimentación es un comparador: la salida se va hacia el lado de la entrada mayor."
   },
   {
    "start": 26.14,
    "end": 30.17,
-   "text": "想让它老老实实放大，就把输出接回反相输入端。"
+   "text": "Para que amplifique de forma ordenada, la salida se conecta de vuelta a la entrada inversora."
   },
   {
    "start": 30.77,
    "end": 35.87,
-   "text": "输出会不停地调整，直到两个输入端电压相等，这叫虚短。"
+   "text": "La salida se ajusta sin parar hasta que las dos entradas quedan a la misma tensión: es el cortocircuito virtual."
   },
   {
    "start": 36.47,
    "end": 39.52,
-   "text": "还有虚断：输入端几乎不吃电流。"
+   "text": "Y la otra regla: las entradas casi no toman corriente."
   },
   {
    "start": 40.32,
    "end": 46.31,
-   "text": "这叫电压跟随器：负载再重，输出的电压也稳稳不掉。"
+   "text": "Esto es un seguidor de tensión: por pesada que sea la carga, la tensión de salida no cae."
   },
   {
    "start": 47.11,
    "end": 52.21,
-   "text": "下面先试比较器，拖动参考电压，看输出在哪里翻转。"
+   "text": "Abajo, probá primero el comparador: mové la referencia y mirá dónde conmuta la salida."
   }
  ]
 }

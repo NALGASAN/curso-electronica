@@ -3,55 +3,55 @@
  "lines": [
   {
    "id": "intro",
-   "text": "三极管不只会当开关，用好中间那一段，它还能放大。",
+   "text": "El transistor no solo sirve de llave: usando el tramo del medio, también amplifica.",
    "start": 0.9,
    "end": 5.64
   },
   {
    "id": "small",
-   "text": "难处在于，话筒送来的信号太小，三极管根本不理它。",
+   "text": "Lo difícil es que la señal de un micrófono es tan chica que el transistor ni se entera.",
    "start": 6.34,
    "end": 11.1
   },
   {
    "id": "bias",
-   "text": "所以先给基极一个直流电压，叫偏置，让它站到导通的中间。",
+   "text": "Por eso primero se le da a la base una tensión continua, la polarización, para ubicarlo en el medio de la conducción.",
    "start": 11.8,
    "end": 17.09
   },
   {
    "id": "line",
-   "text": "工作点只能在一条负载线上移动，放在线的中点，摆幅最大。",
+   "text": "El punto de trabajo solo se mueve sobre la recta de carga; en el medio de la recta, la excursión es máxima.",
    "start": 17.89,
    "end": 22.95
   },
   {
    "id": "clip",
-   "text": "偏得太靠一头，波形就会被削平，这叫失真。",
+   "text": "Si queda muy cerca de un extremo, la forma de onda se recorta: eso es distorsión.",
    "start": 23.75,
    "end": 28.3
   },
   {
    "id": "re",
-   "text": "再加一只发射极电阻，用负反馈把工作点稳住，不怕温度变化。",
+   "text": "Con una resistencia de emisor, la realimentación negativa estabiliza el punto de trabajo aunque cambie la temperatura.",
    "start": 29.1,
    "end": 34.97
   },
   {
    "id": "gain",
-   "text": "这时增益，约等于集电极电阻，除以发射极电阻。",
+   "text": "Así, la ganancia es aproximadamente la resistencia de colector dividida por la de emisor.",
    "start": 35.77,
    "end": 40.15
   },
   {
    "id": "cfg",
-   "text": "按信号从哪个脚进出，有共射、共集、共基三种接法。",
+   "text": "Según por dónde entra y sale la señal, hay tres configuraciones: emisor común, colector común y base común.",
    "start": 40.95,
    "end": 46.48
   },
   {
    "id": "outro",
-   "text": "下面拖动偏置电压，看波形是怎么被削平的。",
+   "text": "Abajo, mové la polarización y mirá cómo se recorta la forma de onda.",
    "start": 47.28,
    "end": 51.08
   }
@@ -88,47 +88,47 @@
   {
    "start": 0.9,
    "end": 5.64,
-   "text": "三极管不只会当开关，用好中间那一段，它还能放大。"
+   "text": "El transistor no solo sirve de llave: usando el tramo del medio, también amplifica."
   },
   {
    "start": 6.34,
    "end": 11.1,
-   "text": "难处在于，话筒送来的信号太小，三极管根本不理它。"
+   "text": "Lo difícil es que la señal de un micrófono es tan chica que el transistor ni se entera."
   },
   {
    "start": 11.8,
    "end": 17.09,
-   "text": "所以先给基极一个直流电压，叫偏置，让它站到导通的中间。"
+   "text": "Por eso primero se le da a la base una tensión continua, la polarización, para ubicarlo en el medio de la conducción."
   },
   {
    "start": 17.89,
    "end": 22.95,
-   "text": "工作点只能在一条负载线上移动，放在线的中点，摆幅最大。"
+   "text": "El punto de trabajo solo se mueve sobre la recta de carga; en el medio de la recta, la excursión es máxima."
   },
   {
    "start": 23.75,
    "end": 28.3,
-   "text": "偏得太靠一头，波形就会被削平，这叫失真。"
+   "text": "Si queda muy cerca de un extremo, la forma de onda se recorta: eso es distorsión."
   },
   {
    "start": 29.1,
    "end": 34.97,
-   "text": "再加一只发射极电阻，用负反馈把工作点稳住，不怕温度变化。"
+   "text": "Con una resistencia de emisor, la realimentación negativa estabiliza el punto de trabajo aunque cambie la temperatura."
   },
   {
    "start": 35.77,
    "end": 40.15,
-   "text": "这时增益，约等于集电极电阻，除以发射极电阻。"
+   "text": "Así, la ganancia es aproximadamente la resistencia de colector dividida por la de emisor."
   },
   {
    "start": 40.95,
    "end": 46.48,
-   "text": "按信号从哪个脚进出，有共射、共集、共基三种接法。"
+   "text": "Según por dónde entra y sale la señal, hay tres configuraciones: emisor común, colector común y base común."
   },
   {
    "start": 47.28,
    "end": 51.08,
-   "text": "下面拖动偏置电压，看波形是怎么被削平的。"
+   "text": "Abajo, mové la polarización y mirá cómo se recorta la forma de onda."
   }
  ]
 }

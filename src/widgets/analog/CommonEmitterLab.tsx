@@ -86,24 +86,24 @@ export function CommonEmitterLab() {
   let note: string
   if (q.sat) {
     tone = "bad"
-    note = `偏置太高，没有信号时三极管就已经饱和：集电极电压 ${volts(q.vc)}，只比发射极高 0.2 V。输入再怎么变，输出也只是跟着基极小幅晃动，不再放大。把偏置调低。`
+    note = `Polarización demasiado alta: sin señal el transistor ya está saturado, con el colector en ${volts(q.vc)}, apenas 0.2 V por encima del emisor. Cambie como cambie la entrada, la salida solo sigue un poco a la base y ya no amplifica. Bajá la polarización.`
   } else if (qCut) {
     tone = "bad"
-    note = `偏置太低，没有信号时三极管几乎不导通（截止），集电极电压贴在电源的 12 V 上。只有输入往上摆的那一小段能把它打开，其余时间输出都是平的。把偏置调高。`
+    note = `Polarización demasiado baja: sin señal el transistor casi no conduce (corte) y el colector queda pegado a los 12 V de la alimentación. Solo la parte en que la entrada sube lo abre; el resto del tiempo la salida es plana. Subí la polarización.`
   } else if (amp === 0) {
     tone = "neutral"
-    note = `没有输入信号：电路停在静态工作点，集电极电流 ${formatSI(q.ic, "A")}，集电极电压 ${volts(q.vc)}。`
+    note = `Sin señal de entrada: el circuito queda en el punto de reposo, con ${formatSI(q.ic, "A")} de corriente de colector y ${volts(q.vc)} en el colector.`
   } else if (wave.satHit && wave.cutHit) {
     tone = "bad"
-    note = "输入太大：输出往下撞到饱和，往上撞到截止，两头都被削平了。减小输入幅度。"
+    note = "Entrada demasiado grande: la salida choca con la saturación abajo y con el corte arriba, y se aplana en los dos extremos. Bajá la amplitud de entrada."
   } else if (wave.satHit) {
     tone = "bad"
-    note = `工作点偏高（静态电流 ${formatSI(q.ic, "A")}）：集电极电压往下摆到 ${volts(wave.vcMin)} 就饱和了，只比发射极高 0.2 V，再也下不去，波形底部被削平。这叫饱和失真，把偏置调低。`
+    note = `Punto de trabajo alto (corriente de reposo ${formatSI(q.ic, "A")}): cuando la tensión de colector baja a ${volts(wave.vcMin)} se satura, solo 0.2 V por encima del emisor, y ya no puede bajar más: la parte de abajo se aplana. Es distorsión por saturación: bajá la polarización.`
   } else if (wave.cutHit) {
     tone = "bad"
-    note = `工作点偏低（静态电流 ${formatSI(q.ic, "A")}）：电流减到 0 时三极管截止，集电极电压顶在电源的 12 V 上，波形顶部被削平。这叫截止失真，把偏置调高。`
+    note = `Punto de trabajo bajo (corriente de reposo ${formatSI(q.ic, "A")}): cuando la corriente llega a 0, el transistor se corta y el colector queda en los 12 V de la alimentación: la parte de arriba se aplana. Es distorsión por corte: subí la polarización.`
   } else {
-    note = `不失真：输入峰峰值 ${formatSI(2 * amp, "V")}，输出峰峰值 ${formatSI(vpp, "V")}，放大约 ${sig(vpp / (2 * amp), 2)} 倍。输入往上走时输出往下走，两者反相。`
+    note = `Sin distorsión: entrada de ${formatSI(2 * amp, "V")} pico a pico, salida de ${formatSI(vpp, "V")} pico a pico, unas ${sig(vpp / (2 * amp), 2)} veces más. Cuando la entrada sube, la salida baja: están invertidas.`
   }
 
   const satEndFree = !q.sat && (IC_SAT - q.ic) * 1000 > 0.35
@@ -111,8 +111,8 @@ export function CommonEmitterLab() {
 
   return (
     <Lab
-      title="共射放大电路实验台"
-      hint="拖动基极偏置，让工作点 Q 沿着负载线移动；再加大输入，看输出先在哪一头被削平。"
+      title="Simulador de amplificador emisor común"
+      hint="Mové la polarización de base para llevar el punto Q por la recta de carga; después subí la entrada y mirá por qué lado se recorta primero la salida."
       onReset={() => {
         setVbias(1.2)
         setAmp(0.2)
@@ -127,7 +127,7 @@ export function CommonEmitterLab() {
            * Rc (194, 70): ends (194, 40) and (194, 100). Re (194, 200): ends (194, 170) and (194, 230).
            * C1 (50, 140): ends (20, 140) and (80, 140). C2 (252, 104): ends (222, 104) and (282, 104).
            */}
-          <Schematic width={312} height={256} label="分压式偏置的共射放大电路">
+          <Schematic width={312} height={256} label="Amplificador emisor común con polarización por divisor">
             <Wire points={[[145, 40], [96, 40]]} />
             <Wire points={[[145, 40], [194, 40]]} current={q.ic} scale={IC_SAT} />
             <Rail x={145} y={40} label="12 V" />
@@ -146,11 +146,11 @@ export function CommonEmitterLab() {
             <Wire points={[[14, 140], [20, 140]]} />
             <Capacitor x={50} y={140} label="C1" />
             <Wire points={[[80, 140], [96, 140]]} />
-            <Port x={14} y={140} label="输入" side="top" />
+            <Port x={14} y={140} label="Ent." side="top" />
             <Wire points={[[194, 104], [222, 104]]} />
             <Capacitor x={252} y={104} label="C2" labelSide="bottom" />
             <Wire points={[[282, 104], [294, 104]]} />
-            <Port x={294} y={104} label="输出" side="top" />
+            <Port x={294} y={104} label="Salida" side="top" />
             <Label x={123} y={132} color={trace.second}>
               {volts(vbias)}
             </Label>
@@ -163,61 +163,61 @@ export function CommonEmitterLab() {
           </Schematic>
           <Plot
             height={230}
-            ariaLabel="负载线和静态工作点"
+            ariaLabel="Recta de carga y punto de reposo"
             x={{ min: 0, max: 12, label: "VCE (V)", ticks: [0, 3, 6, 9, 12] }}
             y={{ min: 0, max: 3, label: "IC (mA)" }}
             series={[
-              { fn: (v) => loadLine(v) * 1000, label: "负载线", color: trace.ref },
+              { fn: (v) => loadLine(v) * 1000, label: "Recta de carga", color: trace.ref },
               {
                 points: [
                   [wave.vceMin, loadLine(wave.vceMin) * 1000],
                   [wave.vceMax, loadLine(wave.vceMax) * 1000],
                 ],
-                label: "信号摆动的范围",
+                label: "Rango de oscilación de la señal",
                 color: trace.voltage,
                 width: 4,
               },
             ]}
             markers={[
-              ...(q.sat ? [] : [{ x: VCE_SAT, y: IC_SAT * 1000, label: satEndFree ? "饱和" : undefined, color: trace.ref }]),
-              { x: VCC, y: 0, label: cutEndFree ? "截止" : undefined, color: trace.ref },
-              { x: qVce, y: q.ic * 1000, label: q.sat ? "Q（饱和）" : qCut ? "Q（截止）" : "Q", color: trace.current },
+              ...(q.sat ? [] : [{ x: VCE_SAT, y: IC_SAT * 1000, label: satEndFree ? "Saturación" : undefined, color: trace.ref }]),
+              { x: VCC, y: 0, label: cutEndFree ? "Corte" : undefined, color: trace.ref },
+              { x: qVce, y: q.ic * 1000, label: q.sat ? "Q (saturación)" : qCut ? "Q (corte)" : "Q", color: trace.current },
             ]}
           />
         </div>
         <div className="mt-4">
           <Plot
             height={230}
-            ariaLabel="基极和集电极的电压波形"
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)" }}
-            y={{ min: 0, max: 14, label: "电压 (V)", ticks: [0, 3, 6, 9, 12] }}
+            ariaLabel="Formas de onda de tensión de base y de colector"
+            x={{ min: 0, max: WINDOW, label: "tiempo (ms)" }}
+            y={{ min: 0, max: 14, label: "Tensión (V)", ticks: [0, 3, 6, 9, 12] }}
             series={[
-              { points: wave.collector, label: "集电极电压（输出）", color: trace.voltage },
-              { points: wave.base, label: "基极电压（偏置 + 输入）", color: trace.second },
+              { points: wave.collector, label: "Tensión de colector (salida)", color: trace.voltage },
+              { points: wave.base, label: "Tensión de base (polarización + entrada)", color: trace.second },
               {
                 points: [
                   [0, q.vc],
                   [WINDOW, q.vc],
                 ],
-                label: "静态时的集电极电压",
+                label: "Tensión de colector en reposo",
                 color: trace.ref,
                 dashed: true,
                 width: 1.25,
               },
             ]}
-            lines={[{ y: VCC, label: "电源 12 V" }]}
+            lines={[{ y: VCC, label: "Alimentación 12 V" }]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="基极偏置 VB（调 R2）" value={vbias} onChange={setVbias} min={0.4} max={2.4} step={0.01} format={volts} color={trace.second} />
-        <SliderField label="输入幅度（峰值）" value={amp} onChange={setAmp} min={0} max={0.8} step={0.01} format={(v) => formatSI(v, "V")} />
+        <SliderField label="Polarización de base VB (ajusta R2)" value={vbias} onChange={setVbias} min={0.4} max={2.4} step={0.01} format={volts} color={trace.second} />
+        <SliderField label="Amplitud de entrada (pico)" value={amp} onChange={setAmp} min={0} max={0.8} step={0.01} format={(v) => formatSI(v, "V")} />
       </LabControls>
       <LabReadouts>
-        <Readout label="静态 IC" value={formatSI(q.ic, "A")} color={trace.current} />
-        <Readout label="静态 VCE" value={volts(qVce)} sub={q.sat ? "已饱和" : qCut ? "已截止" : "放大区"} />
-        <Readout label="电压增益" value={q.sat || qCut ? "—" : `${fixed(gain, 1)} 倍`} sub={q.sat || qCut ? "不再放大" : <Tex>{String.raw`\approx -R_c / R_e = -10`}</Tex>} />
-        <Readout label="输出峰峰值" value={formatSI(vpp, "V")} color={trace.voltage} sub={clipped ? "已削波" : undefined} />
+        <Readout label="IC en reposo" value={formatSI(q.ic, "A")} color={trace.current} />
+        <Readout label="VCE en reposo" value={volts(qVce)} sub={q.sat ? "Saturado" : qCut ? "En corte" : "Región activa"} />
+        <Readout label="Ganancia de tensión" value={q.sat || qCut ? "—" : `${fixed(gain, 1)} veces`} sub={q.sat || qCut ? "Ya no amplifica" : <Tex>{String.raw`\approx -R_c / R_e = -10`}</Tex>} />
+        <Readout label="Salida pico a pico" value={formatSI(vpp, "V")} color={trace.voltage} sub={clipped ? "Recortada" : undefined} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

@@ -58,10 +58,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro - 0.3)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          先调一调下面实验台的电阻和电容
+          Primero ajustá las resistencias y el capacitor de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -113,14 +113,14 @@ function Title({ t, b, still, rise }: { t: number; b: StageProps["b"]; still: bo
   return (
     <>
       <T x={50} y={10} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        振荡器
+        Oscilador
       </T>
       <Svg>
         <path d="M8 24 H92 M8 38 H92" stroke={LINE} strokeWidth={0.15} opacity={enter(t, 1.0)} />
         {pts.length > 1 && <path d={poly(pts)} strokeWidth={0.55} />}
       </Svg>
       <T x={50} y={17.5} size={2.6} color={MUTED} o={enter(t, b.intro + 1.9, 0.5)}>
-        周期信号：灯闪，蜂鸣，时钟
+        Señales periódicas: LED, buzzer, reloj
       </T>
     </>
   )
@@ -130,14 +130,14 @@ function Title({ t, b, still, rise }: { t: number; b: StageProps["b"]; still: bo
 
 function Need({ t, b, rise }: { t: number; b: StageProps["b"]; rise: (at: number, d?: number) => number }) {
   const cols = [
-    { x: 18, name: "放大", at: b.n1 },
-    { x: 50, name: "正反馈", at: b.n2 },
-    { x: 82, name: "定时元件", at: b.n3 },
+    { x: 18, name: "Amplificación", at: b.n1 },
+    { x: 50, name: "Realimentación positiva", at: b.n2 },
+    { x: 82, name: "Temporización", at: b.n3 },
   ]
   return (
     <>
       <T x={50} y={9} size={3.6} weight={600} o={enter(t, b.need, 0.5)} dy={rise(b.need, 1)}>
-        振荡，要凑齐三样
+        Para oscilar hacen falta tres cosas
       </T>
       <Svg>
         {cols.map((c) => (
@@ -199,21 +199,21 @@ function Relax({ t, b, still }: StageProps) {
         {head > X0 + 0.2 && <circle cx={head} cy={yv(cur.v, 8)} r={0.9} fill={VOLT} stroke="none" />}
       </Svg>
       <T x={X0 - 1.5} y={17} size={2.4} anchor="end" color={MUTED} o={enter(t, b.relax, 0.5)}>
-        电容电压
+        Tensión del capacitor
       </T>
       <T x={X0 - 1.5} y={39.5} size={2.4} anchor="end" color={MUTED} o={enter(t, b.relax + 0.2, 0.5)}>
-        输出
+        Salida
       </T>
       <T x={X1 + 1.5} y={yv(Y_LO, 8)} size={2.4} anchor="start" weight={600} color={VOLT} o={th1}>
-        上门限
+        Umbral superior
       </T>
       <T x={X1 + 1.5} y={yv(Y_HI, 8)} size={2.4} anchor="start" weight={600} color={VOLT} o={th2}>
-        下门限
+        Umbral inferior
       </T>
-      {tag(X0 + 6.5, 6.5, "充电", enter(t, b.chg, 0.4))}
-      {tag(X0 + 19.5, 6.5, "放电", enter(t, b.dchg, 0.4))}
+      {tag(X0 + 6.5, 6.5, "Carga", enter(t, b.chg, 0.4))}
+      {tag(X0 + 19.5, 6.5, "Descarga", enter(t, b.dchg, 0.4))}
       <T x={X1 + 1.5} y={39.5} size={2.6} anchor="start" weight={600} o={enter(t, b.sq, 0.4)}>
-        方波
+        Cuadrada
       </T>
     </>
   )
@@ -279,25 +279,25 @@ function Chip({ t, b }: Pick<StageProps, "t" | "b">) {
         1/3
       </T>
       <T x={50} y={19} size={2.2} o={cmp}>
-        比较器
+        Comparador
       </T>
       <T x={50} y={33} size={2.2} o={cmp}>
-        比较器
+        Comparador
       </T>
       <T x={66} y={26} size={2.2} o={ff}>
-        触发器
+        Flip-flop
       </T>
       <T x={87.5} y={26} size={2.2} anchor="start" color={MUTED} o={ff}>
-        输出
+        Salida
       </T>
       <T x={69.2} y={40} size={1.9} anchor="start" o={dis}>
-        放电管
+        Transistor de descarga
       </T>
       <T x={40} y={50.4} size={2.2} color={MUTED} o={cmp}>
-        电容
+        Cap.
       </T>
       <T x={31} y={11.2} size={2.2} anchor="start" color={MUTED} o={cmp}>
-        电源
+        Alimentación
       </T>
     </>
   )
@@ -353,16 +353,16 @@ function BigC({ t, b, still }: StageProps) {
         {Math.round(cmicro)} μF
       </T>
       <T x={14} y={37.5} size={2.2} color={MUTED} o={show}>
-        电容
+        Cap.
       </T>
       <T x={X0} y={6} size={2.4} anchor="start" color={MUTED} o={show}>
-        电容电压
+        Tensión del capacitor
       </T>
       <T x={X0} y={30} size={2.4} anchor="start" color={MUTED} o={show}>
-        输出
+        Salida
       </T>
       <T x={14} y={48.4} size={2.6} o={enter(t, b.lowf, 0.4)} className="tabular">
-        频率 {freq.toFixed(freq % 1 > 0.04 && freq % 1 < 0.96 ? 1 : 0)} Hz
+        Frecuencia {freq.toFixed(freq % 1 > 0.04 && freq % 1 < 0.96 ? 1 : 0)} Hz
       </T>
     </>
   )
@@ -427,25 +427,25 @@ function Duty({ t, b, still }: StageProps) {
         <V>C</V>
       </T>
       <T x={40} y={19.8} size={2} anchor="start" color={MUTED} o={show}>
-        放电管
+        Transistor de descarga
       </T>
       <T x={22} y={6} size={2.2} color={MUTED} o={show}>
-        电源
+        Alimentación
       </T>
       <T x={22} y={50} size={2.6} weight={600} color={AMP} o={hiRa * (charging ? 1 : 0)}>
-        充电：走两只电阻
+        Carga: por dos resistencias
       </T>
       <T x={22} y={50} size={2.6} weight={600} color={AMP} o={hiRa * (charging ? 0 : 1)}>
-        放电：只走一只
+        Descarga: por una sola
       </T>
       <T x={X0} y={6} size={2.4} anchor="start" color={MUTED} o={show * (1 - 0 * state)}>
-        电容电压
+        Tensión del capacitor
       </T>
       <T x={X0} y={30} size={2.4} anchor="start" color={MUTED} o={show}>
-        输出
+        Salida
       </T>
       <T x={X1} y={30} size={2.6} anchor="end" weight={600} o={enter(t, b.longer, 0.4)}>
-        高电平更长
+        El nivel alto dura más
       </T>
     </>
   )
@@ -490,25 +490,25 @@ function Schmitt({ t, b }: Pick<StageProps, "t" | "b">) {
         <g opacity={rowTwo}>{two.length > 1 && <path d={poly(two)} strokeWidth={0.55} />}</g>
       </Svg>
       <T x={X0 - 1.5} y={YC} size={2.4} anchor="end" color={MUTED} o={enter(t, b.thr - 0.2, 0.5)}>
-        输入
+        Entrada
       </T>
       <T x={X0 - 1.5} y={33} size={2.4} anchor="end" color={MUTED} o={rowOne}>
-        一个门限
+        Un umbral
       </T>
       <T x={X0 - 1.5} y={45} size={2.4} anchor="end" weight={600} o={rowTwo}>
-        两个门限
+        Dos umbrales
       </T>
       <T x={X1 + 1.5} y={yT(0.3)} size={2.2} anchor="start" color={VOLT} o={enter(t, b.thr, 0.5)}>
-        上门限
+        Umbral superior
       </T>
       <T x={X1 + 1.5} y={yT(-0.3)} size={2.2} anchor="start" color={VOLT} o={enter(t, b.thr, 0.5)}>
-        下门限
+        Umbral inferior
       </T>
       <T x={X1 + 1.5} y={33} size={2.2} anchor="start" color={MUTED} o={rowOne * enter(t, b.noise + 1, 0.5)}>
-        乱跳
+        Rebota
       </T>
       <T x={X1 + 1.5} y={45} size={2.2} anchor="start" weight={600} o={enter(t, b.clean, 0.4)}>
-        干净
+        Limpio
       </T>
     </>
   )
@@ -525,7 +525,7 @@ function Crystals({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={50} y={9} size={3.6} weight={600} o={enter(t, b.xtal, 0.5)}>
-        一天会差多少
+        Cuánto se desvía en un día
       </T>
       <Svg>
         <path d="M38 15 V45" stroke={LINE} strokeWidth={0.25} opacity={base} />
@@ -543,23 +543,23 @@ function Crystals({ t, b }: Pick<StageProps, "t" | "b">) {
         <rect x={38} y={37} width={0.7 * tick + 0.001} height={4} fill={AMP} stroke="none" />
       </Svg>
       <T x={8} y={24} size={3} anchor="start" weight={600} o={rowRc}>
-        阻容
+        RC
       </T>
       <T x={8} y={39} size={3} anchor="start" weight={600} o={rowX}>
-        晶振
+        Cristal
       </T>
       <T x={38 + barRc + 1.5} y={24} size={2.8} anchor="start" weight={600} color={VOLT} o={enter(t, b.rcw + 1.2, 0.4)}>
-        十几分钟
+        Más de 10 minutos
       </T>
       <T x={41.5} y={39} size={2.8} anchor="start" weight={600} color={AMP} o={enter(t, b.xdone, 0.4)}>
-        一两秒
+        1 o 2 segundos
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "振荡器与 555 定时器",
+  title: "Osciladores y el temporizador 555",
   timing,
   poster: 3.6,
   Stage,

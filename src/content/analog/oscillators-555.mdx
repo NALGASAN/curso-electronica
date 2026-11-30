@@ -2,120 +2,120 @@ import { Timer555Lab } from "@/widgets/analog/Timer555Lab"
 import { SchmittLab } from "@/widgets/analog/SchmittLab"
 import { Timer555Inside } from "@/widgets/analog/Timer555Inside"
 
-LED 要闪，蜂鸣器要响，单片机要有时钟才能一步步执行指令。这些都需要电路自己产生周期性的信号。干这件事的电路叫**振荡器**。
+Un LED que parpadea, un buzzer que suena y un microcontrolador que ejecuta instrucciones paso a paso necesitan que el circuito genere solo una señal periódica. El circuito que hace eso es un **oscilador**.
 
-## 振荡需要什么
+## Qué hace falta para oscilar
 
-三样东西凑齐，电路就会自己动起来：
+Con tres cosas, el circuito se pone en marcha solo:
 
-| 要素 | 作用 |
+| Elemento | Función |
 | --- | --- |
-| 放大 | 补充每一圈损失的能量 |
-| **正反馈** | 把输出送回输入，并且加强原来的变化 |
-| 定时元件 | RC、LC 或晶体，决定一圈要多久 |
+| Amplificación | repone la energía que se pierde en cada ciclo |
+| **Realimentación positiva** | devuelve la salida a la entrada y refuerza el cambio |
+| Elemento de temporización | RC, LC o cristal: define cuánto dura cada ciclo |
 
-负反馈让电路稳在一个点上，正反馈正好相反：一旦开始往某个方向变，就一路推到头。
+La realimentación negativa estabiliza el circuito en un punto; la positiva hace lo contrario: apenas empieza a cambiar en un sentido, lo lleva hasta el extremo.
 
-## 张弛振荡器：RC 加比较器
+## Oscilador de relajación: RC más comparador
 
-最容易理解的振荡器只用到两样学过的东西：RC 充放电和比较器。
+El oscilador más fácil de entender solo usa dos cosas que ya conocés: la carga y descarga RC y el comparador.
 
-电容通过电阻充电，电压慢慢爬升；爬到上门限，比较器翻转，电容改为放电；降到下门限，比较器翻回去，又开始充电。输出是方波，频率由 R 和 C 决定。这类靠「充到头就翻转」工作的电路叫**张弛振荡器**。
+El capacitor se carga por una resistencia y la tensión sube de a poco; cuando llega al umbral superior, el comparador conmuta y el capacitor pasa a descargarse; cuando baja al umbral inferior, el comparador vuelve a conmutar y empieza a cargarse de nuevo. La salida es una cuadrada cuya frecuencia la definen R y C. Los circuitos que funcionan así, "se carga hasta el límite y conmuta", son **osciladores de relajación**.
 
-## 555 定时器
+## El temporizador 555
 
-555 把张弛振荡器需要的零件做进了一颗 8 脚芯片：
+El 555 integra en un chip de 8 pines todo lo que necesita un oscilador de relajación:
 
-<Figure caption="555 内部的简化框图（省略了 4 脚复位和 5 脚控制电压）">
+<Figure caption="Diagrama en bloques simplificado del 555 (sin el pin 4 de reset ni el pin 5 de tensión de control)">
 <Timer555Inside />
 </Figure>
 
-| 内部零件 | 做什么 |
+| Parte interna | Qué hace |
 | --- | --- |
-| 三只 5 kΩ 电阻 | 把电源分成 1/3 和 2/3 两个参考电压 |
-| 比较器 A | 6 脚（阈值）高过 2/3 电源电压时，让输出变低 |
-| 比较器 B | 2 脚（触发）低于 1/3 电源电压时，让输出变高 |
-| RS 触发器 | 记住输出现在是高还是低 |
-| 放电管 | 输出为低时导通，把 7 脚（放电）接到地 |
+| Tres resistencias de 5 kΩ | dividen la alimentación en dos referencias: 1/3 y 2/3 |
+| Comparador A | si el pin 6 (umbral) supera 2/3 de la alimentación, pone la salida en bajo |
+| Comparador B | si el pin 2 (disparo) cae por debajo de 1/3 de la alimentación, pone la salida en alto |
+| Flip-flop RS | recuerda si la salida está en alto o en bajo |
+| Transistor de descarga | con la salida en bajo, conduce y conecta el pin 7 (descarga) a masa |
 
-接成**无稳态**电路（自己不停振荡）只要两只电阻一只电容：
+En modo **astable** (oscila solo, sin parar) alcanza con dos resistencias y un capacitor:
 
-1. 输出为高，放电管截止，C 经 $R_A + R_B$ 充电。
-2. 电容电压到 2/3 电源电压，输出变低，放电管导通。
-3. C 经 $R_B$ 向 7 脚放电。
-4. 降到 1/3 电源电压，输出变高，回到第 1 步。
+1. Con la salida en alto, el transistor de descarga no conduce y C se carga por $R_A + R_B$.
+2. Cuando la tensión del capacitor llega a 2/3 de la alimentación, la salida pasa a bajo y el transistor de descarga conduce.
+3. C se descarga por $R_B$ hacia el pin 7.
+4. Al bajar a 1/3 de la alimentación, la salida pasa a alto y se vuelve al paso 1.
 
-从 1/3 充到 2/3（或反过来）用的时间是 $RC \times \ln 2 \approx 0.693\,RC$，所以：
+Pasar de 1/3 a 2/3 (o al revés) lleva $RC \times \ln 2 \approx 0.693\,RC$, así que:
 
 $$
 f = \frac{1.44}{(R_A + 2R_B)\,C} \qquad D = \frac{R_A + R_B}{R_A + 2R_B}
 $$
 
-$D$ 是占空比，也就是高电平占一个周期的比例。
+$D$ es el ciclo de trabajo: la fracción del período en nivel alto.
 
-算例：$R_A$ = 10 kΩ、$R_B$ = 68 kΩ、C = 10 μF，$f$ = 1.44 ÷（146 kΩ × 10 μF）≈ 0.99 Hz，占空比 = 78 ÷ 146 ≈ 53%。
+Ejemplo: con $R_A$ = 10 kΩ, $R_B$ = 68 kΩ y C = 10 μF, $f$ = 1.44 ÷ (146 kΩ × 10 μF) ≈ 0.99 Hz, y el ciclo de trabajo = 78 ÷ 146 ≈ 53 %.
 
 <Timer555Lab />
 
-充电要经过两只电阻，放电只经过一只，所以高电平总比低电平长，占空比永远大于 50%。把 $R_B$ 调得远大于 $R_A$，可以逼近 50%。
+La carga pasa por dos resistencias y la descarga por una sola, así que el nivel alto siempre dura más que el bajo: el ciclo de trabajo siempre supera el 50 %. Con $R_B$ mucho mayor que $R_A$, se acerca al 50 %.
 
-555 的另一种接法是**单稳态**：触发一次，输出一个宽度为 $1.1\,RC$ 的脉冲，然后自己回到原状，用来做延时。
+El 555 también se puede conectar como **monoestable**: con un disparo, entrega un pulso de $1.1\,RC$ de ancho y vuelve solo al reposo. Sirve para hacer demoras.
 
-<Tip title="用 555 的几个细节">
-- 经典的 NE555 用 4.5–16 V 供电，输出能推 200 mA，高电平比电源低 1.5 V 左右。
-- 3.3 V 系统或者要省电，用 CMOS 版的 TLC555、LMC555，输出能接近电源电压（实验台按这种理想情况画）。
-- 4 脚（复位）接电源；5 脚（控制电压）不用时接一只 10 nF 电容到地。
+<Tip title="Detalles para usar el 555">
+- El NE555 clásico se alimenta con 4.5–16 V, su salida maneja 200 mA y el nivel alto queda unos 1.5 V por debajo de la alimentación.
+- En sistemas de 3.3 V o para ahorrar energía, usá las versiones CMOS, TLC555 o LMC555, cuya salida llega casi a la alimentación (el simulador dibuja este caso ideal).
+- El pin 4 (reset) va a la alimentación; el pin 5 (tensión de control), si no se usa, a masa con un capacitor de 10 nF.
 </Tip>
 
 <Quiz
-  question="555 无稳态电路里，只把电容 C 换成原来的 10 倍，输出会怎样？"
-  options={["频率变成 10 倍，占空比不变", "频率变成 1/10，占空比不变", "频率不变，占空比变大"]}
+  question="En un 555 astable, si solo cambiás el capacitor C por uno 10 veces mayor, ¿qué pasa con la salida?"
+  options={["La frecuencia se multiplica por 10 y el ciclo de trabajo no cambia", "La frecuencia baja a 1/10 y el ciclo de trabajo no cambia", "La frecuencia no cambia y el ciclo de trabajo aumenta"]}
   answer={1}
-  explain="充电和放电时间都和 C 成正比，周期变成 10 倍，频率变成 1/10。占空比只取决于两只电阻的比例。"
+  explain="Los tiempos de carga y descarga son proporcionales a C: el período se multiplica por 10 y la frecuencia baja a 1/10. El ciclo de trabajo solo depende de la relación entre las dos resistencias."
 />
 
-## 施密特触发器：迟滞
+## Disparador Schmitt: histéresis
 
-555 里有两个门限（1/3 和 2/3），而不是一个，这不是巧合。只有一个门限的比较器，遇到缓慢变化又带噪声的输入，会在门限附近来回翻转很多次。
+No es casualidad que el 555 tenga dos umbrales (1/3 y 2/3) y no uno. Un comparador con un solo umbral, ante una entrada lenta y con ruido, conmuta muchas veces de un lado a otro cerca del umbral.
 
-给比较器加一点正反馈，就有了两个门限：往上要越过高的那个才翻转，往下要低过低的那个才翻回。两个门限之间的距离叫**迟滞**。这种电路叫**施密特触发器**。
+Si al comparador le agregás un poco de realimentación positiva, aparecen dos umbrales: para conmutar hacia arriba hay que superar el alto, y para volver hay que bajar del bajo. La distancia entre los dos es la **histéresis**. Ese circuito es un **disparador Schmitt**.
 
 <SchmittLab />
 
-迟滞只要比噪声的峰峰值宽，毛刺就消失了。74HC14 里有六个带迟滞的反相器，把按键、光电传感器这类慢吞吞的信号整形成干净的方波；它外加一只电阻一只电容，就是一个最简单的张弛振荡器。
+Con una histéresis mayor que el ruido pico a pico, los rebotes desaparecen. El 74HC14 trae seis inversores con histéresis y convierte señales lentas, como las de pulsadores o sensores ópticos, en cuadradas limpias; con una resistencia y un capacitor externos, es el oscilador de relajación más simple.
 
-## 晶振：需要准的时候
+## Cristales: cuando hace falta precisión
 
-RC 振荡器的频率跟着电阻、电容的误差和温度走，偏差在百分之几。串口通信勉强够用，计时、USB、无线通信就不行了。
+La frecuencia de un oscilador RC depende de la tolerancia de las resistencias y capacitores y de la temperatura: el error es de varios por ciento. Para un puerto serie alcanza a duras penas; para medir tiempo, USB o comunicación inalámbrica, no.
 
-**石英晶体**是一片会机械振动的石英，振动频率由它的尺寸决定，极其稳定。精度用 **ppm**（百万分之一）表示。
+Un **cristal de cuarzo** es una lámina de cuarzo que vibra mecánicamente; la frecuencia la fija su tamaño y es estabilísima. La precisión se expresa en **ppm** (partes por millón).
 
-算例：±20 ppm 的晶体，一天 86400 秒最多偏 86400 × 20 ÷ 1000000 ≈ 1.7 秒。
+Ejemplo: un cristal de ±20 ppm, en un día de 86 400 segundos, se desvía como máximo 86 400 × 20 ÷ 1 000 000 ≈ 1.7 segundos.
 
-| 类型 | 典型精度 | 特点 |
+| Tipo | Precisión típica | Características |
 | --- | --- | --- |
-| RC 振荡器（555、单片机内部时钟） | 1%–5% | 便宜，不占地方 |
-| 陶瓷谐振器 | 约 0.5% | 比晶体便宜，起振快 |
-| 石英晶体 | ±10–50 ppm | 最常用的精确时钟 |
-| MEMS 振荡器 | ±10–50 ppm | 硅做的，耐震动，体积小 |
+| Oscilador RC (555, reloj interno del microcontrolador) | 1 %–5 % | barato, no ocupa lugar |
+| Resonador cerámico | alrededor de 0.5 % | más barato que un cristal, arranca rápido |
+| Cristal de cuarzo | ±10–50 ppm | el reloj preciso más usado |
+| Oscilador MEMS | ±10–50 ppm | de silicio, resistente a vibraciones, chico |
 
-<Tip title="用晶体的三件事">
-- 单片机主时钟常用 8 MHz、12 MHz、16 MHz；实时时钟用 32.768 kHz，它正好是 2 的 15 次方，对半分频 15 次得到 1 Hz。
-- 无源晶体的两个脚要各接一只**负载电容**到地，常见 10–22 pF。取值按数据手册给的负载电容 $C_L$ 算：$C \approx 2 \times (C_L - C_S)$，$C_S$ 是走线和引脚带来的杂散电容。$C_L$ = 12 pF、$C_S$ = 3 pF 时，取 18 pF。
-- 有源晶振自带振荡电路，接上电就输出方波，不用配电容。
+<Tip title="Tres cosas al usar un cristal">
+- Para el reloj principal de un microcontrolador son comunes 8 MHz, 12 MHz y 16 MHz; para un reloj de tiempo real, 32.768 kHz, que es 2 a la 15: dividiendo por dos 15 veces da 1 Hz.
+- Un cristal pasivo lleva un **capacitor de carga** de cada pin a masa, típicamente de 10 a 22 pF. Se calcula con la capacidad de carga $C_L$ de la hoja de datos: $C \approx 2 \times (C_L - C_S)$, donde $C_S$ es la capacidad parásita de pistas y pines. Con $C_L$ = 12 pF y $C_S$ = 3 pF, van de 18 pF.
+- Un oscilador de cristal activo trae su propio circuito: lo alimentás y sale una cuadrada, sin capacitores.
 </Tip>
 
 <Quiz
-  question="一块手表用 ±20 ppm 的 32.768 kHz 晶体计时，一个月（30 天）最多大约差多少？"
-  options={["约 5 秒", "约 52 秒", "约 9 分钟"]}
+  question="Un reloj usa un cristal de 32.768 kHz y ±20 ppm. ¿Cuánto puede desviarse como máximo en un mes (30 días)?"
+  options={["Unos 5 segundos", "Unos 52 segundos", "Unos 9 minutos"]}
   answer={1}
-  explain="30 天 = 2592000 秒，乘以百万分之二十约等于 52 秒。"
+  explain="30 días = 2 592 000 segundos; por 20 partes por millón dan unos 52 segundos."
 />
 
-## 小结
+## Resumen
 
-- 振荡 = 放大 + 正反馈 + 定时元件。
-- RC 充放电加上有两个门限的比较器，就是张弛振荡器；555 把它做成了一颗芯片。
-- 555 无稳态：$f = 1.44 / ((R_A + 2R_B)\,C)$，占空比 $(R_A + R_B) / (R_A + 2R_B)$，永远大于 50%。
-- 施密特触发器用迟滞对付缓慢、带噪声的输入。
-- RC 振荡器的精度是百分之几，晶体是几十 ppm；要准就用晶体，并配好负载电容。
+- Oscilar = amplificación + realimentación positiva + elemento de temporización.
+- Carga y descarga RC más un comparador con dos umbrales forman un oscilador de relajación; el 555 lo trae en un chip.
+- 555 astable: $f = 1.44 / ((R_A + 2R_B)\,C)$, ciclo de trabajo $(R_A + R_B) / (R_A + 2R_B)$, siempre mayor que 50 %.
+- El disparador Schmitt usa histéresis para manejar entradas lentas y con ruido.
+- Un oscilador RC tiene un error de varios por ciento; un cristal, de decenas de ppm. Si hace falta precisión, cristal con sus capacitores de carga bien elegidos.

@@ -37,26 +37,26 @@ export function OpampGainLab() {
   let note: React.ReactNode
   if (clipping) {
     tone = "bad"
-    note = `输出本该摆到 ±${formatSI(ideal, "V")}，可电源只有 ±5 V：超出的部分被削平了（削顶失真）。减小输入幅度，或者把增益调低。`
+    note = `La salida debería llegar a ±${formatSI(ideal, "V")}, pero la alimentación es de solo ±5 V: lo que se pasa queda aplanado (distorsión por recorte). Bajá la amplitud de entrada o la ganancia.`
   } else if (mode === "inv") {
     note =
       rf < rin ? (
         <>
-          增益 <Tex>{String.raw`= -\frac{R_f}{R_{\mathrm{in}}} = ${tex.num(sig(gain))}`}</Tex>：Rf 比 Rin 小，输出比输入还小。反相放大器也能当衰减器用。
+          Ganancia <Tex>{String.raw`= -\frac{R_f}{R_{\mathrm{in}}} = ${tex.num(sig(gain))}`}</Tex>: Rf es menor que Rin, así que la salida es menor que la entrada. Un inversor también sirve como atenuador.
         </>
       ) : (
         <>
-          增益 <Tex>{String.raw`= -\frac{R_f}{R_{\mathrm{in}}} = -\frac{${tex.si(rf, "Ω")}}{${tex.si(rin, "Ω")}} = ${tex.num(sig(gain))}`}</Tex>：输出是输入的 {sig(-gain)} 倍，而且上下颠倒。
+          Ganancia <Tex>{String.raw`= -\frac{R_f}{R_{\mathrm{in}}} = -\frac{${tex.si(rf, "Ω")}}{${tex.si(rin, "Ω")}} = ${tex.num(sig(gain))}`}</Tex>: la salida es {sig(-gain)} veces la entrada, y además invertida.
         </>
       )
   } else if (mode === "non") {
     note = (
       <>
-        增益 <Tex>{String.raw`= 1 + \frac{R_f}{R_{\mathrm{in}}} = 1 + \frac{${tex.si(rf, "Ω")}}{${tex.si(rin, "Ω")}} = ${tex.num(sig(gain))}`}</Tex>：输出和输入同相，增益最小也是 1。
+        Ganancia <Tex>{String.raw`= 1 + \frac{R_f}{R_{\mathrm{in}}} = 1 + \frac{${tex.si(rf, "Ω")}}{${tex.si(rin, "Ω")}} = ${tex.num(sig(gain))}`}</Tex>: la salida está en fase con la entrada, y la ganancia nunca es menor que 1.
       </>
     )
   } else {
-    note = "输出原样跟着输入走：增益是 1，不放大电压，只负责替信号源出电流。Rf 和 Rin 在这个电路里用不上。"
+    note = "La salida sigue a la entrada tal cual: ganancia 1; no amplifica tensión, solo entrega la corriente en lugar de la fuente de señal. Rf y Rin no se usan en este circuito."
   }
 
   const rfText = formatSI(rf, "Ω")
@@ -64,8 +64,8 @@ export function OpampGainLab() {
 
   return (
     <Lab
-      title="运放放大电路实验台"
-      hint="切换电路，调 Rf 和 Rin 改变增益；再把输入幅度加大，直到输出撞上电源轨。"
+      title="Simulador de amplificadores con operacional"
+      hint="Cambiá de circuito y ajustá Rf y Rin para cambiar la ganancia; después subí la amplitud de entrada hasta que la salida choque con los rieles."
       onReset={() => {
         setMode("inv")
         setRf(47e3)
@@ -81,7 +81,7 @@ export function OpampGainLab() {
            * Rin (90, 96): ends (60, 96) and (120, 96). Rf (180, 50): ends (150, 50) and (210, 50).
            * The two modes swap what sits on Rin's left end (40, 96) and on the + input (≈ 100–110, 124).
            */}
-          <Schematic width={300} height={170} label={mode === "inv" ? "反相放大电路" : mode === "non" ? "同相放大电路" : "电压跟随器"}>
+          <Schematic width={300} height={170} label={mode === "inv" ? "Amplificador inversor" : mode === "non" ? "Amplificador no inversor" : "Seguidor de tensión"}>
             <OpAmp x={180} y={110} />
             <Wire points={[[224, 110], [256, 110]]} />
             <Junction x={234} y={110} />
@@ -105,7 +105,7 @@ export function OpampGainLab() {
                 <Wire points={[[140, 124], [110, 124], [110, 134]]} />
                 <Ground x={110} y={134} />
                 <Label x={138} y={116} anchor="end" muted>
-                  虚地
+                  Masa virtual
                 </Label>
               </>
             ) : (
@@ -123,18 +123,18 @@ export function OpampGainLab() {
           </Schematic>
           <Plot
             height={230}
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)" }}
-            y={{ min: -7.5, max: 7.5, label: "电压 (V)", ticks: [-5, -2.5, 0, 2.5, 5] }}
+            x={{ min: 0, max: WINDOW, label: "tiempo (ms)" }}
+            y={{ min: -7.5, max: 7.5, label: "Tensión (V)", ticks: [-5, -2.5, 0, 2.5, 5] }}
             series={[
-              { points: input, label: "输入 Vin", color: trace.second, dashed: true },
-              { points: output, label: "输出 Vout", color: trace.voltage },
-              ...(clipping ? [{ points: wanted, label: "本该有的输出", color: trace.voltage, dashed: true, width: 1.25 }] : []),
+              { points: input, label: "Entrada Vin", color: trace.second, dashed: true },
+              { points: output, label: "Salida Vout", color: trace.voltage },
+              ...(clipping ? [{ points: wanted, label: "Salida ideal", color: trace.voltage, dashed: true, width: 1.25 }] : []),
               {
                 points: [
                   [0, RAIL],
                   [WINDOW, RAIL],
                 ],
-                label: "电源轨 ±5 V",
+                label: "Rieles ±5 V",
                 color: trace.ref,
                 dashed: true,
                 width: 1.25,
@@ -153,26 +153,26 @@ export function OpampGainLab() {
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="电路">
+        <ControlField label="Circuito">
           <Segmented
-            aria-label="电路类型"
+            aria-label="Tipo de circuito"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "inv", label: "反相" },
-              { value: "non", label: "同相" },
-              { value: "fol", label: "跟随" },
+              { value: "inv", label: "Inversor" },
+              { value: "non", label: "No inversor" },
+              { value: "fol", label: "Seguidor" },
             ]}
           />
         </ControlField>
-        <SliderField label="输入幅度（峰值）" value={amp} onChange={setAmp} min={0.1} max={3} step={0.1} unit="V" color={trace.second} />
-        <SliderField label="反馈电阻 Rf" value={rf} onChange={setRf} min={1e3} max={1e6} log snap="E12" unit="Ω" disabled={mode === "fol"} />
-        <SliderField label="输入电阻 Rin" value={rin} onChange={setRin} min={1e3} max={100e3} log snap="E12" unit="Ω" disabled={mode === "fol"} />
+        <SliderField label="Amplitud de entrada (pico)" value={amp} onChange={setAmp} min={0.1} max={3} step={0.1} unit="V" color={trace.second} />
+        <SliderField label="Resistencia de realimentación Rf" value={rf} onChange={setRf} min={1e3} max={1e6} log snap="E12" unit="Ω" disabled={mode === "fol"} />
+        <SliderField label="Resistencia de entrada Rin" value={rin} onChange={setRin} min={1e3} max={100e3} log snap="E12" unit="Ω" disabled={mode === "fol"} />
       </LabControls>
       <LabReadouts>
-        <Readout label="电压增益" value={`${sig(gain)} 倍`} sub={`${fixed(dbV(Math.abs(gain)), 1)} dB${gain < 0 ? "，反相" : ""}`} />
-        <Readout label="输出峰值" value={formatSI(peak, "V")} color={trace.voltage} sub={clipping ? `本该 ${formatSI(ideal, "V")}` : undefined} />
-        <Readout label="输入阻抗" value={mode === "inv" ? rinText : "极高"} sub={mode === "inv" ? "信号源要推动 Rin" : "信号直接进同相端"} />
+        <Readout label="Ganancia de tensión" value={`${sig(gain)} veces`} sub={`${fixed(dbV(Math.abs(gain)), 1)} dB${gain < 0 ? ", invertida" : ""}`} />
+        <Readout label="Salida pico" value={formatSI(peak, "V")} color={trace.voltage} sub={clipping ? `debería ser ${formatSI(ideal, "V")}` : undefined} />
+        <Readout label="Impedancia de entrada" value={mode === "inv" ? rinText : "Altísima"} sub={mode === "inv" ? "la fuente de señal tiene que mover Rin" : "la señal entra directo a la no inversora"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

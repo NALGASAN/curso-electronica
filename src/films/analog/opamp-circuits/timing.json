@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "有了虚短和虚断，只要两只电阻，就能搭出各种放大器。",
+   "text": "Con el cortocircuito virtual y la corriente de entrada nula, dos resistencias alcanzan para armar distintos amplificadores.",
    "start": 0.9,
    "end": 5.81
   },
   {
    "id": "inv",
-   "text": "先看反相放大器：信号经过一只电阻，接到反相端。",
+   "text": "Primero el inversor: la señal pasa por una resistencia hasta la entrada inversora.",
    "start": 6.51,
    "end": 11.45
   },
   {
    "id": "gnd",
-   "text": "同相端接地，虚短让反相端也成了零伏，叫虚地。",
+   "text": "La no inversora va a masa, y el cortocircuito virtual deja la inversora en cero volts: es una masa virtual.",
    "start": 12.05,
    "end": 16.45
   },
   {
    "id": "cur",
-   "text": "电流进不了运放，只好全部从反馈电阻流过。",
+   "text": "La corriente no puede entrar al operacional, así que pasa toda por la resistencia de realimentación.",
    "start": 17.05,
    "end": 20.33
   },
   {
    "id": "gain",
-   "text": "增益就是两只电阻的比值，带一个负号，输出是倒过来的。",
+   "text": "La ganancia es la relación entre las dos resistencias, con signo negativo: la salida queda invertida.",
    "start": 21.03,
    "end": 26.2
   },
   {
    "id": "non",
-   "text": "同相放大器，信号从同相端直接进去。",
+   "text": "En el no inversor, la señal entra directo por la entrada no inversora.",
    "start": 27.0,
    "end": 30.48
   },
   {
    "id": "same",
-   "text": "同样两只电阻，增益是五点七倍，输出和输入同相。",
+   "text": "Con las mismas dos resistencias, la ganancia es 5.7 y la salida está en fase con la entrada.",
    "start": 31.08,
    "end": 35.52
   },
   {
    "id": "clip",
-   "text": "输入再大一点，输出碰到电源，波形就被削平了。",
+   "text": "Con un poco más de entrada, la salida toca la alimentación y la forma de onda se recorta.",
    "start": 36.32,
    "end": 40.33
   },
   {
    "id": "gbw",
-   "text": "运放也有极限：增益越高，能放大的频率越低。",
+   "text": "El operacional también tiene límites: a más ganancia, menor la frecuencia que puede amplificar.",
    "start": 41.13,
    "end": 45.91
   },
   {
    "id": "outro",
-   "text": "下面试试：改动两只电阻，看增益怎么变。",
+   "text": "Abajo, cambiá las dos resistencias y mirá cómo cambia la ganancia.",
    "start": 46.71,
    "end": 50.14
   }
@@ -97,52 +97,52 @@
   {
    "start": 0.9,
    "end": 5.81,
-   "text": "有了虚短和虚断，只要两只电阻，就能搭出各种放大器。"
+   "text": "Con el cortocircuito virtual y la corriente de entrada nula, dos resistencias alcanzan para armar distintos amplificadores."
   },
   {
    "start": 6.51,
    "end": 11.45,
-   "text": "先看反相放大器：信号经过一只电阻，接到反相端。"
+   "text": "Primero el inversor: la señal pasa por una resistencia hasta la entrada inversora."
   },
   {
    "start": 12.05,
    "end": 16.45,
-   "text": "同相端接地，虚短让反相端也成了零伏，叫虚地。"
+   "text": "La no inversora va a masa, y el cortocircuito virtual deja la inversora en cero volts: es una masa virtual."
   },
   {
    "start": 17.05,
    "end": 20.33,
-   "text": "电流进不了运放，只好全部从反馈电阻流过。"
+   "text": "La corriente no puede entrar al operacional, así que pasa toda por la resistencia de realimentación."
   },
   {
    "start": 21.03,
    "end": 26.2,
-   "text": "增益就是两只电阻的比值，带一个负号，输出是倒过来的。"
+   "text": "La ganancia es la relación entre las dos resistencias, con signo negativo: la salida queda invertida."
   },
   {
    "start": 27.0,
    "end": 30.48,
-   "text": "同相放大器，信号从同相端直接进去。"
+   "text": "En el no inversor, la señal entra directo por la entrada no inversora."
   },
   {
    "start": 31.08,
    "end": 35.52,
-   "text": "同样两只电阻，增益是 5.7 倍，输出和输入同相。"
+   "text": "Con las mismas dos resistencias, la ganancia es 5.7 y la salida está en fase con la entrada."
   },
   {
    "start": 36.32,
    "end": 40.33,
-   "text": "输入再大一点，输出碰到电源，波形就被削平了。"
+   "text": "Con un poco más de entrada, la salida toca la alimentación y la forma de onda se recorta."
   },
   {
    "start": 41.13,
    "end": 45.91,
-   "text": "运放也有极限：增益越高，能放大的频率越低。"
+   "text": "El operacional también tiene límites: a más ganancia, menor la frecuencia que puede amplificar."
   },
   {
    "start": 46.71,
    "end": 50.14,
-   "text": "下面试试：改动两只电阻，看增益怎么变。"
+   "text": "Abajo, cambiá las dos resistencias y mirá cómo cambia la ganancia."
   }
  ]
 }
