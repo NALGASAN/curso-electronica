@@ -7,12 +7,12 @@
   "lines": [
     {
       "id": "intro",
-      "text": "这一课讲电磁波：信号离开导线以后，在空中是怎么走的。",
+      "text": "Esta lección trata las ondas electromagnéticas: cómo viaja la señal por el aire cuando deja el cable.",
       "gapAfter": 0.6
     },
     {
       "id": "shake",
-      "text": "电流来回变化，能量就被甩出去，变成电磁波。",
+      "text": "Si la corriente va y viene, la energía sale despedida y se vuelve onda electromagnética.",
       "gapAfter": 0.7,
       "beats": {
         "shk": "来回变化",
@@ -22,7 +22,7 @@
     },
     {
       "id": "light",
-      "text": "电磁波跑得很快，每秒三十万公里，就是光速。",
+      "text": "Viaja muy rápido, trescientos mil kilómetros por segundo: la velocidad de la luz.",
       "caption": "电磁波跑得很快，每秒 30 万公里，就是光速。",
       "gapAfter": 0.7,
       "beats": {
@@ -32,7 +32,7 @@
     },
     {
       "id": "wl",
-      "text": "振荡一次走过的距离，叫波长。频率越高，波长越短。",
+      "text": "Lo que avanza en una oscilación es la longitud de onda. A más frecuencia, menos longitud de onda.",
       "gapAfter": 0.8,
       "beats": {
         "wlen": "波长",
@@ -42,7 +42,7 @@
     },
     {
       "id": "calc",
-      "text": "二点四五吉赫的无线网，波长只有十二点二厘米。",
+      "text": "El Wi-Fi de 2.45 GHz tiene una longitud de onda de apenas 12.2 centímetros.",
       "caption": "2.45 GHz 的无线网，波长只有 12.2 厘米。",
       "gapAfter": 0.8,
       "beats": {
@@ -52,7 +52,7 @@
     },
     {
       "id": "size",
-      "text": "天线要和波长差不多大：中波电台是铁塔，二点四吉赫只要三厘米。",
+      "text": "La antena mide parecido a la longitud de onda: en AM es una torre; a 2.4 GHz, tres centímetros.",
       "caption": "天线要和波长差不多大：中波电台是铁塔，2.4 GHz 只要 3 厘米。",
       "gapAfter": 0.8,
       "beats": {
@@ -62,7 +62,7 @@
     },
     {
       "id": "bands",
-      "text": "天上的频率，被分成了一段一段，各有各的用处。",
+      "text": "Las frecuencias del aire están divididas en tramos, cada uno con su uso.",
       "gapAfter": 0.8,
       "beats": {
         "seg": "一段一段"
@@ -70,7 +70,7 @@
     },
     {
       "id": "trade",
-      "text": "频率低，绕得远、能穿墙；频率高，速率快，但怕遮挡。",
+      "text": "Frecuencia baja: llega lejos y atraviesa paredes. Alta: más velocidad, pero sufre los obstáculos.",
       "gapAfter": 0.8,
       "beats": {
         "low": "频率低",
@@ -82,7 +82,7 @@
     },
     {
       "id": "ism",
-      "text": "还有一些免执照的频段：四百三十三兆赫，和二点四吉赫。",
+      "text": "También hay bandas sin licencia, como 433 MHz y 2.4 GHz.",
       "caption": "还有一些免执照的频段：433 MHz，和 2.4 GHz。",
       "gapAfter": 0.7,
       "beats": {
@@ -93,7 +93,7 @@
     },
     {
       "id": "outro",
-      "text": "下面拖动频率滑块，看看波长怎么变。",
+      "text": "Abajo, mové la frecuencia y mirá cómo cambia la longitud de onda.",
       "beats": {
         "drag": "拖动"
       }
@@ -311,5 +311,6 @@
       "dur": 1.1,
       "bright": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

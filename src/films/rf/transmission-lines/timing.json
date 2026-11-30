@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "频率高了，一根导线不再只是连接，而是一条传输线。",
+   "text": "A alta frecuencia, un cable ya no solo une: es una línea de transmisión.",
    "start": 0.9,
    "end": 5.72
   },
   {
    "id": "delay",
-   "text": "二点四吉赫的信号，在六厘米的走线上，同时有波峰和波谷。",
+   "text": "Una señal de 2.4 GHz, en una pista de seis centímetros, tiene a la vez una cresta y un valle.",
    "start": 6.32,
    "end": 12.17
   },
   {
    "id": "z0",
-   "text": "波前进时，电压和电流有固定的比值，叫特征阻抗。",
+   "text": "Mientras la onda avanza, tensión y corriente guardan una relación fija: la impedancia característica.",
    "start": 12.97,
    "end": 18.62
   },
   {
    "id": "fifty",
-   "text": "射频最常用五十欧，它是损耗和功率之间的折中。",
+   "text": "En RF lo más común es cincuenta ohms, un compromiso entre pérdida y potencia.",
    "start": 19.42,
    "end": 23.78
   },
   {
    "id": "refl",
-   "text": "走到终点，负载和线对不上，多出来的部分就掉头反射。",
+   "text": "Si al final la carga no coincide con la línea, lo que sobra se da vuelta y se refleja.",
    "start": 24.58,
    "end": 29.67
   },
   {
    "id": "cases",
-   "text": "负载等于五十欧，波全被吸收；开路原样弹回，短路倒着弹回。",
+   "text": "Con cincuenta ohms se absorbe todo; en abierto rebota igual, en corto rebota invertida.",
    "start": 30.47,
    "end": 36.51
   },
   {
    "id": "gamma",
-   "text": "五十欧的线接一百五十欧，四分之一的功率被反射。",
+   "text": "Una línea de cincuenta ohms con ciento cincuenta ohms de carga refleja un cuarto de la potencia.",
    "start": 37.31,
    "end": 42.05
   },
   {
    "id": "three",
-   "text": "这件事有三种说法：反射系数、驻波比、回波损耗。",
+   "text": "Hay tres formas de decirlo: coeficiente de reflexión, ROE y pérdida de retorno.",
    "start": 42.85,
    "end": 47.63
   },
   {
    "id": "net",
-   "text": "天线的阻抗对不上时，中间插一个匹配网络，把它调回来。",
+   "text": "Si la impedancia de la antena no coincide, se intercala una red de adaptación que la corrige.",
    "start": 48.43,
    "end": 52.99
   },
   {
    "id": "outro",
-   "text": "下面拖动负载阻抗，亲眼看反射怎么变。",
+   "text": "Abajo, mové la impedancia de carga y mirá cómo cambia la reflexión.",
    "start": 53.69,
    "end": 56.92
   }
@@ -97,52 +97,52 @@
   {
    "start": 0.9,
    "end": 5.72,
-   "text": "频率高了，一根导线不再只是连接，而是一条传输线。"
+   "text": "A alta frecuencia, un cable ya no solo une: es una línea de transmisión."
   },
   {
    "start": 6.32,
    "end": 12.17,
-   "text": "2.4 GHz 的信号，在 6 厘米的走线上，同时有波峰和波谷。"
+   "text": "Una señal de 2.4 GHz, en una pista de seis centímetros, tiene a la vez una cresta y un valle."
   },
   {
    "start": 12.97,
    "end": 18.62,
-   "text": "波前进时，电压和电流有固定的比值，叫特征阻抗。"
+   "text": "Mientras la onda avanza, tensión y corriente guardan una relación fija: la impedancia característica."
   },
   {
    "start": 19.42,
    "end": 23.78,
-   "text": "射频最常用 50 Ω，它是损耗和功率之间的折中。"
+   "text": "En RF lo más común es cincuenta ohms, un compromiso entre pérdida y potencia."
   },
   {
    "start": 24.58,
    "end": 29.67,
-   "text": "走到终点，负载和线对不上，多出来的部分就掉头反射。"
+   "text": "Si al final la carga no coincide con la línea, lo que sobra se da vuelta y se refleja."
   },
   {
    "start": 30.47,
    "end": 36.51,
-   "text": "负载等于 50 Ω，波全被吸收；开路原样弹回，短路倒着弹回。"
+   "text": "Con cincuenta ohms se absorbe todo; en abierto rebota igual, en corto rebota invertida."
   },
   {
    "start": 37.31,
    "end": 42.05,
-   "text": "50 Ω 的线接 150 Ω，四分之一的功率被反射。"
+   "text": "Una línea de cincuenta ohms con ciento cincuenta ohms de carga refleja un cuarto de la potencia."
   },
   {
    "start": 42.85,
    "end": 47.63,
-   "text": "这件事有三种说法：反射系数、驻波比、回波损耗。"
+   "text": "Hay tres formas de decirlo: coeficiente de reflexión, ROE y pérdida de retorno."
   },
   {
    "start": 48.43,
    "end": 52.99,
-   "text": "天线的阻抗对不上时，中间插一个匹配网络，把它调回来。"
+   "text": "Si la impedancia de la antena no coincide, se intercala una red de adaptación que la corrige."
   },
   {
    "start": 53.69,
    "end": 56.92,
-   "text": "下面拖动负载阻抗，亲眼看反射怎么变。"
+   "text": "Abajo, mové la impedancia de carga y mirá cómo cambia la reflexión."
   }
  ]
 }

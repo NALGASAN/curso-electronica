@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "这一课讲电磁波：信号离开导线以后，在空中是怎么走的。",
+   "text": "Esta lección trata las ondas electromagnéticas: cómo viaja la señal por el aire cuando deja el cable.",
    "start": 0.9,
    "end": 6.27
   },
   {
    "id": "shake",
-   "text": "电流来回变化，能量就被甩出去，变成电磁波。",
+   "text": "Si la corriente va y viene, la energía sale despedida y se vuelve onda electromagnética.",
    "start": 6.87,
    "end": 11.57
   },
   {
    "id": "light",
-   "text": "电磁波跑得很快，每秒三十万公里，就是光速。",
+   "text": "Viaja muy rápido, trescientos mil kilómetros por segundo: la velocidad de la luz.",
    "start": 12.27,
    "end": 16.18
   },
   {
    "id": "wl",
-   "text": "振荡一次走过的距离，叫波长。频率越高，波长越短。",
+   "text": "Lo que avanza en una oscilación es la longitud de onda. A más frecuencia, menos longitud de onda.",
    "start": 16.88,
    "end": 22.26
   },
   {
    "id": "calc",
-   "text": "二点四五吉赫的无线网，波长只有十二点二厘米。",
+   "text": "El Wi-Fi de 2.45 GHz tiene una longitud de onda de apenas 12.2 centímetros.",
    "start": 23.06,
    "end": 27.27
   },
   {
    "id": "size",
-   "text": "天线要和波长差不多大：中波电台是铁塔，二点四吉赫只要三厘米。",
+   "text": "La antena mide parecido a la longitud de onda: en AM es una torre; a 2.4 GHz, tres centímetros.",
    "start": 28.07,
    "end": 33.89
   },
   {
    "id": "bands",
-   "text": "天上的频率，被分成了一段一段，各有各的用处。",
+   "text": "Las frecuencias del aire están divididas en tramos, cada uno con su uso.",
    "start": 34.69,
    "end": 38.77
   },
   {
    "id": "trade",
-   "text": "频率低，绕得远、能穿墙；频率高，速率快，但怕遮挡。",
+   "text": "Frecuencia baja: llega lejos y atraviesa paredes. Alta: más velocidad, pero sufre los obstáculos.",
    "start": 39.57,
    "end": 45.06
   },
   {
    "id": "ism",
-   "text": "还有一些免执照的频段：四百三十三兆赫，和二点四吉赫。",
+   "text": "También hay bandas sin licencia, como 433 MHz y 2.4 GHz.",
    "start": 45.86,
    "end": 51.18
   },
   {
    "id": "outro",
-   "text": "下面拖动频率滑块，看看波长怎么变。",
+   "text": "Abajo, mové la frecuencia y mirá cómo cambia la longitud de onda.",
    "start": 51.88,
    "end": 54.86
   }
@@ -100,57 +100,52 @@
   {
    "start": 0.9,
    "end": 6.27,
-   "text": "这一课讲电磁波：信号离开导线以后，在空中是怎么走的。"
+   "text": "Esta lección trata las ondas electromagnéticas: cómo viaja la señal por el aire cuando deja el cable."
   },
   {
    "start": 6.87,
    "end": 11.57,
-   "text": "电流来回变化，能量就被甩出去，变成电磁波。"
+   "text": "Si la corriente va y viene, la energía sale despedida y se vuelve onda electromagnética."
   },
   {
    "start": 12.27,
    "end": 16.18,
-   "text": "电磁波跑得很快，每秒 30 万公里，就是光速。"
+   "text": "Viaja muy rápido, trescientos mil kilómetros por segundo: la velocidad de la luz."
   },
   {
    "start": 16.88,
-   "end": 19.38,
-   "text": "振荡一次走过的距离，叫波长。"
-  },
-  {
-   "start": 20.3,
    "end": 22.26,
-   "text": "频率越高，波长越短。"
+   "text": "Lo que avanza en una oscilación es la longitud de onda. A más frecuencia, menos longitud de onda."
   },
   {
    "start": 23.06,
    "end": 27.27,
-   "text": "2.45 GHz 的无线网，波长只有 12.2 厘米。"
+   "text": "El Wi-Fi de 2.45 GHz tiene una longitud de onda de apenas 12.2 centímetros."
   },
   {
    "start": 28.07,
    "end": 33.89,
-   "text": "天线要和波长差不多大：中波电台是铁塔，2.4 GHz 只要 3 厘米。"
+   "text": "La antena mide parecido a la longitud de onda: en AM es una torre; a 2.4 GHz, tres centímetros."
   },
   {
    "start": 34.69,
    "end": 38.77,
-   "text": "天上的频率，被分成了一段一段，各有各的用处。"
+   "text": "Las frecuencias del aire están divididas en tramos, cada uno con su uso."
   },
   {
    "start": 39.57,
    "end": 45.06,
-   "text": "频率低，绕得远、能穿墙；频率高，速率快，但怕遮挡。"
+   "text": "Frecuencia baja: llega lejos y atraviesa paredes. Alta: más velocidad, pero sufre los obstáculos."
   },
   {
    "start": 45.86,
    "end": 51.18,
-   "text": "还有一些免执照的频段：433 MHz，和 2.4 GHz。"
+   "text": "También hay bandas sin licencia, como 433 MHz y 2.4 GHz."
   },
   {
    "start": 51.88,
    "end": 54.86,
-   "text": "下面拖动频率滑块，看看波长怎么变。"
+   "text": "Abajo, mové la frecuencia y mirá cómo cambia la longitud de onda."
   }
  ]
 }

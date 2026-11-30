@@ -1,136 +1,136 @@
 import { LinkBudgetLab } from "@/widgets/rf/LinkBudgetLab"
 
-「这个模块能传多远？」是无线设计里被问得最多的问题。答案不靠猜，靠一张加减法的账单：发射多少功率，路上损耗多少，接收机至少需要多少。这张账单叫**链路预算**。算明白它，也就明白了为什么 LoRa 远而慢、Wi-Fi 近而快。
+«¿Hasta dónde llega este módulo?» es la pregunta más común en diseño inalámbrico. La respuesta no se adivina: sale de una cuenta de sumas y restas con cuánta potencia se transmite, cuánto se pierde en el camino y cuánto necesita como mínimo el receptor. Esa cuenta se llama **balance de enlace**. Si la entendés, también entendés por qué LoRa llega lejos y lento, y el Wi-Fi cerca y rápido.
 
-## 用 dBm 记功率
+## La potencia en dBm
 
-发射机输出零点几瓦，接收机收到的常常不到一百亿分之一瓦。跨度这么大，只能用分贝。**dBm** 是以 1 mW 为基准的功率：
+Un transmisor entrega unas décimas de watt y el receptor muchas veces recibe menos de una diez milmillonésima de watt. Con un rango así, solo sirven los decibeles. El **dBm** es la potencia referida a 1 mW:
 
 $$
 P_{\text{dBm}} = 10 \log_{10} \frac{P}{1\ \text{mW}}
 $$
 
-| dBm | 功率 | 哪里见得到 |
+| dBm | Potencia | Dónde aparece |
 | --- | --- | --- |
-| 30 | 1 W | 对讲机 |
-| 20 | 100 mW | Wi-Fi 路由器、LoRa 模块 |
-| 10 | 10 mW | 433 MHz 遥控器 |
-| 0 | 1 mW | 蓝牙 BLE 的常用发射功率 |
-| −30 | 1 μW | 紧挨着路由器时收到的 Wi-Fi |
-| −95 | 约 0.3 pW | BLE 接收机的极限 |
+| 30 | 1 W | Handy |
+| 20 | 100 mW | Router Wi-Fi, módulo LoRa |
+| 10 | 10 mW | Control remoto de 433 MHz |
+| 0 | 1 mW | Potencia típica de Bluetooth BLE |
+| −30 | 1 μW | Wi-Fi recibido pegado al router |
+| −95 | Unos 0.3 pW | Límite de un receptor BLE |
 
-记两条就够：加 3 dB 功率翻倍，加 10 dB 功率乘 10。比如 17 dBm = 20 − 3，是 100 mW 的一半，50 mW。
+Alcanza con recordar dos cosas: +3 dB duplica la potencia, +10 dB la multiplica por 10. Por ejemplo, 17 dBm = 20 − 3: la mitad de 100 mW, 50 mW.
 
-## 一张账单
+## Una sola cuenta
 
-用了 dB，增益和损耗全变成加减法：
+En dB, las ganancias y las pérdidas se vuelven sumas y restas:
 
 $$
-P_{\text{收}} = P_{\text{发}} + G_{\text{发}} + G_{\text{收}} - L_{\text{路径}} - L_{\text{其他}}
+P_{\text{rx}} = P_{\text{tx}} + G_{\text{tx}} + G_{\text{rx}} - L_{\text{camino}} - L_{\text{otras}}
 $$
 
-- $P_{\text{发}}$：发射功率（dBm）。
-- $G_{\text{发}}$、$G_{\text{收}}$：两端天线的增益（dBi）。
-- $L_{\text{路径}}$：电磁波在空间里扩散造成的损耗。
-- $L_{\text{其他}}$：墙、人体、馈线、匹配不良。
+- $P_{\text{tx}}$: potencia de transmisión (dBm).
+- $G_{\text{tx}}$, $G_{\text{rx}}$: ganancia de cada antena (dBi).
+- $L_{\text{camino}}$: la pérdida porque la onda se dispersa en el espacio.
+- $L_{\text{otras}}$: paredes, personas, cables, mala adaptación.
 
-发射功率加发射天线增益叫 **EIRP**（等效全向辐射功率）。法规限制的就是它，所以不能靠换大天线无限加码。
+La potencia de transmisión más la ganancia de la antena transmisora es la **PIRE** (potencia isótropa radiada equivalente, EIRP en inglés). Es lo que limita la reglamentación, así que no se puede seguir subiendo con antenas más grandes.
 
-## 路径损耗
+## Pérdida de trayecto
 
-波离开天线后向四周扩散，同样的功率摊在越来越大的球面上。没有任何遮挡时的损耗叫**自由空间路径损耗**（FSPL）：
+Cuando la onda deja la antena se reparte hacia todos lados: la misma potencia se distribuye sobre una esfera cada vez más grande. Sin ningún obstáculo, esa pérdida es la **pérdida en espacio libre** (FSPL):
 
 $$
 L_{\text{FSPL}} = 20 \log_{10} d_{\text{km}} + 20 \log_{10} f_{\text{MHz}} + 32.44\ \text{dB}
 $$
 
-算一个：2.4 GHz、10 m（0.01 km），
+Ejemplo: 2.4 GHz a 10 m (0.01 km),
 
 $$
 L = 20 \log_{10} 0.01 + 20 \log_{10} 2400 + 32.44 = -40 + 67.6 + 32.44 \approx 60\ \text{dB}
 $$
 
-才 10 m，功率就只剩百万分之一。之后**距离每翻一倍，多损耗 6 dB**；每远 10 倍，多 20 dB。
+A solo 10 m queda una millonésima de la potencia. Desde ahí, **cada vez que se duplica la distancia, se pierden 6 dB más**; cada vez que se multiplica por 10, 20 dB más.
 
-公式里频率越高损耗越大，433 MHz 比 2.4 GHz 少约 15 dB。原因不是空气吸收了高频，而是同样增益的天线，频率越高尺寸越小，能「捞」到的面积也越小。
+En la fórmula, a más frecuencia, más pérdida: 433 MHz pierde unos 15 dB menos que 2.4 GHz. No es que el aire absorba la alta frecuencia: con la misma ganancia, la antena de alta frecuencia es más chica y «junta» menos área.
 
-现实比自由空间差。2.4 GHz 下的典型量级：木门和石膏板墙 3–5 dB，砖墙 6–10 dB，混凝土承重墙和楼板 10–20 dB。
+La realidad es peor que el espacio libre. Órdenes de magnitud típicos a 2.4 GHz: puerta de madera y pared de durlock, 3–5 dB; pared de ladrillo, 6–10 dB; muro portante de hormigón y losa, 10–20 dB.
 
-## 接收机能听到多弱
+## ¿Qué tan débil puede escuchar el receptor?
 
-接收机能正确解调的最小功率叫**接收灵敏度**。它的底是热噪声：室温下每 1 Hz 带宽有 −174 dBm，谁也躲不掉。
+La mínima potencia con la que el receptor demodula bien es la **sensibilidad**. Su piso es el ruido térmico: a temperatura ambiente hay −174 dBm por cada hertz de ancho de banda, y nadie se salva.
 
 $$
-\text{灵敏度} = -174 + 10 \log_{10} B + NF + SNR_{\text{需要}}
+\text{sensibilidad} = -174 + 10 \log_{10} B + NF + SNR_{\text{req}}
 $$
 
-$B$ 是带宽（Hz）；$NF$ 是**噪声系数**，接收机自己添的噪声，一般 5–8 dB；最后一项是这种调制方式解调时需要的信噪比。前三项加起来叫**噪声底**。
+$B$ es el ancho de banda (Hz); $NF$ es la **figura de ruido**, el ruido que agrega el propio receptor, en general 5–8 dB; el último término es la relación señal/ruido que necesita esa modulación para demodular. Los tres primeros juntos forman el **piso de ruido**.
 
-| 技术 | 带宽 | $10 \log_{10} B$ | $NF$ | 需要的信噪比 | 灵敏度 |
+| Tecnología | Ancho de banda | $10 \log_{10} B$ | $NF$ | Señal/ruido requerida | Sensibilidad |
 | --- | --- | --- | --- | --- | --- |
-| Wi-Fi（64-QAM） | 20 MHz | 73 dB | 6 dB | 约 20 dB | 约 −75 dBm |
-| 蓝牙 BLE | 1 MHz | 60 dB | 6 dB | 约 13 dB | 约 −95 dBm |
-| LoRa SF12 | 125 kHz | 51 dB | 6 dB | −20 dB | 约 −137 dBm |
+| Wi-Fi (64-QAM) | 20 MHz | 73 dB | 6 dB | Unos 20 dB | Unos −75 dBm |
+| Bluetooth BLE | 1 MHz | 60 dB | 6 dB | Unos 13 dB | Unos −95 dBm |
+| LoRa SF12 | 125 kHz | 51 dB | 6 dB | −20 dB | Unos −137 dBm |
 
-这张表就是「远而慢、近而快」的原因。Wi-Fi 带宽大、调制密，进来的噪声多，要求的信噪比又高，只能在近处工作，换来上百 Mbit/s。LoRa 带宽窄，再靠扩频把信号从噪声底下 20 dB 的地方捞出来，灵敏度比 Wi-Fi 高 60 dB，相当于自由空间里远 1000 倍，代价是速率只有约 0.3 kbit/s。
+Esta tabla explica lo de «lejos y lento, cerca y rápido». El Wi-Fi tiene mucho ancho de banda y una modulación densa: entra mucho ruido y además pide alta señal/ruido, así que solo funciona cerca, a cambio de cientos de Mbit/s. LoRa usa poco ancho de banda y, con espectro ensanchado, rescata la señal 20 dB por debajo del piso de ruido: es 60 dB más sensible que el Wi-Fi, como llegar 1000 veces más lejos en espacio libre, a cambio de apenas unos 0.3 kbit/s.
 
-## 算一条链路
+## Calcular un enlace
 
-接收功率减去灵敏度，剩下的叫**链路余量**。
+La potencia recibida menos la sensibilidad es el **margen del enlace**.
 
 <LinkBudgetLab />
 
-初始状态是一对 BLE 设备：0 dBm 发射，板载天线 0 dBi，相距 10 m。接收功率是 0 − 60 = −60 dBm，比 −95 dBm 的灵敏度高出 35 dB。把额外损耗拖到 30 dB（隔两堵承重墙），余量只剩 5 dB。
+El estado inicial es un par de equipos BLE: 0 dBm de transmisión, antenas de placa de 0 dBi, a 10 m. La potencia recibida es 0 − 60 = −60 dBm, 35 dB por encima de la sensibilidad de −95 dBm. Llevá las pérdidas extra a 30 dB (dos muros portantes) y el margen queda en 5 dB.
 
-余量不能用到 0。室内到处是反射，几路信号叠加，在某些位置会互相抵消，瞬间掉 10–20 dB，这叫**衰落**。设计时至少留 10 dB 的衰落余量，要求可靠就留 20 dB。
+El margen no se puede gastar hasta 0. Adentro hay reflexiones por todos lados: varias señales se suman y en algunos puntos se anulan, con caídas instantáneas de 10–20 dB; eso es el **desvanecimiento** (fading). Al diseñar, dejá al menos 10 dB de margen de desvanecimiento, y 20 dB si necesitás confiabilidad.
 
 <Quiz
-  question="一条链路在 100 m 处余量刚好是 0。把收发天线各换成增益高 3 dB 的，自由空间里理论上能传多远？"
-  options={["约 130 m", "约 200 m", "约 400 m"]}
+  question="Un enlace tiene margen 0 a 100 m. Si cambiás las dos antenas por otras de 3 dB más de ganancia, ¿hasta dónde llega en espacio libre, en teoría?"
+  options={["Unos 130 m", "Unos 200 m", "Unos 400 m"]}
   answer={1}
-  explain="两端一共多了 6 dB。自由空间里每 6 dB 对应距离翻一倍，所以是 200 m。"
+  explain="Entre las dos puntas suman 6 dB. En espacio libre, cada 6 dB se duplica la distancia: 200 m."
 />
 
-## 常见无线技术怎么选
+## Cómo elegir la tecnología inalámbrica
 
-| 技术 | 频段 | 速率 | 距离 | 功耗 | 典型用途 |
+| Tecnología | Banda | Velocidad | Alcance | Consumo | Uso típico |
 | --- | --- | --- | --- | --- | --- |
-| Wi-Fi | 2.4、5、6 GHz | 几十 Mbit/s 到几 Gbit/s | 室内几十米 | 高 | 上网、视频、摄像头 |
-| 蓝牙 BLE | 2.4 GHz | 125 kbit/s–2 Mbit/s | 10–100 m | 很低 | 手环、耳机、连手机 |
-| Zigbee、Thread | 2.4 GHz | 250 kbit/s | 10–100 m，可多跳组网 | 低 | 智能家居 |
-| LoRa | 433、470、868、915 MHz | 0.3–50 kbit/s | 城区几公里，空旷处十几公里 | 低 | 抄表、农业、园区传感 |
-| NB-IoT | 运营商频段 | 几十 kbit/s | 有基站就行 | 低 | 水表、烟感 |
-| LTE Cat.1 | 运营商频段 | 上行 5、下行 10 Mbit/s | 有基站就行 | 中 | 共享单车、POS 机 |
-| NFC、高频 RFID | 13.56 MHz | 106–424 kbit/s | 几厘米 | 标签不用电池 | 支付、门禁 |
-| UWB | 6.5、8 GHz | 6.8 Mbit/s | 几十米 | 中 | 厘米级测距、数字车钥匙 |
-| 433 MHz 遥控 | 433.92 MHz | 几 kbit/s | 几十到上百米 | 极低 | 车库门、门铃 |
+| Wi-Fi | 2.4, 5, 6 GHz | Decenas de Mbit/s a varios Gbit/s | Decenas de metros en interior | Alto | Internet, video, cámaras |
+| Bluetooth BLE | 2.4 GHz | 125 kbit/s–2 Mbit/s | 10–100 m | Muy bajo | Pulseras, auriculares, conexión al celular |
+| Zigbee, Thread | 2.4 GHz | 250 kbit/s | 10–100 m, malla de varios saltos | Bajo | Domótica |
+| LoRa | 433, 470, 868, 915 MHz | 0.3–50 kbit/s | Kilómetros en ciudad, más de diez en campo abierto | Bajo | Medidores, agro, sensores de predio |
+| NB-IoT | Bandas del operador | Decenas de kbit/s | Donde haya antena | Bajo | Medidores de agua, detectores de humo |
+| LTE Cat.1 | Bandas del operador | 5 Mbit/s subida, 10 bajada | Donde haya antena | Medio | Bicicletas compartidas, posnet |
+| NFC, RFID de HF | 13.56 MHz | 106–424 kbit/s | Centímetros | La etiqueta no lleva batería | Pagos, control de acceso |
+| UWB | 6.5, 8 GHz | 6.8 Mbit/s | Decenas de metros | Medio | Distancia al centímetro, llave digital de auto |
+| Control 433 MHz | 433.92 MHz | Algunos kbit/s | Decenas a más de cien metros | Mínimo | Portones, timbres |
 
-数值都是量级。选型先问四件事：传多远，多快，靠什么供电，对面是手机还是自家设备。要连手机只能选蓝牙或 Wi-Fi；要纽扣电池用一年，就别选 Wi-Fi。
+Los valores son órdenes de magnitud. Para elegir, preguntate cuatro cosas: qué tan lejos, qué tan rápido, con qué se alimenta y si del otro lado hay un celular o un equipo propio. Para conectar con un celular, solo Bluetooth o Wi-Fi; si tiene que durar un año con una pila botón, olvidate del Wi-Fi.
 
-| 需求 | 常用芯片和模组 |
+| Necesidad | Chips y módulos comunes |
 | --- | --- |
-| Wi-Fi 加蓝牙 | ESP32 系列（ESP32-C3、ESP32-S3） |
-| BLE、Thread、Zigbee | nRF52832、nRF52840 |
-| LoRa | SX1276、SX1278，新设计用 SX1262 |
-| NB-IoT、Cat.1 | 移远 BC26、EC800 |
-| NFC | PN532、RC522 |
-| UWB | DW1000、DW3000 |
+| Wi-Fi y Bluetooth | Familia ESP32 (ESP32-C3, ESP32-S3) |
+| BLE, Thread, Zigbee | nRF52832, nRF52840 |
+| LoRa | SX1276, SX1278; en diseños nuevos, SX1262 |
+| NB-IoT, Cat.1 | Quectel BC26, EC800 |
+| NFC | PN532, RC522 |
+| UWB | DW1000, DW3000 |
 
-<Tip title="先用带认证的模组">
-带无线发射功能的产品，上市前要通过无线电认证：中国是 SRRC 型号核准，美国是 FCC，欧盟是 CE。用已经带认证的模组，能省掉大部分射频测试。
+<Tip title="Empezá con módulos certificados">
+Un producto con transmisor de radio necesita homologación antes de venderse: en Argentina, la de ENACOM; en Estados Unidos, FCC; en la Unión Europea, CE. Si usás un módulo ya certificado, te ahorrás la mayor parte de los ensayos de RF.
 </Tip>
 
 <Quiz
-  question="山坡上的土壤湿度传感器，每 10 分钟发几十个字节，离网关 3 km，电池供电。选哪种技术？"
-  options={["Wi-Fi", "蓝牙 BLE", "LoRa"]}
+  question="Un sensor de humedad de suelo en una loma manda unas decenas de bytes cada 10 minutos, está a 3 km del gateway y funciona a batería. ¿Qué tecnología elegís?"
+  options={["Wi-Fi", "Bluetooth BLE", "LoRa"]}
   answer={2}
-  explain="数据量极小、距离远、要省电，正是 LoRa 的位置：用很低的速率换来约 −137 dBm 的灵敏度。Wi-Fi 和 BLE 的链路预算差了几十 dB。"
+  explain="Pocos datos, mucha distancia y bajo consumo: es el lugar de LoRa, que cambia velocidad por una sensibilidad de unos −137 dBm. Wi-Fi y BLE quedan decenas de dB cortos en el balance."
 />
 
-## 小结
+## Resumen
 
-- 0 dBm = 1 mW；加 3 dB 翻倍，加 10 dB 乘 10。
-- 接收功率 = 发射功率 + 两端天线增益 − 路径损耗 − 其他损耗，全是加减法。
-- 自由空间里距离每翻一倍多损耗 6 dB；频率越高，同样距离损耗越大。
-- 灵敏度 = −174 + 10·log B + 噪声系数 + 需要的信噪比：带宽越窄、调制越简单，听得越远，也越慢。
-- 链路余量至少留 10–20 dB 给衰落；无线产品优先用带认证的模组。
+- 0 dBm = 1 mW; +3 dB duplica, +10 dB multiplica por 10.
+- Potencia recibida = potencia transmitida + ganancias de las antenas − pérdida de trayecto − otras pérdidas: todo sumas y restas.
+- En espacio libre, cada vez que se duplica la distancia se pierden 6 dB más; a más frecuencia, más pérdida a la misma distancia.
+- Sensibilidad = −174 + 10·log B + figura de ruido + señal/ruido requerida: menos ancho de banda y modulación más simple, más alcance y menos velocidad.
+- Dejá 10–20 dB de margen para el desvanecimiento; en productos inalámbricos, preferí módulos certificados.

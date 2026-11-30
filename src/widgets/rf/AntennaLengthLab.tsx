@@ -21,37 +21,37 @@ export function AntennaLengthLab() {
 
   const where =
     monopole > 0.3
-      ? `单极子要 ${formatLength(monopole)}，便携设备放不下，通常绕成线圈或加电感来缩短，代价是效率和带宽。`
+      ? `El monopolo mide ${formatLength(monopole)}: no entra en un equipo portátil. Se enrolla en bobina o se acorta con una inductancia, a costa de eficiencia y ancho de banda.`
       : monopole > 0.03
-        ? `单极子 ${formatLength(monopole)}：做成外置的鞭状天线或弹簧天线正合适。`
-        : `单极子只有 ${formatLength(monopole)}：可以直接画在 PCB 上，或者用一颗陶瓷天线。`
+        ? `Monopolo de ${formatLength(monopole)}: ideal como antena látigo externa o de resorte.`
+        : `El monopolo mide apenas ${formatLength(monopole)}: se puede dibujar en la PCB o usar una antena cerámica.`
 
   return (
-    <Lab title="天线长度计算" hint="选一个频率，看半波偶极子和四分之一波长单极子各要多长。" onReset={() => setF(433.92e6)}>
+    <Lab title="Calculadora de largo de antena" hint="Elegí una frecuencia y mirá cuánto miden un dipolo de media onda y un monopolo de cuarto de onda." onReset={() => setF(433.92e6)}>
       <LabStage>
         {/*
           300 × 170. Dipole on x = 70: arms 24…78 and 86…140, fed in the gap.
           Monopole on x = 200: 78…136 above a ground plane at y = 140.
         */}
-        <Schematic width={300} height={170} label={`半波偶极子总长 ${formatLength(dipole)}，四分之一波长单极子长 ${formatLength(monopole)}`}>
+        <Schematic width={300} height={170} label={`Dipolo de media onda de ${formatLength(dipole)} en total; monopolo de cuarto de onda de ${formatLength(monopole)}`}>
           <Label x={70} y={14}>
-            半波偶极子
+            Dipolo de media onda
           </Label>
           <path d="M70 24V78M70 86V140" strokeWidth={3} strokeLinecap="butt" />
           <path d="M70 78H48M70 86H48" />
           <Label x={43} y={86.5} anchor="end" size={12} muted>
-            馈线
+            Línea
           </Label>
           <path d="M94 24V140M90 24H98M90 140H98" stroke="var(--muted-foreground)" strokeWidth={1.25} />
           <Label x={102} y={79} anchor="start" size={12} muted>
-            总长
+            Largo total
           </Label>
           <Label x={102} y={95} anchor="start" color={trace.voltage} weight={600}>
             {formatLength(dipole)}
           </Label>
 
           <Label x={200} y={14}>
-            λ/4 单极子
+            λ/4 Monopolo
           </Label>
           <path d="M200 78V136" strokeWidth={3} strokeLinecap="butt" />
           <path d="M165 140H235" />
@@ -61,13 +61,13 @@ export function AntennaLengthLab() {
             {formatLength(monopole)}
           </Label>
           <Label x={200} y={164} size={12} muted>
-            地平面（代替另一半）
+            Plano de tierra (la otra mitad)
           </Label>
         </Schematic>
       </LabStage>
       <LabControls>
-        <SliderField label="工作频率" value={f} onChange={setF} min={50e6} max={6e9} log format={(v) => formatSI(v, "Hz", 5)} />
-        <ControlField label="常用频率">
+        <SliderField label="Frecuencia de trabajo" value={f} onChange={setF} min={50e6} max={6e9} log format={(v) => formatSI(v, "Hz", 5)} />
+        <ControlField label="Frecuencias comunes">
           {PRESETS.map((p) => (
             <Button key={p.label} size="sm" aria-pressed={f === p.f} className={f === p.f ? "border-foreground" : undefined} onClick={() => setF(p.f)}>
               {p.label}
@@ -76,11 +76,11 @@ export function AntennaLengthLab() {
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="波长 λ" value={formatLength(wavelength)} />
-        <Readout label="半波偶极子总长" value={formatLength(dipole)} color={trace.voltage} sub={<Tex>{String.raw`0.95 \times \lambda/2`}</Tex>} />
-        <Readout label={<><Tex>{String.raw`\lambda/4`}</Tex> 单极子</>} value={formatLength(monopole)} color={trace.voltage} sub={<Tex>{String.raw`0.95 \times \lambda/4`}</Tex>} />
+        <Readout label="Longitud de onda λ" value={formatLength(wavelength)} />
+        <Readout label="Dipolo de media onda, total" value={formatLength(dipole)} color={trace.voltage} sub={<Tex>{String.raw`0.95 \times \lambda/2`}</Tex>} />
+        <Readout label={<><Tex>{String.raw`\lambda/4`}</Tex> Monopolo</>} value={formatLength(monopole)} color={trace.voltage} sub={<Tex>{String.raw`0.95 \times \lambda/4`}</Tex>} />
       </LabReadouts>
-      <LabNote>{where}这是空气里一根细导线的长度；画在电路板上或包进塑料外壳后还要再短一些，最后以实测为准。</LabNote>
+      <LabNote>{where}Es el largo de un cable fino en el aire; dibujado en la placa o dentro de un gabinete plástico tiene que ser algo más corto, y manda la medición.</LabNote>
     </Lab>
   )
 }

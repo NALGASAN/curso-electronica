@@ -10,7 +10,7 @@ const AMP = trace.current
 const FG = "var(--foreground)"
 
 /*
- * 电磁波与无线电频谱, ~60 s. Scenes, each keyed to the words that introduce it:
+ * Ondas electromagnéticas y espectro, ~60 s. Scenes, each keyed to the words that introduce it:
  *   title (a wire turns into a travelling wave) → an antenna throws rings of field outward
  *   → the wave runs at the speed of light → wavelength, and how it shrinks with frequency
  *   → 2.45 GHz is 12.2 cm → antenna size follows wavelength (tower vs chip)
@@ -39,10 +39,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          电磁波
+          Onda electromagnética
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          信号离开导线之后
+          Cuando la señal deja el cable
         </T>
         <Svg>
           <path d="M6 34 H30" opacity={enter(t, 0.6, 0.6)} />
@@ -54,10 +54,10 @@ function Stage({ t, b, still }: StageProps) {
           />
         </Svg>
         <T x={18} y={41} size={2.2} color={MUTED} o={enter(t, b.intro + 0.4)}>
-          导线
+          Cable
         </T>
         <T x={62} y={41} size={2.2} color={MUTED} o={enter(t, b.intro + 2.2)}>
-          空中
+          Aire
         </T>
       </Scene>
 
@@ -93,7 +93,7 @@ function Stage({ t, b, still }: StageProps) {
         <Ism t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="拖动下面的频率滑块，看波长怎么变" />
+      <Outro t={t} b={b} still={still} hint="Mové la frecuencia abajo y mirá cómo cambia la longitud de onda" />
     </>
   )
 }
@@ -122,7 +122,7 @@ function Shake({ t, b, still }: StageProps) {
     const y1 = cy + r * Math.sin(a)
     return <path key={k} d={`M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`} stroke={VOLT} strokeWidth={0.4} opacity={0.75 * fade} />
   })
-  // charge slosh up and down the mast: still before "来回变化"
+  // charge slosh up and down the mast: still before "Va y viene"
   const dots = [0, 1, 2, 3].map((i) => {
     const swing = still ? 0 : Math.sin(t * 6.5) * 4.5 * alt
     return <circle key={i} cx={cx} cy={cy - 6 + i * 4 + swing} r={0.6} fill={AMP} stroke="none" opacity={flow} />
@@ -136,13 +136,13 @@ function Shake({ t, b, still }: StageProps) {
         {rings}
       </Svg>
       <T x={cx} y={cy + 23} size={2.4} color={MUTED} o={flow}>
-        天线
+        Antena
       </T>
       <T x={cx} y={cy - 19} size={2.6} color={AMP} o={enter(t, b.shk)} dy={rise(b.shk, 1)}>
-        电流来回变化
+        La corriente va y viene
       </T>
       <T x={62} y={10} size={3.4} weight={600} o={enter(t, b.emw)} dy={rise(b.emw, 1)}>
-        电磁波
+        Onda electromagnética
       </T>
     </>
   )
@@ -170,10 +170,10 @@ function Light({ t, b, still }: StageProps) {
         {still && <circle cx={60} cy={lane + 9} r={1.3} fill={FG} stroke="none" opacity={enter(t, b.fast)} />}
       </Svg>
       <T x={50} y={35} size={5.6} weight={600} o={enter(t, b.fast - 0.1)} dy={rise(b.fast - 0.1, 1)} className="tabular">
-        每秒 30 万公里
+        300 000 km por segundo
       </T>
       <T x={50} y={45} size={3.6} color={MUTED} o={enter(t, b.lightc)} dy={rise(b.lightc, 1)}>
-        光速 <V c={VOLT}>c</V> <M>≈ 3×10⁸ m/s</M>
+        Velocidad de la luz <V c={VOLT}>c</V> <M>≈ 3×10⁸ m/s</M>
       </T>
     </>
   )
@@ -203,13 +203,13 @@ function Wavelength({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={xc + lam / 2} y={y - amp - 8.4} size={3} color={VOLT} o={br}>
-        波长 <V>λ</V>
+        Longitud de onda <V>λ</V>
       </T>
       <T x={30} y={46} size={4} color={AMP} weight={600} o={f} dy={rise(b.hi, 1)}>
-        频率 <V>f</V> 越高
+        Más frecuencia <V>f</V>
       </T>
       <T x={70} y={46} size={4} color={VOLT} weight={600} o={l} dy={rise(b.short - 0.3, 1)}>
-        波长 <V>λ</V> 越短
+        Menos longitud de onda <V>λ</V>
       </T>
     </>
   )
@@ -249,7 +249,7 @@ function Calc({ t, b, still }: StageProps) {
 function Sizes({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const head = enter(t, b.size + 0.7, 0.5)
-  // the tower draws from "中波电台", the board antenna from "二点四吉赫"
+  // the tower draws from "Radio AM", the board antenna from "2.4 GHz"
   const move = easeInOut((t - (b.tower - 1.5)) / 0.6)
   const tower = enter(t, b.tower - 1.2, 1.2)
   const chip = enter(t, b.chip - 1.4, 0.7)
@@ -268,7 +268,7 @@ function Sizes({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={lerp(24, 8, move)} size={lerp(5.4, 2.8, move)} weight={600} color={move > 0.5 ? MUTED : undefined} o={head} dy={rise(b.size + 0.7, 1.2)}>
-        天线 ≈ 波长
+        Antena ≈ Longitud de onda
       </T>
       <Svg>
         <Draw d={legs} p={tower} />
@@ -283,13 +283,13 @@ function Sizes({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={tx} y={50} size={2.6} color={MUTED} o={enter(t, b.tower - 0.2)}>
-        中波电台 · 上百米
+        Radio AM · más de 100 m
       </T>
       <T x={71} y={50} size={2.6} color={MUTED} o={enter(t, b.chip - 0.4)}>
         <M>2.4 GHz</M> · <M>3 cm</M>
       </T>
       <T x={71} y={28} size={2.6} color={MUTED} o={chip}>
-        板上的天线
+        Antena en la placa
       </T>
     </>
   )
@@ -298,13 +298,13 @@ function Sizes({ t, b, still }: StageProps) {
 // ── the spectrum ─────────────────────────────────────────────────────────────
 
 const BANDS: [string, string, string][] = [
-  ["长波", "导航授时", "30 kHz"],
-  ["中波", "广播", "300 kHz"],
-  ["短波", "短波电台", "3 MHz"],
-  ["甚高频", "调频·对讲", "30 MHz"],
-  ["特高频", "手机·无线网", "300 MHz"],
-  ["超高频", "卫星·雷达", "3 GHz"],
-  ["极高频", "毫米波", "30 GHz"],
+  ["Onda larga", "Navegación", "30 kHz"],
+  ["Onda media", "Radio", "300 kHz"],
+  ["Onda corta", "Radio OC", "3 MHz"],
+  ["VHF", "FM · handies", "30 MHz"],
+  ["UHF", "Celular · Wi-Fi", "300 MHz"],
+  ["SHF", "Satélite · radar", "3 GHz"],
+  ["EHF", "Milimétricas", "30 GHz"],
 ]
 
 function Bands({ t, b, still }: StageProps) {
@@ -318,7 +318,7 @@ function Bands({ t, b, still }: StageProps) {
         300 GHz
       </T>
       <T x={50} y={9} size={3} color={MUTED} o={enter(t, b.bands)} dy={rise(b.bands, 1)}>
-        无线电频谱：每一格是十倍频率
+        Espectro: cada casilla es 10 veces la frecuencia
       </T>
       <Svg>
         <Draw d={`M${x0} 38 H${x0 + 88}`} p={axis} strokeWidth={0.25} />
@@ -380,19 +380,19 @@ function Trade({ t, b, still }: StageProps) {
         })}
       </Svg>
       <T x={6} y={5.5} size={3} anchor="start" weight={600} color={VOLT} o={enter(t, b.low)} dy={rise(b.low, 1)}>
-        频率低
+        Frecuencia baja
       </T>
       <T x={86} y={5.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.far)}>
-        绕得远、能穿墙
+        Rodea y atraviesa paredes
       </T>
       <T x={6} y={27.5} size={3} anchor="start" weight={600} color={AMP} o={enter(t, b.high)} dy={rise(b.high, 1)}>
-        频率高
+        Frecuencia alta
       </T>
       <T x={86} y={27.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.bandw)}>
-        速率快
+        Más velocidad
       </T>
       <T x={86} y={51.5} size={2.8} anchor="end" color={MUTED} o={enter(t, b.block)}>
-        怕遮挡
+        Sufre obstáculos
       </T>
     </>
   )
@@ -411,13 +411,13 @@ const CHIPS: [string, number][] = [
 function Ism({ t, b, still }: StageProps) {
   const rise = riseOf(t, still)
   const cards = [
-    { cx: 30, at: b.f433, lam: 28, ph: 0.35, head: "遥控器、门铃", len: "λ ≈ 69 cm" },
-    { cx: 70, at: b.f24, lam: 5, ph: 1.2, head: "无线网、蓝牙", len: "λ ≈ 12 cm" },
+    { cx: 30, at: b.f433, lam: 28, ph: 0.35, head: "Controles, timbres", len: "λ ≈ 69 cm" },
+    { cx: 70, at: b.f24, lam: 5, ph: 1.2, head: "Wi-Fi, Bluetooth", len: "λ ≈ 12 cm" },
   ]
   return (
     <>
       <T x={50} y={7} size={3} color={MUTED} o={enter(t, b.ism + 0.2)} dy={rise(b.ism + 0.2, 1)}>
-        免执照 · ISM 频段
+        Sin licencia · bandas ISM
       </T>
       {CHIPS.map(([s, x], i) => {
         const hi = (x === 30 ? enter(t, b.f433 - 0.1, 0.3) : x === 70 ? enter(t, b.f24 - 0.1, 0.3) : 0) as number
@@ -450,7 +450,7 @@ function Ism({ t, b, still }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "电磁波与无线电频谱",
+  title: "Ondas electromagnéticas y espectro",
   timing,
   poster: 4.2,
   Stage,

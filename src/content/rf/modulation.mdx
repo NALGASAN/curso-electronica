@@ -1,54 +1,54 @@
 import { ModulationLab } from "@/widgets/rf/ModulationLab"
 import { ConstellationLab } from "@/widgets/rf/ConstellationLab"
 
-声音、传感器读数、一串比特，要传的信息频率都很低，电磁波却要频率够高才好发射。**调制**就是把低频的信息装到高频的电磁波上。这一课看它有哪些装法，各自的代价是什么。
+La voz, la lectura de un sensor o una tira de bits son información de frecuencia baja, pero para transmitir una onda electromagnética hace falta frecuencia alta. **Modular** es cargar la información de baja frecuencia sobre una onda de alta frecuencia. Esta lección muestra las formas de hacerlo y cuánto cuesta cada una.
 
-## 为什么不直接发
+## ¿Por qué no transmitirla directo?
 
-**天线做不出来。** 1 kHz 的声音信号波长是 300 km，四分之一波长天线要 75 km。换成 100 MHz 的波，天线只要 75 cm。
+**No hay antena que alcance.** Una señal de audio de 1 kHz tiene una longitud de onda de 300 km: la antena de cuarto de onda mediría 75 km. Con una onda de 100 MHz, alcanzan 75 cm.
 
-**大家共用一片天空。** 所有人都直接发声音信号，就全混在一起了。每个电台用不同频率的高频波来运信息，接收机用滤波器（LC 谐振那一课）挑出想要的那一个，就互不干扰。
+**Todos compartimos el mismo aire.** Si todos transmiten el audio directo, se mezcla todo. Cada emisora usa una onda de alta frecuencia distinta para transportar la información, y el receptor elige la que quiere con un filtro (la lección de resonancia LC), sin interferencias.
 
-负责运货的高频正弦波叫**载波**，要传的低频信号叫**基带信号**。一个正弦波只有三个参数可以动：
+La senoidal de alta frecuencia que transporta se llama **portadora**; la señal de baja frecuencia que se quiere enviar, **señal de banda base**. Una senoidal solo tiene tres parámetros que se pueden mover:
 
 $$
 v(t) = A \cos(2\pi f t + \varphi)
 $$
 
-调制，就是让基带信号去改变幅度 $A$、频率 $f$ 或相位 $\varphi$：
+Modular es hacer que la banda base cambie la amplitud $A$, la frecuencia $f$ o la fase $\varphi$:
 
-| 改变什么 | 模拟调制 | 数字调制 |
+| Qué cambia | Modulación analógica | Modulación digital |
 | --- | --- | --- |
-| 幅度 | AM 调幅 | ASK；最简单的是 OOK，有载波是 1，没有是 0 |
-| 频率 | FM 调频 | FSK，两个频率分别代表 0 和 1 |
-| 相位 | PM 调相 | PSK；BPSK 用相差 180° 的两个相位代表 0 和 1 |
-| 幅度加相位 | | QAM |
+| Amplitud | AM | ASK; la más simple es OOK: hay portadora es 1, no hay es 0 |
+| Frecuencia | FM | FSK: dos frecuencias para 0 y 1 |
+| Fase | PM | PSK; BPSK usa dos fases separadas 180° para 0 y 1 |
+| Amplitud y fase | | QAM |
 
 <ModulationLab />
 
-几件值得试的事：
+Cosas para probar:
 
-- AM 的调制深度拖过 100%，包络就变形了，这叫过调制。
-- FM 的幅度不变，信息藏在疏密里，所以不怕幅度上的干扰。代价是带宽：调频广播的频偏是 ±75 kHz，一个电台占约 200 kHz；中波调幅电台只占 9 kHz。
-- BPSK 在比特交界处波形突然倒转。
-- 把 FSK 的频偏调到 250 Hz，几乎看不出频率在变，接收机却分得清。
+- Si en AM llevás la profundidad de modulación por encima de 100 %, la envolvente se deforma: es la sobremodulación.
+- En FM la amplitud no cambia; la información está en qué tan juntas o separadas van las ondas, por eso no le afecta la interferencia en amplitud. El costo es el ancho de banda: la FM comercial se desvía ±75 kHz y cada emisora ocupa unos 200 kHz; una AM de onda media ocupa 9 kHz (10 kHz en América).
+- En BPSK, la onda se invierte de golpe en el borde entre bits.
+- Con una desviación FSK de 250 Hz casi no se nota el cambio de frecuencia, pero el receptor lo distingue.
 
-<Note title="图里的载波被放慢了">
-为了看清每一个周期，实验里的载波只有 3 kHz。真实系统的载波比数据快成千上万倍：蓝牙的载波是 2.4 GHz，每个比特里有 2400 个周期。
+<Note title="En el gráfico la portadora va más lenta">
+Para que se vea cada ciclo, la portadora del simulador es de apenas 3 kHz. En un sistema real la portadora es miles de veces más rápida que los datos: la del Bluetooth es de 2.4 GHz, con 2400 ciclos por bit.
 </Note>
 
 <Quiz
-  question="OOK（开关键控）属于哪一类调制？"
-  options={["FSK：用两个频率表示 0 和 1", "ASK：用载波幅度的有无表示 1 和 0", "PSK：用相位翻转表示 0 和 1"]}
+  question="¿Qué tipo de modulación es OOK (on-off keying)?"
+  options={["FSK: dos frecuencias para 0 y 1", "ASK: la presencia o ausencia de portadora indica 1 y 0", "PSK: la inversión de fase indica 0 y 1"]}
   answer={1}
-  explain="OOK 是调制深度 100% 的 ASK：发 1 时有载波，发 0 时幅度为零。"
+  explain="OOK es ASK con profundidad de 100 %: para el 1 hay portadora; para el 0 la amplitud es cero."
 />
 
-## 一个符号装几个比特
+## ¿Cuántos bits por símbolo?
 
-数字调制每次发出的一个状态叫一个**符号**。BPSK 只有两种相位，一个符号是 1 比特。用四种相位（QPSK），一个符号能表示 00、01、10、11，装 2 比特。幅度和相位一起变，能摆出更多状态，这就是 **QAM**：
+Cada estado que manda una modulación digital se llama **símbolo**. BPSK tiene solo dos fases: 1 bit por símbolo. Con cuatro fases (QPSK), un símbolo representa 00, 01, 10 u 11: 2 bits. Si cambian amplitud y fase a la vez, entran muchos más estados; eso es **QAM**:
 
-| 调制 | 状态数 | 每符号比特数 |
+| Modulación | Estados | Bits por símbolo |
 | --- | --- | --- |
 | BPSK | 2 | 1 |
 | QPSK | 4 | 2 |
@@ -56,60 +56,60 @@ $$
 | 64-QAM | 64 | 6 |
 | 256-QAM | 256 | 8 |
 
-规律是：每符号比特数 $= \log_2(\text{状态数})$。
+La regla: bits por símbolo $= \log_2(\text{estados})$.
 
 $$
-\text{比特率} = \text{符号率} \times \text{每符号比特数}
+\text{tasa de bits} = \text{tasa de símbolos} \times \text{bits por símbolo}
 $$
 
-占用的带宽大致等于符号率。每秒发 100 万个符号约占 1 MHz：用 QPSK 是 2 Mbit/s，换成 16-QAM 就是 4 Mbit/s，带宽没变。
+El ancho de banda ocupado es más o menos igual a la tasa de símbolos. Un millón de símbolos por segundo ocupa cerca de 1 MHz: con QPSK son 2 Mbit/s y con 16-QAM, 4 Mbit/s, sin cambiar el ancho de banda.
 
-那为什么不一直往上加？把每个状态画成平面上的一个点，到原点的距离是幅度，方向是相位，这张图叫**星座图**：
+¿Y por qué no seguir subiendo? Si dibujás cada estado como un punto en un plano, con la distancia al origen como amplitud y la dirección como fase, tenés el **diagrama de constelación**:
 
 <ConstellationLab />
 
-收到的点总带着噪声，在理想位置周围散成一团。点摆得越密，相邻两团越容易重叠，接收机就会认错。把信噪比拖到 12 dB：16-QAM 错成一片，QPSK 却稳稳当当。所以 Wi-Fi 会随信号好坏自动换挡，离路由器近用 256-QAM 甚至 1024-QAM，离远了一路退到 BPSK。
+Los puntos recibidos siempre traen ruido y forman una nube alrededor de la posición ideal. Cuanto más juntos están los puntos, más fácil es que dos nubes vecinas se pisen y el receptor se equivoque. Llevá la relación señal/ruido a 12 dB: 16-QAM se llena de errores y QPSK sigue firme. Por eso el Wi-Fi cambia de marcha según la señal: cerca del router usa 256-QAM o hasta 1024-QAM, y lejos baja hasta BPSK.
 
-## 速率的上限
+## El límite de velocidad
 
-带宽 $B$、信噪比 $S/N$ 的信道，速率上限由**香农公式**给出：
+Para un canal con ancho de banda $B$ y relación señal/ruido $S/N$, la **fórmula de Shannon** da la velocidad máxima:
 
 $$
 C = B \log_2\left(1 + \frac{S}{N}\right)
 $$
 
-算一个：20 MHz 带宽、信噪比 30 dB（1000 倍），
+Ejemplo: 20 MHz de ancho de banda y 30 dB de señal/ruido (1000 veces),
 
 $$
 C = 20\ \text{MHz} \times \log_2(1001) \approx 20 \times 9.97 \approx 199\ \text{Mbit/s}
 $$
 
-想更快只有两条路：更宽的带宽，或者更高的信噪比。带宽是直接乘上去的，信噪比却在对数里面，所以加带宽划算得多。这就是上一课说「频率越高越快」的原因：高频段才腾得出大带宽。
+Para ir más rápido hay dos caminos: más ancho de banda o más señal/ruido. El ancho de banda multiplica directo; la señal/ruido está adentro del logaritmo. Por eso agregar ancho de banda rinde mucho más. Y por eso la lección anterior decía que «a más frecuencia, más velocidad»: solo en las bandas altas hay lugar para anchos de banda grandes.
 
-## 常见无线技术各用什么
+## Qué usa cada tecnología inalámbrica
 
-| 技术 | 调制方式 | 为什么这么选 |
+| Tecnología | Modulación | Por qué |
 | --- | --- | --- |
-| 433 MHz 遥控 | OOK | 电路最简单、最便宜 |
-| 蓝牙 BLE | GFSK | 幅度恒定，功放简单省电 |
-| Zigbee | O-QPSK 加扩频 | 抗干扰，功耗低 |
-| LoRa | 线性调频扩频（CSS） | 拿带宽和速率换灵敏度，传得极远 |
-| Wi-Fi、4G、5G | OFDM，子载波用 BPSK 到 1024-QAM | 速率高，抗多径 |
-| NFC | ASK | 卡片无源，电路越简单越好 |
+| Control remoto 433 MHz | OOK | El circuito más simple y barato |
+| Bluetooth BLE | GFSK | Amplitud constante: amplificador simple y de bajo consumo |
+| Zigbee | O-QPSK con espectro ensanchado | Resiste interferencias, bajo consumo |
+| LoRa | Espectro ensanchado por chirp (CSS) | Cambia ancho de banda y velocidad por sensibilidad: llega lejísimos |
+| Wi-Fi, 4G, 5G | OFDM, subportadoras con BPSK a 1024-QAM | Alta velocidad, resiste el multitrayecto |
+| NFC | ASK | La tarjeta no tiene batería: cuanto más simple, mejor |
 
-GFSK 是先用高斯滤波器把比特的棱角磨圆再做 FSK，频谱更窄。OFDM 把一个宽信道切成许多并排的窄子载波，各自做 QAM。**扩频**故意用远超所需的带宽去发，换来抗干扰和灵敏度；它值多少 dB，最后一课算链路预算时会看到。
+GFSK es FSK con los bits redondeados antes por un filtro gaussiano, con un espectro más angosto. OFDM corta un canal ancho en muchas subportadoras angostas una al lado de la otra, cada una con su QAM. El **espectro ensanchado** usa a propósito mucho más ancho de banda del necesario, a cambio de resistencia a interferencias y sensibilidad; cuántos dB vale lo vas a ver en la última lección, con el balance de enlace.
 
 <Quiz
-  question="符号率不变，把 QPSK 换成 64-QAM，会怎样？"
-  options={["比特率变成 3 倍，但需要更高的信噪比", "比特率变成 3 倍，占用带宽也变成 3 倍", "比特率不变，抗噪声能力更强"]}
+  question="Con la misma tasa de símbolos, si pasás de QPSK a 64-QAM, ¿qué pasa?"
+  options={["La tasa de bits se triplica, pero hace falta más señal/ruido", "La tasa de bits se triplica y el ancho de banda también", "La tasa de bits no cambia y resiste mejor el ruido"]}
   answer={0}
-  explain="每符号从 2 比特变成 6 比特，比特率是 3 倍；带宽由符号率决定，没变。代价是星座点更密，需要更高的信噪比。"
+  explain="Cada símbolo pasa de 2 a 6 bits: tres veces la tasa de bits. El ancho de banda depende de la tasa de símbolos, que no cambió. El costo es que los puntos quedan más juntos y hace falta más señal/ruido."
 />
 
-## 小结
+## Resumen
 
-- **调制**是让基带信号改变载波的幅度、频率或相位：AM、FM、PM，数字版是 ASK、FSK、PSK。
-- QAM 同时改变幅度和相位；16-QAM 每个符号装 4 比特。
-- 比特率 = 符号率 × 每符号比特数，带宽大致等于符号率。
-- 星座点越密，速率越高，需要的信噪比也越高。
-- 香农公式 $C = B \log_2(1 + S/N)$ 给出速率上限：加带宽比加功率划算。
+- **Modular** es hacer que la banda base cambie la amplitud, la frecuencia o la fase de la portadora: AM, FM, PM, y en digital ASK, FSK y PSK.
+- QAM cambia amplitud y fase a la vez; 16-QAM lleva 4 bits por símbolo.
+- Tasa de bits = tasa de símbolos × bits por símbolo; el ancho de banda es más o menos la tasa de símbolos.
+- Cuanto más juntos los puntos de la constelación, más velocidad y más señal/ruido hace falta.
+- La fórmula de Shannon, $C = B \log_2(1 + S/N)$, da el límite: conviene más agregar ancho de banda que potencia.

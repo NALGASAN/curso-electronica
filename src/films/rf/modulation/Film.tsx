@@ -11,7 +11,7 @@ const PH = trace.second
 const TAU = Math.PI * 2
 
 /*
- * 调制, ~60 s. Scenes, each keyed to the words that introduce it:
+ * Modulación, ~60 s. Scenes, each keyed to the words that introduce it:
  *   title (slow information, fast wave) → why not send it directly (a 300 km wavelength)
  *   → the carrier carries the information → the sine's three knobs
  *   → AM: the envelope follows the signal → FM: spacing follows the signal
@@ -40,10 +40,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          调制
+          Modulación
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          把信息装到载波上
+          Cargar la información en la portadora
         </T>
         <Svg>
           <path d={sinePath(6, 44, 35, 4, 19, still ? 0 : t * 0.2)} stroke={AMP} strokeWidth={0.45} opacity={enter(t, b.intro + 0.6, 0.6)} />
@@ -51,10 +51,10 @@ function Stage({ t, b, still }: StageProps) {
           <Draw d="M46.5 35 H53.5 M51.8 33.4 L53.5 35 L51.8 36.6" p={enter(t, b.intro + 3.6, 0.5)} strokeWidth={0.4} />
         </Svg>
         <T x={25} y={43} size={2.6} color={AMP} o={enter(t, b.intro + 0.8)}>
-          低频的信息
+          Información de baja frecuencia
         </T>
         <T x={75} y={43} size={2.6} color={VOLT} o={enter(t, b.intro + 2.8)}>
-          高频的电磁波
+          Onda de alta frecuencia
         </T>
       </Scene>
 
@@ -86,7 +86,7 @@ function Stage({ t, b, still }: StageProps) {
         <Shannon t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="在实验台里切换调制方式，看每种波形" />
+      <Outro t={t} b={b} still={still} hint="Cambiá la modulación en el banco y mirá cada onda" />
     </>
   )
 }
@@ -99,7 +99,7 @@ function Why({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={3.4} weight={500} color={AMP} o={enter(t, b.why, 0.5)} dy={rise(b.why, 1)}>
-        1 kHz 的声音信号
+        Audio de 1 kHz
       </T>
       <Svg>
         <path d={sinePath(8, 92, y, 6, 84, still ? 0 : t * 0.08)} stroke={AMP} strokeWidth={0.45} opacity={enter(t, b.why, 0.6)} />
@@ -108,10 +108,10 @@ function Why({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={50} y={44.5} size={4.4} weight={600} color={VOLT} o={enter(t, b.long)} dy={rise(b.long, 1)}>
-        波长 <M>300 km</M>
+        Longitud de onda <M>300 km</M>
       </T>
       <T x={50} y={50.2} size={2.8} color={MUTED} o={enter(t, b.nomake)} dy={rise(b.nomake, 1)}>
-        四分之一波长的天线要 <M>75 km</M>
+        Antena de cuarto de onda: <M>75 km</M>
       </T>
     </>
   )
@@ -131,10 +131,10 @@ function Carrier({ t, b, still }: StageProps) {
         <path d="M50 20 V28" strokeWidth={0.3} strokeDasharray="0.8 1" opacity={carry} />
       </Svg>
       <T x={6} y={y + 10} size={2.8} anchor="start" color={MUTED} o={enter(t, b.car)} dy={rise(b.car, 1)}>
-        高频的载波
+        Portadora de alta frecuencia
       </T>
       <T x={6} y={5.5} size={2.8} anchor="start" color={AMP} o={carry} dy={rise(b.info, 1)}>
-        低频的信息
+        Información de baja frecuencia
       </T>
     </>
   )
@@ -172,12 +172,12 @@ function Three({ t, b, still }: StageProps) {
           <M>(</M>
           <V>t</V>
           <M>) =</M>
-          {piece(b.amp, VOLT, "A", "幅度")}
+          {piece(b.amp, VOLT, "A", "Amplitud")}
           <M>cos(2π</M>
-          {piece(b.freq, PH, "f", "频率")}
+          {piece(b.freq, PH, "f", "Frecuencia")}
           <V>t</V>
           <M>+</M>
-          {piece(b.phase, trace.third, "φ", "相位")}
+          {piece(b.phase, trace.third, "φ", "Fase")}
           <M>)</M>
         </span>
       </T>
@@ -233,22 +233,22 @@ function Rows({ t, b, still, mode }: StageProps & { mode: "am" | "fm" }) {
         )}
       </Svg>
       <T x={6} y={4} size={2.4} anchor="start" color={AMP} o={enter(t, start, 0.5)}>
-        信息
+        Información
       </T>
       <T x={6} y={19.5} size={2.4} anchor="start" color={MUTED} o={enter(t, start + 0.2, 0.5)}>
-        载波
+        Portadora
       </T>
       <T x={6} y={34.5} size={2.4} anchor="start" weight={600} color={VOLT} o={enter(t, res, 0.5)} dy={rise(res, 1)}>
-        {mode === "am" ? "调幅：幅度跟着信息变" : "调频：频率跟着信息变"}
+        {mode === "am" ? "AM: la amplitud sigue a la información" : "FM: la frecuencia sigue a la información"}
       </T>
       {mode === "fm" && (
         <T x={50} y={51.5} size={2.6} color={MUTED} o={enter(t, b.dense - 0.8)} dy={rise(b.dense - 0.8, 1)}>
-          信息大，波变密；信息小，波变疏
+          Valor alto, ondas juntas; bajo, separadas
         </T>
       )}
       {mode === "am" && (
         <T x={94} y={34.5} size={2.4} anchor="end" color={AMP} o={enter(t, b.env)} dy={rise(b.env, 1)}>
-          蓝色虚线：包络
+          Punteado azul: envolvente
         </T>
       )}
     </>
@@ -264,9 +264,9 @@ function Digital({ t, b, still }: StageProps) {
   const bw = 8.75
   const k = still ? 0 : t
   const rows = [
-    { y: 25, at: b.ask, name: "开关载波", abbr: "ASK" },
-    { y: 36.5, at: b.fsk, name: "换频率", abbr: "FSK" },
-    { y: 48, at: b.psk, name: "翻相位", abbr: "PSK" },
+    { y: 25, at: b.ask, name: "Prender y apagar", abbr: "ASK" },
+    { y: 36.5, at: b.fsk, name: "Cambiar frecuencia", abbr: "FSK" },
+    { y: 48, at: b.psk, name: "Invertir fase", abbr: "PSK" },
   ]
   const seg = (row: number) => {
     const pts: string[] = []
@@ -286,7 +286,7 @@ function Digital({ t, b, still }: StageProps) {
   return (
     <>
       <T x={4} y={9} size={2.4} anchor="start" color={MUTED} o={enter(t, b.dig, 0.5)}>
-        比特
+        Bits
       </T>
       <Svg>
         {BITS.map((_, i) => (
@@ -361,25 +361,25 @@ function Qam({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={78} y={20} size={3.4} weight={500} color={VOLT} o={vec * enter(t, b.qam, 0.5)} dy={rise(b.qam, 1)}>
-        长度 = 幅度
+        Largo = amplitud
       </T>
       <T x={78} y={30} size={3.4} weight={500} color={PH} o={vec * enter(t, b.qam + 0.3, 0.5)} dy={rise(b.qam + 0.3, 1)}>
-        方向 = 相位
+        Dirección = fase
       </T>
       <T x={78} y={19} size={2.8} color={MUTED} o={q4}>
-        4 个点
+        4 puntos
       </T>
       <T x={78} y={28} size={5.4} weight={600} o={q4} className="tabular">
-        2 比特
+        2 bits
       </T>
       <T x={78} y={19} size={2.8} color={MUTED} o={q16}>
-        16 个点
+        16 puntos
       </T>
       <T x={78} y={28} size={5.4} weight={600} o={q16} className="tabular">
-        4 比特
+        4 bits
       </T>
       <T x={78} y={38} size={2.6} color={MUTED} o={enter(t, b.sym + 0.2) * (1 - vec)}>
-        每个点 = 一个符号
+        Cada punto = un símbolo
       </T>
     </>
   )
@@ -430,16 +430,16 @@ function Noise({ t, b, still }: StageProps) {
         )}
       </Svg>
       <T x={L.cx} y={8} size={3} weight={500} o={left} dy={rise(b.noise, 1)}>
-        QPSK · 2 比特
+        QPSK · 2 bits
       </T>
       <T x={Rr.cx} y={8} size={3} weight={500} o={right} dy={rise(b.denser, 1)}>
-        16-QAM · 4 比特
+        16-QAM · 4 bits
       </T>
       <T x={L.cx} y={51} size={2.8} color={trace.good} o={enter(t, b.wrong - 0.2)}>
-        还分得清
+        Se distinguen
       </T>
       <T x={Rr.cx} y={51} size={2.8} weight={600} color={trace.power} o={enter(t, b.wrong)} dy={rise(b.wrong, 1)}>
-        挤在一起，认错
+        Muy juntos: errores
       </T>
     </>
   )
@@ -455,8 +455,8 @@ function Shannon({ t, b, still }: StageProps) {
   const grow = (at: number) => enter(t, at + 0.2, 0.9)
   const base = 45
   const groups = [
-    { x: 27, at: b.bw, h2: 20, label: "带宽 ×2", out: "速率 ×2", c: trace.good },
-    { x: 73, at: b.snr, h2: 11, label: "信噪比 ×2", out: "速率 +10%", c: MUTED },
+    { x: 27, at: b.bw, h2: 20, label: "Ancho de banda ×2", out: "Velocidad ×2", c: trace.good },
+    { x: 73, at: b.snr, h2: 11, label: "Señal/ruido ×2", out: "Velocidad +10 %", c: MUTED },
   ]
   return (
     <>
@@ -499,15 +499,15 @@ function Shannon({ t, b, still }: StageProps) {
           </T>
         </React.Fragment>
       ))}
-      <T x={50} y={22} size={2.4} weight={600} color={trace.good} o={cheap} dy={rise(b.cheap, 1)}>
-        加带宽更划算
+      <T x={50} y={53.5} size={2.4} weight={600} color={trace.good} o={cheap} dy={rise(b.cheap, 1)}>
+        Conviene más ancho de banda
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "调制：把信息装上载波",
+  title: "Modular: cargar la información en la portadora",
   timing,
   poster: 4.6,
   Stage,

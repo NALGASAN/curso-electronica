@@ -1,113 +1,113 @@
 import { WavelengthLab } from "@/widgets/rf/WavelengthLab"
 
-到上一章为止，信号都老老实实待在导线里。这一章让它离开导线：Wi-Fi、蓝牙、遥控器、GPS，靠的都是电磁波。先弄清它是什么，频率和波长怎么换算，天上的频率又是怎么分的。
+Hasta el capítulo anterior, las señales se quedaban quietas dentro de los cables. En este capítulo salen del cable: el Wi-Fi, el Bluetooth, el control remoto y el GPS funcionan con ondas electromagnéticas. Primero veamos qué son, cómo se pasa de frecuencia a longitud de onda y cómo se reparten las frecuencias del aire.
 
-## 变化的电流会把能量甩出去
+## Una corriente que cambia lanza energía al espacio
 
-直流电流周围只有一个不动的磁场，能量哪儿也不去。让电流来回变化，磁场跟着变；变化的磁场感应出电场，变化的电场又生出磁场。两者互相带着往外跑，离开导线，不再回来。这就是**电磁波**。
+Alrededor de una corriente continua solo hay un campo magnético quieto, y la energía no va a ningún lado. Si la corriente va y viene, el campo magnético cambia; un campo magnético que cambia induce un campo eléctrico, y un campo eléctrico que cambia genera un campo magnético. Los dos se arrastran mutuamente hacia afuera, dejan el cable y no vuelven. Eso es una **onda electromagnética**.
 
-可以想成抖一根长绳：手不动，绳子不动；手上下抖，波就沿着绳子传出去。抖得越快，波峰挤得越密。
+Pensalo como sacudir una soga larga: si la mano no se mueve, la soga tampoco; si la sacudís arriba y abajo, la onda viaja por la soga. Cuanto más rápido sacudís, más juntas quedan las crestas.
 
-电磁波在真空和空气里以光速传播：
+En el vacío y en el aire, la onda electromagnética viaja a la velocidad de la luz:
 
 $$
 c \approx 3 \times 10^{8}\ \text{m/s}
 $$
 
-无线电、微波、红外线、可见光是同一种东西，只是频率不同。电路里说的**射频**（RF），大致指 100 kHz 到 100 GHz 这一段。
+Radio, microondas, infrarrojo y luz visible son lo mismo con distinta frecuencia. Cuando en electrónica se habla de **radiofrecuencia** (RF), se habla más o menos del tramo entre 100 kHz y 100 GHz.
 
-## 波长：频率的另一种说法
+## Longitud de onda: otra forma de decir frecuencia
 
-波每振荡一次往前走的距离叫**波长** $\lambda$。速度固定，所以频率越高，波长越短：
+La distancia que avanza la onda en una oscilación es la **longitud de onda** $\lambda$. Como la velocidad es fija, a más frecuencia, menos longitud de onda:
 
 $$
 \lambda = \frac{c}{f}
 $$
 
-算一个：2.45 GHz 的 Wi-Fi 信号，
+Un ejemplo: la señal de Wi-Fi de 2.45 GHz,
 
 $$
 \lambda = \frac{3 \times 10^{8}\ \text{m/s}}{2.45 \times 10^{9}\ \text{Hz}} \approx 0.122\ \text{m} = 12.2\ \text{cm}
 $$
 
-<Tip title="口算窍门">
-波长（米）≈ 300 ÷ 频率（MHz）。100 MHz 是 3 m，433 MHz 是 0.69 m，2400 MHz 是 0.125 m。
+<Tip title="Cuenta rápida">
+Longitud de onda (metros) ≈ 300 ÷ frecuencia (MHz). 100 MHz da 3 m, 433 MHz da 0.69 m, 2400 MHz da 0.125 m.
 </Tip>
 
 <WavelengthLab />
 
-从最左拖到最右，频率涨了一百万倍，波长从 3 km 缩到 3 mm。
+De punta a punta, la frecuencia sube un millón de veces y la longitud de onda baja de 3 km a 3 mm.
 
-## 波长决定尺寸
+## La longitud de onda fija los tamaños
 
-**天线的大小。** 天线要和波长差不多大才辐射得好，最常见的是四分之一波长。中波电台的天线是上百米的铁塔，433 MHz 遥控器的天线是 17 cm 的一段线，2.4 GHz 的天线只有 3 cm，可以直接画在电路板上。
+**El tamaño de la antena.** Una antena irradia bien si su tamaño es comparable a la longitud de onda; lo más común es un cuarto de onda. La antena de una radio AM es una torre de más de cien metros; la de un control remoto de 433 MHz, un cable de 17 cm; la de 2.4 GHz mide apenas 3 cm y se puede dibujar en la placa.
 
-**一根导线算不算「长」。** 导线比波长短得多时，线上各处的电压几乎同时变化，前面学的电路理论够用。经验法则：
+**¿Un cable es «largo»?** Si el cable es mucho más corto que la longitud de onda, la tensión cambia casi a la vez en todos sus puntos y alcanza la teoría de circuitos que vimos. Regla práctica:
 
-> 线长超过波长的 1/10，就要按射频来对待。
+> Si el largo supera 1/10 de la longitud de onda, hay que tratarlo como RF.
 
-信号在电路板上跑得比空气里慢一半左右，2.4 GHz 在板上的波长约 6 cm，所以超过 6 mm 的走线就得当成**传输线**来设计（本章第四课）。同一块板上 100 kHz 的信号波长上千米，怎么走线都无所谓。
+En una placa la señal va más o menos a la mitad de velocidad que en el aire: a 2.4 GHz la longitud de onda en la placa es de unos 6 cm, así que una pista de más de 6 mm se diseña como **línea de transmisión** (cuarta lección del capítulo). En la misma placa, una señal de 100 kHz tiene una longitud de onda de más de un kilómetro y la pista puede ir como sea.
 
 <Quiz
-  question="一个设备工作在 915 MHz，它的四分之一波长天线大约多长？"
-  options={["约 3 cm", "约 8 cm", "约 33 cm"]}
+  question="Un equipo trabaja en 915 MHz. ¿Cuánto mide, más o menos, su antena de cuarto de onda?"
+  options={["Unos 3 cm", "Unos 8 cm", "Unos 33 cm"]}
   answer={1}
-  explain="波长 ≈ 300 ÷ 915 ≈ 0.33 m，四分之一是 8.2 cm。33 cm 是整个波长。"
+  explain="Longitud de onda ≈ 300 ÷ 915 ≈ 0.33 m; un cuarto son 8.2 cm. 33 cm es la onda completa."
 />
 
-## 无线电频谱
+## El espectro radioeléctrico
 
-国际上按波长的数量级给频段起了名字：
+Internacionalmente, las bandas tienen nombre según el orden de magnitud de su longitud de onda:
 
-| 频段 | 频率 | 波长 | 典型用途 |
+| Banda | Frecuencia | Longitud de onda | Uso típico |
 | --- | --- | --- | --- |
-| LF 低频（长波） | 30–300 kHz | 10–1 km | 导航、授时 |
-| MF 中频（中波） | 300 kHz–3 MHz | 1 km–100 m | 中波广播 |
-| HF 高频（短波） | 3–30 MHz | 100–10 m | 短波广播、NFC |
-| VHF 甚高频 | 30–300 MHz | 10–1 m | 调频广播、对讲机 |
-| UHF 特高频 | 300 MHz–3 GHz | 1 m–10 cm | 手机、Wi-Fi、蓝牙、GPS |
-| SHF 超高频 | 3–30 GHz | 10–1 cm | 5 GHz Wi-Fi、卫星、雷达 |
-| EHF 极高频 | 30–300 GHz | 10–1 mm | 毫米波雷达 |
+| LF, baja (onda larga) | 30–300 kHz | 10–1 km | Navegación, señales horarias |
+| MF, media (onda media) | 300 kHz–3 MHz | 1 km–100 m | Radio AM |
+| HF, alta (onda corta) | 3–30 MHz | 100–10 m | Onda corta, NFC |
+| VHF, muy alta | 30–300 MHz | 10–1 m | Radio FM, handies |
+| UHF, ultra alta | 300 MHz–3 GHz | 1 m–10 cm | Celulares, Wi-Fi, Bluetooth, GPS |
+| SHF, súper alta | 3–30 GHz | 10–1 cm | Wi-Fi de 5 GHz, satélites, radar |
+| EHF, extremadamente alta | 30–300 GHz | 10–1 mm | Radar de ondas milimétricas |
 
-选频率是一笔交易：
+Elegir la frecuencia es un compromiso:
 
-| | 频率低（波长长） | 频率高（波长短） |
+| | Frecuencia baja (onda larga) | Frecuencia alta (onda corta) |
 | --- | --- | --- |
-| 绕射、穿墙 | 好，能绕过建筑和山丘 | 差，接近直线传播，怕遮挡 |
-| 可用带宽 | 小，速率低 | 大，速率高 |
-| 天线 | 大 | 小 |
+| Difracción, atravesar paredes | Buena, rodea edificios y lomas | Mala, va casi en línea recta y le molestan los obstáculos |
+| Ancho de banda disponible | Poco, baja velocidad | Mucho, alta velocidad |
+| Antena | Grande | Chica |
 
-带宽这一条可以这么想：同样占载波频率的 1%，在 100 MHz 上只有 1 MHz，在 10 GHz 上就有 100 MHz。带宽越大，每秒能传的数据越多（下一课讲）。要远、要穿墙就往低处走，LoRa 用几百 MHz；要快就往高处走，Wi-Fi 用 5 GHz、6 GHz。
+Lo del ancho de banda se entiende así: el mismo 1 % de la frecuencia portadora es 1 MHz a 100 MHz y 100 MHz a 10 GHz. Más ancho de banda, más datos por segundo (lo vemos en la próxima lección). Para llegar lejos o atravesar paredes, frecuencias bajas: LoRa usa unos cientos de MHz. Para velocidad, frecuencias altas: el Wi-Fi usa 5 y 6 GHz.
 
-## 谁都能用的频段：ISM
+## Bandas que puede usar cualquiera: ISM
 
-频谱是公共资源，大部分频率要有执照才能发射：广播、手机、航空各有地盘。留给大家免执照使用的，主要是 **ISM 频段**（工业、科学、医疗）和各国另外划出的短距离设备频段：
+El espectro es un recurso público y la mayoría de las frecuencias requiere licencia para transmitir: radiodifusión, telefonía celular y aviación tienen cada una su parte. Lo que queda libre para todos son sobre todo las **bandas ISM** (industriales, científicas y médicas) y las bandas que cada país asigna a equipos de corto alcance:
 
-| 频段 | 地区 | 谁在用 |
+| Banda | Región | Quién la usa |
 | --- | --- | --- |
-| 13.56 MHz | 全球 | NFC、门禁卡 |
-| 433 MHz | 中国、欧洲等 | 遥控器、无线门铃 |
-| 470–510 MHz | 中国 | LoRa、无线抄表 |
-| 868 MHz | 欧洲 | LoRa、无线抄表 |
-| 915 MHz | 美洲 | LoRa、Z-Wave |
-| 2.4 GHz | 全球 | Wi-Fi、蓝牙、Zigbee |
-| 5.8 GHz | 多数国家 | Wi-Fi、图传 |
+| 13.56 MHz | Mundial | NFC, tarjetas de acceso |
+| 433 MHz | Europa, Asia y otros | Controles remotos, timbres inalámbricos |
+| 470–510 MHz | China | LoRa, lectura remota de medidores |
+| 868 MHz | Europa | LoRa, lectura remota de medidores |
+| 915 MHz | América (incluida Argentina) | LoRa, Z-Wave |
+| 2.4 GHz | Mundial | Wi-Fi, Bluetooth, Zigbee |
+| 5.8 GHz | Mayoría de los países | Wi-Fi, transmisión de video |
 
-<Warn title="免执照不等于没规矩">
-每个频段都限制了发射功率和占用带宽，各国规定还不一样：在欧洲合法的 868 MHz 设备，拿到中国用就可能违规。带无线发射功能的产品，上市前要通过当地的无线电认证。
+<Warn title="Sin licencia no quiere decir sin reglas">
+Cada banda limita la potencia y el ancho de banda, y las reglas cambian según el país: un equipo de 868 MHz legal en Europa puede no estar permitido en Argentina, donde LoRa usa 915 MHz. Un producto con transmisor de radio necesita la homologación local antes de venderse; en Argentina, la de ENACOM.
 </Warn>
 
 <Quiz
-  question="传感器在 1 km 外，中间隔着几栋房子，每分钟只发几十个字节。选哪个频段更合适？"
+  question="Un sensor está a 1 km, con varias casas en el medio, y manda unas decenas de bytes por minuto. ¿Qué banda conviene?"
   options={["5.8 GHz", "2.4 GHz", "433 MHz"]}
   answer={2}
-  explain="频率低、波长长，绕射和穿墙都更好。带宽小、速率低，但这里的数据量很小，不成问题。"
+  explain="A menor frecuencia, onda más larga: mejor difracción y mejor penetración. Tiene poco ancho de banda y poca velocidad, pero con tan pocos datos no importa."
 />
 
-## 小结
+## Resumen
 
-- 变化的电流会辐射**电磁波**，以光速 $c \approx 3 \times 10^{8}$ m/s 传播。
-- 波长 $\lambda = c / f$；口算：波长（米）≈ 300 ÷ 频率（MHz）。
-- 天线尺寸和波长同一量级；线长超过 $\lambda / 10$ 就要按射频对待。
-- 频率低，绕得远、带宽小；频率高，带宽大、怕遮挡。
-- 免执照的 ISM 频段（433 MHz、2.4 GHz 等）同样有功率和带宽限制。
+- Una corriente que cambia irradia **ondas electromagnéticas**, que viajan a la velocidad de la luz, $c \approx 3 \times 10^{8}$ m/s.
+- Longitud de onda $\lambda = c / f$; cuenta rápida: longitud de onda (metros) ≈ 300 ÷ frecuencia (MHz).
+- La antena tiene el tamaño del orden de la longitud de onda; si un cable supera $\lambda / 10$, se trata como RF.
+- Frecuencia baja: llega lejos y tiene poco ancho de banda. Frecuencia alta: mucho ancho de banda, pero sufre con los obstáculos.
+- Las bandas ISM sin licencia (433 MHz, 915 MHz, 2.4 GHz y otras) también limitan potencia y ancho de banda.

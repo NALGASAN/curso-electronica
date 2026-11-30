@@ -7,12 +7,12 @@
   "lines": [
     {
       "id": "intro",
-      "text": "频率高了，一根导线不再只是连接，而是一条传输线。",
+      "text": "A alta frecuencia, un cable ya no solo une: es una línea de transmisión.",
       "gapAfter": 0.6
     },
     {
       "id": "delay",
-      "text": "二点四吉赫的信号，在六厘米的走线上，同时有波峰和波谷。",
+      "text": "Una señal de 2.4 GHz, en una pista de seis centímetros, tiene a la vez una cresta y un valle.",
       "caption": "2.4 GHz 的信号，在 6 厘米的走线上，同时有波峰和波谷。",
       "gapAfter": 0.8,
       "beats": {
@@ -22,7 +22,7 @@
     },
     {
       "id": "z0",
-      "text": "波前进时，电压和电流有固定的比值，叫特征阻抗。",
+      "text": "Mientras la onda avanza, tensión y corriente guardan una relación fija: la impedancia característica.",
       "gapAfter": 0.8,
       "beats": {
         "ratio": "固定的比值",
@@ -31,7 +31,7 @@
     },
     {
       "id": "fifty",
-      "text": "射频最常用五十欧，它是损耗和功率之间的折中。",
+      "text": "En RF lo más común es cincuenta ohms, un compromiso entre pérdida y potencia.",
       "caption": "射频最常用 50 Ω，它是损耗和功率之间的折中。",
       "gapAfter": 0.8,
       "beats": {
@@ -42,7 +42,7 @@
     },
     {
       "id": "refl",
-      "text": "走到终点，负载和线对不上，多出来的部分就掉头反射。",
+      "text": "Si al final la carga no coincide con la línea, lo que sobra se da vuelta y se refleja.",
       "gapAfter": 0.8,
       "beats": {
         "load": "负载",
@@ -51,7 +51,7 @@
     },
     {
       "id": "cases",
-      "text": "负载等于五十欧，波全被吸收；开路原样弹回，短路倒着弹回。",
+      "text": "Con cincuenta ohms se absorbe todo; en abierto rebota igual, en corto rebota invertida.",
       "caption": "负载等于 50 Ω，波全被吸收；开路原样弹回，短路倒着弹回。",
       "gapAfter": 0.8,
       "beats": {
@@ -62,7 +62,7 @@
     },
     {
       "id": "gamma",
-      "text": "五十欧的线接一百五十欧，四分之一的功率被反射。",
+      "text": "Una línea de cincuenta ohms con ciento cincuenta ohms de carga refleja un cuarto de la potencia.",
       "caption": "50 Ω 的线接 150 Ω，四分之一的功率被反射。",
       "gapAfter": 0.8,
       "beats": {
@@ -72,7 +72,7 @@
     },
     {
       "id": "three",
-      "text": "这件事有三种说法：反射系数、驻波比、回波损耗。",
+      "text": "Hay tres formas de decirlo: coeficiente de reflexión, ROE y pérdida de retorno.",
       "gapAfter": 0.8,
       "beats": {
         "gam": "反射系数",
@@ -82,7 +82,7 @@
     },
     {
       "id": "net",
-      "text": "天线的阻抗对不上时，中间插一个匹配网络，把它调回来。",
+      "text": "Si la impedancia de la antena no coincide, se intercala una red de adaptación que la corrige.",
       "gapAfter": 0.7,
       "beats": {
         "mnet": "匹配网络"
@@ -90,7 +90,7 @@
     },
     {
       "id": "outro",
-      "text": "下面拖动负载阻抗，亲眼看反射怎么变。",
+      "text": "Abajo, mové la impedancia de carga y mirá cómo cambia la reflexión.",
       "beats": {
         "drag": "拖动"
       }
@@ -335,5 +335,6 @@
       "dur": 1.1,
       "bright": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

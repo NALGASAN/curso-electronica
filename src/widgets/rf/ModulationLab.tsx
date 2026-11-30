@@ -70,74 +70,74 @@ export function ModulationLab() {
   let readouts: { label: string; value: string; sub?: string }[]
   let note: { tone: "neutral" | "good" | "warn" | "bad"; text: string }
   if (mode === "am") {
-    slider = <SliderField label="调制深度" value={p.amDepth} onChange={set("amDepth")} min={0} max={1.5} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
+    slider = <SliderField label="Profundidad" value={p.amDepth} onChange={set("amDepth")} min={0} max={1.5} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
     readouts = [
-      { label: "调制深度", value: percent(p.amDepth) },
-      { label: "占用带宽", value: formatSI(2 * TONE * 1000, "Hz"), sub: "2 × 基带频率" },
+      { label: "Profundidad", value: percent(p.amDepth) },
+      { label: "Ancho de banda", value: formatSI(2 * TONE * 1000, "Hz"), sub: "2 × frecuencia de banda base" },
     ]
     note =
       p.amDepth === 0
-        ? { tone: "warn", text: "调制深度 0：载波的幅度纹丝不动，什么信息也没带上。" }
+        ? { tone: "warn", text: "Profundidad 0: la amplitud de la portadora no se mueve y no lleva información." }
         : p.amDepth > 1
-          ? { tone: "bad", text: "过调制：深度超过 100%，包络碰到零以后翻了上去，接收机检出来的不再是原来的正弦，声音会失真。" }
-          : { tone: "neutral", text: "调幅：载波的幅度跟着基带起伏，虚线画出的包络就是原来的信号。接收机用一只二极管检出包络就能还原，但幅度上的任何干扰也会原样混进去。" }
+          ? { tone: "bad", text: "Sobremodulación: más de 100 %, la envolvente toca cero y se da vuelta; el receptor ya no recupera la senoidal original y el audio se distorsiona." }
+          : { tone: "neutral", text: "AM: la amplitud de la portadora sigue a la banda base, y la envolvente punteada es la señal original. El receptor la recupera con un diodo detector, pero cualquier interferencia en amplitud se cuela igual." }
   } else if (mode === "fm") {
-    slider = <SliderField label="频偏 Δf" value={p.fmDev} onChange={set("fmDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
+    slider = <SliderField label="Desviación Δf" value={p.fmDev} onChange={set("fmDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
     readouts = [
-      { label: "瞬时频率", value: `${fixed(CARRIER - p.fmDev, 2)}–${fixed(CARRIER + p.fmDev, 2)} kHz` },
-      { label: "调制指数 β", value: fixed(p.fmDev / TONE, 1), sub: "Δf ÷ 基带频率" },
-      { label: "占用带宽", value: formatSI(2 * (p.fmDev + TONE) * 1000, "Hz"), sub: "2 × (Δf + 基带频率)" },
+      { label: "Frecuencia instantánea", value: `${fixed(CARRIER - p.fmDev, 2)}–${fixed(CARRIER + p.fmDev, 2)} kHz` },
+      { label: "Índice de modulación β", value: fixed(p.fmDev / TONE, 1), sub: "Δf ÷ frecuencia de banda base" },
+      { label: "Ancho de banda", value: formatSI(2 * (p.fmDev + TONE) * 1000, "Hz"), sub: "2 × (Δf + frecuencia de banda base)" },
     ]
     note =
       p.fmDev === 0
-        ? { tone: "warn", text: "频偏 0：只剩一个纯载波，什么信息也没带上。" }
-        : { tone: "neutral", text: "调频：幅度始终不变，基带高的地方波挤得密，低的地方拉得疏。幅度上的干扰可以直接削掉，所以比调幅抗噪声；代价是频偏越大，占的带宽越宽。" }
+        ? { tone: "warn", text: "Desviación 0: queda solo la portadora pura, sin información." }
+        : { tone: "neutral", text: "FM: la amplitud nunca cambia; donde la banda base sube, las ondas se aprietan, y donde baja, se separan. La interferencia en amplitud se puede recortar, así que resiste mejor el ruido que AM; el costo es que más desviación ocupa más ancho de banda." }
   } else if (mode === "ask") {
-    slider = <SliderField label="调制深度" value={p.askDepth} onChange={set("askDepth")} min={0} max={1} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
+    slider = <SliderField label="Profundidad" value={p.askDepth} onChange={set("askDepth")} min={0} max={1} step={0.05} format={(v) => percent(v)} color={trace.voltage} />
     readouts = [
-      { label: "发 0 时的幅度", value: percent(1 - p.askDepth) },
-      { label: "每个符号", value: "1 比特" },
-      { label: "占用带宽", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "约 2 × 比特率" },
+      { label: "Amplitud para el 0", value: percent(1 - p.askDepth) },
+      { label: "Por símbolo", value: "1 bit" },
+      { label: "Ancho de banda", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "Unos 2 × tasa de bits" },
     ]
     note =
       p.askDepth === 0
-        ? { tone: "bad", text: "调制深度 0：发 0 和发 1 的波形一模一样，接收机分不出来。" }
+        ? { tone: "bad", text: "Profundidad 0: el 0 y el 1 tienen la misma onda y el receptor no los distingue." }
         : p.askDepth === 1
-          ? { tone: "neutral", text: "深度 100% 的 ASK 就是 OOK：发 1 时有载波，发 0 时干脆不发。433 MHz 遥控器几乎都这么做，电路最简单，发 0 时还不耗电。" }
-          : { tone: "neutral", text: `ASK：发 0 时幅度降到 ${percent(1 - p.askDepth)}。两种幅度差得越少，越容易被噪声搅混。` }
+          ? { tone: "neutral", text: "ASK al 100 % es OOK: para el 1 hay portadora y para el 0 no se transmite nada. Casi todos los controles de 433 MHz lo hacen así: el circuito más simple, y no consume mientras manda ceros." }
+          : { tone: "neutral", text: `ASK: para el 0 la amplitud baja al ${percent(1 - p.askDepth)}. Cuanto menos difieren las dos amplitudes, más fácil las confunde el ruido.` }
   } else if (mode === "fsk") {
     const h = (2 * p.fskDev) / BIT_RATE
-    slider = <SliderField label="频偏 Δf" value={p.fskDev} onChange={set("fskDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
+    slider = <SliderField label="Desviación Δf" value={p.fskDev} onChange={set("fskDev")} min={0} max={2} step={0.05} format={(v) => formatSI(v * 1000, "Hz")} color={trace.voltage} />
     readouts = [
-      { label: "发 0 / 发 1 的频率", value: `${fixed(CARRIER - p.fskDev, 2)} / ${fixed(CARRIER + p.fskDev, 2)} kHz` },
-      { label: "调制指数 h", value: fixed(h, 1), sub: "2Δf ÷ 比特率" },
-      { label: "占用带宽", value: formatSI(2 * (p.fskDev + BIT_RATE) * 1000, "Hz"), sub: "约 2 × (Δf + 比特率)" },
+      { label: "Frecuencias del 0 y del 1", value: `${fixed(CARRIER - p.fskDev, 2)} / ${fixed(CARRIER + p.fskDev, 2)} kHz` },
+      { label: "Índice de modulación h", value: fixed(h, 1), sub: "2Δf ÷ tasa de bits" },
+      { label: "Ancho de banda", value: formatSI(2 * (p.fskDev + BIT_RATE) * 1000, "Hz"), sub: "Unos 2 × (Δf + tasa de bits)" },
     ]
     note =
       p.fskDev === 0
-        ? { tone: "bad", text: "频偏 0：两个频率重合，发 0 和发 1 没有区别。" }
+        ? { tone: "bad", text: "Desviación 0: las dos frecuencias coinciden y el 0 y el 1 son iguales." }
         : h <= 0.7
-          ? { tone: "neutral", text: `调制指数 h = ${fixed(h, 1)}：两个频率只差一点，肉眼几乎看不出，接收机却分得清，占的带宽也小。蓝牙的 GFSK 就取 h ≈ 0.5。` }
-          : { tone: "neutral", text: "FSK：发 1 用高一点的频率，发 0 用低一点的，幅度不变。频偏越大越好分辨，占的带宽也越宽。" }
+          ? { tone: "neutral", text: `Índice h = ${fixed(h, 1)}: las dos frecuencias difieren tan poco que a simple vista casi no se nota, pero el receptor las distingue y se ocupa poco ancho de banda. El GFSK de Bluetooth usa h ≈ 0.5.` }
+          : { tone: "neutral", text: "FSK: el 1 va un poco más arriba en frecuencia y el 0 un poco más abajo, con amplitud constante. Más desviación es más fácil de distinguir, pero ocupa más ancho de banda." }
   } else {
-    slider = <SliderField label="0 和 1 的相位差" value={p.pskShift} onChange={set("pskShift")} min={0} max={180} step={5} unit="°" color={trace.voltage} />
+    slider = <SliderField label="Diferencia de fase entre 0 y 1" value={p.pskShift} onChange={set("pskShift")} min={0} max={180} step={5} unit="°" color={trace.voltage} />
     readouts = [
-      { label: "相位差", value: `${fixed(p.pskShift, 0)}°` },
-      { label: "每个符号", value: "1 比特" },
-      { label: "占用带宽", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "约 2 × 比特率" },
+      { label: "Diferencia de fase", value: `${fixed(p.pskShift, 0)}°` },
+      { label: "Por símbolo", value: "1 bit" },
+      { label: "Ancho de banda", value: formatSI(2 * BIT_RATE * 1000, "Hz"), sub: "Unos 2 × tasa de bits" },
     ]
     note =
       p.pskShift === 0
-        ? { tone: "bad", text: "相位差 0：发 0 和发 1 的波形一模一样，接收机分不出来。" }
+        ? { tone: "bad", text: "Diferencia de fase 0: el 0 y el 1 tienen la misma onda y el receptor no los distingue." }
         : p.pskShift === 180
-          ? { tone: "good", text: "BPSK：发 0 时把载波倒过来（相位差 180°）。两种波形正好相反，是两个符号能拉开的最大距离，所以最抗噪声。看比特交界处波形的突然翻转。" }
-          : { tone: "warn", text: `相位差只有 ${fixed(p.pskShift, 0)}°：两种波形比较像，同样的噪声下比 180° 的 BPSK 更容易判错。` }
+          ? { tone: "good", text: "BPSK: para el 0, la portadora se invierte (180° de diferencia). Las dos ondas son opuestas, la mayor distancia posible entre dos símbolos: por eso es la que mejor resiste el ruido. Mirá el salto brusco de la onda en el borde entre bits." }
+          : { tone: "warn", text: `Diferencia de fase de solo ${fixed(p.pskShift, 0)}°: las dos ondas se parecen y, con el mismo ruido, se equivoca más que BPSK con 180°.` }
   }
 
   return (
     <Lab
-      title="调制实验台"
-      hint="换一种调制方式，拖动深度或频偏：上图是要传的信息，下图是送上天线的波形。"
+      title="Banco de modulación"
+      hint="Cambiá la modulación y mové la profundidad o la desviación: arriba, la información a enviar; abajo, la onda que va a la antena."
       onReset={() => {
         setMode("am")
         setBits(INITIAL_BITS)
@@ -148,13 +148,13 @@ export function ModulationLab() {
         <div className="flex flex-col gap-3">
           {digital && (
             <div className="pl-11 pr-3.5">
-              <p className="mb-1 text-caption text-muted-foreground">要发送的 8 个比特（点一下翻转）</p>
+              <p className="mb-1 text-caption text-muted-foreground">Los 8 bits a enviar (tocá uno para invertirlo)</p>
               <div className="grid grid-cols-8 gap-1">
                 {bits.map((b, i) => (
                   <Button
                     key={i}
                     size="sm"
-                    aria-label={`第 ${i + 1} 位，现在是 ${b}，点击翻转`}
+                    aria-label={`Bit ${i + 1}, ahora vale ${b}; tocá para invertirlo`}
                     aria-pressed={b === 1}
                     className={b ? "tabular w-full border-foreground px-0" : "tabular w-full px-0 text-muted-foreground"}
                     onClick={() => setBits((old) => old.map((v, k) => (k === i ? 1 - v : v)))}
@@ -167,36 +167,36 @@ export function ModulationLab() {
           )}
           <Plot
             height={digital ? 136 : 150}
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)", ticks: TIME_TICKS }}
+            x={{ min: 0, max: WINDOW, label: "Tiempo (ms)", ticks: TIME_TICKS }}
             y={digital ? { min: -0.3, max: 1.3, ticks: [0, 1] } : { min: -1.3, max: 1.3, ticks: [-1, 0, 1] }}
-            series={[digital ? { points: bitSteps, step: true, label: "基带：比特流", color: trace.second } : { fn: (t) => Math.sin(TAU * TONE * t), label: "基带：250 Hz 正弦", color: trace.second }]}
-            ariaLabel="基带信号随时间的波形"
+            series={[digital ? { points: bitSteps, step: true, label: "Banda base: bits", color: trace.second } : { fn: (t) => Math.sin(TAU * TONE * t), label: "Banda base: senoidal de 250 Hz", color: trace.second }]}
+            ariaLabel="Banda base en el tiempo"
           />
           <Plot
             height={190}
-            x={{ min: 0, max: WINDOW, label: "时间 (ms)", ticks: TIME_TICKS }}
+            x={{ min: 0, max: WINDOW, label: "Tiempo (ms)", ticks: TIME_TICKS }}
             y={mode === "am" ? { min: -2.6, max: 2.6, ticks: [-2, -1, 0, 1, 2] } : { min: -1.3, max: 1.3, ticks: [-1, 0, 1] }}
             series={[
-              { points: wave, label: "已调波形", color: trace.voltage, width: 1.5 },
+              { points: wave, label: "Onda modulada", color: trace.voltage, width: 1.5 },
               ...(mode === "am"
                 ? [
-                    { points: envelope, label: "包络", color: trace.ref, dashed: true, width: 1.5 },
+                    { points: envelope, label: "Envolvente", color: trace.ref, dashed: true, width: 1.5 },
                     { points: envelope.map(([t, a]) => [t, -a] as [number, number]), color: trace.ref, dashed: true, width: 1.5 },
                   ]
                 : []),
             ]}
-            ariaLabel="已调波形随时间的变化"
+            ariaLabel="Onda modulada en el tiempo"
           />
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="调制方式">
-          <Segmented size="sm" value={mode} onValueChange={setMode} options={MODES} aria-label="调制方式" />
+        <ControlField label="Modulación">
+          <Segmented size="sm" value={mode} onValueChange={setMode} options={MODES} aria-label="Modulación" />
         </ControlField>
         {slider}
       </LabControls>
       <LabReadouts>
-        <Readout label="载波" value={formatSI(CARRIER * 1000, "Hz")} sub="为了看清，放慢了很多" />
+        <Readout label="Portadora" value={formatSI(CARRIER * 1000, "Hz")} sub="Muy ralentizada para que se vea" />
         {readouts.map((r) => (
           <Readout key={r.label} label={r.label} value={r.value} sub={r.sub} />
         ))}

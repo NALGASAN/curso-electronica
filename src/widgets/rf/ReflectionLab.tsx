@@ -17,7 +17,7 @@ const BETA = 2 * TAU
 
 const pulse = (x: number) => Math.exp(-((x / PULSE_WIDTH) ** 2))
 
-const formatLoad = (z: number) => (z === 0 ? "0 Ω（短路）" : Number.isFinite(z) ? formatSI(z, "Ω") : "∞（开路）")
+const formatLoad = (z: number) => (z === 0 ? "0 Ω (corto)" : Number.isFinite(z) ? formatSI(z, "Ω") : "∞ (abierto)")
 
 /**
  * A 50 Ω line into an adjustable load. Γ = (ZL − Z0) / (ZL + Z0) sets how much
@@ -49,33 +49,33 @@ export function ReflectionLab() {
   const status =
     signal === "cw"
       ? mag === 0
-        ? "行波：包络处处一样高"
-        : `包络最高 ${fixed(1 + mag, 2)}，最低 ${fixed(1 - mag, 2)}`
+        ? "Onda viajera: envolvente pareja"
+        : `Envolvente máx. ${fixed(1 + mag, 2)}, mín. ${fixed(1 - mag, 2)}`
       : incidentAt <= 1
-        ? "入射脉冲 →"
+        ? "Pulso incidente →"
         : mag === 0
-          ? "到达负载：被完全吸收"
-          : `← 反射脉冲（入射的 ${gammaText} 倍）`
+          ? "Llega a la carga: se absorbe todo"
+          : `← Pulso reflejado (${gammaText} del incidente)`
 
   let note: { tone: "neutral" | "good" | "warn" | "bad"; text: string }
-  if (mag === 0) note = { tone: "good", text: "负载正好等于线的特征阻抗：波走到头被完全吸收，一点也不反射。这就是「匹配」，功率全部送进负载。" }
-  else if (zl === 0) note = { tone: "bad", text: "短路：负载两端的电压只能是 0，于是线上生出一个大小相等、方向相反的波往回走。功率全部退回，一点也没送出去。" }
-  else if (!Number.isFinite(zl)) note = { tone: "bad", text: "开路：电流走到头无处可去，电压在末端叠成两倍，再原样弹回去。功率全部退回，一点也没送出去。" }
+  if (mag === 0) note = { tone: "good", text: "La carga es igual a la impedancia característica: la onda llega al final y se absorbe entera, sin reflejo. Eso es «adaptación»: toda la potencia entra en la carga." }
+  else if (zl === 0) note = { tone: "bad", text: "Cortocircuito: en la carga la tensión solo puede ser 0, así que nace una onda igual y opuesta que vuelve. Toda la potencia regresa; no llega nada." }
+  else if (!Number.isFinite(zl)) note = { tone: "bad", text: "Circuito abierto: la corriente no tiene adónde ir, la tensión en la punta se duplica y la onda rebota igual. Toda la potencia regresa; no llega nada." }
   else {
-    const side = gamma > 0 ? `负载比 ${Z0} Ω 大，反射波和入射波同相` : `负载比 ${Z0} Ω 小，反射波和入射波反相`
-    const amount = `幅度是入射的 ${percent(mag)}，${percent(reflected, reflected < 0.1 ? 1 : 0)} 的功率被退回`
+    const side = gamma > 0 ? `Carga mayor que ${Z0} Ω: la onda reflejada vuelve en fase` : `Carga menor que ${Z0} Ω: la onda reflejada vuelve invertida`
+    const amount = `amplitud del ${percent(mag)} de la incidente; vuelve el ${percent(reflected, reflected < 0.1 ? 1 : 0)} de la potencia`
     note =
       vswr <= 1.5
-        ? { tone: "good", text: `${side}，${amount}。驻波比不超过 1.5，工程上算匹配得不错。` }
+        ? { tone: "good", text: `${side}, ${amount}. Con ROE de hasta 1.5, en la práctica está bien adaptada.` }
         : vswr <= 3
-          ? { tone: "warn", text: `${side}，${amount}。驻波比超过 1.5，天线和功放之间通常要加匹配网络了。` }
-          : { tone: "bad", text: `${side}，${amount}。严重失配：退回的功率还可能烧坏发射机的功放。` }
+          ? { tone: "warn", text: `${side}, ${amount}. Con ROE mayor que 1.5, entre antena y amplificador suele hacer falta una red de adaptación.` }
+          : { tone: "bad", text: `${side}, ${amount}. Desadaptación grave: la potencia que vuelve puede quemar el amplificador del transmisor.` }
   }
 
   return (
     <Lab
-      title="传输线上的反射"
-      hint="改变负载阻抗，看波走到线的尽头后有多少被弹回来、是正还是反。"
+      title="Reflexión en una línea de transmisión"
+      hint="Cambiá la impedancia de carga y mirá cuánto de la onda rebota al final de la línea, y si vuelve derecha o invertida."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setZl(150)
@@ -83,7 +83,7 @@ export function ReflectionLab() {
       }}
     >
       <LabStage>
-        <Canvas height={214} label={`50 Ω 传输线接 ${formatLoad(zl)} 负载：线上的电压波形，反射系数 ${gammaText}`}>
+        <Canvas height={214} label={`Línea de 50 Ω con carga de ${formatLoad(zl)}: tensión en la línea, coeficiente de reflexión ${gammaText}`}>
           {(w) => {
             // line from xs to xl; voltage plot above it: 0 V on y = 84, 30 px per unit
             const xs = 30
@@ -136,7 +136,7 @@ export function ReflectionLab() {
                 <circle cx={14} cy={176} r={8} fill="var(--sunken)" />
                 <path d="M9 176C10.5 171 12.5 171 14 176S17.5 181 19 176" strokeWidth={1.25} />
                 <Label x={(xs + xl) / 2} y={180.5} size={12} muted>
-                  传输线 Z₀ = {Z0} Ω
+                  Línea Z₀ = {Z0} Ω
                 </Label>
                 {zl === 0 ? (
                   <path d={`M${lx} 162V190`} />
@@ -152,10 +152,10 @@ export function ReflectionLab() {
                   </>
                 )}
                 <Label x={4} y={208} anchor="start" size={12} muted>
-                  信号源 {Z0} Ω
+                  Fuente {Z0} Ω
                 </Label>
                 <Label x={w - 4} y={208} anchor="end" size={12} muted>
-                  负载 {zl === 0 ? "短路" : Number.isFinite(zl) ? formatSI(zl, "Ω") : "开路"}
+                  Carga {zl === 0 ? "Corto" : Number.isFinite(zl) ? formatSI(zl, "Ω") : "Abierto"}
                 </Label>
               </>
             )
@@ -163,36 +163,36 @@ export function ReflectionLab() {
         </Canvas>
       </LabStage>
       <LabControls>
-        <SliderField label="负载阻抗 ZL" value={zl} onChange={(v) => setZl(Number(v.toPrecision(2)))} min={5} max={500} log format={formatLoad} />
-        <ControlField label="极端情况">
+        <SliderField label="Impedancia de carga ZL" value={zl} onChange={(v) => setZl(Number(v.toPrecision(2)))} min={5} max={500} log format={formatLoad} />
+        <ControlField label="Extremos">
           <Button size="sm" aria-pressed={zl === 0} className={zl === 0 ? "border-foreground" : undefined} onClick={() => setZl(0)}>
-            短路
+            Corto
           </Button>
           <Button size="sm" aria-pressed={zl === Z0} className={zl === Z0 ? "border-foreground" : undefined} onClick={() => setZl(Z0)}>
-            匹配 {Z0} Ω
+            Adaptada {Z0} Ω
           </Button>
           <Button size="sm" aria-pressed={zl === Infinity} className={zl === Infinity ? "border-foreground" : undefined} onClick={() => setZl(Infinity)}>
-            开路
+            Abierto
           </Button>
         </ControlField>
-        <ControlField label="送进去的信号">
+        <ControlField label="Señal enviada">
           <Segmented
             size="sm"
             value={signal}
             onValueChange={setSignal}
             options={[
-              { value: "pulse", label: "单个脉冲" },
-              { value: "cw", label: "连续正弦波" },
+              { value: "pulse", label: "Un pulso" },
+              { value: "cw", label: "Senoidal continua" },
             ]}
-            aria-label="送进去的信号"
+            aria-label="Señal enviada"
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="反射系数 Γ" value={gammaText} color={trace.voltage} sub={<Tex>{String.raw`(Z_L - Z_0)/(Z_L + Z_0)`}</Tex>} />
-        <Readout label="驻波比 VSWR" value={Number.isFinite(vswr) ? fixed(vswr, 2) : "∞"} sub={<Tex>{String.raw`(1 + |\Gamma|)/(1 - |\Gamma|)`}</Tex>} />
-        <Readout label="回波损耗" value={formatDb(returnLoss)} sub="−20 · log|Γ|" />
-        <Readout label="送到负载的功率" value={percent(1 - reflected, 1)} sub={`反射 ${percent(reflected, 1)}`} />
+        <Readout label="Coef. de reflexión Γ" value={gammaText} color={trace.voltage} sub={<Tex>{String.raw`(Z_L - Z_0)/(Z_L + Z_0)`}</Tex>} />
+        <Readout label="ROE (VSWR)" value={Number.isFinite(vswr) ? fixed(vswr, 2) : "∞"} sub={<Tex>{String.raw`(1 + |\Gamma|)/(1 - |\Gamma|)`}</Tex>} />
+        <Readout label="Pérdida de retorno" value={formatDb(returnLoss)} sub="−20 · log|Γ|" />
+        <Readout label="Potencia en la carga" value={percent(1 - reflected, 1)} sub={`Refleja ${percent(reflected, 1)}`} />
       </LabReadouts>
       <LabNote tone={note.tone}>{note.text}</LabNote>
     </Lab>

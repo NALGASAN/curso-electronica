@@ -7,12 +7,12 @@
   "lines": [
     {
       "id": "intro",
-      "text": "天线，是电路和空间之间的接口：把电流变成电磁波。",
+      "text": "La antena es la interfaz entre el circuito y el espacio: convierte corriente en onda electromagnética.",
       "gapAfter": 0.6
     },
     {
       "id": "dipole",
-      "text": "把导线的末端向两边掰开，就成了最简单的天线：偶极子。",
+      "text": "Si abrís hacia los costados las puntas de un cable, tenés la antena más simple: el dipolo.",
       "gapAfter": 0.7,
       "beats": {
         "open": "掰开",
@@ -21,7 +21,7 @@
     },
     {
       "id": "standing",
-      "text": "电流冲到尽头被反弹回来，叠成驻波：两端为零，中间最大。",
+      "text": "La corriente llega a la punta, rebota y forma una onda estacionaria: cero en los extremos, máxima en el medio.",
       "gapAfter": 0.8,
       "beats": {
         "refl": "反弹",
@@ -30,7 +30,7 @@
     },
     {
       "id": "half",
-      "text": "总长正好是半个波长时，天线谐振，能量最容易送进去。",
+      "text": "Si el largo total es justo media onda, la antena resuena y la energía entra más fácil.",
       "gapAfter": 0.8,
       "beats": {
         "hlf": "半个波长",
@@ -39,7 +39,7 @@
     },
     {
       "id": "mono",
-      "text": "砍掉一半，换成一块地平面，就是单极子，四分之一波长。",
+      "text": "Cortás una mitad, la reemplazás por un plano de tierra, y tenés un monopolo de cuarto de onda.",
       "gapAfter": 0.8,
       "beats": {
         "cut": "砍掉一半",
@@ -50,7 +50,7 @@
     },
     {
       "id": "calc",
-      "text": "四百三十三兆赫的波长六十九厘米，单极子只要十六厘米。",
+      "text": "A 433 MHz la longitud de onda es 69 cm: el monopolo mide apenas 16 cm.",
       "caption": "433 MHz 的波长 69 厘米，单极子只要 16 厘米。",
       "gapAfter": 0.8,
       "beats": {
@@ -60,7 +60,7 @@
     },
     {
       "id": "pattern",
-      "text": "天线不会均匀辐射。偶极子的方向图，像一个甜甜圈。",
+      "text": "La antena no irradia parejo. El diagrama del dipolo parece una rosquilla.",
       "gapAfter": 0.8,
       "beats": {
         "pat": "方向图",
@@ -69,7 +69,7 @@
     },
     {
       "id": "gain",
-      "text": "增益不是放大，是集中：把功率挤到某个方向。",
+      "text": "La ganancia no amplifica, concentra: aprieta la potencia hacia algunas direcciones.",
       "gapAfter": 0.8,
       "beats": {
         "gn": "增益",
@@ -78,7 +78,7 @@
     },
     {
       "id": "pcb",
-      "text": "放到电路板上，天线周围要留出净空，别让铜靠近。",
+      "text": "En la placa, la antena necesita una zona despejada: nada de cobre cerca.",
       "gapAfter": 0.7,
       "beats": {
         "clear": "净空",
@@ -87,7 +87,7 @@
     },
     {
       "id": "outro",
-      "text": "下面拖动频率，看看天线的长度怎么跟着变。",
+      "text": "Abajo, mové la frecuencia y mirá cómo cambia el largo de la antena.",
       "beats": {
         "drag": "拖动"
       }
@@ -317,5 +317,6 @@
       "dur": 1.1,
       "bright": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

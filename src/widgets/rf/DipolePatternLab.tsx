@@ -80,20 +80,20 @@ export function DipolePatternLab() {
   const armPx = half * PX_PER_WAVELENGTH
 
   let note: { tone: "neutral" | "good" | "warn"; text: string }
-  if (!broadside) note = { tone: "warn", text: `主瓣分裂了：天线上方向相反的几段电流在垂直方向互相抵消，最强的方向歪到了 ${peakText}° 和 ${180 - peakText}°。天线不是越长越好。` }
-  else if (length > 1.02) note = { tone: "neutral", text: "超过一个波长：天线上出现了方向相反的电流（曲线翻到下方的部分），方向图冒出旁瓣。1.25λ 附近垂直方向的增益最高，约 5.2 dBi，再长主瓣就要分裂。" }
-  else if (length >= 0.6) note = { tone: "neutral", text: "天线加长，主瓣变扁变窄，增益升高。但接近一个波长时，馈电点正好落在电流的零点上，阻抗高达上千欧，很难直接接 50 Ω 的线。" }
-  else if (length > 0.4) note = { tone: "good", text: "半波偶极子：电流在中间最大、两端为零，馈电点阻抗约 73 Ω，容易匹配。垂直于天线的方向最强，顺着天线的方向什么也收不到。" }
-  else note = { tone: "warn", text: "比半波短很多的「电小天线」：方向图几乎没变，理想增益也只低零点几 dB。代价在别处：辐射电阻只剩几欧到十几欧，还串着很大的容抗，难匹配、带宽窄，损耗吃掉大半功率。" }
+  if (!broadside) note = { tone: "warn", text: `El lóbulo principal se partió: los tramos de corriente en sentidos opuestos se anulan en la perpendicular y el máximo se tuerce a ${peakText}° y ${180 - peakText}°. Más larga no siempre es mejor.` }
+  else if (length > 1.02) note = { tone: "neutral", text: "Más de una longitud de onda: aparecen corrientes en sentidos opuestos en la antena (la parte de la curva que pasa abajo) y el diagrama gana lóbulos laterales. Cerca de 1.25λ la ganancia perpendicular es máxima, unos 5.2 dBi; más larga, el lóbulo principal se parte." }
+  else if (length >= 0.6) note = { tone: "neutral", text: "Al alargar la antena, el lóbulo principal se aplasta y se angosta, y la ganancia sube. Pero cerca de una longitud de onda el punto de alimentación cae justo en un cero de corriente: la impedancia llega a miles de ohms y es difícil conectarla a una línea de 50 Ω." }
+  else if (length > 0.4) note = { tone: "good", text: "Dipolo de media onda: corriente máxima en el medio y cero en las puntas; impedancia de unos 73 Ω en la alimentación, fácil de adaptar. Máximo perpendicular a la antena; a lo largo de ella no recibe nada." }
+  else note = { tone: "warn", text: "Una «antena eléctricamente corta», mucho menor que media onda: el diagrama casi no cambia y la ganancia ideal baja apenas unas décimas de dB. El costo está en otro lado: la resistencia de radiación cae a pocos ohms, con una gran reactancia capacitiva en serie; cuesta adaptarla, la banda es angosta y las pérdidas se comen buena parte de la potencia." }
 
   return (
-    <Lab title="偶极子的电流与方向图" hint="拖动天线长度：上图是导线上的电流驻波，下图是它向各个方向辐射的强弱。" onReset={() => setLength(0.5)}>
+    <Lab title="Corriente y diagrama del dipolo" hint="Mové el largo de la antena: arriba, la onda estacionaria de corriente en el cable; abajo, cuánto irradia en cada dirección." onReset={() => setLength(0.5)}>
       <LabStage>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
           <figure>
-            <Schematic width={270} height={128} label={`长 ${fixed(length, 2)} 个波长的偶极子上的电流分布`}>
+            <Schematic width={270} height={128} label={`Corriente en un dipolo de ${fixed(length, 2)} longitudes de onda`}>
               <Label x={AX} y={14} size={12} muted>
-                馈电点
+                Alimentación
               </Label>
               <path d={`${current}L${(AX + armPx).toFixed(1)} ${AY}L${(AX - armPx).toFixed(1)} ${AY}Z`} fill={trace.current} opacity={0.12} stroke="none" />
               <path d={current} stroke={trace.current} strokeWidth={2} />
@@ -103,10 +103,10 @@ export function DipolePatternLab() {
                 L = {fixed(length, 2)} λ
               </Label>
             </Schematic>
-            <figcaption className="mt-1 max-w-[270px] text-center text-caption text-muted-foreground">电流分布。翻到下方的部分，电流方向相反。</figcaption>
+            <figcaption className="mt-1 max-w-[270px] text-center text-caption text-muted-foreground">Corriente. Donde la curva pasa abajo, la corriente va en sentido opuesto.</figcaption>
           </figure>
           <figure>
-            <Schematic width={280} height={264} label={`长 ${fixed(length, 2)} 个波长的偶极子的方向图，最强方向与天线成 ${peakText} 度`}>
+            <Schematic width={280} height={264} label={`Diagrama de un dipolo de ${fixed(length, 2)} longitudes de onda; máximo a ${peakText} grados de la antena`}>
               <g stroke="var(--border)" strokeWidth={1}>
                 {[0, 30, 60, 90, 120, 150].map((deg) => {
                   const dx = R * Math.cos((deg * Math.PI) / 180)
@@ -125,7 +125,7 @@ export function DipolePatternLab() {
                 <circle key={deg} cx={(CX + R * Math.cos((deg * Math.PI) / 180)).toFixed(1)} cy={(CY - R * Math.sin((deg * Math.PI) / 180)).toFixed(1)} r={4} fill={trace.voltage} stroke="var(--sunken)" strokeWidth={1.5} />
               ))}
               <Label x={CX} y={21} size={12} muted>
-                90°（垂直于天线）
+                90° (perpendicular)
               </Label>
               <Label x={CX} y={254} size={12} muted>
                 90°
@@ -137,13 +137,13 @@ export function DipolePatternLab() {
                 180°
               </Label>
             </Schematic>
-            <figcaption className="mt-1 max-w-[280px] text-center text-caption text-muted-foreground">方向图：离中心越远，这个方向辐射越强。虚线圈是半功率（−3 dB）。</figcaption>
+            <figcaption className="mt-1 max-w-[280px] text-center text-caption text-muted-foreground">Diagrama: cuanto más lejos del centro, más irradia en esa dirección. El círculo punteado es media potencia (−3 dB).</figcaption>
           </figure>
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="天线总长 L" value={length} onChange={setLength} min={0.1} max={1.5} step={0.01} format={(v) => `${fixed(v, 2)} λ`} />
-        <ControlField label="常见长度">
+        <SliderField label="Largo total L" value={length} onChange={setLength} min={0.1} max={1.5} step={0.01} format={(v) => `${fixed(v, 2)} λ`} />
+        <ControlField label="Largos comunes">
           {PRESETS.map((v) => (
             <Button key={v} size="sm" aria-pressed={length === v} className={length === v ? "border-foreground" : undefined} onClick={() => setLength(v)}>
               {v} λ
@@ -152,9 +152,9 @@ export function DipolePatternLab() {
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="最强方向（与天线的夹角）" value={broadside ? "90°" : `${peakText}° 和 ${180 - peakText}°`} color={trace.voltage} sub={broadside ? "垂直于天线" : "偏离了垂直方向"} />
-        <Readout label="主瓣宽度（−3 dB）" value={`${fixed(widthDeg, 0)}°`} />
-        <Readout label="增益（理想、无损耗）" value={`${fixed(dbi, 2)} dBi`} sub={Math.abs(length - 0.5) < 0.005 ? "半波偶极子的标准值" : undefined} />
+        <Readout label="Máximo (ángulo con la antena)" value={broadside ? "90°" : `${peakText}° y ${180 - peakText}°`} color={trace.voltage} sub={broadside ? "Perpendicular" : "Fuera de la perpendicular"} />
+        <Readout label="Ancho del lóbulo (−3 dB)" value={`${fixed(widthDeg, 0)}°`} />
+        <Readout label="Ganancia (ideal, sin pérdidas)" value={`${fixed(dbi, 2)} dBi`} sub={Math.abs(length - 0.5) < 0.005 ? "Valor del dipolo de media onda" : undefined} />
       </LabReadouts>
       <LabNote tone={note.tone}>{note.text}</LabNote>
     </Lab>

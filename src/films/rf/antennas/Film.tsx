@@ -10,7 +10,7 @@ const FG = "var(--foreground)"
 const TAU = Math.PI * 2
 
 /*
- * 天线, ~60 s. Scenes, each keyed to the words that introduce it:
+ * Antena, ~60 s. Scenes, each keyed to the words that introduce it:
  *   title (circuit → antenna → space) → a pair of wires splays open into a dipole
  *   → the standing-wave current on it → half a wavelength resonates
  *   → half of it replaced by a ground plane (monopole) → 433 MHz: 69 cm wave, 16 cm antenna
@@ -35,10 +35,10 @@ function Stage({ t, b, still }: StageProps) {
     <>
       <Scene o={title}>
         <T x={50} y={13} size={8} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          天线
+          Antena
         </T>
         <T x={50} y={22} size={3} color={MUTED} o={enter(t, b.intro + 1.1)} dy={rise(b.intro + 1.1, 1)}>
-          电路和空间之间的接口
+          La interfaz entre el circuito y el espacio
         </T>
         <Title t={t} b={b} still={still} />
       </Scene>
@@ -67,7 +67,7 @@ function Stage({ t, b, still }: StageProps) {
         <Pcb t={t} b={b} still={still} />
       </Scene>
 
-      <Outro t={t} b={b} still={still} hint="拖动下面的频率滑块，看天线多长" />
+      <Outro t={t} b={b} still={still} hint="Mové la frecuencia abajo y mirá el largo de la antena" />
     </>
   )
 }
@@ -105,10 +105,10 @@ function Title({ t, b, still }: StageProps) {
         <Rings t={t} cx={cx} cy={35} at={b.intro + 2.2} still={still} max={40} a={0.42} />
       </Svg>
       <T x={13} y={50.5} size={2.4} color={MUTED} o={enter(t, b.intro + 0.8)}>
-        电路
+        Circuito
       </T>
       <T x={90} y={42} size={2.4} color={VOLT} o={enter(t, b.intro + 3.4)}>
-        空间
+        Espacio
       </T>
     </>
   )
@@ -143,10 +143,10 @@ function Dipole({ t, b, still }: StageProps) {
         )}
       </Svg>
       <T x={26} y={y - 7} size={2.6} color={MUTED} o={enter(t, b.dipole + 0.4)}>
-        一对平行导线
+        Un par de cables paralelos
       </T>
       <T x={78} y={y} size={5.2} weight={600} o={enter(t, b.dip, 0.5)} dy={rise(b.dip, 1)}>
-        偶极子
+        Dipolo
       </T>
       <T x={78} y={y + 7} size={2.4} color={MUTED} o={enter(t, b.dip + 0.4)}>
         dipole
@@ -189,13 +189,13 @@ function Standing({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={x + 10} y={top - 0.5} size={2.6} anchor="start" color={MUTED} o={r} dy={rise(b.refl, 1)}>
-        到头被反弹，端点电流为 0
+        Rebota en la punta: corriente 0
       </T>
       <T x={x + 22} y={mid} size={4} anchor="start" weight={600} color={AMP} o={m} dy={rise(b.mid, 1)}>
-        中间最大
+        Máxima en el medio
       </T>
       <T x={x + 22} y={mid + 6} size={2.4} anchor="start" color={MUTED} o={m}>
-        驻波
+        Onda estacionaria
       </T>
     </>
   )
@@ -231,13 +231,13 @@ function Half({ t, b, still }: StageProps) {
         <V>λ</V>/2
       </T>
       <T x={x + 11} y={top + 11} size={2.4} anchor="start" color={MUTED} o={hl}>
-        半个波长
+        Media onda
       </T>
       <T x={72} y={22} size={6} weight={600} color={VOLT} o={res} dy={rise(b.res, 1)}>
-        谐振
+        Resonancia
       </T>
       <T x={72} y={31} size={2.8} color={MUTED} o={res} dy={rise(b.res, 1)}>
-        能量最容易送进去
+        La energía entra más fácil
       </T>
     </>
   )
@@ -270,16 +270,16 @@ function Mono({ t, b, still }: StageProps) {
         <V>λ</V>/4
       </T>
       <T x={x + 13} y={gy - 4.5} size={2.4} anchor="start" color={MUTED} o={q}>
-        四分之一波长
+        Cuarto de onda
       </T>
       <T x={x - 25} y={gy + 11} size={2.4} anchor="end" color={MUTED} o={ground}>
-        镜像
+        Imagen
       </T>
       <T x={x - 25} y={gy - 3.5} size={2.4} anchor="end" weight={500} o={ground} dy={rise(b.ground, 1)}>
-        地平面
+        Plano de tierra
       </T>
       <T x={78} y={22} size={5.6} weight={600} o={enter(t, b.monon, 0.5)} dy={rise(b.monon, 1)}>
-        单极子
+        Monopolo
       </T>
       <T x={78} y={30} size={2.4} color={MUTED} o={enter(t, b.monon + 0.3)}>
         monopole
@@ -311,7 +311,7 @@ function Calc({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={x0 + W / 2} y={39} size={4.4} weight={600} color={VOLT} o={enter(t, b.wl)} dy={rise(b.wl, 1)}>
-        波长 <M>69 cm</M>
+        Longitud de onda <M>69 cm</M>
       </T>
       <T x={x0 + L + 4} y={47} size={4.4} anchor="start" weight={600} o={enter(t, b.len)} dy={rise(b.len, 1)}>
         <M>16 cm</M>
@@ -375,18 +375,18 @@ function Pattern({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={cx} y={8} size={3} weight={500} o={enter(t, b.pattern, 0.5)} dy={rise(b.pattern, 1)}>
-        偶极子的方向图
+        Diagrama del dipolo
       </T>
       <T x={cx} y={51} size={2.4} color={MUTED} o={enter(t, b.pattern + 0.5)}>
         {/* one line out, then the other in: never both at once */}
-        <span style={{ opacity: 1 - enter(t, b.pat - 0.3, 0.3) }}>虚线：均匀辐射（天线做不到）</span>
-        <span style={{ opacity: enter(t, b.pat + 0.1, 0.4), position: "absolute", left: 0, right: 0, textAlign: "center" }}>顺着天线的方向：零</span>
+        <span style={{ opacity: 1 - enter(t, b.pat - 0.3, 0.3) }}>Punteado: radiación pareja (imposible)</span>
+        <span style={{ opacity: enter(t, b.pat + 0.1, 0.4), position: "absolute", left: 0, right: 0, textAlign: "center" }}>A lo largo de la antena: cero</span>
       </T>
       <T x={dx} y={8} size={3} weight={500} o={right} dy={rise(b.donut, 1)}>
-        整体像甜甜圈
+        Forma de rosquilla
       </T>
       <T x={dx} y={51} size={2.4} color={MUTED} o={right}>
-        垂直于天线最强
+        Máximo perpendicular
       </T>
     </>
   )
@@ -417,7 +417,7 @@ function Gain({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={76} y={17} size={2.8} color={MUTED} o={e} dy={rise(b.gain, 1)}>
-        增益
+        Ganancia
       </T>
       <T x={76} y={27} size={8} weight={600} color={VOLT} o={e} className="tabular">
         {m < 0.02 ? "2.15" : m > 0.98 ? "8" : db.toFixed(1)}
@@ -426,7 +426,7 @@ function Gain({ t, b, still }: StageProps) {
         dBi
       </T>
       <T x={76} y={46} size={2.8} weight={600} o={enter(t, b.focus + 0.5)} dy={rise(b.focus + 0.5, 1)}>
-        不是放大，是集中
+        No amplifica: concentra
       </T>
     </>
   )
@@ -460,23 +460,23 @@ function Pcb({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={28} y={14} size={2.4} color={MUTED} o={board}>
-        铺铜的地
+        Plano de cobre
       </T>
       <T x={28} y={36} size={2.4} color={MUTED} o={board}>
-        模块
+        Módulo
       </T>
       <T x={70} y={4} size={3} weight={600} color={VOLT} o={clear} dy={rise(b.clear, 1)}>
-        净空：所有层都留空
+        Zona despejada en todas las capas
       </T>
       <T x={50} y={51} size={2.8} weight={600} color={trace.power} o={cop} dy={rise(b.copper, 1)}>
-        铜、走线、元件，别靠近
+        Sin cobre, pistas ni componentes
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "天线",
+  title: "Antena",
   timing,
   poster: 4.6,
   Stage,
