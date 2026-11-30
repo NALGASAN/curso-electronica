@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "一只电阻，一只电容，就能做成滤波器。",
+      "text": "Con una resistencia y un capacitor se arma un filtro.",
       "beats": {
         "r": "电阻",
         "c": "电容"
@@ -16,7 +16,7 @@
     },
     {
       "id": "ln_div",
-      "text": "它其实是个分压器，只是分压比，会随频率变化。",
+      "text": "En realidad es un divisor de tensión cuya relación cambia con la frecuencia.",
       "beats": {
         "div": "分压器",
         "vary": "随频率变化"
@@ -25,7 +25,7 @@
     },
     {
       "id": "low",
-      "text": "电容接在输出端，叫低通：低频通过，高频被挡住。",
+      "text": "Con el capacitor a la salida es un pasabajos: las bajas pasan y las altas se frenan.",
       "beats": {
         "lp": "低通",
         "pass": "低频通过",
@@ -35,7 +35,7 @@
     },
     {
       "id": "why",
-      "text": "因为频率越高，容抗越小，把信号短路到了地。",
+      "text": "Porque a mayor frecuencia, menor reactancia, y la señal queda cortocircuitada a masa.",
       "beats": {
         "xc": "容抗",
         "gnd": "短路"
@@ -44,7 +44,7 @@
     },
     {
       "id": "ln_swap",
-      "text": "把电阻和电容对调，就成了高通：低频被挡住。",
+      "text": "Si intercambiás resistencia y capacitor, es un pasaaltos: se frenan las bajas.",
       "beats": {
         "swap": "对调",
         "hp": "高通"
@@ -53,7 +53,7 @@
     },
     {
       "id": "ln_fc",
-      "text": "通过和被挡的分界，叫截止频率，这里的输出，是输入的零点七倍。",
+      "text": "El límite entre lo que pasa y lo que se frena es la frecuencia de corte; ahí la salida es 0.7 veces la entrada.",
       "caption": "通过和被挡的分界，叫截止频率，这里的输出，是输入的 0.707 倍。",
       "beats": {
         "fc": "截止频率",
@@ -63,7 +63,7 @@
     },
     {
       "id": "ln_form",
-      "text": "截止频率，等于一除以，二派乘电阻乘电容。",
+      "text": "La frecuencia de corte es uno dividido dos pi por resistencia por capacidad.",
       "caption": "截止频率 fc = 1 / (2πRC)。",
       "beats": {
         "form": "等于一除以"
@@ -72,7 +72,7 @@
     },
     {
       "id": "ex",
-      "text": "一点五千欧配一百纳法，截止频率约一千赫兹。",
+      "text": "1.5 kΩ con 100 nF dan un corte de alrededor de 1 kHz.",
       "caption": "1.5 kΩ 配 100 nF，截止频率约 1 kHz。",
       "beats": {
         "e1": "一点五千欧",
@@ -83,7 +83,7 @@
     },
     {
       "id": "ln_roll",
-      "text": "过了截止频率，频率每升高十倍，输出缩小到十分之一。",
+      "text": "Pasado el corte, cada vez que la frecuencia sube diez veces, la salida baja a la décima parte.",
       "caption": "过了截止频率，频率每升高 10 倍，输出缩小到 1/10。",
       "beats": {
         "roll": "每升高十倍",
@@ -93,7 +93,7 @@
     },
     {
       "id": "ln_bode",
-      "text": "画成波特图，横轴是频率，纵轴是增益，一眼看清。",
+      "text": "En un diagrama de Bode, con la frecuencia en un eje y la ganancia en el otro, se ve de un vistazo.",
       "beats": {
         "bode": "波特图"
       },
@@ -101,7 +101,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台，拖动频率，看输出怎么变。",
+      "text": "En el simulador de abajo, mové la frecuencia y mirá cómo cambia la salida.",
       "beats": {
         "drag": "拖动"
       }
@@ -322,5 +322,6 @@
       "gain": 0.12,
       "send": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

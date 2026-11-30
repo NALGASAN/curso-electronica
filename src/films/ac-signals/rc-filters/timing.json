@@ -3,67 +3,67 @@
  "lines": [
   {
    "id": "intro",
-   "text": "一只电阻，一只电容，就能做成滤波器。",
+   "text": "Con una resistencia y un capacitor se arma un filtro.",
    "start": 0.9,
    "end": 4.28
   },
   {
    "id": "ln_div",
-   "text": "它其实是个分压器，只是分压比，会随频率变化。",
+   "text": "En realidad es un divisor de tensión cuya relación cambia con la frecuencia.",
    "start": 4.98,
    "end": 9.28
   },
   {
    "id": "low",
-   "text": "电容接在输出端，叫低通：低频通过，高频被挡住。",
+   "text": "Con el capacitor a la salida es un pasabajos: las bajas pasan y las altas se frenan.",
    "start": 10.08,
    "end": 15.56
   },
   {
    "id": "why",
-   "text": "因为频率越高，容抗越小，把信号短路到了地。",
+   "text": "Porque a mayor frecuencia, menor reactancia, y la señal queda cortocircuitada a masa.",
    "start": 16.26,
    "end": 20.28
   },
   {
    "id": "ln_swap",
-   "text": "把电阻和电容对调，就成了高通：低频被挡住。",
+   "text": "Si intercambiás resistencia y capacitor, es un pasaaltos: se frenan las bajas.",
    "start": 21.08,
    "end": 25.36
   },
   {
    "id": "ln_fc",
-   "text": "通过和被挡的分界，叫截止频率，这里的输出，是输入的零点七倍。",
+   "text": "El límite entre lo que pasa y lo que se frena es la frecuencia de corte; ahí la salida es 0.7 veces la entrada.",
    "start": 26.16,
    "end": 32.35
   },
   {
    "id": "ln_form",
-   "text": "截止频率，等于一除以，二派乘电阻乘电容。",
+   "text": "La frecuencia de corte es uno dividido dos pi por resistencia por capacidad.",
    "start": 33.15,
    "end": 38.24
   },
   {
    "id": "ex",
-   "text": "一点五千欧配一百纳法，截止频率约一千赫兹。",
+   "text": "1.5 kΩ con 100 nF dan un corte de alrededor de 1 kHz.",
    "start": 39.04,
    "end": 43.4
   },
   {
    "id": "ln_roll",
-   "text": "过了截止频率，频率每升高十倍，输出缩小到十分之一。",
+   "text": "Pasado el corte, cada vez que la frecuencia sube diez veces, la salida baja a la décima parte.",
    "start": 44.2,
    "end": 49.56
   },
   {
    "id": "ln_bode",
-   "text": "画成波特图，横轴是频率，纵轴是增益，一眼看清。",
+   "text": "En un diagrama de Bode, con la frecuencia en un eje y la ganancia en el otro, se ve de un vistazo.",
    "start": 50.36,
    "end": 55.15
   },
   {
    "id": "outro",
-   "text": "下面的实验台，拖动频率，看输出怎么变。",
+   "text": "En el simulador de abajo, mové la frecuencia y mirá cómo cambia la salida.",
    "start": 55.95,
    "end": 59.6
   }
@@ -106,57 +106,57 @@
   {
    "start": 0.9,
    "end": 4.28,
-   "text": "一只电阻，一只电容，就能做成滤波器。"
+   "text": "Con una resistencia y un capacitor se arma un filtro."
   },
   {
    "start": 4.98,
    "end": 9.28,
-   "text": "它其实是个分压器，只是分压比，会随频率变化。"
+   "text": "En realidad es un divisor de tensión cuya relación cambia con la frecuencia."
   },
   {
    "start": 10.08,
    "end": 15.56,
-   "text": "电容接在输出端，叫低通：低频通过，高频被挡住。"
+   "text": "Con el capacitor a la salida es un pasabajos: las bajas pasan y las altas se frenan."
   },
   {
    "start": 16.26,
    "end": 20.28,
-   "text": "因为频率越高，容抗越小，把信号短路到了地。"
+   "text": "Porque a mayor frecuencia, menor reactancia, y la señal queda cortocircuitada a masa."
   },
   {
    "start": 21.08,
    "end": 25.36,
-   "text": "把电阻和电容对调，就成了高通：低频被挡住。"
+   "text": "Si intercambiás resistencia y capacitor, es un pasaaltos: se frenan las bajas."
   },
   {
    "start": 26.16,
    "end": 32.35,
-   "text": "通过和被挡的分界，叫截止频率，这里的输出，是输入的 0.707 倍。"
+   "text": "El límite entre lo que pasa y lo que se frena es la frecuencia de corte; ahí la salida es 0.7 veces la entrada."
   },
   {
    "start": 33.15,
    "end": 38.24,
-   "text": "截止频率 fc = 1 / (2πRC)。"
+   "text": "La frecuencia de corte es uno dividido dos pi por resistencia por capacidad."
   },
   {
    "start": 39.04,
    "end": 43.4,
-   "text": "1.5 kΩ 配 100 nF，截止频率约 1 kHz。"
+   "text": "1.5 kΩ con 100 nF dan un corte de alrededor de 1 kHz."
   },
   {
    "start": 44.2,
    "end": 49.56,
-   "text": "过了截止频率，频率每升高 10 倍，输出缩小到 1/10。"
+   "text": "Pasado el corte, cada vez que la frecuencia sube diez veces, la salida baja a la décima parte."
   },
   {
    "start": 50.36,
    "end": 55.15,
-   "text": "画成波特图，横轴是频率，纵轴是增益，一眼看清。"
+   "text": "En un diagrama de Bode, con la frecuencia en un eje y la ganancia en el otro, se ve de un vistazo."
   },
   {
    "start": 55.95,
    "end": 59.6,
-   "text": "下面的实验台，拖动频率，看输出怎么变。"
+   "text": "En el simulador de abajo, mové la frecuencia y mirá cómo cambia la salida."
   }
  ]
 }

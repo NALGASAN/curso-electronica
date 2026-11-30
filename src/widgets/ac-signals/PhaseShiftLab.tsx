@@ -34,17 +34,17 @@ export function PhaseShiftLab() {
   const crestA = 1.25 * PERIOD_MS
   const crestB = crestA - (phase / 360) * PERIOD_MS
 
-  const relation = phase === 0 ? "同相" : Math.abs(phase) === 180 ? "反相" : phase > 0 ? "B 超前" : "B 滞后"
+  const relation = phase === 0 ? "En fase" : Math.abs(phase) === 180 ? "Contrafase" : phase > 0 ? "B adelanta" : "B atrasa"
   let note: string
-  if (phase === 0) note = "同相：两个波形完全重合，同时到达波峰。把它们加起来，幅度翻倍。"
-  else if (Math.abs(phase) === 180) note = "反相：A 到波峰时 B 正好在波谷。把它们加起来，处处为 0，完全抵消。"
+  if (phase === 0) note = "En fase: las dos formas de onda coinciden y llegan juntas al pico. Sumadas, la amplitud se duplica."
+  else if (Math.abs(phase) === 180) note = "Contrafase: cuando A está en el pico, B está en el valle. Sumadas, dan 0 en todo momento: se cancelan por completo."
   else
-    note = `B ${phase > 0 ? "超前" : "滞后"} A ${sig(Math.abs(phase))}°：B 的波峰比 A ${phase > 0 ? "早" : "晚"}到 ${formatSI(shift, "s")}，也就是 ${sig(Math.abs(phase) / 360, 3)} 个周期。两者相加的幅度是 ${formatSI(sumAmp, "V")}。`
+    note = `B ${phase > 0 ? "adelanta" : "atrasa"} ${sig(Math.abs(phase))}° respecto de A: el pico de B llega ${formatSI(shift, "s")} ${phase > 0 ? "antes" : "después"} que el de A, o sea ${sig(Math.abs(phase) / 360, 3)} períodos. La amplitud de la suma es ${formatSI(sumAmp, "V")}.`
 
   return (
     <Lab
-      title="相位差"
-      hint="A 和 B 都是 1 kHz、幅度 1 V 的正弦波。拖动相位，看 B 的波峰（圆点）相对 A 往前还是往后挪。"
+      title="Desfase"
+      hint="A y B son senoidales de 1 kHz y 1 V de amplitud. Mové la fase y mirá si el pico de B (el punto) se corre antes o después que el de A."
       onReset={() => {
         setPhase(90)
         setShowSum(false)
@@ -53,10 +53,10 @@ export function PhaseShiftLab() {
       <LabStage>
         <Plot
           height={230}
-          x={{ min: 0, max: WINDOW_MS, label: "时间 (ms)" }}
-          y={{ min: -2.2, max: 2.2, label: "电压 (V)", ticks: [-2, -1, 0, 1, 2] }}
+          x={{ min: 0, max: WINDOW_MS, label: "tiempo (ms)" }}
+          y={{ min: -2.2, max: 2.2, label: "Tensión (V)", ticks: [-2, -1, 0, 1, 2] }}
           series={[
-            { points: a, label: "A（参考）", color: trace.voltage },
+            { points: a, label: "A (referencia)", color: trace.voltage },
             { points: b, label: "B", color: trace.second },
             ...(showSum ? [{ points: sum, label: "A + B", color: trace.third, dashed: true }] : []),
           ]}
@@ -67,13 +67,13 @@ export function PhaseShiftLab() {
         />
       </LabStage>
       <LabControls>
-        <SliderField label="B 相对 A 的相位" value={phase} onChange={setPhase} min={-180} max={180} step={5} unit="°" color={trace.second} />
-        <SwitchField label="显示 A + B" hint="两个信号叠加后的波形" checked={showSum} onChange={setShowSum} />
+        <SliderField label="Fase de B respecto de A" value={phase} onChange={setPhase} min={-180} max={180} step={5} unit="°" color={trace.second} />
+        <SwitchField label="Mostrar A + B" hint="Suma de las dos señales" checked={showSum} onChange={setShowSum} />
       </LabControls>
       <LabReadouts>
-        <Readout label="相位差" value={`${sig(Math.abs(phase))}°`} sub={relation} color={trace.second} />
-        <Readout label="时间差" value={formatSI(shift, "s")} sub="相位差 ÷ 360° × 周期" />
-        <Readout label="A + B 的幅度" value={formatSI(sumAmp, "V")} sub="同相时 2 V，反相时 0" color={trace.third} />
+        <Readout label="Desfase" value={`${sig(Math.abs(phase))}°`} sub={relation} color={trace.second} />
+        <Readout label="Diferencia de tiempo" value={formatSI(shift, "s")} sub="desfase ÷ 360° × período" />
+        <Readout label="Amplitud de A + B" value={formatSI(sumAmp, "V")} sub="2 V en fase, 0 en contrafase" color={trace.third} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

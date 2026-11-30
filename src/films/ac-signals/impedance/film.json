@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "电阻对什么频率都一样，电容和电感，却不一样。",
+      "text": "Una resistencia trata igual a todas las frecuencias; un capacitor y un inductor, no.",
       "beats": {
         "res": "电阻",
         "cl": "电容和电感"
@@ -16,7 +16,7 @@
     },
     {
       "id": "ln_xc",
-      "text": "电容的阻力叫容抗，频率越高，容抗越小。",
+      "text": "La oposición del capacitor es la reactancia capacitiva: cuanto mayor la frecuencia, menor.",
       "beats": {
         "xc": "容抗",
         "cup": "频率越高"
@@ -25,7 +25,7 @@
     },
     {
       "id": "ln_xl",
-      "text": "电感正好相反，感抗随着频率升高而变大。",
+      "text": "En el inductor es al revés: la reactancia inductiva crece con la frecuencia.",
       "beats": {
         "xl": "感抗",
         "lup": "升高"
@@ -34,7 +34,7 @@
     },
     {
       "id": "nums",
-      "text": "一百纳法的电容：五十赫兹，三十二千欧；一兆赫，一点六欧。",
+      "text": "Un capacitor de 100 nF: a 50 Hz, 32 kΩ; a 1 MHz, 1.6 Ω.",
       "caption": "100 nF 的电容：50 Hz 是 32 kΩ；1 MHz 是 1.6 Ω。",
       "beats": {
         "n50": "五十赫兹",
@@ -44,7 +44,7 @@
     },
     {
       "id": "rule",
-      "text": "记一句话：电容隔直通交，电感通直阻交。",
+      "text": "Para recordar: el capacitor bloquea la continua y deja pasar la alterna; el inductor, al revés.",
       "beats": {
         "cap": "电容隔直通交",
         "ind": "电感通直阻交"
@@ -53,7 +53,7 @@
     },
     {
       "id": "phase",
-      "text": "电容里，电流超前电压九十度；电感里，电流滞后九十度。",
+      "text": "En el capacitor la corriente adelanta 90° a la tensión; en el inductor, atrasa 90°.",
       "caption": "电容里，电流超前电压 90°；电感里，电流滞后 90°。",
       "beats": {
         "lead": "超前",
@@ -63,7 +63,7 @@
     },
     {
       "id": "ln_store",
-      "text": "所以理想的电容和电感，只存能量，不发热。",
+      "text": "Por eso un capacitor y un inductor ideales solo guardan energía: no calientan.",
       "beats": {
         "store": "只存能量",
         "heat": "不发热"
@@ -72,7 +72,7 @@
     },
     {
       "id": "ln_z",
-      "text": "电阻加电抗，合起来叫阻抗，有大小，也有相位。",
+      "text": "Resistencia más reactancia es la impedancia, que tiene módulo y fase.",
       "beats": {
         "z": "阻抗",
         "size": "大小",
@@ -82,7 +82,7 @@
     },
     {
       "id": "ln_tri",
-      "text": "串联时不能直接相加，要像直角三角形那样合成。",
+      "text": "En serie no se suman directamente: se combinan como un triángulo rectángulo.",
       "beats": {
         "nosum": "不能直接相加",
         "tri": "直角三角形"
@@ -91,7 +91,7 @@
     },
     {
       "id": "ex",
-      "text": "一千欧加一点五九千欧，不是二点五九，而是一点八八千欧。",
+      "text": "1 kΩ más 1.59 kΩ no dan 2.59, sino 1.88 kΩ.",
       "caption": "1 kΩ 加 1.59 kΩ，不是 2.59 kΩ，而是 1.88 kΩ。",
       "beats": {
         "ex1": "一千欧",
@@ -102,7 +102,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台，拖动频率，看容抗和感抗怎么变。",
+      "text": "En el simulador de abajo, mové la frecuencia y mirá cómo cambian las dos reactancias.",
       "beats": {
         "drag": "拖动"
       }
@@ -340,5 +340,6 @@
       "gain": 0.12,
       "send": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

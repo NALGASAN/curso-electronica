@@ -1,115 +1,115 @@
 import { WaveformLab } from "@/widgets/ac-signals/WaveformLab"
 import { PhaseShiftLab } from "@/widgets/ac-signals/PhaseShiftLab"
 
-前面的电路里，电压都是不变的：电池是 1.5 V，就一直是 1.5 V。可声音、无线电、串口上的数据、墙上的市电，电压都在随时间变化。把电压随时间的变化画出来，就是**波形**。这一课学会用几个数字把一个波形说清楚，它们正是示波器屏幕上最常见的那几项读数。
+En los circuitos anteriores la tensión era fija: una pila de 1.5 V tiene 1.5 V todo el tiempo. Pero el sonido, la radio, los datos de un puerto serie y la red eléctrica tienen tensiones que cambian con el tiempo. Si dibujás cómo cambia la tensión en el tiempo, obtenés una **forma de onda**. En esta lección vas a aprender a describir una forma de onda con unos pocos números: son justamente las mediciones más comunes en la pantalla de un osciloscopio.
 
-## 直流、交流和偏置
+## Continua, alterna y nivel de continua
 
-**直流**（DC）的电压方向不变，电池和 USB 充电器输出的都是直流。**交流**（AC）的电压正负交替，电流跟着来回换向，市电和麦克风输出的音频信号都是交流。
+La **corriente continua** (CC, o DC en inglés) tiene una tensión de sentido fijo: es lo que entregan una pila o un cargador USB. En la **corriente alterna** (CA, o AC) la tensión cambia de signo y la corriente cambia de sentido una y otra vez: así es la red eléctrica y la señal de audio de un micrófono.
 
-实际的信号常常是两者叠在一起：一个不变的直流，加上在它上面起伏的交流。这个直流部分叫**直流偏置**，它也是整个波形的平均值。
+En la práctica, muchas señales son las dos cosas a la vez: una continua fija con una alterna que oscila encima. Esa parte continua se llama **nivel de continua** (offset) y es también el valor medio de toda la forma de onda.
 
-## 描述一个波形
+## Cómo se describe una forma de onda
 
-最基本的交流波形是**正弦波**。说清楚它，需要这几个量：
+La forma de onda alterna más básica es la **senoidal**. Para describirla hacen falta estas magnitudes:
 
-| 参数 | 含义 | 单位 |
+| Parámetro | Significado | Unidad |
 | --- | --- | --- |
-| 周期 $T$ | 波形重复一次所用的时间 | s |
-| 频率 $f$ | 每秒重复多少次 | Hz |
-| 幅度（峰值）$V_p$ | 从中心线到最高点的高度 | V |
-| 峰峰值 $V_{pp}$ | 从最低点到最高点的高度 | V |
+| Período $T$ | tiempo que tarda en repetirse | s |
+| Frecuencia $f$ | cuántas veces se repite por segundo | Hz |
+| Amplitud (pico) $V_p$ | altura desde la línea media hasta el máximo | V |
+| Pico a pico $V_{pp}$ | altura desde el mínimo hasta el máximo | V |
 
-周期和频率互为倒数：
+Período y frecuencia son inversos:
 
 $$
 f = \frac{1}{T}
 $$
 
-市电是 50 Hz，周期就是 $1 \div 50 = 0.02$ s，也就是 20 ms。1 kHz 的信号，周期是 1 ms。
+La red eléctrica es de 50 Hz, así que el período es $1 \div 50 = 0.02$ s, es decir, 20 ms. Una señal de 1 kHz tiene un período de 1 ms.
 
-上下对称的波形，峰峰值是幅度的 2 倍。在示波器上，最高点和最低点一眼就能找到，所以信号发生器和数据手册常用峰峰值（写作 Vpp）来标信号的大小。
+En una forma de onda simétrica, el valor pico a pico es el doble de la amplitud. En el osciloscopio el máximo y el mínimo se ven de un vistazo, por eso los generadores de señales y las hojas de datos suelen indicar el tamaño de una señal en pico a pico (Vpp).
 
 <WaveformLab />
 
-试着把幅度调到 1.5 V、偏置调到 1.65 V：波形整体落在 0–3.3 V 之间。单片机的 ADC 不能接受负电压，采集交流信号之前通常要这样加一个偏置。
+Probá poner la amplitud en 1.5 V y el nivel de continua en 1.65 V: toda la forma de onda queda entre 0 y 3.3 V. El ADC de un microcontrolador no acepta tensiones negativas, así que antes de digitalizar una señal alterna normalmente se le agrega un nivel de continua como este.
 
 <Quiz
-  question="一个信号的周期是 2 ms，它的频率是多少？"
+  question="Una señal tiene un período de 2 ms. ¿Cuál es su frecuencia?"
   options={["50 Hz", "500 Hz", "2 kHz"]}
   answer={1}
-  explain="f = 1 / T = 1 ÷ 0.002 s = 500 Hz。"
+  explain="f = 1 / T = 1 ÷ 0.002 s = 500 Hz."
 />
 
-## 有效值：按发热算
+## Valor eficaz: medido por el calor
 
-交流电压一直在变，该用哪个数代表它的大小？工程上用**有效值**（RMS）：它让一只电阻发的热和多大的直流电压一样多，有效值就是多少。
+Una tensión alterna cambia todo el tiempo: ¿qué número la representa? En ingeniería se usa el **valor eficaz** (RMS): es la tensión continua que produciría en una resistencia el mismo calentamiento.
 
-正弦波的有效值是幅度的 0.707 倍：
+En una senoidal, el valor eficaz es 0.707 veces la amplitud:
 
 $$
 V_{rms} = \frac{V_p}{\sqrt{2}} \approx 0.707\,V_p
 $$
 
-实验台里幅度 3 V 的正弦波，有效值是 $3 \times 0.707 = 2.12$ V。反过来，我们说市电 220 V，指的是有效值，它的峰值是 $220 \times 1.414 \approx 311$ V。
+La senoidal de 3 V de amplitud del simulador tiene un valor eficaz de $3 \times 0.707 = 2.12$ V. Y al revés: cuando decimos que la red es de 220 V, hablamos del valor eficaz; el pico es $220 \times 1.414 \approx 311$ V.
 
-这个系数因波形而异：
+El coeficiente depende de la forma de onda:
 
-| 波形（无偏置） | 有效值 |
+| Forma de onda (sin continua) | Valor eficaz |
 | --- | --- |
-| 正弦波 | $0.707\,V_p$ |
-| 三角波 | $0.577\,V_p$ |
-| 方波 | $V_p$ |
+| Senoidal | $0.707\,V_p$ |
+| Triangular | $0.577\,V_p$ |
+| Cuadrada | $V_p$ |
 
-<Warn title="耐压要按峰值选">
-220 V 市电的峰值有 311 V，整流滤波之后电容上就是约 311 V 的直流，所以这里的电容要选 400 V 耐压的。市电足以致命，入门阶段不要动手接。
+<Warn title="La tensión de trabajo se elige por el pico">
+Los 220 V de la red tienen un pico de 311 V; después de rectificar y filtrar, el capacitor queda con unos 311 V de continua, así que ahí va un capacitor de 400 V. La red puede matar: mientras estés aprendiendo, no conectes nada a ella.
 </Warn>
 
-<Tip title="万用表的交流档">
-万用表交流档显示的是有效值。便宜的表按正弦波换算，测方波、三角波会不准；标着 True RMS（真有效值）的表才对任意波形都准。
+<Tip title="El rango de alterna del multímetro">
+El rango de alterna del multímetro muestra el valor eficaz. Los multímetros baratos hacen la conversión suponiendo una senoidal, así que con cuadradas o triangulares miden mal; solo los que dicen True RMS (valor eficaz verdadero) miden bien cualquier forma de onda.
 </Tip>
 
-## 方波和占空比
+## Onda cuadrada y ciclo de trabajo
 
-数字电路里到处是**方波**：只有高、低两个电平。除了频率和幅度，它还多一个参数，**占空比** $D$：一个周期里高电平所占的时间比例。
+En los circuitos digitales hay **ondas cuadradas** por todos lados: solo tienen dos niveles, alto y bajo. Además de frecuencia y amplitud, tienen un parámetro más, el **ciclo de trabajo** $D$: la fracción del período en que la señal está en alto.
 
 $$
 D = \frac{t_{on}}{T}
 $$
 
-0–3.3 V 的方波，占空比 25% 时平均值是 $3.3 \times 0.25 = 0.825$ V。改变占空比就能改变平均值，这正是 PWM 调光、调速的原理，后面有专门的一课。
+Una cuadrada de 0–3.3 V con ciclo de trabajo del 25 % tiene un valor medio de $3.3 \times 0.25 = 0.825$ V. Cambiando el ciclo de trabajo se cambia el valor medio: es el principio del PWM para regular brillo o velocidad, que tiene su propia lección más adelante.
 
-## 相位：谁先谁后
+## Fase: quién va primero
 
-两个频率相同的波形，不一定同时到达波峰。这种时间上的错位用**相位**表示：把一个周期当作 360°，错开四分之一个周期，就是相位差 90°。
+Dos formas de onda de la misma frecuencia no necesariamente llegan al pico al mismo tiempo. Ese corrimiento temporal se expresa como **fase**: se toma un período como 360°, y un corrimiento de un cuarto de período es un desfase de 90°.
 
 $$
 \Delta t = \frac{\varphi}{360^\circ} \times T
 $$
 
-1 kHz 的两个信号相差 90°，就是错开 $0.25 \times 1$ ms，也就是 250 μs。
+Dos señales de 1 kHz desfasadas 90° están corridas $0.25 \times 1$ ms, es decir, 250 μs.
 
 <PhaseShiftLab />
 
-相位差 0° 叫**同相**，180° 叫**反相**。同相的两个信号相加会加倍，反相的会抵消。下一课会看到，电容和电感会让电流和电压错开 90°。
+Un desfase de 0° es **en fase** y uno de 180°, **en contrafase**. Dos señales en fase sumadas se duplican; en contrafase, se cancelan. En la próxima lección vas a ver que capacitores e inductores desfasan 90° la corriente respecto de la tensión.
 
 <Quiz
-  question="说「市电 220 V」时，下面哪个说法是对的？"
-  options={["它的最高瞬时电压是 220 V", "它的峰峰值是 220 V", "它的有效值是 220 V，峰值约 311 V"]}
+  question="Cuando se dice que la red es de 220 V, ¿cuál de estas afirmaciones es correcta?"
+  options={["Su tensión instantánea máxima es 220 V", "Su valor pico a pico es 220 V", "Su valor eficaz es 220 V y su pico, unos 311 V"]}
   answer={2}
-  explain="220 V 是有效值。正弦波的峰值是有效值的 1.414 倍，约 311 V，峰峰值约 622 V。"
+  explain="220 V es el valor eficaz. En una senoidal, el pico es 1.414 veces el valor eficaz: unos 311 V, y el pico a pico, unos 622 V."
 />
 
-## 在示波器上读这些量
+## Cómo leer estos valores en un osciloscopio
 
-示波器画的就是波形：横轴是时间，纵轴是电压。每一格代表多少，由「时基」（如 1 ms/格）和「垂直档位」（如 1 V/格）决定。数格子就能读出周期和峰峰值；测量菜单也能直接显示频率、峰峰值、有效值、平均值和占空比。
+El osciloscopio dibuja la forma de onda: el eje horizontal es el tiempo y el vertical, la tensión. Cuánto vale cada división lo fijan la "base de tiempo" (por ejemplo, 1 ms/div) y la "escala vertical" (por ejemplo, 1 V/div). Contando divisiones se leen el período y el pico a pico; el menú de mediciones también muestra directamente frecuencia, pico a pico, valor eficaz, valor medio y ciclo de trabajo.
 
-耦合方式选「直流」时看到完整的波形；选「交流」时示波器会去掉直流偏置，只留下起伏的部分。想看 3.3 V 电源上几毫伏的纹波，就用交流耦合。
+Con acople en "continua" (DC) se ve la forma de onda completa; con acople en "alterna" (AC), el osciloscopio elimina el nivel de continua y deja solo la parte que oscila. Para ver unos pocos milivolts de ripple sobre una alimentación de 3.3 V, usá acople en alterna.
 
-## 小结
+## Resumen
 
-- 周期和频率互为倒数：$f = 1/T$。
-- 峰峰值是最低点到最高点的高度；对称波形的峰峰值是幅度的 2 倍。
-- 有效值按发热等效：正弦波是幅度的 0.707 倍，市电 220 V 的峰值约 311 V。
-- 直流偏置是波形的平均值；方波的平均值由占空比决定。
-- 相位描述两个同频波形的先后，一个周期是 360°。
+- Período y frecuencia son inversos: $f = 1/T$.
+- El pico a pico es la altura del mínimo al máximo; en una forma de onda simétrica es el doble de la amplitud.
+- El valor eficaz equivale en calentamiento: en una senoidal es 0.707 veces la amplitud; los 220 V de la red tienen un pico de unos 311 V.
+- El nivel de continua es el valor medio de la forma de onda; en una cuadrada, el valor medio depende del ciclo de trabajo.
+- La fase describe el orden entre dos formas de onda de igual frecuencia; un período son 360°.

@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "同一个信号，可以按时间来看，也可以按频率来看。",
+      "text": "Una misma señal se puede mirar en el tiempo o en la frecuencia.",
       "beats": {
         "time": "按时间",
         "freq": "按频率"
@@ -16,7 +16,7 @@
     },
     {
       "id": "ln_sum",
-      "text": "傅里叶发现，任何周期波形，都是一些正弦波的叠加。",
+      "text": "Fourier descubrió que toda forma de onda periódica es una suma de senoidales.",
       "beats": {
         "sum": "叠加"
       },
@@ -24,7 +24,7 @@
     },
     {
       "id": "sq",
-      "text": "方波就是基波，加上三倍、五倍的谐波，一层层叠出来的。",
+      "text": "Una cuadrada es la fundamental más los armónicos de tres y cinco veces, sumados capa por capa.",
       "beats": {
         "fund": "基波",
         "h3": "三倍",
@@ -34,7 +34,7 @@
     },
     {
       "id": "ln_odd",
-      "text": "只有奇数次谐波，第几次，幅度就是基波的几分之一。",
+      "text": "Solo tiene armónicos impares, y el armónico n tiene 1/n de la amplitud de la fundamental.",
       "beats": {
         "odd": "奇数次",
         "inv": "几分之一"
@@ -43,7 +43,7 @@
     },
     {
       "id": "bars",
-      "text": "频谱把每个正弦波画成一根竖条：位置是频率，高度是幅度。",
+      "text": "El espectro dibuja cada senoidal como una barra: la posición es la frecuencia y la altura, la amplitud.",
       "beats": {
         "bar": "竖条",
         "pos": "位置",
@@ -53,7 +53,7 @@
     },
     {
       "id": "edge",
-      "text": "边沿越陡，高频成分越多；带宽不够，方波就不方了。",
+      "text": "Cuanto más abrupto el flanco, más alta frecuencia; sin ancho de banda, la cuadrada deja de ser cuadrada.",
       "beats": {
         "steep": "越陡",
         "bw": "带宽不够",
@@ -63,7 +63,7 @@
     },
     {
       "id": "rise",
-      "text": "上升时间一纳秒的边沿，高频能延伸到三百五十兆赫。",
+      "text": "Un flanco con tiempo de subida de 1 ns tiene componentes de hasta 350 MHz.",
       "caption": "上升时间 1 ns 的边沿，高频能延伸到 350 MHz。",
       "beats": {
         "r1": "一纳秒",
@@ -73,7 +73,7 @@
     },
     {
       "id": "ln_db",
-      "text": "各成分的大小，常常差几千几万倍，所以改用分贝来表示。",
+      "text": "Las componentes suelen diferir miles de veces, por eso se usan decibeles.",
       "beats": {
         "big": "几千几万倍",
         "db": "分贝"
@@ -82,7 +82,7 @@
     },
     {
       "id": "rule",
-      "text": "电压翻倍，是六分贝；放大十倍，是二十分贝。",
+      "text": "El doble de tensión son 6 dB; diez veces, 20 dB.",
       "caption": "电压翻倍，是 6 dB；放大 10 倍，是 20 dB。",
       "beats": {
         "d6": "六分贝",
@@ -92,7 +92,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台，拖动谐波的个数，看方波怎么拼出来。",
+      "text": "En el simulador de abajo, cambiá la cantidad de armónicos y mirá cómo se arma la cuadrada.",
       "beats": {
         "drag": "拖动"
       }
@@ -300,5 +300,6 @@
       "gain": 0.12,
       "send": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

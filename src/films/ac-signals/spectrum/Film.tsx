@@ -13,7 +13,7 @@ const BORDER = "var(--border)"
 const FAINT = "var(--faint-foreground)"
 
 /*
- * 频谱与分贝, ~70 s. Scenes, each keyed to its words:
+ * Espectro y decibeles, ~70 s. Scenes, each keyed to its words:
  *   one signal two ways (wave beside its bars) → harmonics stack up into a square wave while the
  *   bars grow (1, 1/3, 1/5 …) → fewer harmonics round the edges off → a rise time sets the highest
  *   frequency → linear bars versus decibel bars → +6 dB and +20 dB → "try it below".
@@ -51,10 +51,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的谐波滑块
+          Mové el control de armónicos de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -85,7 +85,7 @@ function Intro({ t, b, still, rise }: P) {
   return (
     <>
       <T x={50} y={9} size={5} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        同一个信号
+        La misma señal
       </T>
       <Svg>
         <g stroke={BORDER} opacity={o1}>
@@ -104,16 +104,16 @@ function Intro({ t, b, still, rise }: P) {
         </g>
       </Svg>
       <T x={26} y={18} size={3.6} weight={600} color={VOLT} o={o1}>
-        按时间看
+        En el tiempo
       </T>
       <T x={76} y={18} size={3.6} weight={600} color={AMP} o={o2}>
-        按频率看
+        En la frecuencia
       </T>
       <T x={26} y={50} size={2.2} color={MUTED} o={o1}>
-        时间 <V>t</V>
+        Tiempo <V>t</V>
       </T>
       <T x={76} y={50} size={2.2} color={MUTED} o={o2}>
-        频率 <V>f</V>
+        Frecuencia <V>f</V>
       </T>
     </>
   )
@@ -163,7 +163,7 @@ function Build({ t, b, still, rise }: P) {
         })}
       </Svg>
       <T x={wx0 + 1} y={49} size={2.2} anchor="start" color={MUTED} o={enter(t, b.ln_sum + 0.4)}>
-        电压 <V c={VOLT}>V</V>
+        Tensión <V c={VOLT}>V</V>
       </T>
       {HK.map((k, i) => (
         <T key={k} x={bx(i)} y={50.3} size={2} color={MUTED} o={enter(t, at[k] + 0.2)} className="tabular">
@@ -171,25 +171,25 @@ function Build({ t, b, still, rise }: P) {
         </T>
       ))}
       <T x={bx(0)} y={47 - 30 - 3} size={2.4} weight={600} color={AMP} o={enter(t, b.fund)}>
-        基波
+        Fundamental
       </T>
       <T x={bx(1)} y={47 - 10 - 3} size={2.4} weight={600} color={AMP} o={enter(t, b.h3 + 0.1)}>
-        三倍
+        Triple
       </T>
       <T x={bx(2)} y={47 - 6 - 3} size={2.4} weight={600} color={AMP} o={enter(t, b.h5 + 0.1)}>
-        五倍
+        Quíntuple
       </T>
       <T x={78} y={12} size={2.6} color={MUTED} o={enter(t, b.odd)}>
-        没有偶数次
+        Sin pares
       </T>
       <T x={84} y={19} size={2.6} weight={600} color={AMP} o={enter(t, b.inv)} dy={rise(b.inv, 1)}>
         <M>1, 1/3, 1/5, 1/7 …</M>
       </T>
       <T x={62.5} y={50.3} size={2.2} anchor="end" color={MUTED} o={enter(t, b.pos)}>
-        位置 = 频率
+        Posición = frecuencia
       </T>
       <T x={92} y={26} size={2.2} anchor="end" color={MUTED} o={enter(t, b.hgt)}>
-        高度 = 幅度
+        Altura = amplitud
       </T>
     </>
   )
@@ -219,16 +219,16 @@ function Edge({ t, b, still, rise }: P) {
         </g>
       </Svg>
       <T x={36} y={11} size={2.8} weight={600} anchor="start" color={HEAT} o={enter(t, b.steep - 0.2)} dy={rise(b.steep, 1)}>
-        边沿越陡，高频越多
+        Flanco más abrupto, más alta frecuencia
       </T>
       <T x={20} y={47} size={2.4} anchor="end" color={MUTED} o={enter(t, b.bw - 0.5)}>
-        带宽
+        Ancho de banda
       </T>
       <T x={50} y={51.2} size={2.4} color={MUTED} o={enter(t, b.bw - 0.2)} className="tabular">
-        只留到第 {nOdd} 次谐波
+        Solo hasta el armónico {nOdd}
       </T>
       <T x={84} y={9} size={3.4} weight={600} color={VOLT} o={enter(t, b.round) * (n < 15 ? 1 : 0)} dy={rise(b.round, 1)}>
-        方波不方了
+        La cuadrada deja de ser cuadrada
       </T>
     </>
   )
@@ -259,19 +259,19 @@ function RiseTime({ t, b, rise }: P) {
         <Draw d="M59.5 21 H92.5 M59.5 19.8 V22.2 M92.5 19.8 V22.2" p={reach} stroke={HEAT} strokeWidth={0.3} />
       </Svg>
       <T x={26} y={13} size={3.2} weight={600} o={edge} dy={rise(b.rise, 1)}>
-        一个陡峭的边沿
+        Un flanco abrupto
       </T>
       <T x={22} y={50.2} size={2.6} weight={600} color={HEAT} o={enter(t, b.r1)} className="tabular">
         <M>
-          上升时间 <V>t</V>
+          Tiempo de subida <V>t</V>
           <sub style={{ fontSize: "0.6em" }}>r</sub> = 1 ns
         </M>
       </T>
       <T x={76} y={14} size={3.2} weight={600} color={AMP} o={edge}>
-        高频成分
+        Componentes de alta frecuencia
       </T>
       <T x={76} y={50.2} size={2.6} weight={600} color={HEAT} o={enter(t, b.r350)} className="tabular">
-        <M>延伸到 350 MHz</M>
+        <M>Hasta 350 MHz</M>
       </T>
       <T x={76} y={27} size={3.4} o={enter(t, b.r350 + 0.2)} dy={rise(b.r350 + 0.2, 1)}>
         <span className="inline-flex items-center gap-[0.25em]">
@@ -302,10 +302,10 @@ function Decibels({ t, b, rise }: P) {
   return (
     <>
       <T x={50} y={9} size={3.4} weight={600} o={enter(t, b.ln_db + 0.1) * (1 - sw)} dy={rise(b.ln_db, 1)}>
-        线性刻度
+        Escala lineal
       </T>
       <T x={50} y={9} size={3.4} weight={600} color={VOLT} o={sw}>
-        分贝刻度
+        Escala en decibeles
       </T>
       <Svg>
         <path d={`M8 ${BASE} H92`} stroke={BORDER} opacity={enter(t, b.ln_db, 0.5)} />
@@ -328,10 +328,10 @@ function Decibels({ t, b, rise }: P) {
         )
       })}
       <T x={50} y={50.5} size={2.6} color={MUTED} o={enter(t, b.big) * (1 - sw)}>
-        相差上万倍：小的几乎看不见
+        Difieren 10 000 veces: los chicos casi no se ven
       </T>
       <T x={50} y={50.5} size={2.6} color={MUTED} o={sw}>
-        每高一格是 20 分贝
+        Cada división son 20 dB
       </T>
     </>
   )
@@ -341,14 +341,14 @@ function Decibels({ t, b, rise }: P) {
 
 function Rule({ t, b, rise }: P) {
   const rows = [
-    { y: 20, label: "电压翻倍", times: "× 2", db: 6, at: b.d6 },
-    { y: 38, label: "放大十倍", times: "× 10", db: 20, at: b.d20 },
+    { y: 20, label: "El doble de tensión", times: "× 2", db: 6, at: b.d6 },
+    { y: 38, label: "Diez veces", times: "× 10", db: 20, at: b.d20 },
   ]
   const K = 2.0
   return (
     <>
       <T x={50} y={8} size={3} color={MUTED} o={enter(t, b.rule + 0.8)}>
-        电压的变化，换成分贝
+        Cambios de tensión, en decibeles
       </T>
       {rows.map((r) => (
         <Fragment key={r.label}>
@@ -376,7 +376,7 @@ function Rule({ t, b, rise }: P) {
 }
 
 export const film: FilmDef = {
-  title: "频谱与分贝",
+  title: "Espectro y decibeles",
   timing,
   poster: 5.2,
   Stage,

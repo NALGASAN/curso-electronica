@@ -1,99 +1,99 @@
 import { ReactanceLab } from "@/widgets/ac-signals/ReactanceLab"
 import { ImpedancePhaseLab } from "@/widgets/ac-signals/ImpedancePhaseLab"
 
-电阻对直流和交流一视同仁：不管电压变得多快，电流都是 $V / R$。电容和电感不一样，它们对电流的阻力取决于频率。滤波、去耦、谐振、阻抗匹配，后面这些内容全都建立在这一点上。
+Una resistencia trata igual a la continua y a la alterna: cambie la tensión tan rápido como cambie, la corriente es $V / R$. Con capacitores e inductores no pasa lo mismo: su oposición a la corriente depende de la frecuencia. Filtros, desacople, resonancia y adaptación de impedancias se apoyan en esta idea.
 
-## 电抗：随频率变化的阻力
+## Reactancia: una oposición que cambia con la frecuencia
 
-回忆两条性质：电容两端的电压不能突变，电感里的电流不能突变。把它们放到交流电里：
+Recordá dos propiedades: la tensión en un capacitor no puede cambiar de golpe, y la corriente en un inductor tampoco. Llevadas a la alterna:
 
-- **电容**：电压变得越快，充放电的电流越大。频率越高，它越像一根导线；对直流，充满之后不再有电流，相当于断路。
-- **电感**：电流变得越快，它产生的反向电动势越大。频率越高，它越像断路；对直流，它只是一段导线。
+- **Capacitor**: cuanto más rápido cambia la tensión, mayor la corriente de carga y descarga. A mayor frecuencia, más se parece a un cable; en continua, una vez cargado ya no circula corriente: es un circuito abierto.
+- **Inductor**: cuanto más rápido cambia la corriente, mayor la fuerza contraelectromotriz. A mayor frecuencia, más se parece a un circuito abierto; en continua es solo un tramo de cable.
 
-这种阻力叫**电抗**，单位也是欧姆。电容的电抗叫**容抗** $X_C$，电感的叫**感抗** $X_L$：
+Esta oposición se llama **reactancia** y también se mide en ohms. La del capacitor es la **reactancia capacitiva** $X_C$; la del inductor, la **reactancia inductiva** $X_L$:
 
 $$
 X_C = \frac{1}{2\pi f C} \qquad X_L = 2\pi f L
 $$
 
-代入数字，看看跨度有多大：
+Con números se ve el rango enorme:
 
-| 元件 | 50 Hz | 1 kHz | 1 MHz |
+| Componente | 50 Hz | 1 kHz | 1 MHz |
 | --- | --- | --- | --- |
-| 100 nF 电容的容抗 | 31.8 kΩ | 1.59 kΩ | 1.59 Ω |
-| 10 mH 电感的感抗 | 3.14 Ω | 62.8 Ω | 62.8 kΩ |
+| Reactancia de un capacitor de 100 nF | 31.8 kΩ | 1.59 kΩ | 1.59 Ω |
+| Reactancia de un inductor de 10 mH | 3.14 Ω | 62.8 Ω | 62.8 kΩ |
 
-一句话记法：电容**隔直通交**，电感**通直阻交**。
+Para recordarlo: el capacitor **bloquea la continua y deja pasar la alterna**; el inductor **deja pasar la continua y frena la alterna**.
 
 <ReactanceLab />
 
-在双对数坐标里两条都是直线：频率每升高 10 倍，容抗降到 1/10，感抗升到 10 倍。
+En escala log-log las dos son rectas: cada vez que la frecuencia sube 10 veces, la reactancia capacitiva baja a 1/10 y la inductiva sube 10 veces.
 
 <Quiz
-  question="同一只电容，信号频率从 1 kHz 升到 10 kHz，它的容抗怎么变？"
-  options={["升到 10 倍", "降到 1/10", "不变"]}
+  question="Con el mismo capacitor, si la señal pasa de 1 kHz a 10 kHz, ¿qué pasa con su reactancia?"
+  options={["Sube 10 veces", "Baja a 1/10", "No cambia"]}
   answer={1}
-  explain="Xc = 1 / (2πfC)，频率在分母上：频率升到 10 倍，容抗降到 1/10。"
+  explain="Xc = 1 / (2πfC): la frecuencia está en el denominador; si sube 10 veces, la reactancia baja a 1/10."
 />
 
-## 电流和电压不再同步
+## Corriente y tensión dejan de estar sincronizadas
 
-电抗和电阻还有一个根本区别：相位。
+Entre reactancia y resistencia hay otra diferencia de fondo: la fase.
 
-| 元件 | 电流和电压的关系 | 直观原因 |
+| Componente | Relación entre corriente y tensión | Por qué, intuitivamente |
 | --- | --- | --- |
-| 电阻 | 同相 | 电压多大，电流立刻多大 |
-| 电容 | 电流**超前**电压 90° | 先有电流充电，电压才升起来 |
-| 电感 | 电流**滞后**电压 90° | 加上电压之后，电流才慢慢涨起来 |
+| Resistencia | en fase | la corriente sigue a la tensión al instante |
+| Capacitor | la corriente **adelanta** 90° a la tensión | primero circula corriente que lo carga, y recién después sube la tensión |
+| Inductor | la corriente **atrasa** 90° respecto de la tensión | después de aplicar la tensión, la corriente sube de a poco |
 
 <ImpedancePhaseLab />
 
-正因为错开 90°，理想的电容和电感不消耗能量：前四分之一个周期从电源吸收，后四分之一个周期又还回去。电路里真正发热的只有电阻。
+Justamente por ese desfase de 90°, un capacitor o inductor ideal no consume energía: durante un cuarto de período la toma de la fuente y durante el siguiente la devuelve. En el circuito, lo único que realmente calienta es la resistencia.
 
-## 阻抗：大小加相位
+## Impedancia: módulo y fase
 
-把电阻和电抗统一起来，就是**阻抗** $Z$。它有两个属性：大小 $|Z|$ 是电压幅度除以电流幅度，单位是欧姆；相位角是电流和电压错开的角度。
+Resistencia y reactancia juntas forman la **impedancia** $Z$. Tiene dos propiedades: el módulo $|Z|$, que es la amplitud de la tensión dividida por la de la corriente, en ohms; y el ángulo de fase, que es el desfase entre corriente y tensión.
 
-电阻和电容串联时，不能把两个欧姆数直接相加。它们各自的电压差 90°，不会同时到达最大值，要像直角三角形的两条直角边那样合成：
+Con una resistencia y un capacitor en serie, los dos valores en ohms no se pueden sumar directamente. Sus tensiones están desfasadas 90° y no llegan al máximo a la vez: se combinan como los catetos de un triángulo rectángulo:
 
 $$
 |Z| = \sqrt{R^2 + X_C^2}
 $$
 
-R = 1 kΩ、C = 100 nF、f = 1 kHz 时，容抗是 1.59 kΩ：
+Con R = 1 kΩ, C = 100 nF y f = 1 kHz, la reactancia es 1.59 kΩ:
 
 $$
 |Z| = \sqrt{1^2 + 1.59^2}\ \text{k}\Omega \approx 1.88\ \text{k}\Omega
 $$
 
-不是 2.59 kΩ。在上面的实验里选「RC 串联」可以对上这个数，此时电流超前 57.9°，介于电阻的 0° 和电容的 90° 之间。
+No 2.59 kΩ. Si elegís "RC en serie" en el simulador de arriba vas a ver ese valor; la corriente adelanta 57.9°, entre los 0° de la resistencia y los 90° del capacitor.
 
-<Note title="复数是怎么回事">
-教科书把阻抗写成复数 $Z = R + jX$。它只是用一个数同时记下两个方向的分量：电阻在横轴，电抗在纵轴，像平面上的一个点。点到原点的距离是 $|Z|$，和横轴的夹角是相位角。感抗记作 $+jX_L$，容抗记作 $-jX_C$，方向相反，所以两者会互相抵消。第 4 课的谐振就是这么来的。
+<Note title="Qué tienen que ver los números complejos">
+Los libros escriben la impedancia como número complejo, $Z = R + jX$. Es solo una forma de anotar dos componentes en un único número: la resistencia en el eje horizontal y la reactancia en el vertical, como un punto en un plano. La distancia al origen es $|Z|$ y el ángulo con el eje horizontal es la fase. La reactancia inductiva se anota $+jX_L$ y la capacitiva $-jX_C$: tienen sentidos opuestos y se cancelan entre sí. De ahí sale la resonancia de la lección 4.
 </Note>
 
 <Quiz
-  question="3 kΩ 的电阻和容抗为 4 kΩ 的电容串联，总阻抗的大小是多少？"
+  question="Una resistencia de 3 kΩ en serie con un capacitor de 4 kΩ de reactancia. ¿Cuánto vale el módulo de la impedancia total?"
   options={["7 kΩ", "5 kΩ", "1 kΩ"]}
   answer={1}
-  explain="电阻和容抗差 90°，按直角三角形合成：√(3² + 4²) = 5 kΩ。"
+  explain="Resistencia y reactancia están a 90°: se combinan como un triángulo rectángulo: √(3² + 4²) = 5 kΩ."
 />
 
-## 实际电路里怎么用
+## Cómo se usa en circuitos reales
 
-| 用法 | 靠的是什么 |
+| Uso | En qué se basa |
 | --- | --- |
-| 芯片电源脚旁的 100 nF 去耦电容 | 对高频噪声的阻抗很低，把噪声就近引到地 |
-| 串在音频信号线上的耦合电容 | 挡住直流偏置，放行交流信号 |
-| 串在电源线上的电感或磁珠 | 直流畅通无阻，高频噪声被挡住 |
+| Capacitor de desacople de 100 nF junto al pin de alimentación | tiene impedancia muy baja para el ruido de alta frecuencia y lo deriva a masa ahí mismo |
+| Capacitor de acople en serie con una señal de audio | bloquea la polarización de continua y deja pasar la señal alterna |
+| Inductor o ferrita en serie con la alimentación | la continua pasa sin problema y el ruido de alta frecuencia queda frenado |
 
-<Warn title="真实的电容不是理想的">
-电容的引脚和内部结构带有一点寄生电感。频率高到一定程度，这点电感的感抗超过了容抗，电容的阻抗反而回升。一只 100 nF 的贴片电容，大约到十几、二十 MHz 以上就不再像电容。所以高速芯片旁常并联几只容量不同的电容。
+<Warn title="Un capacitor real no es ideal">
+Los terminales y la estructura interna de un capacitor tienen un poco de inductancia parásita. A partir de cierta frecuencia, la reactancia de esa inductancia supera a la capacitiva y la impedancia vuelve a subir. Un capacitor SMD de 100 nF deja de comportarse como capacitor a partir de unos 10 o 20 MHz. Por eso junto a los chips rápidos se ponen varios capacitores de distinto valor en paralelo.
 </Warn>
 
-## 小结
+## Resumen
 
-- 容抗 $X_C = 1/(2\pi f C)$，频率越高越小：电容隔直通交。
-- 感抗 $X_L = 2\pi f L$，频率越高越大：电感通直阻交。
-- 电容上电流超前电压 90°，电感上电流滞后电压 90°；理想的电容、电感不耗能。
-- 阻抗 $Z$ 有大小和相位。RC 串联时 $|Z| = \sqrt{R^2 + X_C^2}$，不能直接相加。
+- Reactancia capacitiva $X_C = 1/(2\pi f C)$: a mayor frecuencia, menor. El capacitor bloquea la continua y deja pasar la alterna.
+- Reactancia inductiva $X_L = 2\pi f L$: a mayor frecuencia, mayor. El inductor deja pasar la continua y frena la alterna.
+- En un capacitor la corriente adelanta 90° a la tensión; en un inductor, atrasa 90°. Los ideales no consumen energía.
+- La impedancia $Z$ tiene módulo y fase. Con RC en serie, $|Z| = \sqrt{R^2 + X_C^2}$: no se suman directamente.

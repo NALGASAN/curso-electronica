@@ -12,7 +12,7 @@ const MUTED = "var(--muted-foreground)"
 const BORDER = "var(--border)"
 
 /*
- * 波形与它的参数, ~65 s. Scenes, each keyed to its words:
+ * Formas de onda y sus parámetros, ~65 s. Scenes, each keyed to its words:
  *   title (a sine draws on axes) → DC beside AC → one cycle = the period → 2 Hz and 5 Hz in a
  *   one-second window → 50 Hz = 20 ms → amplitude, peak-to-peak, RMS on one wave → the wave lifts
  *   (DC bias) → two waves slide 90° apart and a dial turns 360° → "try it below".
@@ -37,7 +37,7 @@ function Stage({ t, b, still }: StageProps) {
       {/* ── title: a sine draws itself on a pair of axes ── */}
       <Scene o={title}>
         <T x={50} y={11} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-          波形
+          Forma de onda
         </T>
         <Svg>
           <Draw d="M10 34 H90" p={enter(t, b.intro + 0.9, 0.7)} stroke={BORDER} />
@@ -45,10 +45,10 @@ function Stage({ t, b, still }: StageProps) {
           <Draw d={sinePath(10, 90, 34, 8, 3, mv * 0.08)} p={enter(t, b.intro + 1.4, 3.6)} stroke={VOLT} strokeWidth={0.5} />
         </Svg>
         <T x={9} y={17.5} size={2.4} anchor="start" color={MUTED} o={enter(t, b.intro + 1.1)}>
-          电压 <V c={VOLT}>V</V>
+          Tensión <V c={VOLT}>V</V>
         </T>
         <T x={90} y={43} size={2.4} anchor="end" color={MUTED} o={enter(t, b.intro + 1.1)}>
-          时间 <V>t</V>
+          Tiempo <V>t</V>
         </T>
       </Scene>
 
@@ -63,16 +63,16 @@ function Stage({ t, b, still }: StageProps) {
           <Draw d={sinePath(30, 92, 44, 8, 3, mv * 0.25)} p={enter(t, b.ac - 0.2, 1.4)} stroke={VOLT} strokeWidth={0.55} />
         </Svg>
         <T x={8} y={16} size={4.4} weight={600} anchor="start" o={enter(t, b.dc)} dy={rise(b.dc, 1)}>
-          直流
+          Continua
         </T>
         <T x={8} y={22} size={2.4} anchor="start" color={MUTED} o={enter(t, b.dc + 0.2)}>
-          方向不变
+          Sentido fijo
         </T>
         <T x={8} y={38} size={4.4} weight={600} anchor="start" o={enter(t, b.ac)} dy={rise(b.ac, 1)}>
-          交流
+          Alterna
         </T>
         <T x={8} y={44} size={2.4} anchor="start" color={MUTED} o={enter(t, b.ac + 0.2)}>
-          正负交替
+          Cambia de signo
         </T>
         <T x={27} y={36.5} size={2.4} anchor="end" color={MUTED} o={enter(t, b.ac + 0.3)} className="tabular">
           +
@@ -85,7 +85,7 @@ function Stage({ t, b, still }: StageProps) {
       {/* ── one cycle is the period ── */}
       <Scene o={period}>
         <T x={50} y={8} size={4.4} weight={600} o={enter(t, b.sine)} dy={rise(b.sine, 1)}>
-          正弦波
+          Senoidal
         </T>
         <Svg>
           <Draw d="M10 26 H90" p={enter(t, b.ln_sine - 0.15, 0.6)} stroke={BORDER} />
@@ -94,7 +94,7 @@ function Stage({ t, b, still }: StageProps) {
           <Draw d={sinePath(10, 50, 26, 11, 1)} p={enter(t, b.period, 0.7)} stroke={AMP} strokeWidth={0.8} />
         </Svg>
         <T x={30} y={49.5} size={3.2} color={AMP} o={enter(t, b.period + 0.1)} dy={rise(b.period + 0.1, 1)}>
-          周期 <V>T</V>
+          Período <V>T</V>
         </T>
       </Scene>
 
@@ -106,7 +106,7 @@ function Stage({ t, b, still }: StageProps) {
       {/* ── 50 Hz → 20 ms ── */}
       <Scene o={mains}>
         <Pill x={50} y={8} o={enter(t, b.mains + 0.3)}>
-          市电
+          Red eléctrica
         </Pill>
         <T x={50} y={20} size={7}>
           <span className="inline-flex items-center gap-[0.3em]" style={{ opacity: enter(t, b.mains + 0.4) }}>
@@ -145,10 +145,10 @@ function Stage({ t, b, still }: StageProps) {
 
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的滑块
+          Mové los controles del simulador de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -171,10 +171,10 @@ function FreqScene({ t, b, still }: StageProps) {
   return (
     <>
       <T x={30} y={8} size={3.6} o={enter(t, b.freq)}>
-        频率 <V c={VOLT}>f</V>
+        Frecuencia <V c={VOLT}>f</V>
       </T>
       <T x={70} y={8} size={3.2} color={MUTED} o={enter(t, b.hz)}>
-        单位：赫兹 <M>Hz</M>
+        Unidad: hertz <M>Hz</M>
       </T>
       <Svg>
         <g stroke={BORDER} opacity={enter(t, s0 + 0.1)}>
@@ -187,7 +187,7 @@ function FreqScene({ t, b, still }: StageProps) {
         <Draw d={hArrow(X0, X1, 16.2)} p={enter(t, s0 + 0.3, 0.8)} stroke={MUTED} strokeWidth={0.22} />
       </Svg>
       <T x={50} y={13} size={2.2} color={MUTED} o={enter(t, s0 + 0.6)}>
-        1 秒
+        1 segundo
       </T>
       <T x={X0 - 2} y={22} size={3.2} anchor="end" weight={600} color={VOLT} o={enter(t, b.hz)} className="tabular">
         <M>2 Hz</M>
@@ -196,10 +196,10 @@ function FreqScene({ t, b, still }: StageProps) {
         <M>5 Hz</M>
       </T>
       <T x={X1 + 2} y={22} size={2.2} anchor="start" color={MUTED} o={enter(t, b.hz + 0.2)}>
-        2 次
+        2 veces
       </T>
       <T x={X1 + 2} y={42} size={2.2} anchor="start" color={MUTED} o={enter(t, b.hz + 0.5)}>
-        5 次
+        5 veces
       </T>
     </>
   )
@@ -235,31 +235,31 @@ function Levels({ t, b, still }: StageProps) {
         <Draw d={`M8 ${rmsY} H70`} p={rmsO} stroke={HEAT} strokeWidth={0.55} strokeDasharray="none" />
       </Svg>
       <T x={17.5} y={LC - LA - 3.5} size={2.6} color={VOLT} o={ampO}>
-        幅度
+        Amplitud
       </T>
       <T x={74} y={LC - 3} size={2.8} anchor="start" color={AMP} o={ppO}>
-        峰峰值
+        Pico a pico
       </T>
       <T x={74} y={LC + 3} size={2.8} anchor="start" color={MUTED} o={ppO * enter(t, b.pp + 0.5)}>
         <M>
           <span className="whitespace-nowrap">
-            2 × 幅度
+            2 × Amplitud
           </span>
         </M>
       </T>
       <T x={74} y={rmsY - 3} size={2.8} anchor="start" weight={600} color={HEAT} o={rmsO}>
-        有效值
+        Valor eficaz
       </T>
       <T x={74} y={rmsY + 2.6} size={2.4} anchor="start" color={MUTED} o={rmsO * enter(t, b.rms + 0.6)}>
-        和它发热相同的直流
+        La continua que calienta igual
       </T>
       <T x={50} y={48} size={5} o={enter(t, b.k)} scale={still ? 1 : lerp(1.12, 1, enter(t, b.k, 0.5))}>
         <span className="inline-flex items-center gap-[0.3em]">
-          <M c={HEAT}>有效值</M>
+          <M c={HEAT}>Valor eficaz</M>
           <M>≈</M>
           <M className="tabular">0.707</M>
           <M>×</M>
-          <M c={VOLT}>幅度</M>
+          <M c={VOLT}>Amplitud</M>
         </span>
       </T>
     </>
@@ -286,10 +286,10 @@ function Bias({ t, b, still }: StageProps) {
         0
       </T>
       <T x={83} y={(zero + cy) / 2} size={3} anchor="start" weight={600} color={BIAS} o={arrow}>
-        直流偏置
+        Nivel de continua
       </T>
       <T x={50} y={8} size={3.4} color={MUTED} o={enter(t, b.ln_bias + 0.3)}>
-        整个波形抬高了
+        Toda la forma de onda sube
       </T>
     </>
   )
@@ -336,7 +336,7 @@ function Phase({ t, b }: StageProps) {
         <M>90°</M>
       </T>
       <T x={DX} y={DY - R - 3.2} size={2.6} color={MUTED} o={dial}>
-        一个周期
+        Un período
       </T>
       {/* under the dial, clear of the hand */}
       <T x={DX} y={DY + R + 3.8} size={3.6} weight={600} o={enter(t, b.p360 + 0.9, 0.4)} className="tabular">
@@ -347,7 +347,7 @@ function Phase({ t, b }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "波形与它的参数",
+  title: "Formas de onda y sus parámetros",
   timing,
   poster: 5.2,
   Stage,

@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "电压会随时间变化，把它画出来，就是波形。",
+      "text": "La tensión puede cambiar con el tiempo; si la dibujás, eso es una forma de onda.",
       "beats": {
         "wave": "波形"
       },
@@ -15,7 +15,7 @@
     },
     {
       "id": "dcac",
-      "text": "电池给的直流，方向不变；市电是交流，正负来回交替。",
+      "text": "La pila da continua, de sentido fijo; la red es alterna y cambia de signo una y otra vez.",
       "beats": {
         "dc": "直流",
         "ac": "交流"
@@ -24,7 +24,7 @@
     },
     {
       "id": "ln_sine",
-      "text": "最基本的交流波形是正弦波，重复一次所用的时间，叫周期。",
+      "text": "La forma de onda alterna más básica es la senoidal; el tiempo que tarda en repetirse es el período.",
       "beats": {
         "sine": "正弦波",
         "period": "周期"
@@ -33,7 +33,7 @@
     },
     {
       "id": "ln_freq",
-      "text": "每秒重复多少次，就是频率，单位是赫兹。",
+      "text": "Cuántas veces se repite por segundo es la frecuencia, y se mide en hertz.",
       "beats": {
         "freq": "频率",
         "hz": "赫兹"
@@ -42,7 +42,7 @@
     },
     {
       "id": "mains",
-      "text": "市电是五十赫兹，周期就是二十毫秒。",
+      "text": "La red es de 50 Hz, así que el período es de 20 ms.",
       "caption": "市电是 50 Hz，周期就是 20 ms。",
       "beats": {
         "f50": "五十赫兹",
@@ -52,7 +52,7 @@
     },
     {
       "id": "ln_amp",
-      "text": "从中线到波峰，是幅度；从波谷到波峰，是峰峰值。",
+      "text": "De la línea media al pico es la amplitud; del valle al pico, el valor pico a pico.",
       "beats": {
         "amp": "幅度",
         "pp": "峰峰值"
@@ -61,7 +61,7 @@
     },
     {
       "id": "ln_rms",
-      "text": "有效值按发热来算：正弦波的有效值，约是幅度的零点七倍。",
+      "text": "El valor eficaz se calcula por el calor: en una senoidal es unas 0.7 veces la amplitud.",
       "caption": "有效值按发热来算：正弦波的有效值，约是幅度的 0.7 倍。",
       "beats": {
         "rms": "有效值",
@@ -71,7 +71,7 @@
     },
     {
       "id": "ln_bias",
-      "text": "整个波形还能被抬高，抬高的那部分，叫直流偏置。",
+      "text": "Toda la forma de onda se puede subir; lo que se sube es el nivel de continua.",
       "beats": {
         "lift": "抬高",
         "bias": "直流偏置"
@@ -80,7 +80,7 @@
     },
     {
       "id": "phase",
-      "text": "两个同频的波可以错开，一个周期算三百六十度。",
+      "text": "Dos ondas de igual frecuencia pueden estar corridas; un período son 360°.",
       "caption": "两个同频的波可以错开，一个周期算 360°。",
       "beats": {
         "two": "两个",
@@ -90,7 +90,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台，拖动幅度、频率和偏置，看读数怎么变。",
+      "text": "En el simulador de abajo, mové amplitud, frecuencia y nivel de continua y mirá cómo cambian las lecturas.",
       "beats": {
         "drag": "拖动"
       }
@@ -297,5 +297,6 @@
       "gain": 0.12,
       "send": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

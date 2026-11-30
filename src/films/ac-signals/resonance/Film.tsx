@@ -15,7 +15,7 @@ const BORDER = "var(--border)"
 const FAINT = "var(--faint-foreground)"
 
 /*
- * LC 谐振, ~72 s. Scenes, each keyed to its words:
+ * Resonancia LC, ~72 s. Scenes, each keyed to its words:
  *   a tank (L and C in a loop) whose two energy bars trade places and whose current dots turn round
  *   → f0 = 1 / 2π√LC with the worked 1 mH / 10 nF → XL and XC cross at f0 → impedance dips and
  *   current peaks (a band) → three R values, three peak widths (Q) → a radio dial and a crystal →
@@ -58,10 +58,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的电感和电容滑块
+          Mové los controles de inductor y capacitor de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -107,7 +107,7 @@ function Tank({ t, b, still, rise }: P) {
   return (
     <>
       <T x={50} y={9} size={5.6} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        LC 谐振
+        Resonancia LC
       </T>
       <Svg>
         <Draw d={`M${TL} 25 V${TT} H${TR} V25`} p={circ} />
@@ -132,19 +132,19 @@ function Tank({ t, b, still, rise }: P) {
         </g>
       </Svg>
       <T x={TL} y={17} size={3} weight={600} color={CAP} o={cO}>
-        电容
+        Capacitor
       </T>
       <T x={TR} y={17} size={3} weight={600} color={IND} o={lO}>
-        电感
+        Inductor
       </T>
       <T x={19} y={50.5} size={2.2} color={MUTED} o={bars}>
-        电场能量
+        Energía eléctrica
       </T>
       <T x={81} y={50.5} size={2.2} color={MUTED} o={bars}>
-        磁场能量
+        Energía magnética
       </T>
       <T x={50} y={34} size={3.2} weight={600} color={MUTED} o={enter(t, b.sing, 0.6) * (1 - bars)}>
-        唱歌
+        “Canta”
       </T>
     </>
   )
@@ -188,7 +188,7 @@ function Formula({ t, b, still, rise }: P) {
         </span>
       </T>
       <T x={50} y={fy + 12.5} size={2.6} color={MUTED} o={enter(t, b.f0)} dy={rise(b.f0, 1)}>
-        谐振频率
+        Frecuencia de resonancia
       </T>
       <Svg>
         <Sym x={26} y={37} scale={0.3} opacity={enter(t, b.e1, 0.4)} color={IND}>
@@ -258,16 +258,16 @@ function Cross({ t, b, still, rise }: P) {
         </g>
       </Svg>
       <T x={PX0 + 1} y={7} size={2.2} anchor="start" color={MUTED} o={enter(t, b.ln_eq)}>
-        阻力 <M>Ω</M>
+        Oposición <M>Ω</M>
       </T>
       <T x={PX1} y={49.5} size={2.2} anchor="end" color={MUTED} o={enter(t, b.ln_eq)}>
-        频率 <V>f</V>
+        Frecuencia <V>f</V>
       </T>
       <T x={PX1 - 1} y={14} size={2.8} weight={600} anchor="end" color={IND} o={enter(t, b.ln_eq + 1.4)}>
-        感抗
+        XL
       </T>
       <T x={PX0 + 6} y={14} size={2.8} weight={600} anchor="start" color={CAP} o={enter(t, b.ln_eq + 1.4)}>
-        容抗
+        Xc
       </T>
       <T x={px(f0)} y={49.5} size={2.8} weight={600} color={AMP} o={cross}>
         <V>f</V>
@@ -286,7 +286,7 @@ function Cross({ t, b, still, rise }: P) {
         </M>
       </T>
       <T x={50} y={10.5} size={3} weight={600} o={can} dy={rise(b.cancel, 1)}>
-        互相抵消
+        Se cancelan
       </T>
     </>
   )
@@ -327,19 +327,19 @@ function Series({ t, b, still }: P) {
         </g>
       </Svg>
       <T x={AX0 - 1.5} y={13} size={2.6} anchor="end" color={VOLT} weight={600} o={enter(t, b.series + 0.2)}>
-        阻抗
+        Impedancia
       </T>
       <T x={AX0 - 1.5} y={40} size={2.6} anchor="end" color={AMP} weight={600} o={enter(t, b.imax - 0.6)}>
-        电流
+        Corriente
       </T>
       <T x={sx(f0)} y={zy(zOf(f0)) - 6} size={2.8} weight={600} color={VOLT} o={enter(t, b.zmin + 0.2)}>
-        最小
+        Mínima
       </T>
       <T x={sx(f0) + 2.5} y={iy(zPeak) + 3} size={2.8} anchor="start" weight={600} color={AMP} o={enter(t, b.imax + 0.2)}>
-        最大
+        Máxima
       </T>
       <T x={sx(f0 * 1.22) + 1.5} y={28.2} size={2.8} anchor="start" weight={600} color={GOOD} o={band}>
-        只放行这一段
+        Solo pasa esta franja
       </T>
     </>
   )
@@ -374,7 +374,7 @@ function QScene({ t, b, still }: P) {
         <path d={`M${qx(1)} 9 V46`} stroke={BORDER} strokeDasharray="0.8 0.8" opacity={enter(t, b.ln_q + 0.2, 0.5)} strokeWidth={0.2} />
       </Svg>
       <T x={AX0 + 1} y={6} size={2.2} anchor="start" color={MUTED} o={enter(t, b.ln_q + 0.2)}>
-        电流
+        Corriente
       </T>
       <T x={qx(1)} y={49.5} size={2.6} color={MUTED} o={enter(t, b.ln_q + 0.2)}>
         <V>f</V>
@@ -383,7 +383,7 @@ function QScene({ t, b, still }: P) {
         </M>
       </T>
       <T x={85} y={9.5} size={3.4} weight={600} o={enter(t, b.q)}>
-        品质因数 <V>Q</V>
+        Factor de calidad <V>Q</V>
       </T>
       {curves.map((c, i) => (
         <T key={c.r} x={75} y={20 + i * 8} size={2.8} anchor="start" weight={600} color={c.color === FAINT ? MUTED : c.color} o={enter(t, c.at + 0.5)} className="tabular">
@@ -393,7 +393,7 @@ function QScene({ t, b, still }: P) {
         </T>
       ))}
       <T x={86} y={44} size={2.8} weight={600} color={CAP} o={enter(t, b.rsmall + 0.3)}>
-        电阻越小，峰越尖
+        Menos resistencia, pico más agudo
       </T>
     </>
   )
@@ -410,10 +410,10 @@ function Use({ t, b, still }: P) {
   return (
     <>
       <T x={27} y={10} size={4} weight={600} o={enter(t, b.radio)}>
-        收音机
+        Radio
       </T>
       <T x={73} y={10} size={4} weight={600} o={enter(t, b.xtal)}>
-        晶振
+        Cristal
       </T>
       <Svg>
         <g opacity={enter(t, b.radio + 0.2)}>
@@ -435,13 +435,13 @@ function Use({ t, b, still }: P) {
         </g>
       </Svg>
       <T x={27} y={46.5} size={2.4} color={MUTED} o={enter(t, b.radio + 0.5)}>
-        转动旋钮，改变电容
+        La perilla cambia el capacitor
       </T>
       <T x={27} y={21} size={2.6} weight={600} color={GOOD} o={lock} dy={0}>
-        只留下这个电台
+        Queda solo esta emisora
       </T>
       <T x={73} y={42} size={2.6} color={MUTED} o={enter(t, b.xtal + 0.6)}>
-        石英的机械谐振
+        Resonancia mecánica del cuarzo
       </T>
     </>
   )
@@ -483,26 +483,26 @@ function Ring({ t, b, still, rise }: P) {
         <Draw d={`M${WX0} ${base} H${edge}`} p={enter(t, b.ln_ring + 0.5, 0.5)} stroke={VOLT} strokeWidth={0.6} />
       </Svg>
       <T x={22} y={17.5} size={2.4} weight={600} color={IND} o={par}>
-        寄生电感
+        Inductancia parásita
       </T>
       <T x={41} y={34} size={2.4} weight={600} anchor="start" color={CAP} o={par}>
-        寄生电容
+        Capacitancia parásita
       </T>
       <T x={22} y={50} size={2.4} color={MUTED} o={wires}>
-        一段普通的导线
+        Un cable común
       </T>
       <T x={78} y={14} size={3.4} weight={600} color={VOLT} o={enter(t, b.ring - 0.2, 0.5)}>
-        振铃
+        Ringing
       </T>
       <T x={75} y={50} size={2.4} color={MUTED} o={enter(t, b.ln_ring + 1.0)}>
-        陡峭的边沿
+        Flanco abrupto
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "LC 谐振",
+  title: "Resonancia LC",
   timing,
   poster: 6,
   Stage,

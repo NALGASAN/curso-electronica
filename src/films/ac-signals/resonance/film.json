@@ -7,7 +7,7 @@
   "lines": [
     {
       "id": "intro",
-      "text": "电感和电容凑在一起，能量来回倒腾，会在某个频率上唱歌。",
+      "text": "Un inductor y un capacitor juntos se pasan la energía de uno a otro y “cantan” en una frecuencia.",
       "beats": {
         "ind": "电感",
         "cap": "电容",
@@ -17,7 +17,7 @@
     },
     {
       "id": "swing",
-      "text": "充了电的电容向电感放电，电感又推着电流，给电容反向充电。",
+      "text": "El capacitor cargado se descarga en el inductor, y el inductor sigue empujando la corriente y lo carga al revés.",
       "beats": {
         "disc": "放电",
         "push": "推着",
@@ -27,7 +27,7 @@
     },
     {
       "id": "ln_f0",
-      "text": "来回一次的快慢，只由电感和电容决定，叫谐振频率。",
+      "text": "La velocidad de ese ir y venir solo depende del inductor y el capacitor: es la frecuencia de resonancia.",
       "beats": {
         "only": "只由",
         "f0": "谐振频率"
@@ -36,7 +36,7 @@
     },
     {
       "id": "ex",
-      "text": "一毫亨配十纳法，谐振频率约五十千赫兹。",
+      "text": "1 mH con 10 nF resuenan en unos 50 kHz.",
       "caption": "1 mH 配 10 nF，谐振频率约 50 kHz。",
       "beats": {
         "e1": "一毫亨",
@@ -47,7 +47,7 @@
     },
     {
       "id": "ln_eq",
-      "text": "这时感抗等于容抗，大小相等，方向相反，正好抵消。",
+      "text": "Ahí las reactancias son iguales y de sentido opuesto: se cancelan justo.",
       "beats": {
         "eq": "等于",
         "cancel": "抵消"
@@ -56,7 +56,7 @@
     },
     {
       "id": "series",
-      "text": "所以串联谐振时，阻抗最小，电流最大，只对这个频率开门。",
+      "text": "En resonancia serie la impedancia es mínima y la corriente máxima: solo esta frecuencia pasa.",
       "beats": {
         "zmin": "最小",
         "imax": "最大",
@@ -66,7 +66,7 @@
     },
     {
       "id": "ln_q",
-      "text": "峰有多尖，用品质因数表示：电阻越小，峰越尖。",
+      "text": "Lo agudo del pico se mide con el factor de calidad: con menos resistencia, más agudo.",
       "beats": {
         "q": "品质因数",
         "rsmall": "电阻越小",
@@ -76,7 +76,7 @@
     },
     {
       "id": "use",
-      "text": "收音机选台，晶振计时，靠的都是谐振。",
+      "text": "La sintonía de una radio y el reloj de un cristal se basan en la resonancia.",
       "beats": {
         "radio": "收音机",
         "xtal": "晶振"
@@ -85,7 +85,7 @@
     },
     {
       "id": "ln_ring",
-      "text": "导线里寄生的电感和电容，也会谐振，边沿上就出现了振铃。",
+      "text": "La inductancia y la capacitancia parásitas de un cable también resuenan, y aparece ringing en los flancos.",
       "beats": {
         "par": "寄生",
         "ring": "振铃"
@@ -94,7 +94,7 @@
     },
     {
       "id": "outro",
-      "text": "下面的实验台，拖动电感和电容，看谐振峰怎么移动。",
+      "text": "En el simulador de abajo, mové el inductor y el capacitor y mirá cómo se corre el pico.",
       "beats": {
         "drag": "拖动"
       }
@@ -326,5 +326,6 @@
       "gain": 0.12,
       "send": 0.5
     }
-  ]
+  ],
+  "note": "Guion traducido al español. Las animaciones se muestran sin voz: los subtítulos siguen los tiempos de la narración original (beats incluidos)."
 }

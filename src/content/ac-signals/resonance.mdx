@@ -1,93 +1,93 @@
 import { ResonanceLab } from "@/widgets/ac-signals/ResonanceLab"
 import { RingingLab } from "@/widgets/ac-signals/RingingLab"
 
-感抗随频率升高，容抗随频率降低，两条线总会在某个频率相交。在这个频率上，电感和电容凑在一起会出现一种特别的现象：**谐振**。收音机选台、晶振计时、天线匹配靠的是它，数字信号边沿上恼人的振铃也是它。
+La reactancia inductiva sube con la frecuencia y la capacitiva baja, así que en alguna frecuencia las dos curvas se cruzan. En esa frecuencia, un inductor y un capacitor juntos muestran un fenómeno especial: la **resonancia**. En ella se basan la sintonía de una radio, la base de tiempo de un cristal y la adaptación de antenas; también explica el molesto "ringing" en los flancos de las señales digitales.
 
-## 能量在电感和电容之间来回
+## La energía va y viene entre inductor y capacitor
 
-把一只充了电的电容接到电感上：
+Conectá un capacitor cargado a un inductor:
 
-1. 电容通过电感放电，电流逐渐增大，能量从电容的电场转到电感的磁场。
-2. 电容放空时电流最大。电感不让电流突变，继续推着电流走，给电容反向充电。
-3. 电容反向充满，电流归零，然后朝反方向再来一遍。
+1. El capacitor se descarga a través del inductor; la corriente crece y la energía pasa del campo eléctrico del capacitor al campo magnético del inductor.
+2. Cuando el capacitor queda descargado, la corriente es máxima. El inductor no deja que la corriente cambie de golpe: la sigue empujando y carga el capacitor al revés.
+3. Con el capacitor cargado al revés, la corriente llega a cero y el proceso se repite en el sentido opuesto.
 
-就像秋千在最高点和最低点之间交换势能和动能。来回一次的快慢只由 L 和 C 决定，叫**谐振频率**：
+Es como una hamaca que intercambia energía potencial y cinética entre el punto más alto y el más bajo. La velocidad de ese ir y venir solo depende de L y C: es la **frecuencia de resonancia**:
 
 $$
 f_0 = \frac{1}{2\pi\sqrt{LC}}
 $$
 
-它正是 $X_L = X_C$ 的那个频率。L = 1 mH、C = 10 nF 时：
+Es justamente la frecuencia en la que $X_L = X_C$. Con L = 1 mH y C = 10 nF:
 
 $$
 f_0 = \frac{1}{2\pi\sqrt{1\ \text{mH} \times 10\ \text{nF}}} \approx 50.3\ \text{kHz}
 $$
 
-## 串联谐振
+## Resonancia serie
 
-把 R、L、C 串起来接到信号源上。同一个电流流过 L 和 C，L 上的电压超前电流 90°，C 上的电压滞后电流 90°，两者正好反相。在谐振频率上它们大小相等，完全抵消，回路里只剩电阻：阻抗最小，电流最大。
+Conectá R, L y C en serie a un generador. La misma corriente pasa por L y por C; la tensión en L adelanta 90° a la corriente y la de C atrasa 90°: están en contrafase. En la frecuencia de resonancia son iguales y se cancelan por completo: en el lazo solo queda la resistencia. La impedancia es mínima y la corriente, máxima.
 
 <ResonanceLab />
 
-偏离 $f_0$ 之后，感抗和容抗不再相等，抵消不掉的那部分把电流挡了回去。所以这个电路只对 $f_0$ 附近的频率「开门」，是一个带通滤波器。
+Lejos de $f_0$, las reactancias ya no son iguales, y la parte que no se cancela frena la corriente. Por eso este circuito solo "abre la puerta" a las frecuencias cercanas a $f_0$: es un filtro pasabanda.
 
 <Quiz
-  question="串联 RLC 电路工作在谐振频率上，信号源看到的总阻抗是多少？"
-  options={["等于 R", "等于感抗加容抗", "无穷大"]}
+  question="Un circuito RLC serie trabaja en su frecuencia de resonancia. ¿Qué impedancia total ve el generador?"
+  options={["Igual a R", "La suma de las dos reactancias", "Infinita"]}
   answer={0}
-  explain="谐振时感抗和容抗大小相等、作用相反，互相抵消，只剩电阻 R。"
+  explain="En resonancia, las reactancias inductiva y capacitiva son iguales y de efecto opuesto: se cancelan y solo queda la resistencia R."
 />
 
-## Q 值：峰有多尖
+## Factor Q: qué tan agudo es el pico
 
-谐振峰的尖锐程度用**品质因数** $Q$ 表示。对串联 RLC：
+Lo agudo del pico de resonancia se mide con el **factor de calidad** $Q$. Para un RLC serie:
 
 $$
 Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{f_0}{\text{BW}}
 $$
 
-带宽 BW 是输出掉到峰值 0.707 倍（−3 dB）的两个频率之差。上面的例子里 $\sqrt{L/C}$ 是 316 Ω，R 取 33 Ω，所以 Q ≈ 9.6，带宽 ≈ 50.3 kHz ÷ 9.6 ≈ 5.25 kHz。电阻越小，损耗越少，Q 越高，峰越尖。
+El ancho de banda BW es la diferencia entre las dos frecuencias en las que la salida cae a 0.707 veces el pico (−3 dB). En el ejemplo, $\sqrt{L/C}$ da 316 Ω y R es de 33 Ω, así que Q ≈ 9.6 y el ancho de banda ≈ 50.3 kHz ÷ 9.6 ≈ 5.25 kHz. Cuanto menor la resistencia, menos pérdidas, mayor Q y más agudo el pico.
 
-<Warn title="谐振会抬高电压">
-串联谐振时，L 和 C 各自两端的电压是信号源电压的 Q 倍，只是两者反相，加起来才抵消。Q = 100 的回路接 1 V 的信号源，电容上有 100 V。电容的耐压要按这个电压选。
+<Warn title="La resonancia eleva la tensión">
+En resonancia serie, la tensión en L y en C, cada una por separado, es Q veces la del generador; solo se cancelan porque están en contrafase. Un circuito con Q = 100 alimentado con 1 V tiene 100 V sobre el capacitor. La tensión de trabajo del capacitor se elige para ese valor.
 </Warn>
 
-L 和 C 并联时，结论反过来：
+Con L y C en paralelo, la conclusión se invierte:
 
-| 对比 | 串联谐振 | 并联谐振 |
+| Comparación | Resonancia serie | Resonancia paralelo |
 | --- | --- | --- |
-| 谐振时的阻抗 | 最小，只剩 R | 最大 |
-| 对 $f_0$ 的信号 | 放行 | 阻挡 |
-| 谐振频率 | $1/(2\pi\sqrt{LC})$ | 相同 |
+| Impedancia en resonancia | mínima, solo R | máxima |
+| Con una señal en $f_0$ | la deja pasar | la bloquea |
+| Frecuencia de resonancia | $1/(2\pi\sqrt{LC})$ | la misma |
 
-## 用在哪
+## Dónde se usa
 
-- **收音机选台**：线圈配一只可变电容，转动旋钮改变 C。谐振频率对准哪个电台，就只有那个电台的信号被留下。
-- **晶振**：石英晶体是机械谐振，电气上等效成一个 Q 值高达数万的 LC 回路，所以频率极其稳定。
-- **天线匹配**：用 L 和 C 把天线的阻抗调到 50 Ω，射频一章会讲。
+- **Sintonía de radio**: una bobina con un capacitor variable; la perilla cambia C. La emisora en cuya frecuencia cae la resonancia es la única que queda.
+- **Cristales**: un cristal de cuarzo tiene una resonancia mecánica que, eléctricamente, equivale a un circuito LC con Q de decenas de miles; por eso su frecuencia es tan estable.
+- **Adaptación de antenas**: con L y C se lleva la impedancia de la antena a 50 Ω; se ve en el capítulo de RF.
 
-## 不请自来的谐振：振铃
+## La resonancia que nadie invitó: el ringing
 
-任何一段导线都有寄生电感，任何一个引脚都有寄生电容，它们组成了一个没画在图纸上的 LC 回路。数字信号的边沿很陡，打在上面，回路就按自己的谐振频率振荡几下才停，这就是**振铃**。
+Todo cable tiene inductancia parásita y todo pin tiene capacitancia parásita: forman un circuito LC que no está en el plano. Los flancos de una señal digital son muy abruptos; al llegarle uno, ese circuito oscila unas veces a su propia frecuencia antes de calmarse. Eso es el **ringing** (oscilación amortiguada).
 
 <RingingLab />
 
-回路电阻小于 $2\sqrt{L/C}$ 就会振荡，越小振得越久。常见的对策：
+Si la resistencia del lazo es menor que $2\sqrt{L/C}$, oscila, y cuanto menor, más dura. Las medidas habituales:
 
-- 走线和飞线尽量短，减小电感。
-- 在驱动端串一只 22–47 Ω 的电阻，增加阻尼。
-- 示波器探头用短接地弹簧。长长的接地夹线本身就是电感，会让屏幕上出现并不存在的振铃。
+- Pistas y cables lo más cortos posible, para reducir la inductancia.
+- Una resistencia de 22–47 Ω en serie del lado del excitador, para amortiguar.
+- Punta de osciloscopio con resorte de masa corto. El cable largo de masa con cocodrilo es en sí una inductancia y hace aparecer en pantalla un ringing que en el circuito no existe.
 
 <Quiz
-  question="L 不变，把 C 换成原来的 4 倍，谐振频率怎么变？"
-  options={["变成 4 倍", "变成一半", "变成 1/4"]}
+  question="Con L fija, si C se multiplica por 4, ¿qué pasa con la frecuencia de resonancia?"
+  options={["Se multiplica por 4", "Baja a la mitad", "Baja a 1/4"]}
   answer={1}
-  explain="谐振频率和 √(LC) 成反比。C 变成 4 倍，√(LC) 变成 2 倍，谐振频率减半。"
+  explain="La frecuencia de resonancia es inversamente proporcional a √(LC). Si C se multiplica por 4, √(LC) se duplica y la frecuencia baja a la mitad."
 />
 
-## 小结
+## Resumen
 
-- 谐振频率 $f_0 = 1/(2\pi\sqrt{LC})$，此时感抗等于容抗。
-- 串联谐振阻抗最小，并联谐振阻抗最大。
-- $Q = \frac{1}{R}\sqrt{L/C} = f_0 / \text{BW}$：电阻越小，峰越尖，带宽越窄。
-- 寄生的 L 和 C 也会谐振，表现为边沿上的振铃；缩短走线、串联小电阻可以抑制。
+- Frecuencia de resonancia $f_0 = 1/(2\pi\sqrt{LC})$: ahí la reactancia inductiva es igual a la capacitiva.
+- En resonancia serie la impedancia es mínima; en paralelo, máxima.
+- $Q = \frac{1}{R}\sqrt{L/C} = f_0 / \text{BW}$: cuanto menor la resistencia, más agudo el pico y menor el ancho de banda.
+- Las L y C parásitas también resuenan y producen ringing en los flancos; se reduce acortando pistas y agregando una resistencia en serie.

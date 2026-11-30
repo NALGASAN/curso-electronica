@@ -14,7 +14,7 @@ const MUTED = "var(--muted-foreground)"
 const BORDER = "var(--border)"
 
 /*
- * 容抗、感抗与阻抗, ~70 s. Scenes, each keyed to its words:
+ * Reactancia capacitiva, inductiva e impedancia, ~70 s. Scenes, each keyed to its words:
  *   title (R, C, L with a tiny |Z|-versus-frequency sketch under each) → the reactance chart
  *   (Xc falls, XL rises, two worked points) → DC / AC through a capacitor and an inductor →
  *   current leads / lags voltage by 90° → power lobes that cancel → Z = R + X, size and phase →
@@ -58,10 +58,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的频率滑块
+          Mové el control de frecuencia del simulador de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -80,16 +80,16 @@ type P = StageProps & { rise?: Rise }
 
 function Title({ t, b, rise }: P) {
   const cols = [
-    { x: 20, name: "电阻", at: b.res, color: undefined as string | undefined },
-    { x: 50, name: "电容", at: b.cl, color: XC },
-    { x: 80, name: "电感", at: b.cl + 0.55, color: XL },
+    { x: 20, name: "Resistencia", at: b.res, color: undefined as string | undefined },
+    { x: 50, name: "Capacitor", at: b.cl, color: XC },
+    { x: 80, name: "Inductor", at: b.cl + 0.55, color: XL },
   ]
   const GY0 = 41
   const GY1 = 51
   return (
     <>
       <T x={50} y={9} size={5} weight={600} o={enter(t, 0.3, 0.6)} dy={rise?.(0.3)}>
-        阻力，随频率变吗？
+        ¿La oposición cambia con la frecuencia?
       </T>
       <Svg>
         <Sym x={20} y={25} scale={0.3} opacity={enter(t, b.res)}>
@@ -116,7 +116,7 @@ function Title({ t, b, rise }: P) {
         </T>
       ))}
       <T x={50} y={38} size={2.2} color={MUTED} o={enter(t, b.cl + 0.9)}>
-        阻力随频率的变化
+        Oposición según la frecuencia
       </T>
     </>
   )
@@ -167,16 +167,16 @@ function Reactance({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={PX0 - 0.5} y={PY1 - 3.5} size={2.2} anchor="start" color={MUTED} o={enter(t, b.ln_xc + 0.3)}>
-        阻力 <M>Ω</M>
+        Oposición <M>Ω</M>
       </T>
       <T x={PX1} y={PY0 + 3.2} size={2.2} anchor="end" color={MUTED} o={enter(t, b.ln_xc + 0.3)}>
-        频率 <V>f</V>
+        Frecuencia <V>f</V>
       </T>
       <T x={PX1} y={35.5} size={2.6} anchor="end" weight={600} color={XC} o={enter(t, b.cup + 1.2)}>
-        容抗
+        Xc
       </T>
       <T x={PX1} y={PY1 - 3.2} size={2.6} anchor="end" weight={600} color={XL} o={enter(t, b.lup + 1.2)}>
-        感抗
+        XL
       </T>
       <T x={xOf(50) + 1.5} y={yOf(xc(50)) - 3} size={2.1} anchor="start" color={XC} o={showDots} className="tabular">
         <M>50 Hz</M>
@@ -207,7 +207,7 @@ function Reactance({ t, b, still }: StageProps) {
         </span>
       </T>
       <T x={27} y={15} size={2.8} color={MUTED} o={nums}>
-        100 nF 的电容
+        Capacitor de 100 nF
       </T>
       <T x={27} y={25} size={4.4} o={enter(t, b.n50)} className="tabular">
         <M>
@@ -230,17 +230,17 @@ function Rule({ t, b, still }: StageProps) {
   const R1 = 23 // DC row
   const R2 = 41 // AC row
   const panels = [
-    { name: "电容", cx: 31, in0: 11, out0: 38, color: XC, at: b.cap, word: "隔直通交", dc: false, acAmp: 4.2, part: "C" },
-    { name: "电感", cx: 74, in0: 54, out0: 81, color: XL, at: b.ind, word: "通直阻交", dc: true, acAmp: 1.1, part: "L" },
+    { name: "Capacitor", cx: 31, in0: 11, out0: 38, color: XC, at: b.cap, word: "Bloquea la continua, deja pasar la alterna", dc: false, acAmp: 4.2, part: "C" },
+    { name: "Inductor", cx: 74, in0: 54, out0: 81, color: XL, at: b.ind, word: "Deja pasar la continua, frena la alterna", dc: true, acAmp: 1.1, part: "L" },
   ]
   const base = enter(t, b.rule + 0.2)
   return (
     <>
       <T x={4} y={R1} size={2.4} anchor="start" color={MUTED} o={base}>
-        直流
+        Continua
       </T>
       <T x={4} y={R2} size={2.4} anchor="start" color={MUTED} o={base}>
-        交流
+        Alterna
       </T>
       <Svg>
         <path d="M52.5 8 V52" stroke={BORDER} strokeWidth={0.25} strokeDasharray="0.8 0.8" opacity={base} />
@@ -283,16 +283,16 @@ function PhaseScene({ t, b }: StageProps) {
   const X0 = 22
   const X1 = 78
   const rows = [
-    { y: 20, name: "电容", color: XC, shift: -0.25, at: b.lead - 0.6, note: "电流超前", bx: [50, 57] as const, nat: b.lead },
-    { y: 43, name: "电感", color: XL, shift: 0.25, at: b.lag - 0.6, note: "电流滞后", bx: [57, 64] as const, nat: b.lag },
+    { y: 20, name: "Capacitor", color: XC, shift: -0.25, at: b.lead - 0.6, note: "La corriente adelanta", bx: [50, 57] as const, nat: b.lead },
+    { y: 43, name: "Inductor", color: XL, shift: 0.25, at: b.lag - 0.6, note: "La corriente atrasa", bx: [57, 64] as const, nat: b.lag },
   ]
   return (
     <>
       <T x={4} y={8} size={2.4} anchor="start" color={VOLT} o={enter(t, b.phase + 0.2)}>
-        电压
+        Tensión
       </T>
       <T x={14} y={8} size={2.4} anchor="start" color={AMP} o={enter(t, b.phase + 0.4)}>
-        电流
+        Corriente
       </T>
       <Svg>
         {rows.map((r) => (
@@ -355,17 +355,17 @@ function Store({ t, b, still }: StageProps) {
       </Svg>
       {[0, 1].map((i) => (
         <T key={i} x={X0 + (X1 - X0) * ((i + 0.5) / 8)} y={i === 0 ? YC - A - 3.2 : YC + A + 3.2} size={2.4} color={HEAT} o={enter(t, b.store + i * 0.15 + 0.2, 0.5)}>
-          {i === 0 ? "吸收" : "归还"}
+          {i === 0 ? "Toma" : "Devuelve"}
         </T>
       ))}
       <T x={84} y={YC - 6} size={2.6} color={MUTED} o={enter(t, b.ln_store + 0.6)}>
-        功率
+        Potencia
       </T>
       <T x={84} y={YC + 1} size={4.6} weight={600} color={HEAT} o={enter(t, b.heat)} scale={still ? 1 : lerp(1.15, 1, enter(t, b.heat, 0.5))}>
-        平均 0
+        Promedio 0
       </T>
       <T x={84} y={YC + 8} size={3} color={MUTED} o={enter(t, b.heat + 0.3)}>
-        不发热
+        No calienta
       </T>
     </>
   )
@@ -378,19 +378,19 @@ function Zed({ t, b, rise }: P) {
   return (
     <>
       <T x={26} y={14} size={4.4} o={r} dy={rise?.(b.ln_z + 0.3, 1)}>
-        电阻 <V>R</V>
+        Resistencia <V>R</V>
       </T>
       <T x={50} y={14} size={4.4} color={MUTED} o={enter(t, b.ln_z + 0.5)}>
         <M>+</M>
       </T>
       <T x={74} y={14} size={4.4} color={XC} o={enter(t, b.ln_z + 0.8)} dy={rise?.(b.ln_z + 0.8, 1)}>
-        电抗 <V>X</V>
+        Reactancia <V>X</V>
       </T>
       <Svg>
         <Draw d="M26 20 V25 H50 M74 20 V25 H50 M50 25 V29" p={enter(t, b.z - 0.5, 0.6)} stroke={MUTED} strokeWidth={0.25} />
       </Svg>
       <T x={50} y={35} size={6.4} weight={600} o={enter(t, b.z)} scale={rise ? lerp(1.12, 1, enter(t, b.z, 0.5)) : 1}>
-        阻抗 <V>Z</V>
+        Impedancia <V>Z</V>
       </T>
       <Svg>
         <Draw d={hArrow(22, 38, 47)} p={enter(t, b.size, 0.6)} stroke={HEAT} strokeWidth={0.4} />
@@ -398,12 +398,12 @@ function Zed({ t, b, rise }: P) {
         <Draw d={sinePath(60, 78, 47, 2.6, 1.5, 0.15)} p={enter(t, b.ph + 0.2, 0.8)} stroke={AMP} strokeWidth={0.4} />
       </Svg>
       <T x={30} y={42} size={3} o={enter(t, b.size)}>
-        大小 <M>|</M>
+        Módulo <M>|</M>
         <V>Z</V>
         <M>|</M>
       </T>
       <T x={69} y={42} size={3} o={enter(t, b.ph)}>
-        相位
+        Fase
       </T>
     </>
   )
@@ -438,19 +438,19 @@ function Triangle({ t, b, rise }: P) {
         <path d={`M${P1[0] - 2} ${P1[1]} v-2 h2`} opacity={enter(t, b.tri + 0.9)} strokeWidth={0.22} />
       </Svg>
       <T x={(O[0] + P1[0]) / 2} y={O[1] + 3.6} size={2.8} o={enter(t, b.nosum + 0.4) * (1 - nums(b.ex1))}>
-        电阻 <V>R</V>
+        Resistencia <V>R</V>
       </T>
       <T x={(O[0] + P1[0]) / 2} y={O[1] + 3.6} size={2.8} weight={600} o={nums(b.ex1)}>
         <M>1 kΩ</M>
       </T>
       <T x={P1[0] + 1.8} y={(P1[1] + Q[1]) / 2} size={2.8} anchor="start" color={XC} o={enter(t, b.nosum + 1.0) * (1 - nums(b.ex2))}>
-        容抗 <V>X</V>
+        Reactancia <V>X</V>
       </T>
       <T x={P1[0] + 1.8} y={(P1[1] + Q[1]) / 2} size={2.8} anchor="start" weight={600} color={XC} o={nums(b.ex2)}>
         <M>1.59 kΩ</M>
       </T>
       <T x={(O[0] + Q[0]) / 2 - 2} y={(O[1] + Q[1]) / 2 - 1.5} size={2.8} anchor="end" color={AMP} o={enter(t, b.tri + 0.3) * (1 - nums(b.exz))}>
-        阻抗 <V>Z</V>
+        Impedancia <V>Z</V>
       </T>
       <T x={(O[0] + Q[0]) / 2 - 2} y={(O[1] + Q[1]) / 2 - 1.5} size={2.8} anchor="end" weight={600} color={AMP} o={nums(b.exz)}>
         <M>1.88 kΩ</M>
@@ -485,7 +485,7 @@ function Triangle({ t, b, rise }: P) {
 }
 
 export const film: FilmDef = {
-  title: "容抗、感抗与阻抗",
+  title: "Reactancia capacitiva, inductiva e impedancia",
   timing,
   poster: 5,
   Stage,

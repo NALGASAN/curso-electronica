@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "电感和电容凑在一起，能量来回倒腾，会在某个频率上唱歌。",
+   "text": "Un inductor y un capacitor juntos se pasan la energía de uno a otro y “cantan” en una frecuencia.",
    "start": 0.9,
    "end": 6.07
   },
   {
    "id": "swing",
-   "text": "充了电的电容向电感放电，电感又推着电流，给电容反向充电。",
+   "text": "El capacitor cargado se descarga en el inductor, y el inductor sigue empujando la corriente y lo carga al revés.",
    "start": 6.77,
    "end": 12.0
   },
   {
    "id": "ln_f0",
-   "text": "来回一次的快慢，只由电感和电容决定，叫谐振频率。",
+   "text": "La velocidad de ese ir y venir solo depende del inductor y el capacitor: es la frecuencia de resonancia.",
    "start": 12.8,
    "end": 17.41
   },
   {
    "id": "ex",
-   "text": "一毫亨配十纳法，谐振频率约五十千赫兹。",
+   "text": "1 mH con 10 nF resuenan en unos 50 kHz.",
    "start": 18.21,
    "end": 22.1
   },
   {
    "id": "ln_eq",
-   "text": "这时感抗等于容抗，大小相等，方向相反，正好抵消。",
+   "text": "Ahí las reactancias son iguales y de sentido opuesto: se cancelan justo.",
    "start": 22.9,
    "end": 28.01
   },
   {
    "id": "series",
-   "text": "所以串联谐振时，阻抗最小，电流最大，只对这个频率开门。",
+   "text": "En resonancia serie la impedancia es mínima y la corriente máxima: solo esta frecuencia pasa.",
    "start": 28.81,
    "end": 34.69
   },
   {
    "id": "ln_q",
-   "text": "峰有多尖，用品质因数表示：电阻越小，峰越尖。",
+   "text": "Lo agudo del pico se mide con el factor de calidad: con menos resistencia, más agudo.",
    "start": 35.49,
    "end": 41.08
   },
   {
    "id": "use",
-   "text": "收音机选台，晶振计时，靠的都是谐振。",
+   "text": "La sintonía de una radio y el reloj de un cristal se basan en la resonancia.",
    "start": 41.88,
    "end": 45.92
   },
   {
    "id": "ln_ring",
-   "text": "导线里寄生的电感和电容，也会谐振，边沿上就出现了振铃。",
+   "text": "La inductancia y la capacitancia parásitas de un cable también resuenan, y aparece ringing en los flancos.",
    "start": 46.72,
    "end": 52.31
   },
   {
    "id": "outro",
-   "text": "下面的实验台，拖动电感和电容，看谐振峰怎么移动。",
+   "text": "En el simulador de abajo, mové el inductor y el capacitor y mirá cómo se corre el pico.",
    "start": 53.11,
    "end": 57.53
   }
@@ -102,52 +102,52 @@
   {
    "start": 0.9,
    "end": 6.07,
-   "text": "电感和电容凑在一起，能量来回倒腾，会在某个频率上唱歌。"
+   "text": "Un inductor y un capacitor juntos se pasan la energía de uno a otro y “cantan” en una frecuencia."
   },
   {
    "start": 6.77,
    "end": 12.0,
-   "text": "充了电的电容向电感放电，电感又推着电流，给电容反向充电。"
+   "text": "El capacitor cargado se descarga en el inductor, y el inductor sigue empujando la corriente y lo carga al revés."
   },
   {
    "start": 12.8,
    "end": 17.41,
-   "text": "来回一次的快慢，只由电感和电容决定，叫谐振频率。"
+   "text": "La velocidad de ese ir y venir solo depende del inductor y el capacitor: es la frecuencia de resonancia."
   },
   {
    "start": 18.21,
    "end": 22.1,
-   "text": "1 mH 配 10 nF，谐振频率约 50 kHz。"
+   "text": "1 mH con 10 nF resuenan en unos 50 kHz."
   },
   {
    "start": 22.9,
    "end": 28.01,
-   "text": "这时感抗等于容抗，大小相等，方向相反，正好抵消。"
+   "text": "Ahí las reactancias son iguales y de sentido opuesto: se cancelan justo."
   },
   {
    "start": 28.81,
    "end": 34.69,
-   "text": "所以串联谐振时，阻抗最小，电流最大，只对这个频率开门。"
+   "text": "En resonancia serie la impedancia es mínima y la corriente máxima: solo esta frecuencia pasa."
   },
   {
    "start": 35.49,
    "end": 41.08,
-   "text": "峰有多尖，用品质因数表示：电阻越小，峰越尖。"
+   "text": "Lo agudo del pico se mide con el factor de calidad: con menos resistencia, más agudo."
   },
   {
    "start": 41.88,
    "end": 45.92,
-   "text": "收音机选台，晶振计时，靠的都是谐振。"
+   "text": "La sintonía de una radio y el reloj de un cristal se basan en la resonancia."
   },
   {
    "start": 46.72,
    "end": 52.31,
-   "text": "导线里寄生的电感和电容，也会谐振，边沿上就出现了振铃。"
+   "text": "La inductancia y la capacitancia parásitas de un cable también resuenan, y aparece ringing en los flancos."
   },
   {
    "start": 53.11,
    "end": 57.53,
-   "text": "下面的实验台，拖动电感和电容，看谐振峰怎么移动。"
+   "text": "En el simulador de abajo, mové el inductor y el capacitor y mirá cómo se corre el pico."
   }
  ]
 }

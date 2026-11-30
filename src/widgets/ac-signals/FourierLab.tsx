@@ -48,7 +48,7 @@ const IDEAL: Record<Shape, [number, number][]> = {
 }
 /** Mean square of the ideal wave (Parseval: each harmonic of amplitude b carries b²/2 of it). */
 const MEAN_SQUARE: Record<Shape, number> = { square: 1, saw: 1 / 3, triangle: 1 / 3 }
-const NAME: Record<Shape, string> = { square: "方波", saw: "锯齿波", triangle: "三角波" }
+const NAME: Record<Shape, string> = { square: "Cuadrada", saw: "Diente de sierra", triangle: "Triangular" }
 
 /** The spectrum: one bar per harmonic. Harmonics above `upTo` are drawn faint: they are not in the sum. */
 function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; scale: Scale }) {
@@ -76,16 +76,16 @@ function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; sca
           <svg aria-hidden width="10" height="10" className="shrink-0">
             <rect width="10" height="10" rx="2" fill={trace.voltage} />
           </svg>
-          已叠加的谐波
+          Armónicos sumados
         </span>
         <span className="inline-flex items-center gap-1.5">
           <svg aria-hidden width="10" height="10" className="shrink-0">
             <rect width="10" height="10" rx="2" fill="var(--input)" />
           </svg>
-          还没加进来的
+          Todavía sin sumar
         </span>
       </div>
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="各次谐波幅度的柱状图" className="block max-w-full select-none">
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Barras con la amplitud de cada armónico" className="block max-w-full select-none">
         <g stroke="var(--border)" strokeWidth="1">
           {yTicks.map((v) => (
             <line key={v} x1={m.l} x2={m.l + pw} y1={yOf(v)} y2={yOf(v)} />
@@ -104,10 +104,10 @@ function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; sca
             </text>
           ))}
           <text x={m.l + pw / 2} y={height - 6} textAnchor="middle">
-            谐波次数 n（频率 = n × 基波频率）
+            Armónico n (frecuencia = n × fundamental)
           </text>
           <text x={4} y={14} textAnchor="start">
-            {db ? "谐波幅度 (dB，波形峰值为 0 dB)" : "谐波幅度（波形峰值为 1）"}
+            {db ? "Amplitud de armónicos (dB; pico de la onda = 0 dB)" : "Amplitud de armónicos (pico de la onda = 1)"}
           </text>
         </g>
         {amps.map((a, k) => {
@@ -117,13 +117,13 @@ function SpectrumBars({ amps, upTo, scale }: { amps: number[]; upTo: number; sca
           const top = yOf(Math.min(v, hi))
           return (
             <rect key={n} x={m.l + (n - 0.5) * slot - barW / 2} y={top} width={barW} height={base - top} rx={Math.min(2, barW / 2)} fill={n <= upTo ? trace.voltage : "var(--input)"}>
-              <title>{`第 ${n} 次谐波，幅度 ${sig(a, 3)}`}</title>
+              <title>{`Armónico ${n}, amplitud ${sig(a, 3)}`}</title>
             </rect>
           )
         })}
         <line x1={cutX} x2={cutX} y1={m.t} y2={base} stroke="var(--faint-foreground)" strokeWidth="1.25" strokeDasharray="4 4" />
         <text x={cutX + (cutLeft ? -6 : 6)} y={m.t + 14} textAnchor={cutLeft ? "end" : "start"} className="tabular fill-faint-foreground text-caption">
-          {`保留到第 ${upTo} 次`}
+          {`hasta el ${upTo}`}
         </text>
       </svg>
     </div>
@@ -156,41 +156,41 @@ export function FourierLab() {
   const last = included[included.length - 1]
   const power = included.reduce((sum, n) => sum + amps[n - 1] ** 2 / 2, 0)
   const error = Math.sqrt(Math.max(0, MEAN_SQUARE[shape] - power) / MEAN_SQUARE[shape])
-  const listed = included.length <= 4 ? `第 ${included.join("、")} 次` : `第 ${included.slice(0, 3).join("、")} … ${last} 次`
+  const listed = included.length <= 4 ? `armónicos ${included.join(", ")}` : `armónicos ${included.slice(0, 3).join(", ")} … ${last}`
 
   let note: React.ReactNode
   if (shape === "square") {
     if (included.length === 1)
       note = (
         <>
-          只有基波：一个幅度约 1.27（<Tex>{String.raw`4/\pi`}</Tex>）的正弦波。它和方波频率相同，但一点棱角都没有。
+          Solo la fundamental: una senoidal de amplitud 1.27 aproximadamente (<Tex>{String.raw`4/\pi`}</Tex>). Tiene la misma frecuencia que la cuadrada, pero ni una esquina.
         </>
       )
-    else if (last < 10) note = `加到第 ${last} 次谐波：边沿变陡了，平顶还在起伏。方波只有奇次谐波，偶数那几格是空的。`
-    else note = `加到第 ${last} 次谐波：已经很像方波。跳变两侧的小尖峰大约是跳变高度的 9%，谐波再多它也不会消失，只会变窄。`
+    else if (last < 10) note = `Hasta el armónico ${last}: los flancos se hicieron más abruptos, pero la parte plana todavía ondula. La cuadrada solo tiene armónicos impares: las barras pares están vacías.`
+    else note = `Hasta el armónico ${last}: ya se parece mucho a una cuadrada. Los picos a los costados del salto son de un 9 % del salto; con más armónicos no desaparecen, solo se angostan.`
   } else if (shape === "saw") {
     if (included.length === 1)
       note = (
         <>
-          只有基波。锯齿波的奇次、偶次谐波都有，幅度按 <Tex>{"1/n"}</Tex> 递减。
+          Solo la fundamental. El diente de sierra tiene armónicos pares e impares, con amplitud que baja como <Tex>{"1/n"}</Tex>.
         </>
       )
-    else if (last < 10) note = `加到第 ${last} 次谐波：斜坡成形了，但跳变的地方还很圆。跳变越陡，需要的高次谐波越多。`
-    else note = `加到第 ${last} 次谐波：斜坡已经很直。和方波一样，跳变两侧的小尖峰不会随着谐波增多而消失。`
+    else if (last < 10) note = `Hasta el armónico ${last}: la rampa ya tomó forma, pero el salto todavía es redondeado. Cuanto más abrupto el salto, más armónicos altos hacen falta.`
+    else note = `Hasta el armónico ${last}: la rampa ya es bastante recta. Como en la cuadrada, los picos a los costados del salto no desaparecen al agregar armónicos.`
   } else {
     if (included.length === 1)
       note = (
         <>
-          只用基波就很像三角波了，差距只有 {percent(error)}。三角波没有跳变，谐波按 <Tex>{"1/n^2"}</Tex> 衰减，高次谐波非常弱。
+          Con la fundamental sola ya se parece mucho a la triangular: la diferencia es de solo {percent(error)}. La triangular no tiene saltos; sus armónicos bajan como <Tex>{"1/n^2"}</Tex> y los altos son muy débiles.
         </>
       )
-    else note = `加到第 ${last} 次谐波，差距只剩 ${percent(error, 1)}。三角波只有尖角、没有跳变，几个谐波就够了。`
+    else note = `Hasta el armónico ${last}, la diferencia es de solo ${percent(error, 1)}. La triangular solo tiene puntas, sin saltos: con pocos armónicos alcanza.`
   }
 
   return (
     <Lab
-      title="用正弦波拼出一个波形"
-      hint="把谐波一个一个加进来，看上图的合成波形怎样逼近理想波形，下图的频谱里哪些柱子被点亮。"
+      title="Armar una forma de onda con senoidales"
+      hint="Agregá los armónicos de a uno y mirá cómo la suma de arriba se acerca a la forma ideal y qué barras se encienden en el espectro de abajo."
       onReset={() => {
         setShape("square")
         setUpTo(5)
@@ -200,11 +200,11 @@ export function FourierLab() {
       <LabStage>
         <Plot
           height={230}
-          x={{ min: 0, max: 2, label: "时间 (周期)", ticks: [0, 0.5, 1, 1.5, 2] }}
-          y={{ min: -1.5, max: 1.5, label: "电压 (V)", ticks: [-1, 0, 1] }}
+          x={{ min: 0, max: 2, label: "tiempo (períodos)", ticks: [0, 0.5, 1, 1.5, 2] }}
+          y={{ min: -1.5, max: 1.5, label: "Tensión (V)", ticks: [-1, 0, 1] }}
           series={[
-            { points: IDEAL[shape], label: `理想的${NAME[shape]}`, color: trace.ref, dashed: true },
-            { points: synth, label: `${included.length} 个正弦波之和`, color: trace.voltage },
+            { points: IDEAL[shape], label: `${NAME[shape]} ideal`, color: trace.ref, dashed: true },
+            { points: synth, label: `Suma de ${included.length} senoidales`, color: trace.voltage },
           ]}
         />
         <div className="mt-4">
@@ -212,35 +212,35 @@ export function FourierLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <ControlField label="目标波形">
+        <ControlField label="Forma de onda objetivo">
           <Segmented
-            aria-label="目标波形"
+            aria-label="Forma de onda objetivo"
             value={shape}
             onValueChange={setShape}
             options={[
-              { value: "square", label: "方波" },
-              { value: "saw", label: "锯齿波" },
-              { value: "triangle", label: "三角波" },
+              { value: "square", label: "Cuadrada" },
+              { value: "saw", label: "Diente de sierra" },
+              { value: "triangle", label: "Triangular" },
             ]}
           />
         </ControlField>
-        <SliderField label="保留到第几次谐波" value={upTo} onChange={setUpTo} min={1} max={MAX_N} step={1} format={(v) => `第 ${v} 次`} color={trace.voltage} />
-        <ControlField label="频谱的纵轴">
+        <SliderField label="Hasta qué armónico" value={upTo} onChange={setUpTo} min={1} max={MAX_N} step={1} format={(v) => `${v}.º`} color={trace.voltage} />
+        <ControlField label="Eje vertical del espectro">
           <Segmented
-            aria-label="频谱的纵轴"
+            aria-label="Eje vertical del espectro"
             value={scale}
             onValueChange={setScale}
             options={[
-              { value: "linear", label: "线性" },
-              { value: "db", label: "分贝" },
+              { value: "linear", label: "Lineal" },
+              { value: "db", label: "Decibeles" },
             ]}
           />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="已叠加" value={`${included.length} 个正弦波`} sub={listed} color={trace.voltage} />
-        <Readout label="最高频率成分" value={formatSI(last * F0, "Hz")} sub="基波按 1 kHz 算" />
-        <Readout label="和理想波形的差距" value={percent(error, 1)} sub="均方根误差" />
+        <Readout label="Sumados" value={`${included.length} senoidales`} sub={listed} color={trace.voltage} />
+        <Readout label="Componente más alta" value={formatSI(last * F0, "Hz")} sub="con fundamental de 1 kHz" />
+        <Readout label="Diferencia con la forma ideal" value={percent(error, 1)} sub="error cuadrático medio" />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

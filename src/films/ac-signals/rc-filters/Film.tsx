@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { trace } from "@/lab/colors"
 import { Capacitor, Resistor } from "@/lab/schematic"
 import { FilmPlayer } from "../../FilmPlayer"
-import { Draw, Frac, M, Scene, Svg, Sym, T, V, Sub, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
+import { Draw, Frac, M, Scene, Svg, Sym, T, V, easeInOut, enter, glide, lerp, span, type FilmDef, type StageProps } from "../../kit"
 import { TAU, curve, hArrow, logX, sinePath, vArrow } from "../shared"
 import timing from "./timing.json"
 
@@ -16,7 +16,7 @@ const BORDER = "var(--border)"
 const FAINT = "var(--faint-foreground)"
 
 /*
- * RC 滤波器, ~70 s. Scenes, each keyed to its words:
+ * Filtro RC, ~70 s. Scenes, each keyed to its words:
  *   one persistent bench (circuit left, input and output waves right): the circuit appears, becomes
  *   a divider, a frequency sweep shrinks the output (low-pass), then R and C swap (high-pass) →
  *   the gain curve with the cutoff and 0.707 → fc = 1 / 2πRC → the worked 1 kΩ-ish example →
@@ -49,10 +49,10 @@ function Stage({ t, b, still }: StageProps) {
       </Scene>
       <Scene o={outro}>
         <T x={50} y={24} size={6} weight={600} dy={rise(b.outro)}>
-          动手试试
+          Probalo
         </T>
         <T x={50} y={32.5} size={2.8} color={MUTED} o={enter(t, b.drag)} dy={rise(b.drag, 1)}>
-          拖动下面实验台的频率滑块
+          Mové el control de frecuencia del simulador de abajo
         </T>
         <Svg>
           <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
@@ -105,7 +105,7 @@ function Bench({ t, b, still, rise }: P) {
   return (
     <>
       <T x={50} y={9} size={5.6} weight={600} o={enter(t, 0.3, 0.6) * (1 - enter(t, b.ln_div - 0.3, 0.3))} dy={rise(0.3)}>
-        RC 滤波器
+        Filtro RC
       </T>
 
       <Svg>
@@ -147,53 +147,53 @@ function Bench({ t, b, still, rise }: P) {
       </Svg>
 
       <T x={ox - 20} y={bat - 4.8} size={2.2} color={MUTED} o={circ}>
-        输入
+        Entrada
       </T>
       <T x={ox + 20} y={bat - 4.8} size={2.2} color={MUTED} o={circ}>
-        输出
+        Salida
       </T>
       <T x={ox - 5} y={bat - 6.4} size={2.6} o={seriesR}>
-        电阻
+        Resistencia
       </T>
       <T x={ox - 5} y={bat - 6.4} size={2.6} color={CAP} o={seriesC}>
-        电容
+        Capacitor
       </T>
       <T x={nodeX + 4.5} y={38} size={2.6} anchor="start" color={CAP} o={shuntC}>
-        电容
+        Capacitor
       </T>
       <T x={nodeX + 4.5} y={38} size={2.6} anchor="start" o={shuntR}>
-        电阻
+        Resistencia
       </T>
       <T x={nodeX - 6.5} y={bat + 6.5} size={2.4} anchor="end" weight={600} color={HEAT} o={shortO}>
-        短路
+        Cortocircuito
       </T>
 
       <T x={27} y={14} size={3.2} o={enter(t, b.div, 0.5) * (1 - enter(t, b.lp - 0.4, 0.3))} dy={rise(b.div, 1)}>
         <span className="inline-flex items-center gap-[0.35em]">
-          <M>输出</M>
+          <M>Salida</M>
           <M>=</M>
-          <M>输入</M>
+          <M>Entrada</M>
           <M>×</M>
-          <M c={VOLT}>分压比</M>
+          <M c={VOLT}>Relación del divisor</M>
         </span>
       </T>
 
       {/* the filter's name, from the words that give it */}
       <Tag t={t} at={b.lp} off={b.ln_swap - 0.3} x={27} y={14}>
-        低通：低频通过，高频被挡
+        Pasabajos: pasan las bajas, se frenan las altas
       </Tag>
       <Tag t={t} at={b.hp} off={b.ln_fc - 0.45} x={27} y={14}>
-        高通：高频通过，低频被挡
+        Pasaaltos: pasan las altas, se frenan las bajas
       </Tag>
 
       <T x={75} y={11} size={2.4} color={MUTED} o={wavesO}>
-        输入
+        Entrada
       </T>
       <T x={75} y={30} size={2.4} color={VOLT} o={wavesO}>
-        输出
+        Salida
       </T>
       <T x={75} y={50.5} size={3.2} o={wavesO} className="tabular">
-        <M>输出 ÷ 输入 = </M>
+        <M>Salida ÷ entrada = </M>
         <M c={VOLT} className="font-semibold">
           {gain.toFixed(2)}
         </M>
@@ -248,19 +248,19 @@ function Cutoff({ t, b, still, rise }: P) {
         0
       </T>
       <T x={GX0 + 1} y={GY1 - 4.2} size={2.2} anchor="start" color={MUTED} o={enter(t, base)}>
-        输出 ÷ 输入
+        Salida ÷ entrada
       </T>
       <T x={GX1} y={GY0 + 3.4} size={2.2} anchor="end" color={MUTED} o={enter(t, base)}>
-        频率 <V>f</V>
+        Frecuencia <V>f</V>
       </T>
       <T x={26} y={17} size={2.8} weight={600} color={GOOD} o={enter(t, base + 0.6)} dy={rise(base + 0.6, 1)}>
-        通过
+        Pasa
       </T>
       <T x={76} y={39} size={2.8} weight={600} color={HEAT} o={enter(t, base + 1.2)} dy={rise(base + 1.2, 1)}>
-        被挡
+        Se frena
       </T>
       <T x={gx(1)} y={GY0 + 3.4} size={2.8} weight={600} color={AMP} o={enter(t, b.fc)}>
-        截止频率 <V>f</V>
+        Frecuencia de corte <V>f</V>
         <M>
           <sub style={{ fontSize: "0.6em" }}>c</sub>
         </M>
@@ -296,11 +296,9 @@ function Formula({ t, b, rise }: P) {
                 <M>2π</M>
                 <span className="relative inline-block" style={{ opacity: enter(t, b.form + 1.0) }}>
                   <V>R</V>
-                  <Sub>电阻</Sub>
                 </span>
                 <span className="relative inline-block" style={{ opacity: enter(t, b.form + 1.5), marginLeft: "0.1em" }}>
                   <V c={CAP}>C</V>
-                  <Sub>电容</Sub>
                 </span>
               </span>
             }
@@ -309,7 +307,7 @@ function Formula({ t, b, rise }: P) {
         </span>
       </T>
       <T x={50} y={42} size={3} color={MUTED} o={enter(t, b.form + 2.0)} dy={rise(b.form + 2.0, 1)}>
-        <V>R</V> 或 <V c={CAP}>C</V> 越大，截止频率越低
+        Con <V>R</V> o <V c={CAP}>C</V> más grandes, el corte baja
       </T>
     </>
   )
@@ -405,10 +403,10 @@ function Bode({ t, b, still }: StageProps) {
         <M>−40</M>
       </T>
       <T x={GX0 + 1} y={5.5} size={2.4} anchor="start" color={MUTED} o={enter(t, b.bode + 1.8)}>
-        增益 <M>dB</M>
+        Ganancia <M>dB</M>
       </T>
       <T x={GX1} y={by(-40) + 3.6} size={2.4} anchor="end" color={MUTED} o={enter(t, b.ln_roll + 0.9)}>
-        频率（对数刻度）
+        Frecuencia (escala logarítmica)
       </T>
       <T x={bx(1)} y={by(-40) + 3.6} size={2.2} color={AMP} o={enter(t, b.bode + 1.0)}>
         <V>f</V>
@@ -421,7 +419,7 @@ function Bode({ t, b, still }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "RC 滤波器",
+  title: "Filtro RC",
   timing,
   poster: 5,
   Stage,

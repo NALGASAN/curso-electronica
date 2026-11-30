@@ -57,28 +57,28 @@ export function RingingLab() {
   const overshoot = zeta < 1 ? Math.exp((-Math.PI * zeta) / Math.sqrt(1 - zeta * zeta)) : 0
   const peak = VDD * (1 + overshoot)
   const ringing = zeta < 1
-  const riseText = Number.isFinite(rise) ? formatSI(rise, "s") : `超过 ${WINDOW_NS} ns`
+  const riseText = Number.isFinite(rise) ? formatSI(rise, "s") : `más de ${WINDOW_NS} ns`
   const rText = formatSI(r, "Ω")
 
   let tone: "good" | "warn" | "bad"
   let note: React.ReactNode
   if (overshoot > 0.3) {
     tone = "bad"
-    note = `R = ${rText}，Q = ${sig(q, 2)}：电压一路冲到 ${formatSI(peak, "V")} 才回头，又来回振荡了好几个周期。3.3 V 芯片的引脚一般只允许到 ${V_LIMIT} V，超出的部分会灌进引脚的保护二极管。`
+    note = `R = ${rText}, Q = ${sig(q, 2)}: la tensión sube hasta ${formatSI(peak, "V")} antes de volver, y oscila varios ciclos. Un pin de un chip de 3.3 V suele admitir hasta ${V_LIMIT} V; lo que sobra entra por los diodos de protección del pin.`
   } else if (peak > V_LIMIT) {
     tone = "warn"
-    note = `R = ${rText}：还有 ${percent(overshoot, 1)} 的过冲，峰值 ${formatSI(peak, "V")}，仍然高于 ${V_LIMIT} V。再加大一点电阻就能压住。`
+    note = `R = ${rText}: todavía hay un ${percent(overshoot, 1)} de sobrepico, con un pico de ${formatSI(peak, "V")}, aún por encima de ${V_LIMIT} V. Con un poco más de resistencia se controla.`
   } else if (zeta <= 1.2) {
     tone = "good"
     note = (
       <>
-        R = {rText}：{overshoot < 0.0005 ? "没有过冲" : `过冲只有 ${percent(overshoot, 1)}`}，边沿干净，上升时间 {riseText}。电阻到{" "}
-        <Tex>{String.raw`2\sqrt{L/C} = ${tex.si(2 * Z0, "Ω")}`}</Tex> 时，刚好不再振荡。
+        R = {rText}: {overshoot < 0.0005 ? "sin sobrepico" : `sobrepico de solo ${percent(overshoot, 1)}`}, flanco limpio, tiempo de subida {riseText}. Con una resistencia de{" "}
+        <Tex>{String.raw`2\sqrt{L/C} = ${tex.si(2 * Z0, "Ω")}`}</Tex> deja justo de oscilar.
       </>
     )
   } else {
     tone = "warn"
-    note = `R = ${rText}：振铃没有了，但边沿被拖慢到 ${riseText}。电阻再大，高速信号的电平还没到位，下一位数据就来了。`
+    note = `R = ${rText}: el ringing desapareció, pero el flanco se volvió lento: ${riseText}. Con más resistencia, en una señal rápida el nivel todavía no llegó cuando ya viene el próximo bit.`
   }
 
   /*
@@ -91,9 +91,9 @@ export function RingingLab() {
    *   ground hangs from (230, 140) down to y=158
    */
   return (
-    <Lab title="边沿上的振铃" hint="驱动端输出一个 0 → 3.3 V 的理想跳变。拖动回路里的电阻，看接收端的波形从剧烈振荡变得干净，再变得迟缓。" onReset={() => setR(22)}>
+    <Lab title="Ringing en los flancos" hint="El excitador entrega un salto ideal de 0 → 3.3 V. Mové la resistencia del lazo y mirá cómo la forma de onda en el receptor pasa de oscilar mucho a quedar limpia, y después a volverse lenta." onReset={() => setR(22)}>
       <LabStage>
-        <Schematic width={290} height={170} label="驱动端经过串联电阻和走线电感，接到带有对地电容的接收端">
+        <Schematic width={290} height={170} label="El excitador pasa por una resistencia en serie y la inductancia de la pista hasta el receptor, que tiene capacitancia a masa">
           <Wire
             points={[
               [30, 60],
@@ -118,19 +118,19 @@ export function RingingLab() {
               [230, 80],
             ]}
           />
-          <Resistor x={90} y={60} label="回路电阻" value={rText} />
-          <Inductor x={170} y={60} label="走线电感" value={formatSI(L, "H")} />
-          <Capacitor x={230} y={110} rot={90} label="负载电容" value={formatSI(C, "F")} labelSide="left" />
+          <Resistor x={90} y={60} label="R lazo" value={rText} />
+          <Inductor x={170} y={60} label="L pista" value={formatSI(L, "H")} />
+          <Capacitor x={230} y={110} rot={90} label="C carga" value={formatSI(C, "F")} labelSide="left" />
           <Junction x={230} y={60} />
           <Ground x={230} y={140} />
-          <Port x={30} y={60} label="驱动端" side="top" />
-          <Port x={260} y={60} label="接收端" side="top" color={trace.voltage} />
+          <Port x={30} y={60} label="Excitador" side="top" />
+          <Port x={260} y={60} label="Receptor" side="top" color={trace.voltage} />
         </Schematic>
         <Plot
           className="mt-4"
           height={250}
-          x={{ min: 0, max: WINDOW_NS, label: "时间 (ns)" }}
-          y={{ min: -0.5, max: 7, label: "电压 (V)", ticks: [0, 2, 4, 6] }}
+          x={{ min: 0, max: WINDOW_NS, label: "tiempo (ns)" }}
+          y={{ min: -0.5, max: 7, label: "Tensión (V)", ticks: [0, 2, 4, 6] }}
           series={[
             {
               points: [
@@ -139,23 +139,23 @@ export function RingingLab() {
                 [EDGE_NS, VDD],
                 [WINDOW_NS, VDD],
               ],
-              label: "驱动端（理想跳变）",
+              label: "Excitador (salto ideal)",
               color: trace.ref,
               dashed: true,
             },
-            { points, label: "接收端实际看到的", color: trace.voltage },
+            { points, label: "Lo que realmente ve el receptor", color: trace.voltage },
           ]}
-          lines={[{ y: V_LIMIT, label: `引脚上限 ${V_LIMIT} V`, color: trace.power }]}
+          lines={[{ y: V_LIMIT, label: `Límite del pin: ${V_LIMIT} V`, color: trace.power }]}
         />
       </LabStage>
       <LabControls columns={1}>
-        <SliderField label="回路电阻 R（驱动脚内阻 + 外加的串联电阻）" value={r} onChange={setR} min={4.7} max={330} log snap="E12" unit="Ω" />
+        <SliderField label="Resistencia del lazo R (interna del pin + resistencia en serie agregada)" value={r} onChange={setR} min={4.7} max={330} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="峰值电压" value={formatSI(peak, "V")} sub={`过冲 ${percent(overshoot, 1)}`} color={trace.voltage} />
-        <Readout label="Q 值" value={sig(q, 2)} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
-        <Readout label="振铃频率" value={ringing ? formatSI(F0 * Math.sqrt(1 - zeta * zeta), "Hz") : "不振荡"} sub={ringing ? `LC 的谐振频率 ${formatSI(F0, "Hz")}` : "阻尼足够大"} />
-        <Readout label="上升时间" value={riseText} sub="从 10% 到 90%" />
+        <Readout label="Tensión pico" value={formatSI(peak, "V")} sub={`Sobrepico ${percent(overshoot, 1)}`} color={trace.voltage} />
+        <Readout label="Factor Q" value={sig(q, 2)} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
+        <Readout label="Frecuencia del ringing" value={ringing ? formatSI(F0 * Math.sqrt(1 - zeta * zeta), "Hz") : "No oscila"} sub={ringing ? `Frecuencia de resonancia LC: ${formatSI(F0, "Hz")}` : "Amortiguamiento suficiente"} />
+        <Readout label="Tiempo de subida" value={riseText} sub="del 10 % al 90 %" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

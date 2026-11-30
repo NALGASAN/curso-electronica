@@ -40,12 +40,12 @@ export function ResonanceLab() {
   let note: string
   if (q < 0.5) {
     tone = "warn"
-    note = `Q 只有 ${qText}：电阻太大，能量刚开始在电感和电容之间来回，就被电阻耗掉了。曲线只剩一个平缓的鼓包，已经挑不出某一个频率。`
+    note = `Q es de solo ${qText}: la resistencia es demasiado grande y la energía se disipa apenas empieza a ir y venir entre inductor y capacitor. La curva es una loma suave que ya no elige ninguna frecuencia.`
   } else if (q >= 50) {
     tone = "warn"
-    note = `Q = ${qText}：峰尖得像一根针，只放行 f₀ 附近 ${formatSI(bw, "Hz")} 宽的频率。代价是谐振时电感、电容两端的电压各是输入的 Q 倍：1 V 的信号源会在电容上产生 ${formatSI(q, "V")}。`
+    note = `Q = ${qText}: el pico es fino como una aguja y solo deja pasar ${formatSI(bw, "Hz")} alrededor de f₀. El precio es que en resonancia la tensión en el inductor y en el capacitor es Q veces la de entrada: un generador de 1 V produce ${formatSI(q, "V")} en el capacitor.`
   } else {
-    note = `谐振频率 ${formatSI(f0, "Hz")}，Q = ${qText}：输出掉到峰值 0.707 倍的两个频率相距 ${formatSI(bw, "Hz")}。减小 R，峰变尖；增大 R，峰变宽。`
+    note = `Frecuencia de resonancia ${formatSI(f0, "Hz")}, Q = ${qText}: las dos frecuencias en las que la salida cae a 0.707 veces el pico están separadas ${formatSI(bw, "Hz")}. Con menos R el pico se afina; con más R, se ensancha.`
   }
 
   /*
@@ -57,8 +57,8 @@ export function ResonanceLab() {
    */
   return (
     <Lab
-      title="串联 RLC 谐振"
-      hint="改 L 或 C，峰会左右移动；改 R，峰的位置不动，但会变尖或变宽。峰上那段粗横线是 −3 dB 带宽。"
+      title="Resonancia RLC serie"
+      hint="Si cambiás L o C, el pico se corre a los costados; si cambiás R, el pico no se mueve pero se hace más agudo o más ancho. La línea gruesa sobre el pico es el ancho de banda de −3 dB."
       onReset={() => {
         setL(1e-3)
         setC(10e-9)
@@ -67,7 +67,7 @@ export function ResonanceLab() {
     >
       <LabStage>
         <div className="grid items-center gap-x-6 gap-y-4 @2xl:grid-cols-[auto_minmax(0,1fr)]">
-          <Schematic width={280} height={185} label="信号源、电感、电容、电阻串成一个回路">
+          <Schematic width={280} height={185} label="Generador, inductor, capacitor y resistencia en un mismo lazo">
             <Wire
               points={[
                 [40, 80],
@@ -96,23 +96,23 @@ export function ResonanceLab() {
                 [40, 140],
               ]}
             />
-            <Source x={40} y={110} rot={90} kind="ac" label="信号源" value="峰值 1 V" />
+            <Source x={40} y={110} rot={90} kind="ac" label="Generador" value="1 V de pico" />
             <Inductor x={100} y={50} label="L" value={formatSI(l, "H")} />
             <Capacitor x={180} y={50} label="C" value={formatSI(c, "F")} />
             <Resistor x={250} y={110} rot={90} label="R" value={formatSI(r, "Ω")} labelSide="left" />
           </Schematic>
           <Plot
             height={250}
-            x={{ min: F_MIN, max: F_MAX, log: true, label: "频率 (Hz)" }}
-            y={{ min: 0, max: 1.25, label: "R 上的电压 ÷ 输入电压", ticks: [0, 0.25, 0.5, 0.75, 1] }}
+            x={{ min: F_MIN, max: F_MAX, log: true, label: "Frecuencia (Hz)" }}
+            y={{ min: 0, max: 1.25, label: "Tensión en R ÷ tensión de entrada", ticks: [0, 0.25, 0.5, 0.75, 1] }}
             series={[
-              { points: curve, label: "R 上的电压（和回路电流成正比）", color: trace.voltage },
+              { points: curve, label: "Tensión en R (proporcional a la corriente del lazo)", color: trace.voltage },
               {
                 points: [
                   [f1, Math.SQRT1_2],
                   [f2, Math.SQRT1_2],
                 ],
-                label: `−3 dB 带宽 ${formatSI(bw, "Hz")}`,
+                label: `Ancho de banda de −3 dB: ${formatSI(bw, "Hz")}`,
                 color: trace.second,
                 width: 3,
               },
@@ -126,15 +126,15 @@ export function ResonanceLab() {
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="电感 L" value={l} onChange={setL} min={100e-6} max={10e-3} log snap="E12" unit="H" />
-        <SliderField label="电容 C" value={c} onChange={setC} min={1e-9} max={1e-6} log snap="E12" unit="F" />
-        <SliderField label="电阻 R" value={r} onChange={setR} min={1} max={1000} log snap="E12" unit="Ω" />
+        <SliderField label="Inductor L" value={l} onChange={setL} min={100e-6} max={10e-3} log snap="E12" unit="H" />
+        <SliderField label="Capacitor C" value={c} onChange={setC} min={1e-9} max={1e-6} log snap="E12" unit="F" />
+        <SliderField label="Resistencia R" value={r} onChange={setR} min={1} max={1000} log snap="E12" unit="Ω" />
       </LabControls>
       <LabReadouts>
-        <Readout label="谐振频率 f₀" value={formatSI(f0, "Hz")} sub={<Tex>{String.raw`1/(2\pi\sqrt{LC})`}</Tex>} />
-        <Readout label="Q 值" value={qText} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
-        <Readout label="带宽" value={formatSI(bw, "Hz")} sub={<Tex>{"f_0/Q"}</Tex>} color={trace.second} />
-        <Readout label="谐振时 C 上的电压" value={formatSI(q, "V")} sub="输入 1 V 的 Q 倍" />
+        <Readout label="Frecuencia de resonancia f₀" value={formatSI(f0, "Hz")} sub={<Tex>{String.raw`1/(2\pi\sqrt{LC})`}</Tex>} />
+        <Readout label="Factor Q" value={qText} sub={<Tex>{String.raw`\sqrt{L/C}/R`}</Tex>} />
+        <Readout label="Ancho de banda" value={formatSI(bw, "Hz")} sub={<Tex>{"f_0/Q"}</Tex>} color={trace.second} />
+        <Readout label="Tensión en C en resonancia" value={formatSI(q, "V")} sub="Q veces la entrada de 1 V" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

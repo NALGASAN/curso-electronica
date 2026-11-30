@@ -8,9 +8,9 @@ const Y_MAX = 1e7
 
 const ohms = (v: number) => formatSI(v, "Ω")
 
-/** A large multiple in words a reader can take in: "250 倍", "1.9 万倍", "25 亿倍". */
+/** A large multiple in words a reader can take in: "250 veces", "19 000 veces", "2500 millones de veces". */
 function many(x: number): string {
-  return x >= 1e8 ? `${sig(x / 1e8, 2)} 亿倍` : x >= 1e4 ? `${sig(x / 1e4, 2)} 万倍` : `${sig(x, 2)} 倍`
+  return x >= 1e8 ? `${sig(x / 1e8, 2)} × 10⁸ veces` : x >= 1e4 ? `${sig(x / 1e4, 2)} × 10⁴ veces` : `${sig(x, 2)} veces`
 }
 
 /** Reactance of one capacitor and one inductor across frequency, on log-log axes, next to a resistor that doesn't care. */
@@ -27,14 +27,14 @@ export function ReactanceLab() {
 
   const hz = formatSI(freq, "Hz")
   let note: string
-  if (ratio >= 100) note = `${hz} 对这两只元件算低频：容抗 ${ohms(xcNow)}，是感抗 ${ohms(xlNow)} 的 ${many(ratio)}。这个频率的信号容易穿过电感，难以穿过电容。`
-  else if (ratio <= 0.01) note = `${hz} 对这两只元件算高频：感抗 ${ohms(xlNow)}，是容抗 ${ohms(xcNow)} 的 ${many(1 / ratio)}。这个频率的信号容易穿过电容，难以穿过电感。`
-  else note = `${hz} 时两者的电抗相差不到 100 倍（容抗 ${ohms(xcNow)}，感抗 ${ohms(xlNow)}）。两条线相交的那个频率，是第 4 课要讲的谐振频率。`
+  if (ratio >= 100) note = `Para estos dos componentes, ${hz} es baja frecuencia: la reactancia capacitiva, ${ohms(xcNow)}, es ${many(ratio)} la inductiva, ${ohms(xlNow)}. A esta frecuencia, la señal pasa fácil por el inductor y difícil por el capacitor.`
+  else if (ratio <= 0.01) note = `Para estos dos componentes, ${hz} es alta frecuencia: la reactancia inductiva, ${ohms(xlNow)}, es ${many(1 / ratio)} la capacitiva, ${ohms(xcNow)}. A esta frecuencia, la señal pasa fácil por el capacitor y difícil por el inductor.`
+  else note = `A ${hz} las dos reactancias difieren menos de 100 veces (capacitiva ${ohms(xcNow)}, inductiva ${ohms(xlNow)}). La frecuencia en la que se cruzan las dos rectas es la frecuencia de resonancia de la lección 4.`
 
   return (
     <Lab
-      title="容抗和感抗随频率怎么变"
-      hint="拖动频率，看圆点沿两条线移动；再换电容和电感的大小，看整条线上下平移。两个坐标轴都是对数刻度。"
+      title="Cómo cambian las reactancias con la frecuencia"
+      hint="Mové la frecuencia y mirá cómo los puntos recorren las dos rectas; después cambiá el capacitor y el inductor y mirá cómo se desplaza cada recta hacia arriba o abajo. Los dos ejes son logarítmicos."
       onReset={() => {
         setFreq(1000)
         setCap(100e-9)
@@ -44,12 +44,12 @@ export function ReactanceLab() {
       <LabStage>
         <Plot
           height={270}
-          x={{ min: 10, max: 1e6, log: true, label: "频率 (Hz)" }}
-          y={{ min: Y_MIN, max: Y_MAX, log: true, label: "电抗 (Ω)" }}
+          x={{ min: 10, max: 1e6, log: true, label: "Frecuencia (Hz)" }}
+          y={{ min: Y_MIN, max: Y_MAX, log: true, label: "Reactancia (Ω)" }}
           series={[
-            { fn: xc, label: "容抗 Xc", color: trace.second },
-            { fn: xl, label: "感抗 XL", color: trace.third },
-            { fn: () => R_REF, label: "1 kΩ 电阻（对比）", color: trace.ref, dashed: true, width: 1.5 },
+            { fn: xc, label: "Reactancia Xc", color: trace.second },
+            { fn: xl, label: "Reactancia XL", color: trace.third },
+            { fn: () => R_REF, label: "Resistencia de 1 kΩ (comparación)", color: trace.ref, dashed: true, width: 1.5 },
           ]}
           lines={[{ x: freq, label: formatSI(freq, "Hz") }]}
           markers={[
@@ -59,14 +59,14 @@ export function ReactanceLab() {
         />
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="频率 f" value={freq} onChange={setFreq} min={10} max={1e6} log unit="Hz" />
-        <SliderField label="电容 C" value={cap} onChange={setCap} min={1e-9} max={10e-6} log snap="E12" unit="F" color={trace.second} />
-        <SliderField label="电感 L" value={ind} onChange={setInd} min={100e-6} max={100e-3} log snap="E12" unit="H" color={trace.third} />
+        <SliderField label="Frecuencia f" value={freq} onChange={setFreq} min={10} max={1e6} log unit="Hz" />
+        <SliderField label="Capacitor C" value={cap} onChange={setCap} min={1e-9} max={10e-6} log snap="E12" unit="F" color={trace.second} />
+        <SliderField label="Inductor L" value={ind} onChange={setInd} min={100e-6} max={100e-3} log snap="E12" unit="H" color={trace.third} />
       </LabControls>
       <LabReadouts>
-        <Readout label="容抗 Xc" value={ohms(xcNow)} sub={<Tex>{String.raw`1/(2\pi fC)`}</Tex>} color={trace.second} />
-        <Readout label="感抗 XL" value={ohms(xlNow)} sub={<Tex>{String.raw`2\pi fL`}</Tex>} color={trace.third} />
-        <Readout label="对比：电阻" value={ohms(R_REF)} sub="和频率无关" color={trace.ref} />
+        <Readout label="Reactancia Xc" value={ohms(xcNow)} sub={<Tex>{String.raw`1/(2\pi fC)`}</Tex>} color={trace.second} />
+        <Readout label="Reactancia XL" value={ohms(xlNow)} sub={<Tex>{String.raw`2\pi fL`}</Tex>} color={trace.third} />
+        <Readout label="Comparación: resistencia" value={ohms(R_REF)} sub="No depende de la frecuencia" color={trace.ref} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>
