@@ -99,15 +99,15 @@ export function EncoderLab() {
 
   const note =
     rpm === 0
-      ? `停住了：A、B 都不再跳变，计数停在 ${count}。这个数只存在计数器里，一断电就没了，所以增量式编码器上电后要先找零点。`
+      ? `Se detuvo: A y B ya no cambian y la cuenta queda en ${count}. Ese número vive solo en el contador y se pierde al cortar la alimentación; por eso el encoder incremental tiene que buscar el cero al arrancar.`
       : forward
-        ? "正转：A 先跳变，B 晚四分之一个周期跟上。每次 A 上升时 B 还是低电平，于是计数往上加。"
-        : "反转：现在是 B 先跳变。每次 A 上升时 B 已经是高电平，于是计数往下减。"
+        ? "Adelante: A cambia primero y B lo sigue un cuarto de período después. En cada subida de A, B está bajo, así que la cuenta sube."
+        : "Atrás: ahora B cambia primero. En cada subida de A, B ya está alto, así que la cuenta baja."
 
   return (
     <Lab
-      title="正交编码器实验台"
-      hint="码盘每圈 12 线，A、B 两个探头错开四分之一格。拖转速，把它拖到负数让码盘反转，看哪一路先跳变。"
+      title="Banco de encoder en cuadratura"
+      hint="El disco tiene 12 líneas por vuelta y los sensores A y B están corridos un cuarto de línea. Mové la velocidad, llevala a negativo para invertir el giro y mirá qué señal cambia primero."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setRpm(20)
@@ -121,7 +121,7 @@ export function EncoderLab() {
             Sensor A at the top of the track (100, 56), name above the rim at (100, 34).
             Sensor B 37.5° clockwise at about (131.7, 66.7), name outside the rim at (152, 48).
           */}
-          <Schematic width={200} height={190} label="带 12 个透光窗口的码盘，上方有 A、B 两个探头">
+          <Schematic width={200} height={190} label="Disco con 12 ventanas y los sensores A y B encima">
             <g transform={`rotate(${discDeg} ${CX} ${CY})`}>
               <circle cx={CX} cy={CY} r={64} fill="var(--input)" />
               {WINDOWS.map((d) => (
@@ -142,25 +142,25 @@ export function EncoderLab() {
           <Plot
             height={190}
             hover={false}
-            ariaLabel="A、B 两相方波随时间的变化"
-            x={{ min: -WINDOW, max: 0, label: "时间 (s)" }}
+            ariaLabel="Ondas cuadradas de las fases A y B en el tiempo"
+            x={{ min: -WINDOW, max: 0, label: "Tiempo (s)" }}
             y={{ min: 0, max: 4, ticks: [ROW_B[0], ROW_A[0]], format: (v) => (v > 1.5 ? "A" : "B") }}
             series={[
-              { points: a, step: true, label: "A 相", color: A_COLOR },
-              { points: b, step: true, label: "B 相", color: B_COLOR },
+              { points: a, step: true, label: "Fase A", color: A_COLOR },
+              { points: b, step: true, label: "Fase B", color: B_COLOR },
             ]}
-            lines={lastRise == null ? [] : [{ x: lastRise, label: forward ? "A 上升，B 是低" : "A 上升，B 是高" }]}
+            lines={lastRise == null ? [] : [{ x: lastRise, label: forward ? "A sube, B bajo" : "A sube, B alto" }]}
           />
         </div>
       </LabStage>
       <LabControls columns={1}>
-        <SliderField label="转速（正数顺时针，负数逆时针）" value={rpm} onChange={setRpm} min={-60} max={60} step={5} format={(v) => `${fixed(v, 0)} 圈/分`} />
+        <SliderField label="Velocidad (positiva horaria, negativa antihoraria)" value={rpm} onChange={setRpm} min={-60} max={60} step={5} format={(v) => `${fixed(v, 0)} rpm`} />
       </LabControls>
       <LabReadouts>
-        <Readout label="方向" value={rpm === 0 ? "停止" : forward ? "正转" : "反转"} sub={rpm === 0 ? "没有跳变" : forward ? "A 领先 B" : "B 领先 A"} />
-        <Readout label="计数（4 倍频）" value={fixed(count, 0)} sub={`每圈 ${COUNTS} 个计数`} />
-        <Readout label="转过的角度" value={`${fixed(angle, 1)}°`} sub={`1 个计数 = ${360 / COUNTS}°`} />
-        <Readout label="A 相频率" value={formatSI(Math.abs(revPerSec) * LINES, "Hz")} color={A_COLOR} />
+        <Readout label="Sentido" value={rpm === 0 ? "Quieto" : forward ? "Adelante" : "Atrás"} sub={rpm === 0 ? "Sin flancos" : forward ? "A adelanta a B" : "B adelanta a A"} />
+        <Readout label="Cuenta (×4)" value={fixed(count, 0)} sub={`${COUNTS} cuentas por vuelta`} />
+        <Readout label="Ángulo girado" value={`${fixed(angle, 1)}°`} sub={`1 cuenta = ${360 / COUNTS}°`} />
+        <Readout label="Frecuencia de A" value={formatSI(Math.abs(revPerSec) * LINES, "Hz")} color={A_COLOR} />
       </LabReadouts>
       <LabNote>{note}</LabNote>
     </Lab>

@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "单片机只认电压和数字，可温度、光和重量，都不是电压。",
+   "text": "El micro solo entiende tensiones y números, pero la temperatura, la luz y el peso no son tensiones.",
    "start": 0.9,
    "end": 6.84
   },
   {
    "id": "chain",
-   "text": "传感器把它们变成电信号，整理一下，再交给模数转换器去读。",
+   "text": "El sensor las convierte en señal eléctrica, se acondiciona y se le pasa al conversor A/D.",
    "start": 7.54,
    "end": 13.17
   },
   {
    "id": "out",
-   "text": "输出有三种：模拟量，数字量，还有只分高低的开关量。",
+   "text": "Hay tres salidas: analógica, digital y todo o nada, que solo es alto o bajo.",
    "start": 13.87,
    "end": 19.0
   },
   {
    "id": "res",
-   "text": "分辨率说的是读数有多细，精度说的是读数有多准。",
+   "text": "La resolución dice qué tan fina es la lectura; la exactitud, qué tan correcta.",
    "start": 19.7,
    "end": 23.85
   },
   {
    "id": "ex",
-   "text": "读数细到零点零六二五度，真实温度却可能差半度。",
+   "text": "La lectura puede ser fina hasta 0.0625 grados y aun así estar medio grado lejos.",
    "start": 24.45,
    "end": 28.85
   },
   {
    "id": "amp",
-   "text": "信号太小，就先放大，让它充满转换器的量程。",
+   "text": "Si la señal es chica, se amplifica hasta llenar el rango del conversor.",
    "start": 29.65,
    "end": 33.78
   },
   {
    "id": "sat",
-   "text": "可放大过了头，读数就顶在最大值上，这叫饱和。",
+   "text": "Pero si te pasás, la lectura queda clavada en el máximo: eso es saturación.",
    "start": 34.38,
    "end": 38.72
   },
   {
    "id": "cal",
-   "text": "读数有偏差，用两个已知的点校准：冰水零度，沸水一百度。",
+   "text": "Si la lectura está corrida, se calibra con dos puntos conocidos: agua con hielo a cero y agua hirviendo a cien.",
    "start": 39.52,
    "end": 45.24
   },
   {
    "id": "avg",
-   "text": "读数总在跳？多测几次取平均，噪声按次数的平方根下降。",
+   "text": "¿La lectura baila? Promediá varias: el ruido baja con la raíz cuadrada de la cantidad.",
    "start": 46.04,
    "end": 51.6
   },
   {
    "id": "outro",
-   "text": "下面的实验里，调一调放大倍数，看读数怎么变细。",
+   "text": "En el simulador de abajo, ajustá la ganancia y mirá cómo se afina la lectura.",
    "start": 52.3,
    "end": 57.03
   }
@@ -101,57 +101,52 @@
   {
    "start": 0.9,
    "end": 6.84,
-   "text": "单片机只认电压和数字，可温度、光和重量，都不是电压。"
+   "text": "El micro solo entiende tensiones y números, pero la temperatura, la luz y el peso no son tensiones."
   },
   {
    "start": 7.54,
    "end": 13.17,
-   "text": "传感器把它们变成电信号，整理一下，再交给模数转换器去读。"
+   "text": "El sensor las convierte en señal eléctrica, se acondiciona y se le pasa al conversor A/D."
   },
   {
    "start": 13.87,
    "end": 19.0,
-   "text": "输出有三种：模拟量，数字量，还有只分高低的开关量。"
+   "text": "Hay tres salidas: analógica, digital y todo o nada, que solo es alto o bajo."
   },
   {
    "start": 19.7,
    "end": 23.85,
-   "text": "分辨率说的是读数有多细，精度说的是读数有多准。"
+   "text": "La resolución dice qué tan fina es la lectura; la exactitud, qué tan correcta."
   },
   {
    "start": 24.45,
    "end": 28.85,
-   "text": "读数细到 0.0625 °C，真实温度却可能差 0.5 °C。"
+   "text": "La lectura puede ser fina hasta 0.0625 grados y aun así estar medio grado lejos."
   },
   {
    "start": 29.65,
    "end": 33.78,
-   "text": "信号太小，就先放大，让它充满转换器的量程。"
+   "text": "Si la señal es chica, se amplifica hasta llenar el rango del conversor."
   },
   {
    "start": 34.38,
    "end": 38.72,
-   "text": "可放大过了头，读数就顶在最大值上，这叫饱和。"
+   "text": "Pero si te pasás, la lectura queda clavada en el máximo: eso es saturación."
   },
   {
    "start": 39.52,
    "end": 45.24,
-   "text": "读数有偏差，用两个已知的点校准：冰水 0 °C，沸水 100 °C。"
+   "text": "Si la lectura está corrida, se calibra con dos puntos conocidos: agua con hielo a cero y agua hirviendo a cien."
   },
   {
    "start": 46.04,
-   "end": 47.03,
-   "text": "读数总在跳？"
-  },
-  {
-   "start": 47.83,
    "end": 51.6,
-   "text": "多测几次取平均，噪声按次数的平方根下降。"
+   "text": "¿La lectura baila? Promediá varias: el ruido baja con la raíz cuadrada de la cantidad."
   },
   {
    "start": 52.3,
    "end": 57.03,
-   "text": "下面的实验里，调一调放大倍数，看读数怎么变细。"
+   "text": "En el simulador de abajo, ajustá la ganancia y mirá cómo se afina la lectura."
   }
  ]
 }

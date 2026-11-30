@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "温度是测得最多的物理量，最便宜的办法，是一只热敏电阻。",
+   "text": "La temperatura es lo que más se mide, y lo más barato es un termistor.",
    "start": 0.9,
    "end": 5.83
   },
   {
    "id": "ntc",
-   "text": "温度越高，它的阻值越小，这一类叫 NTC。",
+   "text": "A más temperatura, menos resistencia: ese tipo se llama NTC.",
    "start": 6.53,
    "end": 10.89
   },
   {
    "id": "curve",
-   "text": "阻值不是直线：零下二十度有一百多千欧，一百度只剩七百欧。",
+   "text": "No es una recta: a veinte bajo cero pasa los cien kiloohms y a cien grados queda en setecientos ohms.",
    "start": 11.59,
    "end": 17.49
   },
   {
    "id": "log",
-   "text": "差了一百五十倍，所以画图时，纵轴要取对数。",
+   "text": "Son ciento cincuenta veces menos, así que el eje vertical va en escala logarítmica.",
    "start": 18.19,
    "end": 22.81
   },
   {
    "id": "div",
-   "text": "单片机读不了电阻，就把它和固定电阻串起来分压，读中点电压。",
+   "text": "El micro no lee resistencias: se pone en divisor con una resistencia fija y se lee el punto medio.",
    "start": 23.61,
    "end": 29.05
   },
   {
    "id": "pick",
-   "text": "固定电阻取多大？取关心的温度下，它自己的阻值，那里最灵敏。",
+   "text": "¿Qué resistencia fija? La que vale el termistor a la temperatura que te importa: ahí es más sensible.",
    "start": 29.75,
    "end": 35.38
   },
   {
    "id": "self",
-   "text": "还要当心自热：电流流过它会发热，读数就偏高。",
+   "text": "Ojo con el autocalentamiento: la corriente lo calienta y la lectura da alta.",
    "start": 36.08,
    "end": 40.69
   },
   {
    "id": "chip",
-   "text": "不想算公式，就用数字温度芯片，一根线就能读，精度半度。",
+   "text": "Si no querés hacer cuentas, un chip digital se lee por un solo cable, con medio grado de exactitud.",
    "start": 41.49,
    "end": 46.75
   },
   {
    "id": "hi",
-   "text": "上千度的炉子用热电偶，要精密，就用铂电阻。",
+   "text": "Para hornos de mil grados, termopar; para precisión, resistencia de platino.",
    "start": 47.45,
    "end": 51.71
   },
   {
    "id": "outro",
-   "text": "下面的实验里，拖动温度，看分压怎么变。",
+   "text": "En el simulador de abajo, mové la temperatura y mirá cómo cambia el divisor.",
    "start": 52.51,
    "end": 55.75
   }
@@ -96,57 +96,52 @@
   {
    "start": 0.9,
    "end": 5.83,
-   "text": "温度是测得最多的物理量，最便宜的办法，是一只热敏电阻。"
+   "text": "La temperatura es lo que más se mide, y lo más barato es un termistor."
   },
   {
    "start": 6.53,
    "end": 10.89,
-   "text": "温度越高，它的阻值越小，这一类叫 NTC。"
+   "text": "A más temperatura, menos resistencia: ese tipo se llama NTC."
   },
   {
    "start": 11.59,
    "end": 17.49,
-   "text": "阻值不是直线：−20 °C 时 100 多 kΩ，100 °C 只剩约 700 Ω。"
+   "text": "No es una recta: a veinte bajo cero pasa los cien kiloohms y a cien grados queda en setecientos ohms."
   },
   {
    "start": 18.19,
    "end": 22.81,
-   "text": "差了一百五十倍，所以画图时，纵轴要取对数。"
+   "text": "Son ciento cincuenta veces menos, así que el eje vertical va en escala logarítmica."
   },
   {
    "start": 23.61,
    "end": 29.05,
-   "text": "单片机读不了电阻，就把它和固定电阻串起来分压，读中点电压。"
+   "text": "El micro no lee resistencias: se pone en divisor con una resistencia fija y se lee el punto medio."
   },
   {
    "start": 29.75,
-   "end": 31.04,
-   "text": "固定电阻取多大？"
-  },
-  {
-   "start": 31.65,
    "end": 35.38,
-   "text": "取关心的温度下，它自己的阻值，那里最灵敏。"
+   "text": "¿Qué resistencia fija? La que vale el termistor a la temperatura que te importa: ahí es más sensible."
   },
   {
    "start": 36.08,
    "end": 40.69,
-   "text": "还要当心自热：电流流过它会发热，读数就偏高。"
+   "text": "Ojo con el autocalentamiento: la corriente lo calienta y la lectura da alta."
   },
   {
    "start": 41.49,
    "end": 46.75,
-   "text": "不想算公式，就用数字温度芯片（DS18B20），一根线就能读，精度 ±0.5 °C。"
+   "text": "Si no querés hacer cuentas, un chip digital se lee por un solo cable, con medio grado de exactitud."
   },
   {
    "start": 47.45,
    "end": 51.71,
-   "text": "上千度的炉子用热电偶，要精密，就用铂电阻。"
+   "text": "Para hornos de mil grados, termopar; para precisión, resistencia de platino."
   },
   {
    "start": 52.51,
    "end": 55.75,
-   "text": "下面的实验里，拖动温度，看分压怎么变。"
+   "text": "En el simulador de abajo, mové la temperatura y mirá cómo cambia el divisor."
   }
  ]
 }

@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "这一课先称重，再看气压、湿度和气体怎么测。",
+   "text": "En esta lección primero pesamos y después vemos cómo se miden la presión, la humedad y los gases.",
    "start": 0.9,
    "end": 5.4
   },
   {
    "id": "strain",
-   "text": "应变片是一片蛇形金属箔，被拉长，阻值就变大。",
+   "text": "La galga es una lámina metálica en zigzag: si se estira, su resistencia sube.",
    "start": 6.1,
    "end": 10.54
   },
   {
    "id": "tiny",
-   "text": "可它只变千分之一：三百五十欧，满载只多零点三五欧。",
+   "text": "Pero cambia apenas una milésima: de 350 ohms, a plena carga sube solo 0.35 ohms.",
    "start": 11.24,
    "end": 16.24
   },
   {
    "id": "bridge",
-   "text": "惠斯通电桥把两个分压器并排，只量两个中点的差。",
+   "text": "El puente de Wheatstone pone dos divisores en paralelo y solo mide la diferencia entre los puntos medios.",
    "start": 16.94,
    "end": 21.13
   },
   {
    "id": "bal",
-   "text": "平衡时输出为零，二点五伏的底被减掉，剩下的才是变化。",
+   "text": "En equilibrio la salida es cero: los 2.5 V de base se restan y queda solo el cambio.",
    "start": 21.93,
    "end": 27.69
   },
   {
    "id": "chip",
-   "text": "专用芯片把它放大一百二十八倍，再变成数字。",
+   "text": "Un chip dedicado lo amplifica 128 veces y lo pasa a número.",
    "start": 28.49,
    "end": 32.17
   },
   {
    "id": "cal",
-   "text": "称重还要校准：空秤记一个值，放上砝码再记一个。",
+   "text": "Para pesar hay que calibrar: un valor con la balanza vacía y otro con una pesa.",
    "start": 32.97,
    "end": 37.46
   },
   {
    "id": "baro",
-   "text": "气压越往高处越低，所以气压芯片也能当高度计。",
+   "text": "La presión baja con la altura, así que un chip de presión también sirve de altímetro.",
    "start": 38.26,
    "end": 42.71
   },
   {
    "id": "gas",
-   "text": "气体和土壤湿度的探头，一般只能分多和少，不能当报警器。",
+   "text": "Las sondas de gas y de humedad de suelo solo dicen más o menos; no sirven como alarma.",
    "start": 43.51,
    "end": 48.43
   },
   {
    "id": "outro",
-   "text": "下面的实验里，拖动应变，看电桥怎么把这点变化挑出来。",
+   "text": "En el simulador de abajo, mové la deformación y mirá cómo el puente separa ese cambio chiquito.",
    "start": 49.23,
    "end": 54.51
   }
@@ -98,52 +98,52 @@
   {
    "start": 0.9,
    "end": 5.4,
-   "text": "这一课先称重，再看气压、湿度和气体怎么测。"
+   "text": "En esta lección primero pesamos y después vemos cómo se miden la presión, la humedad y los gases."
   },
   {
    "start": 6.1,
    "end": 10.54,
-   "text": "应变片是一片蛇形金属箔，被拉长，阻值就变大。"
+   "text": "La galga es una lámina metálica en zigzag: si se estira, su resistencia sube."
   },
   {
    "start": 11.24,
    "end": 16.24,
-   "text": "可它只变千分之一：350 Ω，满载只多 0.35 Ω。"
+   "text": "Pero cambia apenas una milésima: de 350 ohms, a plena carga sube solo 0.35 ohms."
   },
   {
    "start": 16.94,
    "end": 21.13,
-   "text": "惠斯通电桥把两个分压器并排，只量两个中点的差。"
+   "text": "El puente de Wheatstone pone dos divisores en paralelo y solo mide la diferencia entre los puntos medios."
   },
   {
    "start": 21.93,
    "end": 27.69,
-   "text": "平衡时输出为 0，2.5 V 的底被减掉，剩下的才是变化。"
+   "text": "En equilibrio la salida es cero: los 2.5 V de base se restan y queda solo el cambio."
   },
   {
    "start": 28.49,
    "end": 32.17,
-   "text": "专用芯片把它放大 128 倍，再变成数字。"
+   "text": "Un chip dedicado lo amplifica 128 veces y lo pasa a número."
   },
   {
    "start": 32.97,
    "end": 37.46,
-   "text": "称重还要校准：空秤记一个值，放上砝码再记一个。"
+   "text": "Para pesar hay que calibrar: un valor con la balanza vacía y otro con una pesa."
   },
   {
    "start": 38.26,
    "end": 42.71,
-   "text": "气压越往高处越低，所以气压芯片也能当高度计。"
+   "text": "La presión baja con la altura, así que un chip de presión también sirve de altímetro."
   },
   {
    "start": 43.51,
    "end": 48.43,
-   "text": "气体和土壤湿度的探头，一般只能分多和少，不能当报警器。"
+   "text": "Las sondas de gas y de humedad de suelo solo dicen más o menos; no sirven como alarma."
   },
   {
    "start": 49.23,
    "end": 54.51,
-   "text": "下面的实验里，拖动应变，看电桥怎么把这点变化挑出来。"
+   "text": "En el simulador de abajo, mové la deformación y mirá cómo el puente separa ese cambio chiquito."
   }
  ]
 }

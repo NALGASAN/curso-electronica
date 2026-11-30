@@ -92,26 +92,26 @@ export function TiltLab() {
   const f = (n: number) => n.toFixed(1)
 
   const note = shake
-    ? `加上 ${VIBRATION} g 的振动，算出的角度就在真实值附近乱跳，抖动约 ±${fixed(jitter, 0)}°。加速度计分不清重力和振动，所以还要陀螺仪来帮忙。`
+    ? `Con ${VIBRATION} g de vibración, el ángulo calculado salta alrededor del real, unos ±${fixed(jitter, 0)}°. El acelerómetro no distingue gravedad de vibración; por eso hace falta el giróscopo.`
     : theta === 0
       ? (
           <>
-            平放：重力全压在 Z 轴上，<Tex>{String.raw`a_z = 1\,\mathrm{g}`}</Tex>，<Tex>{"a_x = 0"}</Tex>。
+            Plana: toda la gravedad cae sobre Z, <Tex>{String.raw`a_z = 1\,\mathrm{g}`}</Tex>, <Tex>{"a_x = 0"}</Tex>.
           </>
         )
       : Math.abs(theta) === 90
-        ? "竖起来了：重力全落在 X 轴上，Z 轴读数是 0。"
+        ? "Vertical: toda la gravedad cae sobre X y Z lee 0."
         : (
           <>
-            板子倾斜 {fixed(theta, 0)}°：X 轴分到 <Tex>{String.raw`\sin\theta = ${tex.num(tidy(sin, 2))}\,\mathrm{g}`}</Tex>，Z 轴分到{" "}
-            <Tex>{String.raw`\cos\theta = ${tex.num(tidy(cos, 2))}\,\mathrm{g}`}</Tex>。<Tex>{String.raw`\operatorname{atan2}(a_x, a_z)`}</Tex> 把角度原样算了回来。
+            Placa inclinada {fixed(theta, 0)}°: X recibe <Tex>{String.raw`\sin\theta = ${tex.num(tidy(sin, 2))}\,\mathrm{g}`}</Tex> y Z recibe{" "}
+            <Tex>{String.raw`\cos\theta = ${tex.num(tidy(cos, 2))}\,\mathrm{g}`}</Tex>. <Tex>{String.raw`\operatorname{atan2}(a_x, a_z)`}</Tex> recupera el ángulo tal cual.
           </>
         )
 
   return (
     <Lab
-      title="用重力测倾角"
-      hint="拖倾角，看重力怎么分到 X、Z 两根轴上。再打开振动，看只靠加速度计算出来的角度有多抖。"
+      title="Medir inclinación con la gravedad"
+      hint="Mové la inclinación y mirá cómo se reparte la gravedad entre los ejes X y Z. Después activá la vibración y mirá cuánto salta el ángulo calculado solo con el acelerómetro."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setTheta(30)
@@ -126,7 +126,7 @@ export function TiltLab() {
             Axis names sit 102 px (X) and 66 px (Z) from the pivot, so they stay inside at any angle
             (X at ±90°: y = 10 or 214; Z at ±90°: x = 64 or 196).
           */}
-          <Schematic width={260} height={230} label="一块倾斜的电路板，重力被分解到板子的 X 轴和 Z 轴上">
+          <Schematic width={260} height={230} label="Placa inclinada; la gravedad se descompone en los ejes X y Z de la placa">
             <path d="M24 112H236" stroke="var(--border)" strokeDasharray="4 4" />
             <g transform={`rotate(${-theta} ${CX} ${CY})`}>
               <rect x={CX - 60} y={CY - 6} width={120} height={12} rx={2} fill="var(--background)" />
@@ -142,7 +142,7 @@ export function TiltLab() {
             </Label>
             <Vector x1={CX} y1={CY} x2={CX} y2={CY + G} color="var(--faint-foreground)" width={5} opacity={0.45} />
             <Label x={CX - 12} y={CY + G + 16} anchor="end" muted>
-              重力 1 g
+              Gravedad 1 g
             </Label>
             <path d={`M${f(xTip[0])} ${f(xTip[1])}L${f(sumTip[0])} ${f(sumTip[1])}L${f(zTip[0])} ${f(zTip[1])}`} stroke="var(--faint-foreground)" strokeWidth={1} strokeDasharray="3 3" />
             <Vector x1={CX} y1={CY} x2={xTip[0]} y2={xTip[1]} color={AX_COLOR} width={2.5} />
@@ -151,24 +151,24 @@ export function TiltLab() {
           </Schematic>
           <Plot
             height={230}
-            x={{ min: -KEPT / RATE, max: 0, label: "时间 (s)" }}
-            y={{ min: -135, max: 135, ticks: [-90, -45, 0, 45, 90], label: "角度 (°)" }}
+            x={{ min: -KEPT / RATE, max: 0, label: "Tiempo (s)" }}
+            y={{ min: -135, max: 135, ticks: [-90, -45, 0, 45, 90], label: "Ángulo (°)" }}
             series={[
-              { points: history, label: "加速度计算出的角度", color: EST_COLOR },
-              { fn: () => theta, label: "真实倾角", color: trace.ref, dashed: true },
+              { points: history, label: "Ángulo por acelerómetro", color: EST_COLOR },
+              { fn: () => theta, label: "Inclinación real", color: trace.ref, dashed: true },
             ]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="倾角 θ" value={theta} onChange={setTheta} min={-90} max={90} step={1} unit="°" />
-        <SwitchField label="加振动噪声" hint="像电机在转或手在抖，每根轴多出约 0.15 g" checked={shake} onChange={setShake} />
+        <SliderField label="Inclinación θ" value={theta} onChange={setTheta} min={-90} max={90} step={1} unit="°" />
+        <SwitchField label="Agregar vibración" hint="Como un motor girando o una mano que tiembla: unos 0.15 g extra por eje" checked={shake} onChange={setShake} />
       </LabControls>
       <LabReadouts>
-        <Readout label="X 轴读数 ax" value={`${tidy(ax, 2)} g`} color={AX_COLOR} sub="g·sin θ" />
-        <Readout label="Z 轴读数 az" value={`${tidy(az, 2)} g`} color={AZ_COLOR} sub="g·cos θ" />
-        <Readout label="反算角度 atan2(ax, az)" value={`${tidy(angle, 1)}°`} color={EST_COLOR} />
-        <Readout label="角度抖动（最近 2 秒）" value={shake ? `±${fixed(jitter, 1)}°` : "0°"} />
+        <Readout label="Lectura X ax" value={`${tidy(ax, 2)} g`} color={AX_COLOR} sub="g·sin θ" />
+        <Readout label="Lectura Z az" value={`${tidy(az, 2)} g`} color={AZ_COLOR} sub="g·cos θ" />
+        <Readout label="Ángulo atan2(ax, az)" value={`${tidy(angle, 1)}°`} color={EST_COLOR} />
+        <Readout label="Oscilación (últimos 2 s)" value={shake ? `±${fixed(jitter, 1)}°` : "0°"} />
       </LabReadouts>
       <LabNote tone={shake ? "warn" : "neutral"}>{note}</LabNote>
     </Lab>

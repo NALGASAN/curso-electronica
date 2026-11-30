@@ -33,17 +33,17 @@ export function SensorChainLab() {
 
   const tone = clipped ? "bad" : willClip ? "warn" : used >= 0.7 ? "good" : "neutral"
   const note = clipped
-    ? `放大后本该是 ${formatSI(vIdeal, "V")}，但 ADC 最高只认 3.3 V：读数顶在 ${levels - 1} 不动，${fixed(tClip, 0)} °C 以上的温度全读成同一个数。这就是饱和。`
+    ? `Amplificada debería dar ${formatSI(vIdeal, "V")}, pero el ADC llega como máximo a 3.3 V: la lectura queda clavada en ${levels - 1} y toda temperatura arriba de ${fixed(tClip, 0)} °C da el mismo número. Eso es saturación.`
     : willClip
-      ? `现在没事，但温度一过 ${fixed(tClip, 0)} °C 就会饱和，0–100 °C 的上半段读不出来。放大倍数要降到 3.3 倍以内。`
+      ? `Por ahora bien, pero arriba de ${fixed(tClip, 0)} °C satura y la mitad superior de 0–100 °C no se puede leer. Bajá la ganancia a 3.3 o menos.`
       : used >= 0.7
-        ? `0–100 °C 用掉了 ADC 量程的 ${percent(used)}，没有饱和。现在读数每跳 1 格代表 ${sig(degPerLsb, 2)} °C。`
-        : `100 °C 时放大后也只有 ${formatSI(vFull, "V")}，只用了 ADC 量程的 ${percent(used)}，其余的码白白空着。加大放大倍数，每一格代表的温度会更小。`
+        ? `0–100 °C usa el ${percent(used)} del rango del ADC, sin saturar. Cada paso de la lectura vale ${sig(degPerLsb, 2)} °C.`
+        : `A 100 °C la señal amplificada da apenas ${formatSI(vFull, "V")}, el ${percent(used)} del rango del ADC; el resto de los códigos queda sin usar. Subí la ganancia y cada paso valdrá menos grados.`
 
   return (
     <Lab
-      title="信号链实验台"
-      hint="温度先变成电压，放大后再变成数字。调放大倍数和 ADC 位数，看读数的一格代表多少度；再把放大倍数拉大，看它怎么饱和。"
+      title="Banco de la cadena de señal"
+      hint="La temperatura se convierte en tensión, se amplifica y se digitaliza. Ajustá la ganancia y los bits del ADC y mirá cuántos grados vale un paso de la lectura; después subí mucho la ganancia y mirá cómo satura."
       onReset={() => {
         setTemp(25)
         setGain(1)
@@ -57,15 +57,15 @@ export function SensorChainLab() {
             sensor box x 14…84 · amplifier triangle x 148…198 · ADC box x 256…326
             row above (y 22): what each block is; row below (y 101): its live value.
           */}
-          <Schematic width={340} height={110} label="信号链：温度经 LM35 变成电压，放大后送进 ADC">
+          <Schematic width={340} height={110} label="Cadena de señal: el LM35 convierte la temperatura en tensión, se amplifica y entra al ADC">
             <Label x={49} y={22} size={12} muted>
-              传感器
+              Sensor
             </Label>
             <Label x={173} y={22} size={12} muted>
-              放大
+              Amplificar
             </Label>
             <Label x={291} y={22} size={12} muted>
-              模数转换
+              Conversión A/D
             </Label>
 
             <rect x={14} y={32} width={70} height={50} rx={3} fill="var(--background)" />
@@ -93,38 +93,38 @@ export function SensorChainLab() {
               ADC
             </Label>
             <Label x={291} y={71} size={12} muted>
-              {bits} 位
+              {bits} bits
             </Label>
 
             <Label x={49} y={101}>{temp} °C</Label>
             <Label x={173} y={101}>×{sig(gain)}</Label>
             <Label x={291} y={101} color={clipped ? trace.power : undefined}>
-              读数 {code}
+              Lectura {code}
             </Label>
           </Schematic>
           <Plot
             height={200}
-            x={{ min: 0, max: T_FULL, label: "温度 (°C)" }}
-            y={{ min: 0, max: 4, label: "电压 (V)" }}
+            x={{ min: 0, max: T_FULL, label: "Temperatura (°C)" }}
+            y={{ min: 0, max: 4, label: "Tensión (V)" }}
             series={[
-              { fn: () => VREF, label: "ADC 上限 3.3 V", color: trace.ref, dashed: true },
-              { fn: (t) => t * SENSITIVITY, label: "传感器输出", color: trace.second, dashed: true },
-              { fn: (t) => Math.min(VREF, t * SENSITIVITY * gain), label: "放大后（进 ADC）", color: trace.voltage },
+              { fn: () => VREF, label: "Tope del ADC 3.3 V", color: trace.ref, dashed: true },
+              { fn: (t) => t * SENSITIVITY, label: "Salida del sensor", color: trace.second, dashed: true },
+              { fn: (t) => Math.min(VREF, t * SENSITIVITY * gain), label: "Amplificada (al ADC)", color: trace.voltage },
             ]}
             markers={[{ x: temp, y: vAdc, label: formatSI(vAdc, "V"), color: clipped ? trace.power : trace.voltage }]}
           />
         </div>
       </LabStage>
       <LabControls columns={3}>
-        <SliderField label="温度" value={temp} onChange={setTemp} min={0} max={T_FULL} step={1} format={(v) => `${v} °C`} />
-        <SliderField label="放大倍数" value={gain} onChange={setGain} min={1} max={10} step={0.1} format={(v) => `${sig(v)} 倍`} color={trace.voltage} />
-        <SliderField label="ADC 位数" value={bits} onChange={setBits} min={8} max={16} step={2} format={(v) => `${v} 位`} />
+        <SliderField label="Temperatura" value={temp} onChange={setTemp} min={0} max={T_FULL} step={1} format={(v) => `${v} °C`} />
+        <SliderField label="Ganancia" value={gain} onChange={setGain} min={1} max={10} step={0.1} format={(v) => `×${sig(v)}`} color={trace.voltage} />
+        <SliderField label="Bits del ADC" value={bits} onChange={setBits} min={8} max={16} step={2} format={(v) => `${v} bits`} />
       </LabControls>
       <LabReadouts>
-        <Readout label="传感器输出" value={formatSI(vSensor, "V")} color={trace.second} />
-        <Readout label="放大后" value={formatSI(vAdc, "V")} color={trace.voltage} sub={clipped ? "已饱和" : undefined} />
-        <Readout label="ADC 读数" value={String(code)} sub={`最大 ${levels - 1}`} />
-        <Readout label="1 格（1 LSB）代表" value={`${sig(degPerLsb, 2)} °C`} sub={<Tex>{String.raw`${tex.si(lsb, "V")} / ${tex.num(sig(SENSITIVITY * gain * 1000))}\,\mathrm{mV/{}^{\circ}C}`}</Tex>} />
+        <Readout label="Salida del sensor" value={formatSI(vSensor, "V")} color={trace.second} />
+        <Readout label="Amplificada" value={formatSI(vAdc, "V")} color={trace.voltage} sub={clipped ? "Saturado" : undefined} />
+        <Readout label="Lectura del ADC" value={String(code)} sub={`Máx. ${levels - 1}`} />
+        <Readout label="1 paso (1 LSB) vale" value={`${sig(degPerLsb, 2)} °C`} sub={<Tex>{String.raw`${tex.si(lsb, "V")} / ${tex.num(sig(SENSITIVITY * gain * 1000))}\,\mathrm{mV/{}^{\circ}C}`}</Tex>} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

@@ -1,103 +1,103 @@
 import { WheatstoneLab } from "@/widgets/sensors/WheatstoneLab"
 
-这一课分两半。前一半讲称重：应变片的阻值只变千分之一，要靠惠斯通电桥把这点变化挑出来，这是整章里最讲究的一条信号链。后一半过一遍气压、湿度、气体和土壤湿度传感器，重点是它们各自能信到什么程度。
+Esta lección tiene dos partes. La primera es pesaje: la galga extensométrica cambia su resistencia apenas una milésima, y hace falta un puente de Wheatstone para separar ese cambio; es la cadena de señal más delicada del capítulo. La segunda repasa los sensores de presión atmosférica, humedad, gases y humedad de suelo, con foco en cuánto se puede confiar en cada uno.
 
-## 应变片：被拉长的电阻
+## Galga extensométrica: una resistencia que se estira
 
-**应变片**是贴在金属件上的一片蛇形金属箔。金属件受力伸长，箔丝跟着变细变长，阻值变大；被压缩时阻值变小。
+Una **galga extensométrica** es una lámina metálica en zigzag pegada sobre una pieza de metal. Cuando la pieza se estira por una fuerza, el hilo se hace más fino y largo y la resistencia sube; si se comprime, baja.
 
-形变的程度用**应变** $\varepsilon$ 表示，等于伸长量除以原长。阻值的相对变化和它成正比：
+Cuánto se deforma se expresa como **deformación unitaria** $\varepsilon$: el alargamiento dividido por el largo original. El cambio relativo de resistencia es proporcional:
 
 $$
 \frac{\Delta R}{R} = GF \cdot \varepsilon
 $$
 
-$GF$ 叫灵敏系数，金属箔应变片约为 2。
+$GF$ es el factor de galga; en las de lámina metálica vale cerca de 2.
 
-算例：350 Ω 的应变片，满载时应变是 500 微应变（$500 \times 10^{-6}$），$\Delta R = 350\ \Omega \times 2 \times 0.0005 = 0.35\ \Omega$，只变了千分之一。
+Ejemplo: una galga de 350 Ω, a plena carga, tiene 500 microdeformaciones ($500 \times 10^{-6}$): $\Delta R = 350\ \Omega \times 2 \times 0.0005 = 0.35\ \Omega$. Cambia apenas una milésima.
 
-## 惠斯通电桥
+## Puente de Wheatstone
 
-把应变片和一只 350 Ω 固定电阻直接分压，5 V 供电时中点在 2.5 V，满载只移动 1.25 mV。12 位 ADC 的一格是 1.22 mV，整个量程才变一个码。
+Si ponés la galga en un divisor con una resistencia fija de 350 Ω a 5 V, el punto medio queda en 2.5 V y a plena carga se mueve solo 1.25 mV. Un paso de un ADC de 12 bits son 1.22 mV: todo el rango apenas cambia un código.
 
-**惠斯通电桥**把两个分压器并排，只测两个中点之间的电压差：
+El **puente de Wheatstone** pone dos divisores en paralelo y mide solo la diferencia entre sus puntos medios:
 
 $$
 V_{out} = V_{ex}\left(\frac{R_2}{R_1 + R_2} - \frac{R_4}{R_3 + R_4}\right)
 $$
 
-$V_{ex}$ 是加在电桥上的激励电压。当 $R_1 / R_2 = R_3 / R_4$ 时两个中点电压相等，输出为 0，这叫**电桥平衡**。那 2.5 V 的「底」被减掉了，剩下的全是变化量，可以放心放大上百倍。
+$V_{ex}$ es la tensión de excitación del puente. Si $R_1 / R_2 = R_3 / R_4$, los dos puntos medios valen lo mismo y la salida es 0: el **puente está equilibrado**. Esos 2.5 V de «base» se restan y lo que queda es solo el cambio, que se puede amplificar cien veces o más sin problema.
 
 <WheatstoneLab />
 
-| 接法 | 会变的桥臂 | 输出 | 5 V 激励、500 微应变时 |
+| Configuración | Ramas que cambian | Salida | Con 5 V y 500 microdeformaciones |
 | --- | --- | --- | --- |
-| 四分之一桥 | 1 个 | 约 $V_{ex} \cdot GF \cdot \varepsilon / 4$ | 1.25 mV |
-| 半桥 | 2 个，一拉一压 | $V_{ex} \cdot GF \cdot \varepsilon / 2$ | 2.5 mV |
-| 全桥 | 4 个，两拉两压 | $V_{ex} \cdot GF \cdot \varepsilon$ | 5 mV |
+| Cuarto de puente | 1 | aprox. $V_{ex} \cdot GF \cdot \varepsilon / 4$ | 1.25 mV |
+| Medio puente | 2, una estirada y otra comprimida | $V_{ex} \cdot GF \cdot \varepsilon / 2$ | 2.5 mV |
+| Puente completo | 4, dos estiradas y dos comprimidas | $V_{ex} \cdot GF \cdot \varepsilon$ | 5 mV |
 
-全桥还有一个好处：四片应变片的温度一起变，阻值一起漂，在电桥里互相抵消。
+El puente completo tiene otra ventaja: las cuatro galgas cambian juntas con la temperatura y esa deriva se anula dentro del puente.
 
-## 称重传感器和 HX711
+## Celda de carga y HX711
 
-成品**称重传感器**是一块贴好四片应变片、接成全桥的金属块，引出四根线：两根激励，两根信号。它的灵敏度写成 mV/V：1 mV/V 的传感器用 5 V 激励，满载输出 5 mV。
+Una **celda de carga** comercial es un bloque de metal con cuatro galgas ya pegadas y conectadas en puente completo, con cuatro cables: dos de excitación y dos de señal. Su sensibilidad se da en mV/V: una celda de 1 mV/V excitada con 5 V entrega 5 mV a plena carga.
 
-HX711 是专门配它的芯片：差分输入、放大 128 倍、24 位 ADC，用时钟和数据两根线读出。实验里的全桥每克约 430 个计数。实际受噪声限制，稳定的位数到不了 24 位，但 5 kg 的秤分辨到 1 g 没有问题。
+El HX711 es el chip pensado para ella: entrada diferencial, ganancia 128, ADC de 24 bits y lectura con dos cables, reloj y datos. En el simulador, el puente completo da unas 430 cuentas por gramo. El ruido no deja aprovechar los 24 bits, pero una balanza de 5 kg resuelve 1 g sin problema.
 
-读数要做第一课讲的两点校准：空秤记一个值（去皮），放一只已知重量的砝码再记一个值。
+La lectura necesita la calibración en dos puntos de la primera lección: un valor con la balanza vacía (tara) y otro con una pesa conocida.
 
 <Quiz
-  question="称重传感器标着 2 mV/V，用 5 V 激励，满载时输出多少？"
+  question="Una celda de carga dice 2 mV/V y se excita con 5 V. ¿Qué entrega a plena carga?"
   options={["2 mV", "10 mV", "5 V"]}
   answer={1}
-  explain="mV/V 的意思是每 1 V 激励在满载时输出多少毫伏：2 mV/V × 5 V = 10 mV。"
+  explain="mV/V indica cuántos milivoltios salen a plena carga por cada voltio de excitación: 2 mV/V × 5 V = 10 mV."
 />
 
-<Note title="薄膜压力传感器（FSR）">
-FSR 按得越重阻值越小，从 MΩ 级降到几 kΩ，串一只电阻分压就能读。但它重复性差、压久了读数会变，只适合判断「按没按、轻还是重」，不能用来称重。
+<Note title="Sensor de fuerza resistivo (FSR)">
+El FSR baja su resistencia cuanto más fuerte lo apretás, de MΩ a pocos kΩ; con una resistencia en serie como divisor ya se lee. Pero repite mal y la lectura cambia si queda apretado mucho tiempo. Sirve para saber «si se apretó y si fue suave o fuerte», no para pesar.
 </Note>
 
-## 环境传感器
+## Sensores ambientales
 
-| 测什么 | 型号 | 接口 | 典型精度 | 要点 |
+| Qué mide | Modelo | Interfaz | Exactitud típica | Clave |
 | --- | --- | --- | --- | --- |
-| 气压、温度 | BMP280 | I²C / SPI | 相对 ±0.12 hPa | 能测高度变化 |
-| 气压、温度、湿度 | BME280 | I²C / SPI | 湿度 ±3 %RH | 三合一 |
-| 温湿度 | DHT11 | 单线，专用协议 | ±5 %RH，±2 °C | 便宜，每秒最多读一次 |
-| 温湿度 | DHT22 | 单线，专用协议 | ±2 %RH，±0.5 °C | 两秒读一次 |
-| 温湿度 | SHT30 | I²C | ±2 %RH，±0.2 °C | 快而稳 |
-| 温湿度 | AHT20 | I²C | ±2 %RH，±0.3 °C | 便宜的 I²C 方案 |
-| 二氧化碳 | MH-Z19、SCD30 | 串口、I²C | 几十 ppm 量级 | NDIR 原理，能定量 |
-| 可燃气、酒精、烟雾 | MQ 系列 | 模拟 | 只能定性 | 要预热，耗电大 |
-| 土壤湿度 | 电容式探头 | 模拟 | 只能定性 | 电极不外露，不腐蚀 |
+| Presión, temperatura | BMP280 | I²C / SPI | ±0.12 hPa relativa | Detecta cambios de altura |
+| Presión, temperatura, humedad | BME280 | I²C / SPI | Humedad ±3 %RH | Tres en uno |
+| Temperatura y humedad | DHT11 | Un hilo, protocolo propio | ±5 %RH, ±2 °C | Barato, una lectura por segundo como máximo |
+| Temperatura y humedad | DHT22 | Un hilo, protocolo propio | ±2 %RH, ±0.5 °C | Una lectura cada dos segundos |
+| Temperatura y humedad | SHT30 | I²C | ±2 %RH, ±0.2 °C | Rápido y estable |
+| Temperatura y humedad | AHT20 | I²C | ±2 %RH, ±0.3 °C | Opción I²C barata |
+| Dióxido de carbono | MH-Z19, SCD30 | Serie, I²C | Del orden de decenas de ppm | Principio NDIR, mide cantidad |
+| Gas combustible, alcohol, humo | Serie MQ | Analógica | Solo cualitativa | Precalentamiento, consume mucho |
+| Humedad de suelo | Sonda capacitiva | Analógica | Solo cualitativa | Electrodos aislados, no se corroe |
 
-**气压和海拔。** 越高气压越低，海平面附近每升高 1 m 约降 0.12 hPa，所以 BMP280 能分辨出一层楼的高度变化。估算海拔的常用公式是
+**Presión y altitud.** A más altura, menos presión: cerca del nivel del mar baja unos 0.12 hPa por metro, así que un BMP280 distingue la altura de un piso. La fórmula habitual para estimar altitud es
 
 $$
 h = 44330 \times \left[1 - \left(\frac{p}{p_0}\right)^{0.1903}\right]\ \text{m}
 $$
 
-$p_0$ 是海平面气压，标准值 1013.25 hPa。算例：测得 1000 hPa，$h \approx 111\ \text{m}$。天气变化会让 $p_0$ 浮动几个 hPa，相当于几十米，所以它适合测相对高度，测不准绝对海拔。
+$p_0$ es la presión al nivel del mar, 1013.25 hPa estándar. Ejemplo: con 1000 hPa, $h \approx 111\ \text{m}$. El clima mueve $p_0$ varios hPa, unas decenas de metros, así que sirve para altura relativa, no para altitud absoluta.
 
-**气体。** MQ 系列靠一小块被加热的金属氧化物，遇到可燃气、酒精这类气体时阻值下降。加热丝要 5 V、约 150 mA；新器件要通电老化一两天，每次上电也要预热几分钟。它对很多种气体都有反应，还受温湿度影响，只能看趋势。要真实的二氧化碳浓度，用 **NDIR**（非分散红外）传感器：二氧化碳吸收特定波长的红外线，测出被吸收了多少，就知道浓度。
+**Gases.** La serie MQ usa un trocito de óxido metálico calentado cuya resistencia baja ante gases combustibles, alcohol y otros. El calefactor pide 5 V y unos 150 mA; un sensor nuevo necesita uno o dos días encendido para estabilizarse, y cada vez que se enciende, unos minutos de precalentamiento. Reacciona a muchos gases y le afectan la temperatura y la humedad: solo sirve para ver tendencias. Para la concentración real de CO₂ se usa un sensor **NDIR** (infrarrojo no dispersivo): el CO₂ absorbe una longitud de onda infrarroja concreta, y midiendo cuánto se absorbe se obtiene la concentración.
 
-**土壤湿度。** 电阻式探头把两根电极直接插进土里测电阻，电极通着直流电泡在湿土里，几周就被电解腐蚀。电容式探头的电极封在板子的涂层下面，测的是土壤介电常数的变化，寿命长得多。两种都只给相对值，要自己在干土和湿土里标定。
+**Humedad de suelo.** La sonda resistiva mete dos electrodos en la tierra y mide la resistencia; con corriente continua en tierra húmeda, en pocas semanas se corroen por electrólisis. La sonda capacitiva tiene los electrodos bajo el recubrimiento de la placa y mide el cambio de la constante dieléctrica del suelo: dura mucho más. Las dos dan valores relativos que tenés que calibrar en tierra seca y mojada.
 
-<Warn title="别拿它保命">
-MQ 模块不能当燃气报警器或一氧化碳报警器用。涉及人身安全的场合，用有认证的成品报警器。
+<Warn title="No le confíes tu vida">
+Un módulo MQ no sirve como alarma de gas ni de monóxido de carbono. Para seguridad de personas, usá una alarma comercial certificada.
 </Warn>
 
 <Quiz
-  question="电阻式土壤湿度探头用不了多久就坏，主要原因是？"
-  options={["土壤太湿，把它短路了", "电极通着直流电泡在湿土里，被电解腐蚀", "阻值超出了 ADC 的量程"]}
+  question="¿Por qué una sonda resistiva de humedad de suelo se rompe tan rápido?"
+  options={["La tierra está tan húmeda que la pone en cortocircuito", "Sus electrodos con corriente continua en tierra húmeda se corroen por electrólisis", "La resistencia queda fuera del rango del ADC"]}
   answer={1}
-  explain="裸露的电极加上直流电，在潮湿的土壤里就是一个电解池。电容式探头的电极不接触土壤，所以耐用。"
+  explain="Electrodos desnudos con corriente continua en suelo húmedo forman una celda electrolítica. La sonda capacitiva no toca la tierra con los electrodos y por eso dura."
 />
 
-## 小结
+## Resumen
 
-- **应变片**：$\Delta R / R = GF \cdot \varepsilon$，变化只有千分之一量级。
-- **惠斯通电桥**只输出变化量，平衡时为 0；全桥的灵敏度是四分之一桥的 4 倍，还能抵消温漂。
-- 称重传感器是接成全桥的应变片，配 HX711（128 倍、24 位）读数，再做两点校准。
-- 温湿度优先选 SHT30、AHT20 这类 I²C 芯片；DHT11 精度低。
-- MQ 气体传感器和土壤湿度探头只能定性；要定量的二氧化碳浓度用 NDIR。
+- **Galga extensométrica**: $\Delta R / R = GF \cdot \varepsilon$; el cambio es del orden de una milésima.
+- El **puente de Wheatstone** entrega solo el cambio y da 0 en equilibrio; el puente completo es 4 veces más sensible que el cuarto de puente y anula la deriva térmica.
+- La celda de carga es un puente completo de galgas; se lee con el HX711 (ganancia 128, 24 bits) y se calibra en dos puntos.
+- Para temperatura y humedad, preferí chips I²C como SHT30 o AHT20; el DHT11 es poco exacto.
+- Los sensores MQ y las sondas de humedad de suelo son solo cualitativos; para medir CO₂ de verdad, NDIR.

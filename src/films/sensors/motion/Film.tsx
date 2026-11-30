@@ -9,7 +9,7 @@ const GYR = trace.third
 const rad = (d: number) => (d * Math.PI) / 180
 
 /*
- * 运动与位置传感器, ~60 s. Scenes, each keyed to the words that introduce it:
+ * Sensores de movimiento y posición, ~60 s. Scenes, each keyed to the words that introduce it:
  *   title → a phone turning, a balancing car leaning
  *   → accelerometer: a proof mass lags, the capacitor gaps change → at rest it reads 1 g
  *   → tilt splits gravity between two axes (atan2) → vibration makes the angle jump
@@ -59,7 +59,7 @@ function Stage({ t, b, still }: StageProps) {
         <Encoder t={t} b={b} still={still} />
       </Scene>
       <Scene o={outro}>
-        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="倾斜实验台里的板子，看加速度怎么分到两根轴上" />
+        <Outro t={t} still={still} at={b.outro} hintAt={b.try} hint="Inclinamos la placa del banco y miramos cómo la aceleración se reparte en dos ejes" />
       </Scene>
     </>
   )
@@ -76,7 +76,7 @@ function Title({ t, b, still }: StageProps) {
   return (
     <>
       <T x={50} y={9} size={7} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        运动与位置传感器
+        Sensores de movimiento y posición
       </T>
       <Svg>
         <Box x={8} y={17} w={38} h={28} o={enter(t, b.phone - 0.2, 0.5)} />
@@ -92,10 +92,10 @@ function Title({ t, b, still }: StageProps) {
         <path d="M62 43.6 H84" opacity={car} stroke={LINE} />
       </Svg>
       <T x={27} y={47.5} size={2.4} color={MUTED} o={enter(t, b.phone + 0.3, 0.5)}>
-        横屏还是竖屏
+        ¿Horizontal o vertical?
       </T>
       <T x={73} y={47.5} size={2.4} color={MUTED} o={enter(t, b.car + 0.3, 0.5)}>
-        歪了多少
+        ¿Cuánto se inclinó?
       </T>
     </>
   )
@@ -140,28 +140,28 @@ function Mass({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={50} y={9} size={3.4} weight={600} o={span(t, b.acc, b.lag - 0.4, 0.5, 0.4)}>
-        加速度计
+        Acelerómetro
       </T>
       <T x={50} y={47.5} size={2.6} color={MUTED} o={mass}>
-        硅片里一个被细梁悬着的质量块
+        Una masa colgada de vigas finas en el silicio
       </T>
       <T x={50} y={8.5} size={2.6} color={HEAT} weight={600} o={push}>
-        芯片往右加速
+        El chip acelera a la derecha
       </T>
       <T x={cx} y={20.5} size={2.4} color={MUTED} o={enter(t, b.lag, 0.5)}>
-        质量块滞后
+        La masa se atrasa
       </T>
       <T x={L - 3} y={27.5} size={2.4} anchor="end" color={VOLT} weight={600} o={cap}>
-        空隙变小
+        Menos separación
       </T>
       <T x={L - 3} y={32.5} size={2.4} anchor="end" color={VOLT} weight={600} o={cap}>
-        电容变大
+        Más capacidad
       </T>
       <T x={R + 3} y={27.5} size={2.4} anchor="start" color={MUTED} o={cap}>
-        空隙变大
+        Más separación
       </T>
       <T x={R + 3} y={32.5} size={2.4} anchor="start" color={MUTED} o={cap}>
-        电容变小
+        Menos capacidad
       </T>
     </>
   )
@@ -192,17 +192,17 @@ function Rest({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M60 18 V46" stroke={LINE} strokeWidth={0.2} opacity={board} />
       </Svg>
       <T x={30} y={10} size={2.4} color={HEAT} o={grav}>
-        托着它的力 ↑
+        Fuerza que la sostiene ↑
       </T>
       <T x={36} y={47} size={2.4} anchor="start" color={HEAT} weight={600} o={enter(t, b.one, 0.5)}>
-        重力 1 g
+        Gravedad 1 g
       </T>
       <T x={19} y={41} size={2.4} color={MUTED} o={board}>
-        静止的板子
+        Placa quieta
       </T>
       {rows.map(([axis, val, c], i) => (
         <T key={axis} x={66} y={22 + i * 8} size={3.4} anchor="start" color={c} weight={axis === "Z" ? 600 : 400} o={enter(t, b.rest + i * 0.3, 0.5)} className="tabular">
-          {axis} 轴{"  "}
+          Eje {axis}{"  "}
           <span style={{ opacity: axis === "Z" ? one : 1 }}>
             <M>{axis === "Z" && one < 0.5 ? "—" : val}</M>
           </span>
@@ -246,10 +246,10 @@ function Tilt({ t, b }: Pick<StageProps, "t" | "b">) {
         {arrow(P[0], P[1], n[0] * gz, n[1] * gz, GYR, comps)}
       </Svg>
       <T x={P[0] + 3} y={P[1] + L + 2} size={2.4} anchor="start" color={HEAT} o={enter(t, b.tilt + 0.3, 0.5)}>
-        重力
+        Gravedad
       </T>
       <T x={67} y={14} size={2.4} anchor="start" color={MUTED} o={enter(t, b.tiltw, 0.5)}>
-        倾斜 <M>{Math.round(th)}°</M>
+        Inclinada <M>{Math.round(th)}°</M>
       </T>
       <T x={67} y={22} size={3.6} anchor="start" color={ACC} weight={600} o={comps} className="tabular">
         <V>a</V>
@@ -300,19 +300,19 @@ function Shake({ t, b, still }: StageProps) {
         <path d={d} stroke={ACC} strokeWidth={0.4} opacity={go} />
       </Svg>
       <T x={20} y={39} size={2.6} weight={600} o={enter(t, b.shakew, 0.4)}>
-        振动
+        Vibración
       </T>
       <T x={X0 + 1} y={9} size={2.4} anchor="start" color={MUTED} o={enter(t, b.shake + 0.3, 0.5)}>
-        算出的角度
+        Ángulo calculado
       </T>
       <T x={X1} y={50} size={2.4} anchor="end" color={MUTED} o={enter(t, b.shake + 0.3, 0.5)}>
-        时间
+        tiempo
       </T>
       <T x={X1 - 2} y={13} size={3} anchor="end" weight={600} color={HEAT} o={noise}>
-        角度乱跳
+        El ángulo salta
       </T>
       <T x={X1 + 1} y={30} size={2.2} anchor="start" color={MUTED} o={go}>
-        真实
+        Real
       </T>
     </>
   )
@@ -340,14 +340,14 @@ function Gyro({ t, b }: Pick<StageProps, "t" | "b">) {
   return (
     <>
       <T x={GX0} y={7.5} size={2.8} anchor="start" weight={600} o={chain}>
-        <span style={{ color: GYR }}>角速度</span>
+        <span style={{ color: GYR }}>Velocidad angular</span>
         <span style={{ opacity: sum }}>
-          <span className="text-muted-foreground"> → 累加 → </span>
-          角度
+          <span className="text-muted-foreground"> → se suma → </span>
+          Ángulo
         </span>
       </T>
       <T x={52} y={28} size={2.8} color={MUTED} o={span(t, b.gyro + 0.4, b.sum, 0.5, 0.3)}>
-        测的是转得有多快，单位：度每秒
+        Mide qué tan rápido gira, en grados por segundo
       </T>
       <Svg>
         <Draw d={`M${GX0} ${GY0} H${GX1 + 2}`} p={chain} />
@@ -360,16 +360,16 @@ function Gyro({ t, b }: Pick<StageProps, "t" | "b">) {
         0
       </T>
       <T x={GX1} y={GY0 + 3.4} size={2.2} color={MUTED} o={enter(t, b.drift - 0.3, 0.5)}>
-        一分钟
+        Un minuto
       </T>
       <T x={GX0 - 1.5} y={gy(30)} size={2.2} anchor="end" color={MUTED} o={drift} className="tabular">
         <M>30°</M>
       </T>
       <T x={GX1} y={GY0 - 3} size={2.4} anchor="end" color={GOOD} o={sum}>
-        真实角度：没动
+        Ángulo real: quieto
       </T>
       <T x={GX1 + 5.5} y={(gy(0) + gy(30)) / 2} size={3} anchor="start" weight={600} color={HEAT} o={drift}>
-        漂
+        Deriva
       </T>
     </>
   )
@@ -407,25 +407,25 @@ function Fuse({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d={path(fuY, fused)} stroke={GOOD} strokeWidth={0.8} />
       </Svg>
       <T x={X1} y={50} size={2.2} anchor="end" color={MUTED} o={axes}>
-        时间
+        tiempo
       </T>
       <T x={72} y={14} size={2.6} anchor="start" weight={600} color={GYR} o={enter(t, b.short - 0.1, 0.5)}>
-        陀螺仪
+        Giróscopo
       </T>
       <T x={72} y={19} size={2.2} anchor="start" color={MUTED} o={enter(t, b.short - 0.1, 0.5)}>
-        短期准，长期漂
+        Exacto a corto plazo, deriva a largo
       </T>
       <T x={72} y={26} size={2.6} anchor="start" weight={600} color={ACC} o={enter(t, b.long - 0.1, 0.5)}>
-        加速度计
+        Acelerómetro
       </T>
       <T x={72} y={31} size={2.2} anchor="start" color={MUTED} o={enter(t, b.long - 0.1, 0.5)}>
-        长期对，短期抖
+        Bien a largo plazo, salta a corto
       </T>
       <T x={72} y={40} size={2.6} anchor="start" weight={600} color={GOOD} o={fused}>
-        互补滤波
+        Filtro complementario
       </T>
       <T x={72} y={45} size={2.2} anchor="start" color={MUTED} o={fused}>
-        取两者之长
+        Lo mejor de los dos
       </T>
     </>
   )
@@ -452,19 +452,19 @@ function Hall({ t, b, still }: StageProps) {
         <path d={`M28 ${near ? 41 : 48} H92`} stroke={near ? GOOD : MUTED} strokeWidth={0.7} opacity={chip} />
       </Svg>
       <T x={23} y={36} size={2.8} weight={600} o={chip}>
-        霍尔元件
+        Sensor Hall
       </T>
       <T x={mx} y={11.5} size={2.4} color={MUTED} o={mo}>
-        磁铁
+        Imán
       </T>
       <T x={16} y={44.5} size={2.6} anchor="start" color={MUTED} o={chip}>
-        输出
+        Salida
       </T>
       <T x={84} y={34} size={4} weight={600} color={near ? GOOD : MUTED} o={chip}>
-        {near ? "高" : "低"}
+        {near ? "Alto" : "Bajo"}
       </T>
       <T x={56} y={34} size={2.4} color={MUTED} o={flip}>
-        磁铁一靠近，输出翻转
+        Se acerca el imán y la salida cambia
       </T>
     </>
   )
@@ -519,7 +519,7 @@ function Encoder({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={22} y={47.5} size={2.6} weight={600} o={disc}>
-        增量式编码器
+        Encoder incremental
       </T>
       <T x={44} y={22} size={2.6} anchor="end" color={ACC} weight={600} o={disc}>
         A
@@ -528,17 +528,17 @@ function Encoder({ t, b, still }: StageProps) {
         B
       </T>
       <T x={74} y={11} size={2.6} weight={600} o={bOn}>
-        错开四分之一周期
+        Desfase de un cuarto de período
       </T>
       <T x={74} y={50} size={2.8} weight={600} color={HEAT} o={dirO}>
-        A 上升时看 B：先后就是方向
+        Cuando sube A, mirá B: el orden da el sentido
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "运动与位置传感器",
+  title: "Sensores de movimiento y posición",
   timing,
   poster: 4.0,
   Stage,

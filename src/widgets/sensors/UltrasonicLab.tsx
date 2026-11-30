@@ -120,22 +120,22 @@ export function UltrasonicLab() {
   const tempOff = Math.abs(error) / dist > 0.015
   const tone = blind || tooFar ? "bad" : tempOff ? "warn" : "neutral"
   const note = blind
-    ? `不到 2 cm：回波 ${fixed(tEcho * 1000, 0)} μs 就回来了，可发射头的 8 个脉冲要响 200 μs，余振还没停，接收头分不出哪一段是回波。这就是盲区。`
+    ? `Menos de 2 cm: el eco vuelve en ${fixed(tEcho * 1000, 0)} μs, pero los 8 pulsos del emisor suenan 200 μs y la vibración residual sigue; el receptor no distingue el eco. Es la zona ciega.`
     : tooFar
-      ? "超过 4 m：回波太弱，模块收不到，Echo 一直高到约 38 ms 才超时。程序要把这么长的脉冲当成「没测到」，不能算成 6.5 m。"
+      ? "Más de 4 m: el eco es muy débil, el módulo no lo recibe y Echo queda en alto hasta vencer a unos 38 ms. El programa tiene que tomar ese pulso largo como «sin medición», no como 6.5 m."
       : tempOff
-        ? `气温 ${fixed(airTemp, 0)} °C 时声速是 ${fixed(vSound, 0)} m/s，程序却按 343 m/s 算，结果${error > 0 ? "偏大" : "偏小"}了 ${fixed(Math.abs(error), 1)} cm。要测得准，就量一下气温再修正声速。`
+        ? `A ${fixed(airTemp, 0)} °C el sonido va a ${fixed(vSound, 0)} m/s, pero el programa usa 343 m/s y da ${fixed(Math.abs(error), 1)} cm ${error > 0 ? "de más" : "de menos"}. Para exactitud, medí la temperatura del aire y corregí la velocidad del sonido.`
         : (
           <>
-            声音走了一个来回，共 {2 * dist} cm，用时 {fixed(tEcho, 2)} ms。距离{" "}
-            <Tex>{String.raw`= \frac{343\,\mathrm{m/s} \times ${fixed(tEcho, 2)}\,\mathrm{ms}}{2} = ${fixed(computed, 1)}\,\mathrm{cm}`}</Tex>。
+            El sonido va y vuelve, {2 * dist} cm en total, en {fixed(tEcho, 2)} ms. Distancia{" "}
+            <Tex>{String.raw`= \frac{343\,\mathrm{m/s} \times ${fixed(tEcho, 2)}\,\mathrm{ms}}{2} = ${fixed(computed, 1)}\,\mathrm{cm}`}</Tex>.
           </>
         )
 
   return (
     <Lab
-      title="超声波测距实验台"
-      hint="拖距离，看 Echo 脉冲跟着变宽。动画放慢了 200 倍；再试试把障碍物贴到 2 cm 以内或推到 4 m 以外。"
+      title="Banco de ultrasonido"
+      hint="Mové la distancia y mirá cómo se ensancha el pulso de Echo. La animación va 200 veces más lenta; probá acercar el obstáculo a menos de 2 cm o alejarlo más de 4 m."
       actions={<PlayButton playback={playback} />}
       onReset={() => {
         setDist(100)
@@ -149,7 +149,7 @@ export function UltrasonicLab() {
             transducers at (25, 36) and (25, 64); sound travels along y = 50 from x = 40;
             obstacle at px(dist), y 14…80; ruler on y = 86 with labels on y = 100.
           */}
-          <Schematic width={W} height={H} minScale={0.5} label="超声波模块向障碍物发出一串脉冲，再接收反射回来的回波">
+          <Schematic width={W} height={H} minScale={0.5} label="El módulo ultrasónico manda un tren de pulsos al obstáculo y recibe el eco">
             <path d={`M${X0} ${CY}H${wallX.toFixed(1)}`} stroke="var(--border)" strokeDasharray="4 4" />
             {/* ruler */}
             <path d={`M${X0} 86H${X1}`} stroke="var(--input)" strokeWidth={1} />
@@ -166,16 +166,16 @@ export function UltrasonicLab() {
             <circle cx={25} cy={36} r={9} fill={sending ? SOUND_COLOR : "var(--background)"} fillOpacity={sending ? 0.35 : 1} />
             <circle cx={25} cy={64} r={9} fill={hearing ? SOUND_COLOR : "var(--background)"} fillOpacity={hearing ? 0.35 : 1} />
             <Label x={25} y={40.5} size={12}>
-              发
+              T
             </Label>
             <Label x={25} y={68.5} size={12}>
-              收
+              R
             </Label>
             {arcs}
             {/* obstacle */}
             <rect x={wallX} y={14} width={5} height={66} fill="currentColor" stroke="none" />
             <Label x={labelLeft ? wallX - 8 : wallX + 12} y={26} anchor={labelLeft ? "end" : "start"}>
-              障碍物 {dist} cm
+              Obstáculo {dist} cm
             </Label>
           </Schematic>
         </div>
@@ -183,25 +183,25 @@ export function UltrasonicLab() {
           className="mt-3"
           height={200}
           hover={false}
-          ariaLabel="Trig、超声和 Echo 三路信号随时间的变化"
-          x={{ min: 0, max: AXIS_MS, label: "时间 (ms)" }}
-          y={{ min: 0, max: 5, ticks: [ECHO[0], SOUND[0], TRIG[0]], format: (v) => (v > 3 ? "Trig" : v > 1.5 ? "超声" : "Echo") }}
+          ariaLabel="Señales Trig, ultrasonido y Echo en el tiempo"
+          x={{ min: 0, max: AXIS_MS, label: "Tiempo (ms)" }}
+          y={{ min: 0, max: 5, ticks: [ECHO[0], SOUND[0], TRIG[0]], format: (v) => (v > 3 ? "Trig" : v > 1.5 ? "Sonido" : "Echo") }}
           series={[
-            { points: trigPts, step: true, label: "Trig：10 μs 触发脉冲", color: trace.voltage },
-            { points: soundPts, step: true, label: "超声：发射和回波", color: SOUND_COLOR },
-            { points: echoPts, step: true, label: `Echo：高电平 ${tooFar ? "约 38" : fixed(tEcho, 2)} ms`, color: ECHO_COLOR },
+            { points: trigPts, step: true, label: "Trig: pulso de disparo de 10 μs", color: trace.voltage },
+            { points: soundPts, step: true, label: "Sonido: emisión y eco", color: SOUND_COLOR },
+            { points: echoPts, step: true, label: `Echo: alto ${tooFar ? "≈ 38" : fixed(tEcho, 2)} ms`, color: ECHO_COLOR },
           ]}
           lines={[{ x: now, color: "var(--foreground)" }]}
         />
       </LabStage>
       <LabControls>
-        <SliderField label="障碍物距离" value={dist} onChange={setDist} min={1} max={MAX_CM} step={1} format={(v) => `${v} cm`} />
-        <SliderField label="气温" value={airTemp} onChange={setAirTemp} min={-10} max={40} step={1} format={(v) => `${fixed(v, 0)} °C`} />
+        <SliderField label="Distancia al obstáculo" value={dist} onChange={setDist} min={1} max={MAX_CM} step={1} format={(v) => `${v} cm`} />
+        <SliderField label="Temperatura del aire" value={airTemp} onChange={setAirTemp} min={-10} max={40} step={1} format={(v) => `${fixed(v, 0)} °C`} />
       </LabControls>
       <LabReadouts>
-        <Readout label="Echo 高电平宽度" value={tooFar ? "约 38 ms" : `${fixed(tEcho, 2)} ms`} color={ECHO_COLOR} sub={tooFar ? "超时" : "声音来回的时间"} />
-        <Readout label="程序算出的距离" value={blind ? "不可靠" : tooFar ? "没测到" : `${fixed(computed, 1)} cm`} sub="按 343 m/s 计算" />
-        <Readout label="此刻的声速" value={`${fixed(vSound, 0)} m/s`} color={SOUND_COLOR} />
+        <Readout label="Ancho de Echo" value={tooFar ? "≈ 38 ms" : `${fixed(tEcho, 2)} ms`} color={ECHO_COLOR} sub={tooFar ? "Vencido" : "Ida y vuelta del sonido"} />
+        <Readout label="Distancia calculada" value={blind ? "No confiable" : tooFar ? "Sin medición" : `${fixed(computed, 1)} cm`} sub="A 343 m/s" />
+        <Readout label="Velocidad del sonido" value={`${fixed(vSound, 0)} m/s`} color={SOUND_COLOR} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

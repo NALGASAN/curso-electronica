@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "手机知道自己是横是竖，平衡车知道自己歪了多少。",
+   "text": "El celular sabe si está horizontal o vertical; el monociclo eléctrico, cuánto se inclinó.",
    "start": 0.9,
    "end": 5.04
   },
   {
    "id": "acc",
-   "text": "加速度计里有个小质量块，一加速，它就滞后，电容跟着变。",
+   "text": "El acelerómetro tiene una masa chiquita: al acelerar se atrasa y cambia la capacidad.",
    "start": 5.74,
    "end": 11.0
   },
   {
    "id": "g",
-   "text": "静止时读数也不是零，而是一倍重力加速度。",
+   "text": "Quieto tampoco lee cero: lee 1 g, la gravedad.",
    "start": 11.7,
    "end": 15.52
   },
   {
    "id": "tilt",
-   "text": "板子一倾斜，重力就分到两根轴上，用反正切算回角度。",
+   "text": "Al inclinar la placa, la gravedad se reparte en dos ejes y con el arco tangente se recupera el ángulo.",
    "start": 16.32,
    "end": 21.71
   },
   {
    "id": "shake",
-   "text": "可一振动，角度就乱跳，它分不清重力和晃动。",
+   "text": "Pero con vibración el ángulo salta: no distingue gravedad de sacudón.",
    "start": 22.51,
    "end": 26.73
   },
   {
    "id": "gyro",
-   "text": "陀螺仪测角速度，累加成角度，但零点一偏，一分钟就漂三十度。",
+   "text": "El giróscopo mide velocidad angular y la suma en ángulo, pero si su cero se corre, en un minuto deriva treinta grados.",
    "start": 27.53,
    "end": 33.81
   },
   {
    "id": "fuse",
-   "text": "互补滤波把两者合起来：短期信陀螺仪，长期信加速度计。",
+   "text": "El filtro complementario combina los dos: a corto plazo, giróscopo; a largo plazo, acelerómetro.",
    "start": 34.51,
    "end": 40.66
   },
   {
    "id": "hall",
-   "text": "霍尔元件感应磁场，磁铁一靠近，输出就翻转。",
+   "text": "El sensor Hall detecta campo magnético: se acerca el imán y la salida cambia.",
    "start": 41.46,
    "end": 45.4
   },
   {
    "id": "enc",
-   "text": "编码器数转了多少：两路方波错开四分之一周期，先后顺序就是方向。",
+   "text": "El encoder cuenta cuánto giró: dos ondas desfasadas un cuarto de período, y el orden da el sentido.",
    "start": 46.2,
    "end": 51.8
   },
   {
    "id": "outro",
-   "text": "下面的实验里，倾斜板子，看加速度怎么分到两根轴上。",
+   "text": "En el simulador de abajo, inclinamos la placa y miramos cómo se reparte la aceleración en dos ejes.",
    "start": 52.5,
    "end": 57.53
   }
@@ -101,52 +101,52 @@
   {
    "start": 0.9,
    "end": 5.04,
-   "text": "手机知道自己是横是竖，平衡车知道自己歪了多少。"
+   "text": "El celular sabe si está horizontal o vertical; el monociclo eléctrico, cuánto se inclinó."
   },
   {
    "start": 5.74,
    "end": 11.0,
-   "text": "加速度计里有个小质量块，一加速，它就滞后，电容跟着变。"
+   "text": "El acelerómetro tiene una masa chiquita: al acelerar se atrasa y cambia la capacidad."
   },
   {
    "start": 11.7,
    "end": 15.52,
-   "text": "静止时读数也不是零，而是 1 g（重力加速度）。"
+   "text": "Quieto tampoco lee cero: lee 1 g, la gravedad."
   },
   {
    "start": 16.32,
    "end": 21.71,
-   "text": "板子一倾斜，重力就分到两根轴上，用反正切算回角度。"
+   "text": "Al inclinar la placa, la gravedad se reparte en dos ejes y con el arco tangente se recupera el ángulo."
   },
   {
    "start": 22.51,
    "end": 26.73,
-   "text": "可一振动，角度就乱跳，它分不清重力和晃动。"
+   "text": "Pero con vibración el ángulo salta: no distingue gravedad de sacudón."
   },
   {
    "start": 27.53,
    "end": 33.81,
-   "text": "陀螺仪测角速度，累加成角度，但零点一偏，一分钟就漂 30°。"
+   "text": "El giróscopo mide velocidad angular y la suma en ángulo, pero si su cero se corre, en un minuto deriva treinta grados."
   },
   {
    "start": 34.51,
    "end": 40.66,
-   "text": "互补滤波把两者合起来：短期信陀螺仪，长期信加速度计。"
+   "text": "El filtro complementario combina los dos: a corto plazo, giróscopo; a largo plazo, acelerómetro."
   },
   {
    "start": 41.46,
    "end": 45.4,
-   "text": "霍尔元件感应磁场，磁铁一靠近，输出就翻转。"
+   "text": "El sensor Hall detecta campo magnético: se acerca el imán y la salida cambia."
   },
   {
    "start": 46.2,
    "end": 51.8,
-   "text": "编码器数转了多少：两路方波错开四分之一周期，先后顺序就是方向。"
+   "text": "El encoder cuenta cuánto giró: dos ondas desfasadas un cuarto de período, y el orden da el sentido."
   },
   {
    "start": 52.5,
    "end": 57.53,
-   "text": "下面的实验里，倾斜板子，看加速度怎么分到两根轴上。"
+   "text": "En el simulador de abajo, inclinamos la placa y miramos cómo se reparte la aceleración en dos ejes."
   }
  ]
 }

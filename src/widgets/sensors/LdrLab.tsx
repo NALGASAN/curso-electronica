@@ -19,11 +19,11 @@ const LUX_MAX = 100_000
 const LIGHT = catVar("amber")
 
 function scene(lux: number) {
-  if (lux < 1) return "月光下"
-  if (lux < 50) return "黄昏或路灯下"
-  if (lux < 1000) return "室内灯光"
-  if (lux < 20_000) return "阴天室外"
-  return "晴天阳光下"
+  if (lux < 1) return "Luz de luna"
+  if (lux < 50) return "Atardecer o alumbrado"
+  if (lux < 1000) return "Luz de interior"
+  if (lux < 20_000) return "Exterior nublado"
+  return "Sol pleno"
 }
 
 /**
@@ -46,15 +46,15 @@ export function LdrLab() {
 
   const tone = twitchy ? "warn" : lampOn ? "good" : "neutral"
   const note = twitchy
-    ? `分压输出离阈值只差 ${fixed(margin * 1000, 0)} mV：一点噪声、一片云影就会让灯忽亮忽灭。实际电路要给比较器加一点迟滞。`
+    ? `La salida está a solo ${fixed(margin * 1000, 0)} mV del umbral: un poco de ruido o la sombra de una nube y la lámpara parpadea. Un circuito real le agrega histéresis al comparador.`
     : lampOn
-      ? `${scene(lux)}（${sig(lux)} lx）：光敏电阻升到 ${formatSI(r, "Ω")}，分压输出 ${fixed(v, 2)} V 高过阈值，比较器输出高电平，灯亮了。`
-      : `${scene(lux)}（${sig(lux)} lx）：光敏电阻只有 ${formatSI(r, "Ω")}，分压输出 ${fixed(v, 2)} V 低于阈值，灯不亮。照度降到约 ${sig(luxSwitch, 2)} lx 以下才会开灯。`
+      ? `${scene(lux)} (${sig(lux)} lx): la LDR sube a ${formatSI(r, "Ω")}, la salida del divisor, ${fixed(v, 2)} V, supera el umbral, el comparador pasa a alto y se prende la lámpara.`
+      : `${scene(lux)} (${sig(lux)} lx): la LDR vale solo ${formatSI(r, "Ω")}, la salida del divisor, ${fixed(v, 2)} V, está bajo el umbral y la lámpara sigue apagada. Se prende recién por debajo de unos ${sig(luxSwitch, 2)} lx.`
 
   return (
     <Lab
-      title="天黑自动开灯"
-      hint="把光照往暗处拖，看分压输出越过阈值、灯亮起来。光敏电阻的阻值按幂律近似计算（10 lx 时 15 kΩ，γ = 0.6），真实器件个体差异很大。"
+      title="Se hace de noche, se prende la luz"
+      hint="Llevá la luz hacia lo oscuro y mirá cuándo la salida del divisor cruza el umbral y se prende la lámpara. La LDR se calcula con una ley de potencia aproximada (15 kΩ a 10 lx, γ = 0.6); las piezas reales varían mucho."
       onReset={() => {
         setLux(200)
         setVth(1.65)
@@ -71,7 +71,7 @@ export function LdrLab() {
             Output: (244, 124) → 330 Ω centre (280, 124), terminals (250, 124) / (310, 124)
               → LED centre (310, 160), terminals (310, 130) / (310, 190) → ground (310, 190).
           */}
-          <Schematic width={340} height={216} label="光敏电阻分压接到比较器的同相端，比较器输出点亮一只 LED">
+          <Schematic width={340} height={216} label="Divisor con LDR a la entrada no inversora de un comparador, cuya salida enciende un LED">
             <Rail x={80} y={40} label="3.3 V" />
             <Resistor x={80} y={70} rot={90} label="R" value="10 kΩ" labelSide="left" />
             <Wire points={[[80, 100], [80, 120]]} current={iDivider} scale={0.0004} />
@@ -80,43 +80,43 @@ export function LdrLab() {
             <Label x={120} y={102} color={trace.voltage}>
               {fixed(v, 2)} V
             </Label>
-            <Resistor x={80} y={150} rot={90} label="光敏电阻" value={formatSI(r, "Ω")} labelSide="left" color={LIGHT} />
+            <Resistor x={80} y={150} rot={90} label="LDR" value={formatSI(r, "Ω")} labelSide="left" color={LIGHT} />
             <Arrow from={[112, 132]} to={[98, 146]} color={LIGHT} />
             <Arrow from={[112, 148]} to={[98, 162]} color={LIGHT} />
             <Ground x={80} y={180} />
 
-            <OpAmp x={200} y={124} plusOnTop label="比较器" />
+            <OpAmp x={200} y={124} plusOnTop label="Comparador" />
             <Wire points={[[160, 138], [140, 138], [140, 166]]} />
-            <Port x={140} y={166} side="bottom" label={`阈值 ${fixed(vth, 2)} V`} color={trace.good} />
+            <Port x={140} y={166} side="bottom" label={`Umbral ${fixed(vth, 2)} V`} color={trace.good} />
 
             <Wire points={[[244, 124], [250, 124]]} current={lampOn ? 0.004 : 0} scale={0.005} />
             <Resistor x={280} y={124} value="330 Ω" />
             <Wire points={[[310, 124], [310, 130]]} current={lampOn ? 0.004 : 0} scale={0.005} />
-            <Led x={310} y={160} rot={90} color="amber" brightness={lampOn ? 1 : 0} label="灯" labelSide="left" />
+            <Led x={310} y={160} rot={90} color="amber" brightness={lampOn ? 1 : 0} label="Lámpara" labelSide="left" />
             <Ground x={310} y={190} />
           </Schematic>
           <Plot
             height={200}
-            x={{ min: LUX_MIN, max: LUX_MAX, log: true, label: "光照 (lx)" }}
-            y={{ min: 0, max: VCC, ticks: [0, 1, 2, 3], label: "分压输出 (V)" }}
-            series={[{ fn: divider, label: "分压输出：越暗越高", color: trace.voltage }]}
+            x={{ min: LUX_MIN, max: LUX_MAX, log: true, label: "Luz (lx)" }}
+            y={{ min: 0, max: VCC, ticks: [0, 1, 2, 3], label: "Salida del divisor (V)" }}
+            series={[{ fn: divider, label: "Salida del divisor: más oscuro, más alta", color: trace.voltage }]}
             lines={[
-              { y: vth, label: "阈值", color: trace.good },
-              { x: luxSwitch, label: "开灯点" },
+              { y: vth, label: "Umbral", color: trace.good },
+              { x: luxSwitch, label: "Encendido" },
             ]}
             markers={[{ x: lux, y: v, label: `${fixed(v, 2)} V`, color: trace.voltage }]}
           />
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="光照" value={lux} onChange={setLux} min={LUX_MIN} max={LUX_MAX} log format={(e) => `${sig(e)} lx`} color={LIGHT} />
-        <SliderField label="比较器阈值" value={vth} onChange={setVth} min={0.3} max={3} step={0.05} format={(x) => `${fixed(x, 2)} V`} color={trace.good} />
+        <SliderField label="Luz" value={lux} onChange={setLux} min={LUX_MIN} max={LUX_MAX} log format={(e) => `${sig(e)} lx`} color={LIGHT} />
+        <SliderField label="Umbral del comparador" value={vth} onChange={setVth} min={0.3} max={3} step={0.05} format={(x) => `${fixed(x, 2)} V`} color={trace.good} />
       </LabControls>
       <LabReadouts>
-        <Readout label="光敏电阻" value={formatSI(r, "Ω")} color={LIGHT} />
-        <Readout label="分压输出" value={`${fixed(v, 2)} V`} color={trace.voltage} />
-        <Readout label="开灯的照度" value={`约 ${sig(luxSwitch, 2)} lx`} sub="低于它就开灯" />
-        <Readout label="灯" value={lampOn ? "亮" : "灭"} sub={lampOn ? "比较器输出高" : "比较器输出低"} />
+        <Readout label="LDR" value={formatSI(r, "Ω")} color={LIGHT} />
+        <Readout label="Salida del divisor" value={`${fixed(v, 2)} V`} color={trace.voltage} />
+        <Readout label="Se prende con" value={`Unos ${sig(luxSwitch, 2)} lx`} sub="Por debajo se prende" />
+        <Readout label="Lámpara" value={lampOn ? "Prendida" : "Apagada"} sub={lampOn ? "Comparador en alto" : "Comparador en bajo"} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>
