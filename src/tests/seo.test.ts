@@ -24,14 +24,14 @@ describe("site pages", () => {
   it("gives every page its own title and a description", () => {
     expect(new Set(SITE_PAGES.map((p) => p.title)).size).toBe(SITE_PAGES.length)
     for (const p of SITE_PAGES) {
-      expect(p.title, p.path).toMatch(/Ohmwork/)
+      expect(p.title, p.path).toMatch(/Curso de Electrónica - Rotifera/)
       expect(p.description.length, p.path).toBeGreaterThan(10)
     }
   })
 
   it("names a lesson after itself", () => {
-    expect(pageMeta("/learn/basics/ohms-law")?.title).toBe("Ley de Ohm · Ohmwork")
-    expect(pageMeta("/learn/basics/ohms-law/")?.title).toBe("Ley de Ohm · Ohmwork")
+    expect(pageMeta("/learn/basics/ohms-law")?.title).toBe("Ley de Ohm · Curso de Electrónica - Rotifera")
+    expect(pageMeta("/learn/basics/ohms-law/")?.title).toBe("Ley de Ohm · Curso de Electrónica - Rotifera")
     expect(pageMeta("/learn/basics/nope")).toBeUndefined()
   })
 })
@@ -39,7 +39,7 @@ describe("site pages", () => {
 describe("page HTML", () => {
   it("retitles the real index.html with canonical URL and share card", () => {
     const html = pageHtml(indexHtml, pageMeta("/learn/basics/ohms-law"))
-    expect(html).toContain("<title>Ley de Ohm · Ohmwork</title>")
+    expect(html).toContain("<title>Ley de Ohm · Curso de Electrónica - Rotifera</title>")
     expect(html.match(/<title>/g)).toHaveLength(1)
     expect(html.match(/<meta name="description"/g)).toHaveLength(1)
     expect(html).toContain(`<link rel="canonical" href="${SITE.origin}/learn/basics/ohms-law" />`)

@@ -541,10 +541,10 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         Usá los dos simuladores de abajo
       </T>
       <T x={30} y={36} size={2.8} color={AMP} className={chip} o={enter(t, b.d1 - 0.1, 0.5)} dy={rise(b.d1, 1)}>
-        Simulador del nodo: ley de corrientes
+        Nodo: ley de corrientes
       </T>
       <T x={70} y={36} size={2.8} color={VOLT} className={chip} o={enter(t, b.d2 - 0.1, 0.5)} dy={rise(b.d2, 1)}>
-        Simulador del divisor de tensión
+        Divisor de tensión
       </T>
       <Svg>
         <g opacity={enter(t, b.d1 + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>

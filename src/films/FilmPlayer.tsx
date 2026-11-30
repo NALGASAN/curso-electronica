@@ -106,7 +106,7 @@ export function FilmPlayer({ film }: { film: FilmDef }) {
       className={cn("overflow-hidden rounded-lg border bg-background", fullscreen && "flex flex-col justify-center rounded-none border-0")}
     >
       <div className={cn("relative", fullscreen && "mx-auto w-[min(100%,calc((100dvh-8rem)*16/9))]")}>
-        <div className="@container relative aspect-video w-full cursor-pointer select-none overflow-hidden bg-sunken text-foreground" onClick={toggle} aria-hidden>
+        <div data-film-stage="" className="@container relative aspect-video w-full cursor-pointer select-none overflow-hidden bg-sunken text-foreground" onClick={toggle} aria-hidden>
           <Stage t={state === "idle" ? film.poster : t} b={timing.beats} still={still} />
         </div>
 

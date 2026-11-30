@@ -131,11 +131,11 @@ describe("sidebar footer", () => {
 describe("page title", () => {
   it("names the page in the browser tab", () => {
     renderShell("/learn/basics/ohms-law")
-    expect(document.title).toBe("Ley de Ohm · Ohmwork")
+    expect(document.title).toBe("Ley de Ohm · Curso de Electrónica - Rotifera")
   })
 
   it("says so when there is no such page", () => {
     renderShell("/learn/basics/nope")
-    expect(document.title).toBe("Página no encontrada · Ohmwork")
+    expect(document.title).toBe("Página no encontrada · Curso de Electrónica - Rotifera")
   })
 })

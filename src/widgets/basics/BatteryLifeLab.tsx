@@ -23,12 +23,12 @@ const duration = (hours: number) => durationParts(hours).join(" ")
 /** The time axis is logarithmic; its ticks sit on durations people know by heart. */
 const TIME_TICKS: [number, string][] = [
   [1 / 60, "1 min"],
-  [1, "1 hora"],
-  [24, "1 día"],
-  [720, "30 días"],
-  [8760, "1 año"],
-  [87600, "10 años"],
-  [876000, "100 años"],
+  [1, "1 h"],
+  [24, "1 d"],
+  [720, "30 d"],
+  [8760, "1 a"],
+  [87600, "10 a"],
+  [876000, "100 a"],
 ]
 const timeLabel = (hours: number) => TIME_TICKS.find(([t]) => Math.abs(hours / t - 1) < 1e-9)?.[1] ?? duration(hours)
 
@@ -95,7 +95,7 @@ export function BatteryLifeLab() {
         <Plot
           height={230}
           x={{ min: 0.01, max: 2000, log: true, label: "Corriente de carga (mA)", format: (x) => sig(x, 3) }}
-          y={{ min: 1 / 60, max: 3e6, log: true, label: "Autonomía", ticks: TIME_TICKS.map(([t]) => t), format: timeLabel }}
+          y={{ min: 1 / 60, max: 3e6, log: true, label: "Autonomía (d = días, a = años)", ticks: TIME_TICKS.map(([t]) => t), format: timeLabel }}
           series={[{ fn: (x) => cap / x, label: `Autonomía de una batería de ${sig(cap, 3)} mAh`, color: trace.second }]}
           markers={[{ x: load * 1000, y: hours, label: duration(hours), color: trace.second }]}
         />

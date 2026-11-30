@@ -141,10 +141,22 @@ export function T({
   className?: string
   children: React.ReactNode
 }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  // Translated text runs longer than the original: shrink a line that would leave the stage, never grow it.
+  React.useLayoutEffect(() => {
+    const el = ref.current
+    const stage = el?.closest<HTMLElement>("[data-film-stage]")
+    if (!el || !stage) return
+    const unit = stage.clientWidth / 100
+    const room = anchor === "middle" ? 2 * Math.min(x, 100 - x) - 12 : (anchor === "start" ? 100 - x : x) - 5
+    const w = el.offsetWidth * scale
+    el.style.setProperty("--fit", w > room * unit && w > 0 ? String((room * unit) / w) : "1")
+  })
   if (o <= 0.001) return null
   const ax = anchor === "middle" ? -50 : anchor === "end" ? -100 : 0
   return (
     <div
+      ref={ref}
       data-film-text=""
       className={cn("absolute whitespace-nowrap leading-none", className)}
       style={{
@@ -156,7 +168,7 @@ export function T({
         color,
         fontWeight: weight,
         opacity: o,
-        transform: `translate(${ax}%, -50%) translateY(${dy}cqw) scale(${scale})`,
+        transform: `translate(${ax}%, -50%) translateY(${dy}cqw) scale(calc(${scale} * var(--fit, 1)))`,
         transformOrigin: anchor === "middle" ? "center" : anchor === "end" ? "right center" : "left center",
         ...FONT[font],
       }}

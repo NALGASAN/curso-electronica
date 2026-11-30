@@ -49,7 +49,7 @@ export default function FilmSheet() {
         const caption = [...film.timing.captions].reverse().find((c) => c.start <= t + 0.05 && t < c.end + 0.8)
         return (
           <div key={t} className="flex flex-col gap-1">
-            <div data-frame={t} className="@container relative aspect-video w-full overflow-hidden rounded-md border bg-sunken text-foreground">
+            <div data-frame={t} data-film-stage="" className="@container relative aspect-video w-full overflow-hidden rounded-md border bg-sunken text-foreground">
               <film.Stage t={t} b={film.timing.beats} still={false} />
             </div>
             <div className="tabular truncate text-caption text-muted-foreground">

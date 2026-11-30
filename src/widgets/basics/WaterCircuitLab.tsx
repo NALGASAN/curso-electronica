@@ -43,13 +43,13 @@ export function WaterCircuitLab() {
                 Bomba
               </Label>
               <Label x={64} y={102} anchor="start" muted>
-                da presión
+                empuja
               </Label>
               <Label x={194} y={86} anchor="end">
                 Caño fino
               </Label>
               <Label x={194} y={102} anchor="end" muted>
-                frena el caudal
+                frena
               </Label>
             </Schematic>
             <figcaption className="mt-1 text-center text-caption text-muted-foreground">Agua: bomba → caño fino → vuelve a la bomba</figcaption>
@@ -60,8 +60,8 @@ export function WaterCircuitLab() {
               <Wire points={[[155, 30], [210, 30], [210, 60]]} current={i} scale={0.06} />
               <Wire points={[[210, 120], [210, 150], [40, 150], [40, 120]]} current={i} scale={0.06} />
               <Switch x={125} y={30} closed={on} onClick={() => setOn((o) => !o)} label="Interruptor" labelSide="bottom" />
-              <Battery x={40} y={90} rot={90} label="Pila" value="da la tensión" />
-              <Resistor x={210} y={90} rot={90} label="Resistencia" value="se opone a la corriente" labelSide="left" />
+              <Battery x={40} y={90} rot={90} label="Pila" value="empuja" />
+              <Resistor x={210} y={90} rot={90} label="Resistencia" value="frena" labelSide="left" />
             </Schematic>
             <figcaption className="mt-1 text-center text-caption text-muted-foreground">Electricidad: pila → resistencia → vuelve a la pila</figcaption>
           </figure>

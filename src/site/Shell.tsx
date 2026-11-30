@@ -27,7 +27,7 @@ function Brand() {
   return (
     <button type="button" onClick={() => navigate("/")} className="flex items-center gap-2 rounded-md px-1 text-body font-semibold">
       <BrandMark className="size-5 shrink-0" />
-      Ohmwork
+      Curso de Electrónica - Rotifera
     </button>
   )
 }

@@ -325,7 +325,7 @@ function Resistance({ t, b, still }: StageProps) {
         Cable de cobre: casi no se opone
       </T>
       <T x={8} y={31.5} size={2.8} anchor="start" color={MUTED} o={enter(t, b.block, 0.5)}>
-        Los átomos del material estorban el paso
+        Los átomos frenan el paso
       </T>
       <T x={42} y={31.5} size={3.4} anchor="start" o={enter(t, b.resR, 0.45)}>
         Resistencia <V>R</V>
@@ -536,13 +536,13 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         Usá el simulador de abajo
       </T>
       <T x={25} y={36} size={3} color={VOLT} className={chip} o={enter(t, b.drag, 0.5)} dy={rise(b.drag, 1)}>
-        Control de tensión
+        Tensión
       </T>
       <T x={50} y={36} size={3} className={chip} o={enter(t, b.drag + 0.9, 0.5)} dy={rise(b.drag + 0.9, 1)}>
-        Control de resistencia
+        Resistencia
       </T>
       <T x={75} y={36} size={3} color={AMP} className={chip} o={enter(t, b.sw - 0.2, 0.5)} dy={rise(b.sw - 0.2, 1)}>
-        AbiertoInterruptor
+        Interruptor
       </T>
       <Svg>
         <g opacity={enter(t, b.drag + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>

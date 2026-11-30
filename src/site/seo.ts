@@ -11,10 +11,10 @@ import { CHAPTERS, LESSONS, chapterPath, lessonPath } from "../curriculum/curric
 import { TOOLS, toolPath } from "./tools.ts"
 
 export const SITE = {
-  name: "Ohmwork",
+  name: "Curso de Electrónica - Rotifera",
   origin: "https://nalgasan.github.io/curso-electronica",
-  title: "Ohmwork en español · Curso interactivo de electrónica",
-  description: "Ohmwork en español: aprendé electrónica con simulaciones y animaciones que podés manipular. De la tensión y la corriente a sensores, RF y diseño de PCB, paso a paso.",
+  title: "Curso de Electrónica - Rotifera",
+  description: "Curso interactivo de electrónica de Rotifera: aprendé electrónica con simulaciones y animaciones que podés manipular. De la tensión y la corriente a sensores, RF y diseño de PCB, paso a paso.",
   /** 1200 × 630, made by scripts/og-image.mjs */
   image: "/og.png",
 }
@@ -53,7 +53,7 @@ export const SITE_PAGES: PageMeta[] = [
     return {
       path: toolPath(t.id),
       title: `${t.title} · Herramientas · ${SITE.name}`,
-      description: `${t.title}: calculadora en línea de Ohmwork; cambiás un parámetro y ves el resultado al instante.${lesson ? ` Se explica en la lección "${lesson}".` : ""}`,
+      description: `${t.title}: calculadora en línea del Curso de Electrónica; cambiás un parámetro y ves el resultado al instante.${lesson ? ` Se explica en la lección "${lesson}".` : ""}`,
     }
   }),
   { path: "/symbols", title: `Símbolos · ${SITE.name}`, description: "Los símbolos más comunes del esquemático: cómo son, qué letra de designador usan y cómo se leen." },

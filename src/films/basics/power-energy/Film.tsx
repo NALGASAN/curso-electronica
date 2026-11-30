@@ -147,7 +147,7 @@ function Convert({ t, b, still }: StageProps) {
         </T>
       ))}
       <T x={26} y={49} size={3.6} anchor="start" o={enter(t, b.pwr, 0.45)}>
-        Qué tan rápido se convierte: potencia <V c={POWER}>P</V>
+        Rapidez: potencia <V c={POWER}>P</V>
       </T>
       <T x={94} y={49} size={3.2} anchor="end" weight={600} color={POWER} o={enter(t, b.watt, 0.45)}>
         Unidad: watt (W)
@@ -500,10 +500,10 @@ function Outro({ t, b, still, rise }: { t: number; b: Record<string, number>; st
         Usá los dos simuladores de abajo
       </T>
       <T x={30} y={36} size={2.8} color={VOLT} className={chip} o={enter(t, b.d1 - 0.1, 0.5)} dy={rise(b.d1, 1)}>
-        Tensión: ¿se quema la resistencia?
+        Tensión: ¿se quema?
       </T>
       <T x={70} y={36} size={2.8} color={AMP} className={chip} o={enter(t, b.d2 - 0.1, 0.5)} dy={rise(b.d2, 1)}>
-        Corriente: ¿cuánto dura la batería?
+        Corriente: ¿cuánto dura?
       </T>
       <Svg>
         <g opacity={enter(t, b.d1 + 0.3)} transform={`translate(0 ${still ? 0 : Math.sin(t * 3.2) * 0.6})`} strokeWidth={0.45}>
