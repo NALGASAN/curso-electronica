@@ -10,7 +10,7 @@ const GOOD = trace.good
 const BAD = trace.power
 
 /*
- * UART 串口, ~55 s. Scenes, each keyed to the words that introduce it:
+ * UART (puerto serie), ~55 s. Scenes, each keyed to the words that introduce it:
  *   title → two devices, two crossed wires, bits travelling → TX to RX, shared ground
  *   → no clock wire, two clocks that agree on a speed
  *   → one frame drawn bit by bit (idle, start, eight data bits LSB first, stop), the bit time, sampling mid-bit
@@ -39,7 +39,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={bad}>
         <Frame t={t} b={b} mode="drift" />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="改一改字符和波特率，看一帧怎么变" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="Cambiá el carácter y los baudios y mirá cómo cambia la trama" tryAt={b.tryit} />
     </>
   )
 }
@@ -94,13 +94,13 @@ function Link({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
         </g>
       </Svg>
       <T x={50} y={9} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        UART 串口
+        UART (puerto serie)
       </T>
       <T x={20} y={22} size={2.6} color={MUTED} o={boxes}>
-        设备 A
+        Equipo A
       </T>
       <T x={80} y={22} size={2.6} color={MUTED} o={boxes}>
-        设备 B
+        Equipo B
       </T>
       {([[26, "TX", TXY, VOLT, txOn], [26, "RX", RXY, AMP, rxOn]] as const).map(([x, s, y, c, o]) => (
         <T key={`a${s}`} x={x} y={y} size={2.6} anchor="end" weight={600} color={o > 0.5 ? c : undefined} o={enter(t, b.intro + 1.4)}>
@@ -113,13 +113,13 @@ function Link({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
         </T>
       ))}
       <T x={50} y={38} size={2.4} color={VOLT} o={txOn * (1 - rxOn)} dy={0}>
-        发送 → 对方接收
+        Enviado → lo recibe el otro
       </T>
       <T x={50} y={GY + 4} size={2.6} weight={600} color={GOOD} o={g}>
-        共地
+        Masa común
       </T>
       <T x={50} y={53 - 3.5} size={2.6} color={MUTED} o={enter(t, b.two, 0.4) * (1 - txOn)}>
-        两根线，一位一位地发
+        Dos cables, un bit por vez
       </T>
     </>
   )
@@ -160,19 +160,19 @@ function Clocks({ t, b, still }: StageProps) {
         </g>
       </Svg>
       <T x={24} y={40} size={2.6} color={MUTED} o={o}>
-        设备 A 自己的钟
+        Reloj propio del equipo A
       </T>
       <T x={76} y={40} size={2.6} color={MUTED} o={o}>
-        设备 B 自己的钟
+        Reloj propio del equipo B
       </T>
       <T x={50} y={34.5} size={2.8} weight={600} color={BAD} o={nc * (1 - sp)}>
-        没有时钟线
+        Sin línea de reloj
       </T>
       <T x={50} y={34.5} size={2.8} weight={600} color={GOOD} o={sp}>
-        约好同一个速度
+        Velocidad acordada
       </T>
       <T x={50} y={47} size={4.2} weight={600} o={sp} className="tabular">
-        9600 波特
+        9600 baudios
       </T>
     </>
   )
@@ -256,32 +256,32 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
       </Svg>
       {/* the two levels */}
       <T x={X0 - 1.8} y={YHI} size={2.3} anchor="end" color={MUTED} o={laneO}>
-        高
+        Alto
       </T>
       <T x={X0 - 1.8} y={YLO} size={2.3} anchor="end" color={MUTED} o={laneO}>
-        低
+        Bajo
       </T>
       {/* span labels */}
       <T x={cx(0.5)} y={YHI - 6.5} size={2.3} color={MUTED} o={spans * enter(t, b.idleW)}>
-        空闲
+        Reposo
       </T>
       <T x={cx(1.5)} y={YHI - 6.5} size={2.3} weight={600} color={VOLT} o={spans * enter(t, b.start - 0.6)}>
-        起始
+        Inicio
       </T>
       <T x={cx(6)} y={YHI - 6.5} size={2.6} color={MUTED} o={spans * enter(t, b.d8)}>
-        8 个数据位
+        8 bits de datos
       </T>
       <T x={cx(10.5)} y={YHI - 6.5} size={2.3} weight={600} color={VOLT} o={spans * enter(t, b.stop - 0.1)}>
-        停止
+        Parada
       </T>
       <T x={cx(1.5)} y={YHI - 8.5} size={2.4} weight={600} color={VOLT} o={bit} className="tabular">
         104 μs
       </T>
       <T x={cx(7.4)} y={YHI - 8.5} size={2.6} color={MUTED} o={bit * enter(t, b.b96)}>
-        9600 波特：每位 1 ÷ 9600 秒
+        9600 baudios: cada bit dura 1 ÷ 9600 s
       </T>
       <T x={cx(1) + 1.2} y={YHI - 10.5} size={2.4} anchor="start" color={AMP} o={edgeO}>
-        下降沿：开始计时
+        Flanco descendente: empieza a contar
       </T>
       {Array.from({ length: 8 }, (_, i) => (
         <T key={i} x={cx(2.5 + i)} y={YLO + 7} size={2.2} color={i === 0 && t > b.lsb ? VOLT : MUTED} weight={i === 0 && t > b.lsb ? 600 : 400} o={dLabels * enter(t, i === 0 ? b.d8 : lerp(b.d8, b.stop - 0.4, i / 8), 0.25)}>
@@ -289,7 +289,7 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
         </T>
       ))}
       <T x={cx(2.5)} y={YLO + 11} size={2.2} anchor="start" color={VOLT} o={enter(t, b.lsb) * dLabels}>
-        低位先发
+        Primero el bit bajo
       </T>
       {/* what the receiver reads */}
       {ticks.map((tk) => (
@@ -298,29 +298,29 @@ function Frame({ t, b, mode }: Pick<StageProps, "t" | "b"> & { mode: "frame" | "
         </T>
       ))}
       <T x={50} y={YLO + 11} size={3} color={MUTED} o={drift ? 0 : enter(t, b.idle + 0.3, 0.4) * (1 - enter(t, b.start - 0.9, 0.3))}>
-        空闲：线路一直是高电平
+        Reposo: la línea queda en alto
       </T>
       <T x={50} y={YLO + 11} size={3} color={MUTED} o={drift ? 0 : enter(t, b.start - 0.7, 0.4) * (1 - enter(t, b.d8 - 0.3, 0.3))}>
-        发一个字节：先拉低一位
+        Para enviar un byte: primero un bit en bajo
       </T>
       <T x={50} y={YLO + 16} size={2.6} color={MUTED} o={drift ? 0 : enter(t, b.mid + 3.6, 0.5)}>
-        每位的正中间，电平最稳
+        En el medio de cada bit, el nivel es más estable
       </T>
       <T x={50} y={50} size={2.8} color={MUTED} o={drift ? enter(t, b.off, 0.4) * (1 - enter(t, b.garble - 0.1, 0.3)) : 0}>
-        接收端的速度略慢，采样点越走越偏
+        El receptor es un poco más lento: el muestreo se va corriendo
       </T>
       <T x={50} y={50} size={3.6} weight={600} color={BAD} o={drift ? enter(t, b.garble, 0.4) : 0}>
-        读错了位：收到的是乱码
+        Bits mal leídos: llegan caracteres raros
       </T>
       <T x={50} y={9} size={2.8} color={MUTED} o={cutting * enter(t, b.mismatch, 0.4)}>
-        两边的速度不一样
+        Velocidades distintas
       </T>
     </>
   )
 }
 
 export const film: FilmDef = {
-  title: "UART 串口",
+  title: "UART (puerto serie)",
   timing,
   poster: 4.8,
   Stage,

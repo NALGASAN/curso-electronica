@@ -10,9 +10,9 @@ import { Chip, Junction, Label, Rail, Resistor, Schematic, Wire, chipPins, trace
  *   each SDA pin wire crosses the SCL line (no dot) on its way up to y 100
  */
 const CHIPS: (ChipSpec & { label: string; sub: string })[] = [
-  { x: 120, y: 190, w: 70, h: 60, top: ["SDA", "SCL"], pitch: 30, label: "主机", sub: "单片机" },
-  { x: 205, y: 190, w: 70, h: 60, top: ["SDA", "SCL"], pitch: 30, label: "从机", sub: "0x48" },
-  { x: 290, y: 190, w: 70, h: 60, top: ["SDA", "SCL"], pitch: 30, label: "从机", sub: "0x3C" },
+  { x: 120, y: 190, w: 70, h: 60, top: ["SDA", "SCL"], pitch: 30, label: "Maestro", sub: "Microcontrolador" },
+  { x: 205, y: 190, w: 70, h: 60, top: ["SDA", "SCL"], pitch: 30, label: "Esclavo", sub: "0x48" },
+  { x: 290, y: 190, w: 70, h: 60, top: ["SDA", "SCL"], pitch: 30, label: "Esclavo", sub: "0x3C" },
 ]
 const SDA_Y = 100
 const SCL_Y = 130
@@ -20,11 +20,11 @@ const SCL_Y = 130
 /** An I²C bus: every device hangs on the same two open-drain lines, which two resistors pull up. */
 export function I2cBusFigure() {
   return (
-    <Schematic width={340} height={230} label="一个主机和两个从机并联在 SDA、SCL 两根线上，两根线各有一只上拉电阻接到 3.3 V">
+    <Schematic width={340} height={230} label="Un maestro y dos esclavos en paralelo sobre SDA y SCL; cada línea tiene una pull-up a 3.3 V">
       <Wire points={[[30, 30], [60, 30]]} />
       <Rail x={45} y={30} label="3.3 V" />
       <Resistor x={30} y={60} rot={90} />
-      <Resistor x={60} y={60} rot={90} label="上拉" value="4.7 kΩ × 2" />
+      <Resistor x={60} y={60} rot={90} label="Pull-up" value="4.7 kΩ × 2" />
       <Wire points={[[60, 90], [60, SDA_Y], [320, SDA_Y]]} color={trace.second} />
       <Wire points={[[30, 90], [30, SCL_Y], [320, SCL_Y]]} color={trace.voltage} />
       <Label x={320} y={SDA_Y - 6} anchor="end" color={trace.second}>

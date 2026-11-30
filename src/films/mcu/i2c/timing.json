@@ -3,55 +3,55 @@
  "lines": [
   {
    "id": "intro",
-   "text": "板子上有好几个传感器，引脚不够用。I 二 C 用两根线，全挂上去。",
+   "text": "Hay varios sensores en la placa y faltan pines. I²C los cuelga a todos de dos cables.",
    "start": 0.9,
    "end": 7.0
   },
   {
    "id": "lines",
-   "text": "一根是数据线，一根是时钟线，所有器件并联在上面。",
+   "text": "Una es la línea de datos y la otra, la de reloj; todos los componentes van en paralelo sobre ellas.",
    "start": 7.7,
    "end": 12.09
   },
   {
    "id": "master",
-   "text": "发起通信的是主机，其余是从机，每个从机有自己的地址。",
+   "text": "El que inicia la comunicación es el maestro; los demás son esclavos, y cada uno tiene su dirección.",
    "start": 12.79,
    "end": 17.66
   },
   {
    "id": "call",
-   "text": "主机先喊一个地址，只有对上号的从机，才会回应。",
+   "text": "El maestro primero dice una dirección, y solo responde el esclavo que coincide.",
    "start": 18.36,
    "end": 22.55
   },
   {
    "id": "start",
-   "text": "开始时，时钟线是高，数据线由高拉低，这是起始条件。",
+   "text": "Al empezar, con el reloj en alto, la línea de datos baja: es la condición de inicio.",
    "start": 23.35,
    "end": 28.58
   },
   {
    "id": "bits",
-   "text": "之后每个时钟，数据线上走一位；时钟为高时，数据不许动。",
+   "text": "Después, en cada pulso de reloj pasa un bit; con el reloj en alto, el dato no se puede mover.",
    "start": 29.28,
    "end": 34.63
   },
   {
    "id": "ack",
-   "text": "第九个时钟，接收方把数据线拉低，表示应答。",
+   "text": "En el noveno pulso, el receptor lleva la línea de datos a bajo: es la confirmación.",
    "start": 35.33,
    "end": 39.75
   },
   {
    "id": "pullup",
-   "text": "两根线都是开漏，只会拉低，高电平要靠上拉电阻。",
+   "text": "Las dos líneas son de drenador abierto, solo llevan a bajo; el nivel alto lo dan las pull-ups.",
    "start": 40.55,
    "end": 45.88
   },
   {
    "id": "outro",
-   "text": "下面，在实验里拨一拨地址，看一次传输怎么走。",
+   "text": "Abajo, cambiá la dirección en el simulador y mirá cómo es una transferencia.",
    "start": 46.68,
    "end": 50.68
   }
@@ -90,53 +90,48 @@
  "captions": [
   {
    "start": 0.9,
-   "end": 3.75,
-   "text": "板子上有好几个传感器，引脚不够用。"
-  },
-  {
-   "start": 4.45,
    "end": 7.0,
-   "text": "I²C 用两根线，全挂上去。"
+   "text": "Hay varios sensores en la placa y faltan pines. I²C los cuelga a todos de dos cables."
   },
   {
    "start": 7.7,
    "end": 12.09,
-   "text": "一根是数据线，一根是时钟线，所有器件并联在上面。"
+   "text": "Una es la línea de datos y la otra, la de reloj; todos los componentes van en paralelo sobre ellas."
   },
   {
    "start": 12.79,
    "end": 17.66,
-   "text": "发起通信的是主机，其余是从机，每个从机有自己的地址。"
+   "text": "El que inicia la comunicación es el maestro; los demás son esclavos, y cada uno tiene su dirección."
   },
   {
    "start": 18.36,
    "end": 22.55,
-   "text": "主机先喊一个地址，只有对上号的从机，才会回应。"
+   "text": "El maestro primero dice una dirección, y solo responde el esclavo que coincide."
   },
   {
    "start": 23.35,
    "end": 28.58,
-   "text": "开始时，时钟线是高，数据线由高拉低，这是起始条件。"
+   "text": "Al empezar, con el reloj en alto, la línea de datos baja: es la condición de inicio."
   },
   {
    "start": 29.28,
    "end": 34.63,
-   "text": "之后每个时钟，数据线上走一位；时钟为高时，数据不许动。"
+   "text": "Después, en cada pulso de reloj pasa un bit; con el reloj en alto, el dato no se puede mover."
   },
   {
    "start": 35.33,
    "end": 39.75,
-   "text": "第 9 个时钟，接收方把数据线拉低，表示应答。"
+   "text": "En el noveno pulso, el receptor lleva la línea de datos a bajo: es la confirmación."
   },
   {
    "start": 40.55,
    "end": 45.88,
-   "text": "两根线都是开漏，只会拉低，高电平要靠上拉电阻。"
+   "text": "Las dos líneas son de drenador abierto, solo llevan a bajo; el nivel alto lo dan las pull-ups."
   },
   {
    "start": 46.68,
    "end": 50.68,
-   "text": "下面，在实验里拨一拨地址，看一次传输怎么走。"
+   "text": "Abajo, cambiá la dirección en el simulador y mirá cómo es una transferencia."
   }
  ]
 }

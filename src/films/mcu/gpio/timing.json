@@ -3,55 +3,55 @@
  "lines": [
   {
    "id": "intro",
-   "text": "单片机，是一颗芯片里的小电脑，它靠引脚和外面打交道。",
+   "text": "Un microcontrolador es una computadora chica en un chip, y se comunica con el mundo por sus pines.",
    "start": 0.9,
    "end": 5.99
   },
   {
    "id": "out",
-   "text": "引脚可以当输出：程序写一，它就变成高电平，灯亮了。",
+   "text": "Un pin puede ser salida: si el programa escribe uno, pasa a nivel alto y el LED prende.",
    "start": 6.69,
    "end": 11.59
   },
   {
    "id": "inp",
-   "text": "引脚也可以当输入，只看外面的电压，是高还是低。",
+   "text": "También puede ser entrada: solo mira si la tensión de afuera es alta o baja.",
    "start": 12.29,
    "end": 16.31
   },
   {
    "id": "float",
-   "text": "但输入引脚不能悬空，什么都不接，读数就会乱跳。",
+   "text": "Pero una entrada no puede quedar al aire: sin nada conectado, la lectura salta.",
    "start": 16.91,
    "end": 21.27
   },
   {
    "id": "pull",
-   "text": "加一只上拉电阻，默认就是高；按下按键，才变成低。",
+   "text": "Con una resistencia de pull-up, por defecto está en alto; al apretar el pulsador, pasa a bajo.",
    "start": 21.97,
    "end": 27.07
   },
   {
    "id": "bounce",
-   "text": "按键会抖，触点弹好几下，要等十几毫秒再确认。",
+   "text": "El pulsador rebota varias veces: hay que esperar unos milisegundos antes de confirmar.",
    "start": 27.87,
    "end": 32.71
   },
   {
    "id": "od",
-   "text": "输出有两种：推挽能拉高也能拉低，开漏只会拉低。",
+   "text": "Hay dos tipos de salida: push-pull lleva a alto y a bajo; drenador abierto solo a bajo.",
    "start": 33.51,
    "end": 38.75
   },
   {
    "id": "load",
-   "text": "每个引脚只能带十几毫安，点灯要串一只限流电阻。",
+   "text": "Cada pin da apenas unos 10 a 20 mA: un LED lleva resistencia limitadora.",
    "start": 39.55,
    "end": 44.52
   },
   {
    "id": "outro",
-   "text": "下面先做上拉电阻的实验，按一按按键，看引脚读到什么。",
+   "text": "Abajo, empezá con el experimento de la pull-up: apretá el pulsador y mirá qué lee el pin.",
    "start": 45.22,
    "end": 49.79
   }
@@ -95,47 +95,47 @@
   {
    "start": 0.9,
    "end": 5.99,
-   "text": "单片机，是一颗芯片里的小电脑，它靠引脚和外面打交道。"
+   "text": "Un microcontrolador es una computadora chica en un chip, y se comunica con el mundo por sus pines."
   },
   {
    "start": 6.69,
    "end": 11.59,
-   "text": "引脚可以当输出：程序写 1，它就变成高电平，灯亮了。"
+   "text": "Un pin puede ser salida: si el programa escribe uno, pasa a nivel alto y el LED prende."
   },
   {
    "start": 12.29,
    "end": 16.31,
-   "text": "引脚也可以当输入，只看外面的电压，是高还是低。"
+   "text": "También puede ser entrada: solo mira si la tensión de afuera es alta o baja."
   },
   {
    "start": 16.91,
    "end": 21.27,
-   "text": "但输入引脚不能悬空，什么都不接，读数就会乱跳。"
+   "text": "Pero una entrada no puede quedar al aire: sin nada conectado, la lectura salta."
   },
   {
    "start": 21.97,
    "end": 27.07,
-   "text": "加一只上拉电阻，默认就是高；按下按键，才变成低。"
+   "text": "Con una resistencia de pull-up, por defecto está en alto; al apretar el pulsador, pasa a bajo."
   },
   {
    "start": 27.87,
    "end": 32.71,
-   "text": "按键会抖，触点弹好几下，要等 10 到 20 毫秒再确认。"
+   "text": "El pulsador rebota varias veces: hay que esperar unos milisegundos antes de confirmar."
   },
   {
    "start": 33.51,
    "end": 38.75,
-   "text": "输出有两种：推挽能拉高也能拉低，开漏只会拉低。"
+   "text": "Hay dos tipos de salida: push-pull lleva a alto y a bajo; drenador abierto solo a bajo."
   },
   {
    "start": 39.55,
    "end": 44.52,
-   "text": "每个引脚只能带 10 到 20 mA，点灯要串一只限流电阻。"
+   "text": "Cada pin da apenas unos 10 a 20 mA: un LED lleva resistencia limitadora."
   },
   {
    "start": 45.22,
    "end": 49.79,
-   "text": "下面先做上拉电阻的实验，按一按按键，看引脚读到什么。"
+   "text": "Abajo, empezá con el experimento de la pull-up: apretá el pulsador y mirá qué lee el pin."
   }
  ]
 }

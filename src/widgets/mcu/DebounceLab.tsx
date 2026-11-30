@@ -83,22 +83,22 @@ export function DebounceLab() {
   let note: string
   if (count === 0) {
     tone = "bad"
-    note = `消抖时间 ${hold} ms 比这次按住的时间（约 ${fixed(held, 1)} ms）还长，这次按下没被认出来。真人按键通常按住 100 ms 以上，10–20 ms 的消抖不会漏。`
+    note = `El antirrebote de ${hold} ms es más largo que esta pulsación (unos ${fixed(held, 1)} ms) y no la detectó. Una persona suele mantener apretado más de 100 ms, así que 10–20 ms de antirrebote no se pierden ninguna.`
   } else if (count === 1) {
     tone = "good"
-    note = `电平要保持 ${hold} ms 不变才算数。每一段弹跳都比这短，全被忽略，只数到 1 次按下。代价是晚 ${hold} ms 才反应，人感觉不出来。`
+    note = `El nivel tiene que mantenerse ${hold} ms para contar. Cada rebote dura menos y se ignora: cuenta 1 sola pulsación. El costo es reaccionar ${hold} ms más tarde, algo que nadie nota.`
   } else if (hold === 0) {
     tone = "warn"
-    note = `没有消抖：每个下降沿都被当成一次按下。你只按了一下，单片机数到 ${count} 次。`
+    note = `Sin antirrebote: cada flanco descendente cuenta como una pulsación. Apretaste una vez y el microcontrolador contó ${count}.`
   } else {
     tone = "warn"
-    note = `${hold} ms 还不够：有的弹跳比它长，被当成了新的按下，数到 ${count} 次。`
+    note = `${hold} ms no alcanzan: algunos rebotes duran más y cuentan como pulsaciones nuevas: ${count} en total.`
   }
 
   return (
     <Lab
-      title="按键抖动与消抖"
-      hint="按键接了上拉：松开是高电平，按下是低电平。按一下，再拖动消抖时间。"
+      title="Rebote del pulsador y antirrebote"
+      hint="El pulsador tiene pull-up: suelto es nivel alto, apretado es nivel bajo. Apretalo una vez y después mové el tiempo de antirrebote."
       onReset={() => {
         setBounce(FIRST)
         setHold(10)
@@ -109,31 +109,31 @@ export function DebounceLab() {
           <Plot
             height={150}
             x={{ min: 0, max: T_MAX, ticks: TICKS }}
-            y={{ min: -0.5, max: 4, label: "引脚电压 (V)", ticks: [0, VDD] }}
-            series={[{ points: staircase(edges, VDD), label: "原始信号：触点在弹跳", color: trace.voltage, step: true }]}
-            ariaLabel="按键引脚上的原始电压"
+            y={{ min: -0.5, max: 4, label: "Tensión en el pin (V)", ticks: [0, VDD] }}
+            series={[{ points: staircase(edges, VDD), label: "Señal cruda: el contacto rebota", color: trace.voltage, step: true }]}
+            ariaLabel="Tensión cruda en el pin del pulsador"
           />
           <Plot
             height={170}
-            x={{ min: 0, max: T_MAX, label: "时间 (ms)", ticks: TICKS }}
-            y={{ min: -0.25, max: 1.5, label: "程序认定的电平 (0 / 1)", ticks: [0, 1] }}
-            series={[{ points: staircase(clean, 1), label: "消抖之后", color: trace.second, step: true }]}
+            x={{ min: 0, max: T_MAX, label: "tiempo (ms)", ticks: TICKS }}
+            y={{ min: -0.25, max: 1.5, label: "Nivel que toma el programa (0 / 1)", ticks: [0, 1] }}
+            series={[{ points: staircase(clean, 1), label: "Con antirrebote", color: trace.second, step: true }]}
             markers={falls.filter((x) => x <= T_MAX).map((x) => ({ x, y: 0.5, color: trace.power }))}
-            ariaLabel="消抖之后程序认定的电平"
+            ariaLabel="Nivel que toma el programa después del antirrebote"
           />
-          <p className="text-caption text-muted-foreground">圆点：单片机在这里记下一次「按下」。为了看清弹跳，这次只按住了不到 30 ms。</p>
+          <p className="text-caption text-muted-foreground">Los puntos marcan dónde el microcontrolador registró una pulsación. Para ver los rebotes, esta vez se mantuvo apretado menos de 30 ms.</p>
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="按键">
-          <Button onClick={() => setBounce(randomBounce())}>按下按键</Button>
+        <ControlField label="Pulsador">
+          <Button onClick={() => setBounce(randomBounce())}>Apretar el pulsador</Button>
         </ControlField>
-        <SliderField label="消抖时间" value={hold} onChange={setHold} min={0} max={30} step={0.5} unit="ms" color={trace.second} />
+        <SliderField label="Tiempo de antirrebote" value={hold} onChange={setHold} min={0} max={30} step={0.5} unit="ms" color={trace.second} />
       </LabControls>
       <LabReadouts>
-        <Readout label="原始信号的下降沿" value={`${rawFalls} 个`} color={trace.voltage} />
-        <Readout label="触点稳定闭合了" value={`${fixed(held, 1)} ms`} />
-        <Readout label="单片机数到" value={`${count} 次按下`} color={trace.power} />
+        <Readout label="Flancos descendentes de la señal cruda" value={`${rawFalls}`} color={trace.voltage} />
+        <Readout label="el contacto cerró estable" value={`${fixed(held, 1)} ms`} />
+        <Readout label="El microcontrolador cuenta" value={`${count} pulsaciones`} color={trace.power} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

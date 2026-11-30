@@ -12,7 +12,7 @@ export function StepChip({ x = 50, y = 7, o = 1, children }: { x?: number; y?: n
   )
 }
 
-/** The closing card: "动手试试", a hint and a bobbing arrow that points down at the lab. */
+/** The closing card: "Probalo", a hint and a bobbing arrow that points down at the lab. */
 export function Outro({ t, b, still, hint }: Pick<StageProps, "t" | "b" | "still"> & { hint: string }) {
   const rise = (at: number, d = 1.6) => (still ? 0 : (1 - enter(t, at, 0.5)) * d)
   return (

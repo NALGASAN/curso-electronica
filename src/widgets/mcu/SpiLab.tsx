@@ -127,20 +127,20 @@ export function SpiLab() {
   let tone: "neutral" | "good" = "neutral"
   let note: string
   if (k === 0) {
-    note = `片选拉低，传输开始，时钟还没动。主机准备发 ${hex(master)}，从机准备回 ${hex(slave)}，都是高位先发。`
+    note = `Chip select en bajo: empieza la transferencia, el reloj todavía no se movió. El maestro va a enviar ${hex(master)} y el esclavo va a responder ${hex(slave)}, los dos con el bit más significativo primero.`
   } else if (k < 8) {
-    note = `过了 ${k} 个采样沿：主机的高 ${k} 位已经移进从机，从机的高 ${k} 位也移进了主机。两边同时在发、同时在收。`
+    note = `Pasaron ${k} flancos de muestreo: los ${k} bits altos del maestro ya entraron al esclavo, y los ${k} bits altos del esclavo, al maestro. Los dos envían y reciben a la vez.`
   } else {
     tone = "good"
-    note = `8 个时钟之后，两个寄存器的内容正好对调：主机收到 ${hex(slave)}，从机收到 ${hex(master)}。模式 ${mode} 在${rising ? "上升" : "下降"}沿采样。`
+    note = `Después de 8 pulsos, los dos registros intercambiaron su contenido: el maestro recibió ${hex(slave)} y el esclavo, ${hex(master)}. El modo ${mode} muestrea en flanco ${rising ? "ascendente" : "descendente"}.`
   }
-  const fixes = [masterParsed == null && `主机字节不是 00–FF 的十六进制数，按 ${hex(DEFAULT_MASTER)} 处理。`, slaveParsed == null && `从机字节不是 00–FF 的十六进制数，按 ${hex(DEFAULT_SLAVE)} 处理。`].filter(Boolean)
+  const fixes = [masterParsed == null && `El byte del maestro no es un hexadecimal entre 00 y FF; se usa ${hex(DEFAULT_MASTER)}.`, slaveParsed == null && `El byte del esclavo no es un hexadecimal entre 00 y FF; se usa ${hex(DEFAULT_SLAVE)}.`].filter(Boolean)
   if (fixes.length) note = `${fixes.join("")}${note}`
 
   return (
     <Lab
-      title="SPI：一个字节的交换"
-      hint="切换四种模式，看时钟的空闲电平和采样沿（竖虚线）怎么变。拖动时钟数，看两个移位寄存器一位位交换。"
+      title="SPI: intercambio de un byte"
+      hint="Cambiá entre los cuatro modos y mirá el nivel de reposo del reloj y el flanco de muestreo (líneas punteadas verticales). Mové la cantidad de pulsos y mirá cómo los dos registros de desplazamiento intercambian bit por bit."
       onReset={() => {
         setMode("0")
         setMasterText("A5")
@@ -160,22 +160,22 @@ export function SpiLab() {
           spans={spans}
           marks={edges.map((at) => ({ at, color: trace.good }))}
           cursor={cursor}
-          ariaLabel={`SPI 模式 ${mode} 的时序图：主机发 ${hex(master)}，从机回 ${hex(slave)}`}
+          ariaLabel={`Diagrama de tiempos SPI en modo ${mode}: el maestro envía ${hex(master)} y el esclavo responde ${hex(slave)}`}
         />
-        <p className="mt-2 text-caption text-muted-foreground">竖虚线是采样沿，两边都在这一刻读数据线。双线是「无所谓」，虚线是高阻。</p>
+        <p className="mt-2 text-caption text-muted-foreground">Las líneas punteadas verticales son los flancos de muestreo: ahí los dos leen la línea de datos. La línea doble es “indiferente”; la punteada, alta impedancia.</p>
         <div className="mt-4 grid gap-x-6 gap-y-4 @lg:grid-cols-2">
-          <ShiftRegister title="主机的移位寄存器" value={masterNow} arrived={k} ownColor={MOSI_COLOR} otherColor={MISO_COLOR} caption="左端移出 → MOSI，MISO → 右端移入" />
-          <ShiftRegister title="从机的移位寄存器" value={slaveNow} arrived={k} ownColor={MISO_COLOR} otherColor={MOSI_COLOR} caption="左端移出 → MISO，MOSI → 右端移入" />
+          <ShiftRegister title="Registro de desplazamiento del maestro" value={masterNow} arrived={k} ownColor={MOSI_COLOR} otherColor={MISO_COLOR} caption="sale por la izquierda → MOSI, MISO → entra por la derecha" />
+          <ShiftRegister title="Registro de desplazamiento del esclavo" value={slaveNow} arrived={k} ownColor={MISO_COLOR} otherColor={MOSI_COLOR} caption="sale por la izquierda → MISO, MOSI → entra por la derecha" />
         </div>
       </LabStage>
       <LabControls>
-        <ControlField label="SPI 模式">
+        <ControlField label="Modo SPI">
           <Segmented
-            aria-label="SPI 模式"
+            aria-label="Modo SPI"
             value={mode}
             onValueChange={setMode}
             options={[
-              { value: "0", label: "模式 0" },
+              { value: "0", label: "Modo 0" },
               { value: "1", label: "1" },
               { value: "2", label: "2" },
               { value: "3", label: "3" },
@@ -183,7 +183,7 @@ export function SpiLab() {
           />
         </ControlField>
         <SliderField
-          label="已经过的时钟数"
+          label="Pulsos de reloj transcurridos"
           value={k}
           onChange={(v) => {
             setAnim(null)
@@ -194,29 +194,29 @@ export function SpiLab() {
           step={1}
           format={(v) => `${v} / 8`}
         />
-        <ControlField label="主机发送（十六进制）">
+        <ControlField label="El maestro envía (hexadecimal)">
           <span className="tabular text-small text-muted-foreground">0x</span>
-          <Input aria-label="主机发送的字节，十六进制" className="w-16" value={masterText} maxLength={4} onChange={(e) => setMasterText(e.target.value)} />
+          <Input aria-label="Byte que envía el maestro, hexadecimal" className="w-16" value={masterText} maxLength={4} onChange={(e) => setMasterText(e.target.value)} />
           <Button
             onClick={() => {
               setStep(8)
               setAnim(0)
             }}
           >
-            交换一个字节
+            Intercambio de un byte
           </Button>
         </ControlField>
-        <ControlField label="从机回应（十六进制）">
+        <ControlField label="El esclavo responde (hexadecimal)">
           <span className="tabular text-small text-muted-foreground">0x</span>
-          <Input aria-label="从机回应的字节，十六进制" className="w-16" value={slaveText} maxLength={4} onChange={(e) => setSlaveText(e.target.value)} />
+          <Input aria-label="Byte que responde el esclavo, hexadecimal" className="w-16" value={slaveText} maxLength={4} onChange={(e) => setSlaveText(e.target.value)} />
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="模式" value={`模式 ${mode}`} sub={`CPOL = ${cpol}，CPHA = ${cpha}`} />
-        <Readout label="时钟空闲时" value={cpol ? "高电平" : "低电平"} />
-        <Readout label="采样沿" value={rising ? "上升沿" : "下降沿"} sub={`每个周期的第${cpha ? "二" : "一"}个沿`} color={trace.good} />
-        <Readout label="主机寄存器" value={hex(masterNow)} color={MOSI_COLOR} />
-        <Readout label="从机寄存器" value={hex(slaveNow)} color={MISO_COLOR} />
+        <Readout label="Modo" value={`Modo ${mode}`} sub={`CPOL = ${cpol}, CPHA = ${cpha}`} />
+        <Readout label="Reloj en reposo" value={cpol ? "Nivel alto" : "Nivel bajo"} />
+        <Readout label="Flanco de muestreo" value={rising ? "Ascendente" : "Descendente"} sub={`${cpha ? "segundo" : "primer"} flanco de cada período`} color={trace.good} />
+        <Readout label="Registro del maestro" value={hex(masterNow)} color={MOSI_COLOR} />
+        <Readout label="Registro del esclavo" value={hex(slaveNow)} color={MISO_COLOR} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

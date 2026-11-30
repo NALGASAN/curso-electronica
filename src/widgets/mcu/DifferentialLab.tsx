@@ -88,18 +88,18 @@ export function DifferentialLab() {
   let note: string
   if (singleErrors > 0) {
     tone = "bad"
-    note = `单端：噪声把 ${singleErrors} 位推过了 1.65 V 的门限，读错了（红点）。差分：同样的噪声同时加在 A 和 B 上，一相减就消掉，${diffErrors === 0 ? "一位没错" : `错了 ${diffErrors} 位`}。`
+    note = `Un solo extremo: el ruido empujó ${singleErrors} bits más allá del umbral de 1.65 V y se leyeron mal (puntos rojos). Diferencial: el mismo ruido se suma a A y a B a la vez y al restar desaparece: ${diffErrors === 0 ? "ningún bit erróneo" : `${diffErrors} bits erróneos`}.`
   } else if (amp > V_TH) {
     tone = "neutral"
-    note = `噪声峰值 ${fixed(amp, 1)} V，已经大到能越过单端的门限，只是这一组恰好没碰上采样时刻。换一组噪声再看。`
+    note = `Ruido de ${fixed(amp, 1)} V de pico: ya alcanza para cruzar el umbral del extremo simple, pero en esta tanda justo no coincidió con un instante de muestreo. Probá otra tanda de ruido.`
   } else {
-    note = `噪声峰值 ${fixed(amp, 1)} V，还够不着单端信号的门限（高、低电平离门限各 1.65 V），两种方式都没读错。继续加大。`
+    note = `Ruido de ${fixed(amp, 1)} V de pico: todavía no llega al umbral de la señal de un solo extremo (los niveles alto y bajo están a 1.65 V del umbral); ninguna de las dos falla. Seguí subiendo.`
   }
 
   return (
     <Lab
-      title="单端信号和差分信号"
-      hint="两种方式传同样的 16 位，线上叠加同样的噪声。加大噪声，看谁先出错。"
+      title="Señal de un solo extremo y señal diferencial"
+      hint="Las dos formas transmiten los mismos 16 bits con el mismo ruido sobre la línea. Subí el ruido y mirá cuál falla primero."
       onReset={() => {
         setAmp(2.5)
         setSeed(FIRST_SEED)
@@ -110,40 +110,40 @@ export function DifferentialLab() {
           <Plot
             height={180}
             x={{ min: 0, max: BITS.length, ticks: X_TICKS }}
-            y={{ ...Y_AXIS, label: "单端：一根信号线对地的电压 (V)" }}
-            series={[{ points: single, label: "信号 + 噪声", color: trace.voltage }]}
-            lines={[{ y: V_TH, label: "判决门限 1.65 V" }]}
+            y={{ ...Y_AXIS, label: "Un solo extremo: tensión de la línea respecto de masa (V)" }}
+            series={[{ points: single, label: "Señal + ruido", color: trace.voltage }]}
+            lines={[{ y: V_TH, label: "Umbral de decisión 1.65 V" }]}
             markers={wrong.map((k) => ({ x: k + 0.5, y: single[centre(k)][1], color: trace.power }))}
-            ariaLabel="单端信号叠加噪声后的波形"
+            ariaLabel="Forma de onda de un solo extremo con ruido"
           />
           <Plot
             height={200}
-            x={{ min: 0, max: BITS.length, label: "时间 (位)", ticks: X_TICKS }}
-            y={{ ...Y_AXIS, label: "差分：两根线各自的电压，以及它们的差 (V)" }}
+            x={{ min: 0, max: BITS.length, label: "tiempo (bits)", ticks: X_TICKS }}
+            y={{ ...Y_AXIS, label: "Diferencial: tensión de cada línea y su diferencia (V)" }}
             series={[
               { points: lineA, label: "A", color: trace.voltage, width: 1.5 },
               { points: lineB, label: "B", color: trace.second, width: 1.5 },
-              { points: diff, label: "A − B（接收端只看它）", color: trace.good, width: 2.5 },
+              { points: diff, label: "A − B (lo único que mira el receptor)", color: trace.good, width: 2.5 },
             ]}
-            ariaLabel="差分对 A、B 叠加同样噪声后的波形，以及 A 减 B"
+            ariaLabel="Formas de onda del par diferencial A, B con el mismo ruido, y A menos B"
           />
           <div className="flex flex-col gap-1">
-            <BitRow label="发送" bits={[...BITS]} />
-            <BitRow label="单端收到" bits={singleRx} />
-            <BitRow label="差分收到" bits={diffRx} />
+            <BitRow label="Enviado" bits={[...BITS]} />
+            <BitRow label="Recibido (un solo extremo)" bits={singleRx} />
+            <BitRow label="Recibido (diferencial)" bits={diffRx} />
           </div>
         </div>
       </LabStage>
       <LabControls>
-        <SliderField label="共模噪声幅度（峰值）" value={amp} onChange={setAmp} min={0} max={4} step={0.1} unit="V" color={trace.power} />
-        <ControlField label="噪声">
-          <Button onClick={() => setSeed((s) => s + 1)}>换一组噪声</Button>
+        <SliderField label="Amplitud del ruido de modo común (pico)" value={amp} onChange={setAmp} min={0} max={4} step={0.1} unit="V" color={trace.power} />
+        <ControlField label="Ruido">
+          <Button onClick={() => setSeed((s) => s + 1)}>Otra tanda de ruido</Button>
         </ControlField>
       </LabControls>
       <LabReadouts>
-        <Readout label="单端误码" value={`${singleErrors} / ${BITS.length} 位`} color={trace.power} />
-        <Readout label="差分误码" value={`${diffErrors} / ${BITS.length} 位`} color={trace.good} />
-        <Readout label="差分电压 A − B" value="±2 V" sub="不随噪声变化" />
+        <Readout label="Errores un solo extremo" value={`${singleErrors} / ${BITS.length} bits`} color={trace.power} />
+        <Readout label="Errores diferencial" value={`${diffErrors} / ${BITS.length} bits`} color={trace.good} />
+        <Readout label="Tensión diferencial A − B" value="±2 V" sub="no cambia con el ruido" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

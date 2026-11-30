@@ -1,80 +1,80 @@
 import { SpiLab } from "@/widgets/mcu/SpiLab"
 import { SpiBusFigure } from "@/widgets/mcu/SpiBusFigure"
 
-I²C 省线，但几百 kHz 的速率刷不动一块彩屏，也读不快一颗 Flash。需要速度的地方用 SPI：多花几根线，换来几十倍的速率。
+I²C ahorra cables, pero con unos cientos de kHz no alcanza para refrescar una pantalla color ni para leer rápido una Flash. Donde hace falta velocidad se usa SPI: unos cables más a cambio de decenas de veces más velocidad.
 
-## 四根线
+## Cuatro líneas
 
-| 信号 | 方向 | 作用 |
+| Señal | Sentido | Función |
 | --- | --- | --- |
-| SCK | 主机 → 从机 | 时钟，由主机产生 |
-| MOSI | 主机 → 从机 | 主机发出的数据 |
-| MISO | 从机 → 主机 | 从机发回的数据 |
-| CS | 主机 → 从机 | **片选**，拉低表示「现在和你说话」 |
+| SCK | maestro → esclavo | reloj, lo genera el maestro |
+| MOSI | maestro → esclavo | datos que envía el maestro |
+| MISO | esclavo → maestro | datos que devuelve el esclavo |
+| CS | maestro → esclavo | **chip select**: en bajo significa "te estoy hablando a vos" |
 
-发和收各有一根线，可以同时进行，这叫**全双工**。有的手册把 MOSI、MISO 写作 SDI、SDO 或 DIN、DOUT，把 CS 写作 SS、NSS，是同一回事。
+Transmitir y recibir tienen cada uno su línea, así que pueden ocurrir a la vez: es **dúplex completo**. Algunas hojas de datos llaman SDI/SDO o DIN/DOUT a MOSI/MISO, y SS o NSS a CS: es lo mismo.
 
-<Figure caption="SCK、MOSI、MISO 三根线共用，每个从机单独占一根片选">
+<Figure caption="SCK, MOSI y MISO son comunes; cada esclavo tiene su propio chip select">
 <SpiBusFigure />
 </Figure>
 
-## 本质：两个移位寄存器首尾相接
+## En el fondo: dos registros de desplazamiento en anillo
 
-「触发器与时序逻辑」一课里的移位寄存器，在这里派上了用场。主机和从机各有一个 8 位移位寄存器，MOSI 和 MISO 把它们连成一个环。每来一个时钟，两边各移出一位、移入一位；8 个时钟之后，两个字节正好互换。
+El registro de desplazamiento de la lección "Flip-flops y lógica secuencial" acá se usa de verdad. Maestro y esclavo tienen cada uno un registro de desplazamiento de 8 bits, y MOSI y MISO los unen en un anillo. En cada pulso de reloj, cada lado saca un bit y recibe otro; después de 8 pulsos, los dos bytes quedaron intercambiados.
 
 <SpiLab />
 
-所以 SPI 没有单独的「读」。主机想读一个字节，也得发一个字节出去（通常发 0x00 或 0xFF 占位），顺便把从机的数据换回来。
+Por eso en SPI no hay una "lectura" aparte. Para leer un byte, el maestro igual tiene que enviar uno (normalmente 0x00 o 0xFF de relleno), y de paso recibe el del esclavo.
 
-## 四种模式
+## Cuatro modos
 
-时钟空闲时是高还是低（**CPOL**），在每个周期的第几个沿采样（**CPHA**），组合出四种模式：
+Si el reloj en reposo está en alto o en bajo (**CPOL**) y en qué flanco del período se muestrea (**CPHA**) combinan cuatro modos:
 
-| 模式 | CPOL | CPHA | 时钟空闲 | 采样沿 |
+| Modo | CPOL | CPHA | Reloj en reposo | Flanco de muestreo |
 | --- | --- | --- | --- | --- |
-| 0 | 0 | 0 | 低 | 上升沿（第一个沿） |
-| 1 | 0 | 1 | 低 | 下降沿（第二个沿） |
-| 2 | 1 | 0 | 高 | 下降沿（第一个沿） |
-| 3 | 1 | 1 | 高 | 上升沿（第二个沿） |
+| 0 | 0 | 0 | bajo | ascendente (primer flanco) |
+| 1 | 0 | 1 | bajo | descendente (segundo flanco) |
+| 2 | 1 | 0 | alto | descendente (primer flanco) |
+| 3 | 1 | 1 | alto | ascendente (segundo flanco) |
 
-数据在一个沿上被采样，在另一个沿上换成下一位。主机和从机的模式必须一致，以器件手册的时序图为准。多数器件用模式 0 或模式 3，这两种都在上升沿采样。
+Los datos se muestrean en un flanco y cambian al bit siguiente en el otro. Maestro y esclavo tienen que usar el mismo modo; manda el diagrama de tiempos de la hoja de datos del componente. La mayoría usa el modo 0 o el 3: los dos muestrean en flanco ascendente.
 
 <Quiz
-  question="某 Flash 的手册要求：时钟空闲为低，在上升沿采样。应该用哪种模式？"
-  options={["模式 0", "模式 1", "模式 3"]}
+  question="La hoja de datos de una Flash pide reloj en reposo bajo y muestreo en flanco ascendente. ¿Qué modo hay que usar?"
+  options={["Modo 0", "Modo 1", "Modo 3"]}
   answer={0}
-  explain="空闲为低是 CPOL = 0。从低电平出发，第一个沿就是上升沿，在第一个沿采样是 CPHA = 0。所以是模式 0。"
+  explain="Reposo en bajo es CPOL = 0. Saliendo de bajo, el primer flanco es ascendente, y muestrear en el primer flanco es CPHA = 0. Modo 0."
 />
 
-## 片选、速率和局限
+## Chip select, velocidad y limitaciones
 
-- **每个从机一根片选。** 没被选中的从机把 MISO 置为高阻，让出这根线。挂 n 个从机要 3 + n 根线。
-- **快。** 信号线是推挽输出，不用等上拉电阻慢慢充电，常见速率从几 MHz 到几十 MHz。
-- **没有地址，也没有应答。** 从机不在线，主机照样把时钟发完，读回来的是全 0 或全 1。
-- **走不远。** 速率高，线一长波形就变差，一般只在同一块板上或十几厘米的排线内用。
+- **Un chip select por esclavo.** Los esclavos no seleccionados ponen su MISO en alta impedancia y liberan la línea. Con n esclavos hacen falta 3 + n líneas.
+- **Rápido.** Las líneas son push-pull: no hay que esperar a que una pull-up cargue la línea. Lo habitual va de pocos MHz a decenas de MHz.
+- **Sin dirección ni confirmación.** Si el esclavo no está, el maestro igual manda todo el reloj y lee puros 0 o puros 1.
+- **No llega lejos.** Con tanta velocidad, si el cable se alarga la forma de onda empeora; en general se usa dentro de una misma placa o con cables planos de algunos centímetros.
 
-## 三种接口放在一起
+## Las tres interfaces juntas
 
-| 对比 | UART | I²C | SPI |
+| Comparación | UART | I²C | SPI |
 | --- | --- | --- | --- |
-| 信号线 | 2 | 2 | 3 + 每个从机 1 根 |
-| 时钟 | 没有，靠约定波特率 | SCL | SCK |
-| 常见速率 | 9600–115200 bit/s | 100–400 kbit/s | 1–50 Mbit/s |
-| 能连几个 | 2 个，点对点 | 很多，按地址 | 几个，按片选 |
-| 应答 | 无 | 有 | 无 |
-| 典型器件 | GPS、蓝牙模块、调试口 | EEPROM、传感器、小 OLED 屏 | Flash（W25Q64）、SD 卡、TFT 屏 |
+| Líneas | 2 | 2 | 3 + 1 por esclavo |
+| Reloj | no tiene: velocidad acordada | SCL | SCK |
+| Velocidad habitual | 9600–115200 bit/s | 100–400 kbit/s | 1–50 Mbit/s |
+| Cuántos conecta | 2, punto a punto | muchos, por dirección | algunos, por chip select |
+| Confirmación | no | sí | no |
+| Componentes típicos | GPS, módulos Bluetooth, puerto de depuración | EEPROM, sensores, pantallas OLED chicas | Flash (W25Q64), tarjeta SD, pantallas TFT |
 
 <Quiz
-  question="主机要从 SPI 从机读 1 个字节，它需要做什么？"
-  options={["只管接收，不用发送", "发一个占位字节，同时把从机的字节换回来", "先发从机地址，等它应答"]}
+  question="El maestro quiere leer 1 byte de un esclavo SPI. ¿Qué tiene que hacer?"
+  options={["Solo recibir, sin enviar", "Enviar un byte de relleno y al mismo tiempo recibir el byte del esclavo", "Enviar primero la dirección del esclavo y esperar la confirmación"]}
   answer={1}
-  explain="SPI 的收和发共用同一组时钟：主机每发出 8 个时钟，自己移出一个字节，也移进一个字节。SPI 没有地址，也没有应答。"
+  explain="En SPI, enviar y recibir comparten el reloj: cada 8 pulsos, el maestro saca un byte y mete otro. SPI no tiene dirección ni confirmación."
 />
 
-## 小结
+## Resumen
 
-- SPI 用 SCK、MOSI、MISO 加每个从机一根片选，主机产生时钟，全双工。
-- 本质是两个移位寄存器首尾相接：8 个时钟，主从各交换一个字节。
-- CPOL 定时钟的空闲电平，CPHA 定在第几个沿采样；多数器件用模式 0 或模式 3。
-- 速率可到几十 MHz，但没有地址和应答，只适合板内的短距离连接。
-- 要速度选 SPI（Flash、SD 卡、屏幕），要省线选 I²C，点对点和调试用 UART。
+- SPI usa SCK, MOSI, MISO y un chip select por esclavo; el maestro genera el reloj y es dúplex completo.
+- En el fondo son dos registros de desplazamiento en anillo: en 8 pulsos, maestro y esclavo intercambian un byte.
+- CPOL fija el nivel de reposo del reloj y CPHA en qué flanco se muestrea; la mayoría usa el modo 0 o el 3.
+- Llega a decenas de MHz, pero sin dirección ni confirmación: solo para conexiones cortas dentro de una placa.
+- Para velocidad, SPI (Flash, SD, pantallas); para ahorrar líneas, I²C; punto a punto y depuración, UART.

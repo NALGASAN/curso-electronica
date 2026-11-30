@@ -14,15 +14,15 @@ export function UartWiringFigure() {
   const a = chipPins(MCU)
   const b = chipPins(MODULE)
   return (
-    <Schematic width={320} height={135} label="单片机的 TX 接模块的 RX，单片机的 RX 接模块的 TX，两边的 GND 相连">
+    <Schematic width={320} height={135} label="El TX del microcontrolador al RX del módulo, el RX del microcontrolador al TX del módulo, y las masas unidas">
       <Wire points={[a.TX, [150, 55], [170, 75], b.RX]} color={trace.voltage} />
       <Wire points={[a.RX, [150, 75], [170, 55], b.TX]} color={trace.second} />
       <Wire points={[a.GND, b.GND]} />
       <Label x={160} y={112} muted>
-        共地
+        Masa común
       </Label>
-      <Chip {...MCU} label="单片机" />
-      <Chip {...MODULE} label="模块" />
+      <Chip {...MCU} label="Microcontrolador" />
+      <Chip {...MODULE} label="Módulo" />
     </Schematic>
   )
 }

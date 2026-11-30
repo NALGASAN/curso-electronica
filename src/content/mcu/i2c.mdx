@@ -2,95 +2,95 @@ import { I2cFrameLab } from "@/widgets/mcu/I2cFrameLab"
 import { I2cPullupLab } from "@/widgets/mcu/I2cPullupLab"
 import { I2cBusFigure } from "@/widgets/mcu/I2cBusFigure"
 
-串口一对线只能连两个设备。板子上有五六个传感器时，引脚很快就不够用。I²C 用两根线把它们全部挂上去，靠地址区分。
+Un par de líneas de puerto serie solo une dos dispositivos. Con cinco o seis sensores en la placa, los pines se acaban rápido. I²C los cuelga a todos de dos cables y los distingue por dirección.
 
-## 两根线，一条总线
+## Dos cables, un bus
 
-**I²C** 只有两根线：**SDA** 传数据，**SCL** 传时钟。所有器件并联在这两根线上。发起通信、产生时钟的是**主机**（通常是单片机），被点名的是**从机**。
+**I²C** tiene solo dos líneas: **SDA** para datos y **SCL** para el reloj. Todos los componentes van en paralelo sobre esas dos líneas. El que inicia la comunicación y genera el reloj es el **maestro** (en general, el microcontrolador); el que es llamado es el **esclavo**.
 
-<Figure caption="所有器件并联在 SDA 和 SCL 上，整条总线共用一对上拉电阻">
+<Figure caption="Todos los componentes van en paralelo sobre SDA y SCL, con un solo par de pull-ups para todo el bus">
 <I2cBusFigure />
 </Figure>
 
-两根线都是 GPIO 一课讲过的**开漏**输出加上拉电阻：器件只会把线拉低，或者松手让电阻把它拉高。这样即使两个器件同时说话，也不会出现一个输出高、一个输出低的短路。
+Las dos líneas son salidas de **drenador abierto** con pull-up, como vimos en GPIO: un componente solo puede llevar la línea a bajo, o soltarla para que la resistencia la lleve a alto. Así, aunque dos componentes hablen a la vez, nunca hay un cortocircuito con uno sacando alto y otro bajo.
 
-## 地址
+## Direcciones
 
-每个从机有一个 **7 位地址**。主机每次通信先喊地址，只有对上号的从机回应。地址由芯片型号决定，有的芯片留了几个引脚，可以改地址的最低几位。
+Cada esclavo tiene una **dirección de 7 bits**. En cada comunicación el maestro primero dice la dirección, y solo responde el esclavo que coincide. La dirección la define el modelo del chip; algunos dejan pines para cambiar los bits más bajos.
 
-| 器件 | 用途 | 7 位地址 |
+| Componente | Uso | Dirección de 7 bits |
 | --- | --- | --- |
-| AT24C02 | EEPROM 存储 | 0x50–0x57 |
-| SSD1306 | OLED 屏 | 0x3C 或 0x3D |
-| MPU6050 | 加速度计和陀螺仪 | 0x68 或 0x69 |
-| LM75 | 温度传感器 | 0x48–0x4F |
+| AT24C02 | memoria EEPROM | 0x50–0x57 |
+| SSD1306 | pantalla OLED | 0x3C o 0x3D |
+| MPU6050 | acelerómetro y giróscopo | 0x68 o 0x69 |
+| LM75 | sensor de temperatura | 0x48–0x4F |
 
-同一条总线上不能有两个地址相同的器件，否则它们会同时应答，数据互相覆盖。这叫**地址冲突**。
+En un mismo bus no puede haber dos componentes con la misma dirección: responderían a la vez y los datos se pisarían. Es un **conflicto de direcciones**.
 
-## 一次传输
+## Una transferencia
 
 <I2cFrameLab />
 
-对着图看，一次传输由这几样东西组成：
+Mirando el gráfico, una transferencia tiene estas partes:
 
-| 要素 | 线上的样子 |
+| Parte | Cómo se ve en la línea |
 | --- | --- |
-| 起始条件 | SCL 为高时，SDA 由高变低 |
-| 数据位 | SCL 为低时改变 SDA，SCL 为高时保持不动；高位先发 |
-| 第一个字节 | 7 位地址 + 1 位读写位（0 写，1 读） |
-| 应答（ACK） | 每 8 位之后的第 9 个时钟，接收方把 SDA 拉低 |
-| 停止条件 | SCL 为高时，SDA 由低变高 |
+| Condición de inicio | con SCL en alto, SDA pasa de alto a bajo |
+| Bits de datos | SDA cambia con SCL en bajo y se mantiene con SCL en alto; primero el bit más significativo |
+| Primer byte | dirección de 7 bits + 1 bit de lectura/escritura (0 escribe, 1 lee) |
+| Confirmación (ACK) | en el 9.º pulso de reloj después de cada 8 bits, el receptor lleva SDA a bajo |
+| Condición de parada | con SCL en alto, SDA pasa de bajo a alto |
 
-SCL 为高时 SDA 不许动，只有起始和停止两处例外，所以它们不会和数据混淆。第 9 个时钟没人拉低 SDA，叫 **NACK**：主机由此知道从机不在，或者没准备好。
+Con SCL en alto, SDA no se puede mover, salvo en el inicio y la parada: por eso no se confunden con datos. Si en el 9.º pulso nadie lleva SDA a bajo, es un **NACK**: el maestro sabe que el esclavo no está o no está listo.
 
 <Quiz
-  question="I²C 的 SDA 和 SCL 为什么必须接上拉电阻？"
-  options={["器件只会把线拉低，高电平要靠电阻提供", "为了限制电流，保护引脚", "为了提高传输速率"]}
+  question="¿Por qué SDA y SCL necesitan resistencias de pull-up?"
+  options={["Los componentes solo llevan la línea a bajo; el nivel alto lo da la resistencia", "Para limitar la corriente y proteger los pines", "Para aumentar la velocidad"]}
   answer={0}
-  explain="两根线都是开漏输出。没有上拉，线上永远出不了高电平，总线无法工作。"
+  explain="Las dos líneas son de drenador abierto. Sin pull-up, la línea nunca llega a alto y el bus no funciona."
 />
 
-## 上拉电阻和速率
+## Pull-ups y velocidad
 
-常用速率有两档：**标准模式** 100 kHz，**快速模式** 400 kHz。限制速率的是上升沿：器件松手后，上拉电阻要给整条总线的电容充电。线越长、器件越多，电容越大。
+Hay dos velocidades comunes: **modo estándar** de 100 kHz y **modo rápido** de 400 kHz. Lo que limita la velocidad es el flanco de subida: cuando un componente suelta la línea, la pull-up tiene que cargar la capacidad de todo el bus. Más cable y más componentes, más capacidad.
 
 <I2cPullupLab />
 
-规范按电压从 30% 升到 70% 的时间来量上升沿：
+La norma mide el flanco de subida como el tiempo en que la tensión pasa de 30 % a 70 %:
 
 $$
 t_r \approx 0.8473 \times R \times C
 $$
 
-4.7 kΩ 配 100 pF：$t_r \approx 0.8473 \times 4700\ \Omega \times 100\ \text{pF} \approx 398\ \text{ns}$。标准模式的上限是 1000 ns，够用；快速模式的上限是 300 ns，得把电阻减到 2.2 kΩ（约 186 ns）。
+Con 4.7 kΩ y 100 pF: $t_r \approx 0.8473 \times 4700\ \Omega \times 100\ \text{pF} \approx 398\ \text{ns}$. El límite del modo estándar es 1000 ns: alcanza. El del modo rápido es 300 ns: hay que bajar la resistencia a 2.2 kΩ (unos 186 ns).
 
-| 约束 | 数值 |
+| Restricción | Valor |
 | --- | --- |
-| 常用上拉 | 4.7 kΩ；速率高或线长时减小 |
-| 上拉下限 | 3.3 V 时约 1 kΩ，再小器件就拉不动了 |
-| 总线电容上限 | 400 pF |
+| Pull-up habitual | 4.7 kΩ; menos con más velocidad o cable más largo |
+| Pull-up mínima | unos 1 kΩ con 3.3 V; más chica, los componentes ya no la pueden llevar a bajo |
+| Capacidad máxima del bus | 400 pF |
 
-## 常见的坑
+## Trampas comunes
 
-| 现象 | 原因 |
+| Síntoma | Causa |
 | --- | --- |
-| 扫描不到任何器件 | 没接上拉电阻，或 SDA、SCL 接反了 |
-| 手册写 0x90，例程里是 0x48 | 同一个地址的两种写法：0x90 是 7 位地址左移一位、带上读写位的 8 位写法 |
-| 模块一多就出错 | 每块模块各带一对上拉，并联后阻值太小 |
+| El escaneo no encuentra ningún componente | faltan las pull-ups, o SDA y SCL están invertidas |
+| La hoja de datos dice 0x90 y el ejemplo usa 0x48 | dos formas de escribir la misma dirección: 0x90 es la dirección de 7 bits corrida un lugar, con el bit de lectura/escritura (formato de 8 bits) |
+| Con varios módulos empieza a fallar | cada módulo trae sus pull-ups, y en paralelo quedan demasiado chicas |
 
-第三条值得算一下：五块模块各带 4.7 kΩ，并联后只有 $4.7\ \text{k}\Omega \div 5 = 940\ \Omega$，已经低于下限。把多余的上拉电阻拆掉几对。
+La tercera vale la pena calcularla: cinco módulos con 4.7 kΩ cada uno quedan en paralelo en $4.7\ \text{k}\Omega \div 5 = 940\ \Omega$, ya por debajo del mínimo. Sacá algunos pares de pull-ups.
 
 <Quiz
-  question="某传感器手册写 7 位地址 0x68。主机要读它，线上的第一个字节是？"
+  question="La hoja de datos de un sensor dice dirección de 7 bits 0x68. Para leerlo, ¿cuál es el primer byte en la línea?"
   options={["0x68", "0xD0", "0xD1"]}
   answer={2}
-  explain="0x68 左移一位是 0xD0，读操作的末位是 1，所以是 0xD1。写操作是 0xD0。"
+  explain="0x68 corrido un lugar a la izquierda es 0xD0, y para leer el último bit es 1: 0xD1. Para escribir sería 0xD0."
 />
 
-## 小结
+## Resumen
 
-- I²C 用 SDA、SCL 两根开漏线加上拉电阻，把一个主机和多个从机并联起来。
-- 每个从机有 7 位地址；第一个字节是地址加读写位，所以 8 位写法是 7 位地址左移一位。
-- 起始和停止是「SCL 为高时 SDA 变化」；数据位只在 SCL 为低时变化；每个字节后有一位应答。
-- 上拉常用 4.7 kΩ。上升时间约 0.8473·RC，标准模式不超过 1000 ns，快速模式不超过 300 ns；总线电容不超过 400 pF。
-- 扫不到器件先查上拉和地址；多块模块并联时留意上拉电阻被并小了。
+- I²C une un maestro y varios esclavos con dos líneas de drenador abierto, SDA y SCL, con pull-ups.
+- Cada esclavo tiene dirección de 7 bits; el primer byte es dirección más bit de lectura/escritura, así que el formato de 8 bits es la dirección corrida un lugar.
+- Inicio y parada son "SDA cambia con SCL en alto"; los datos solo cambian con SCL en bajo; cada byte tiene un bit de confirmación.
+- La pull-up habitual es 4.7 kΩ. El flanco de subida es aproximadamente 0.8473·RC: hasta 1000 ns en modo estándar y 300 ns en modo rápido; el bus, hasta 400 pF.
+- Si no encuentra componentes, revisá pull-ups y direcciones; con varios módulos, cuidá que las pull-ups no queden demasiado chicas.

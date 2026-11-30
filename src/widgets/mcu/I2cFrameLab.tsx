@@ -54,7 +54,7 @@ function buildFrame(addr: number, read: boolean, data: number, online: boolean) 
   // idle, idle, START (SDA falls while SCL is high), then SCL goes low
   const scl: Level[] = [1, 1, 1, 0]
   const sda: Level[] = [1, 1, 0, 0]
-  const spans: TimingSpan[] = [{ from: 2, to: 4, label: "起始" }]
+  const spans: TimingSpan[] = [{ from: 2, to: 4, label: "S" }]
   for (const b of bits) {
     const from = scl.length
     scl.push(0, 1, 0)
@@ -65,7 +65,7 @@ function buildFrame(addr: number, read: boolean, data: number, online: boolean) 
   const from = scl.length
   scl.push(0, 1, 1, 1, 1)
   sda.push(0, 0, 1, 1, 1)
-  spans.push({ from, to: from + 3, label: "停止" })
+  spans.push({ from, to: from + 3, label: "P" })
   return { bits, scl, sda, spans }
 }
 
@@ -107,35 +107,35 @@ export function I2cFrameLab() {
     // spans[0] is the start condition, spans[1 … bits.length] the bits, the last one the stop condition
     const idx = spans.findIndex((s) => pos >= s.from && pos < s.to)
     const bit = idx >= 1 && idx <= bits.length ? bits[idx - 1] : undefined
-    if (idx < 0) note = "总线空闲：SCL 和 SDA 都被上拉电阻拉在高电平。"
-    else if (idx === 0) note = "起始条件：SCL 还是高电平，SDA 先被拉低。所有从机开始听地址。"
-    else if (!bit) note = "停止条件：SCL 先回到高电平，SDA 再升高。总线空出来了。"
-    else if (bit.name === "ACK") note = "应答位：从机把 SDA 拉低，表示「收到」。"
-    else if (bit.name === "NACK") note = online ? "主机不拉低 SDA（NACK）：这是它要读的最后一个字节。" : "应答位：没人拉低 SDA，它停在高电平（NACK）。"
-    else if (bit.name === "R" || bit.name === "W") note = `读写位 = ${bit.level}：主机要${bit.level ? "读" : "写"}。`
-    else if (bit.name.startsWith("A")) note = `地址位 ${bit.name} = ${bit.level}，高位先发。`
-    else note = `数据位 ${bit.name} = ${bit.level}，由${bit.bySlave ? "从机" : "主机"}送出。`
+    if (idx < 0) note = "Bus en reposo: SCL y SDA están en alto por las pull-ups."
+    else if (idx === 0) note = "Condición de inicio: con SCL todavía en alto, SDA baja primero. Todos los esclavos empiezan a escuchar la dirección."
+    else if (!bit) note = "Condición de parada: SCL vuelve primero a alto y después sube SDA. El bus queda libre."
+    else if (bit.name === "ACK") note = "Bit de confirmación: el esclavo lleva SDA a bajo para decir “recibido”."
+    else if (bit.name === "NACK") note = online ? "El maestro no lleva SDA a bajo (NACK): es el último byte que quiere leer." : "Bit de confirmación: nadie lleva SDA a bajo y queda en alto (NACK)."
+    else if (bit.name === "R" || bit.name === "W") note = `Bit de lectura/escritura = ${bit.level}: el maestro quiere ${bit.level ? "leer" : "escribir"}.`
+    else if (bit.name.startsWith("A")) note = `Bit de dirección ${bit.name} = ${bit.level}; primero el más significativo.`
+    else note = `Bit de datos ${bit.name} = ${bit.level}, lo envía el ${bit.bySlave ? "esclavo" : "maestro"}.`
   } else if (!online) {
     tone = "bad"
-    note = `地址 ${hex(addr)} 上没有从机：第 9 个时钟时没人拉低 SDA，上拉电阻让它留在高电平，这就是 NACK。主机发现后直接发停止条件，数据没有发出去。`
+    note = `No hay esclavo en la dirección ${hex(addr)}: en el 9.º pulso nadie lleva SDA a bajo y la pull-up la deja en alto: eso es NACK. El maestro lo detecta y manda directamente la parada; los datos no se envían.`
   } else if (read) {
-    note = `读：地址后面的读写位是 1。从机应答后接管 SDA，送出 ${hex(data)}（带底色的位都由从机驱动）。主机收完最后一个字节回 NACK，意思是「不用再发了」。`
+    note = `Lectura: el bit de lectura/escritura después de la dirección es 1. El esclavo confirma y toma SDA para enviar ${hex(data)} (los bits sombreados los maneja el esclavo). Al recibir el último byte, el maestro responde NACK: “no hace falta más”.`
   } else {
-    note = `写：主机发出地址 ${hex(addr)} 和读写位 0，从机拉低 SDA 应答；主机再发数据 ${hex(data)}，从机再应答一次，最后是停止条件。`
+    note = `Escritura: el maestro envía la dirección ${hex(addr)} con el bit de lectura/escritura en 0, y el esclavo confirma llevando SDA a bajo; después el maestro envía el dato ${hex(data)}, el esclavo vuelve a confirmar, y al final viene la parada.`
   }
   if (pos == null) {
-    const fixes = [addrParsed == null && `地址不是 00–7F 的十六进制数，按 ${hex(DEFAULT_ADDR)} 处理。`, dataParsed == null && `数据不是 00–FF 的十六进制数，按 ${hex(DEFAULT_DATA)} 处理。`].filter(Boolean)
+    const fixes = [addrParsed == null && `La dirección no es un hexadecimal entre 00 y 7F; se usa ${hex(DEFAULT_ADDR)}.`, dataParsed == null && `El dato no es un hexadecimal entre 00 y FF; se usa ${hex(DEFAULT_DATA)}.`].filter(Boolean)
     if (fixes.length) note = `${fixes.join("")}${note}`
     else if (reserved && online) {
       tone = "warn"
-      note = `${hex(addr)} 落在保留地址里（0x00–0x07 和 0x78–0x7F），普通器件不会用它。${note}`
+      note = `${hex(addr)} está en las direcciones reservadas (0x00–0x07 y 0x78–0x7F): los componentes comunes no las usan. ${note}`
     }
   }
 
   return (
     <Lab
-      title="一次 I²C 传输"
-      hint="改地址、读写方向和数据，看两根线上的波形。再把从机拿掉试试。"
+      title="Una transferencia I²C"
+      hint="Cambiá la dirección, el sentido y los datos, y mirá la forma de onda en las dos líneas. Después probá sacar el esclavo."
       onReset={() => {
         setAddrText("48")
         setDataText("5A")
@@ -153,38 +153,38 @@ export function I2cFrameLab() {
           spans={spans}
           cursor={pos ?? undefined}
           minSlot={9}
-          ariaLabel={`I²C 时序图：向地址 ${hex(addr)} ${read ? "读" : "写"}一个字节`}
+          ariaLabel={`Diagrama de tiempos I²C: ${read ? "lectura" : "escritura"} de un byte en la dirección ${hex(addr)}`}
         />
-        <p className="mt-2 text-caption text-muted-foreground">带底色的位由从机驱动 SDA。SDA 只在 SCL 为低时变化；只有起始和停止例外。</p>
+        <p className="mt-2 text-caption text-muted-foreground">Los bits sombreados los maneja el esclavo en SDA. SDA solo cambia con SCL en bajo, salvo en el inicio y la parada.</p>
       </LabStage>
       <LabControls>
-        <ControlField label="从机地址（7 位，十六进制）">
+        <ControlField label="Dirección del esclavo (7 bits, hexadecimal)">
           <span className="tabular text-small text-muted-foreground">0x</span>
-          <Input aria-label="从机地址，十六进制" className="w-16" value={addrText} maxLength={4} onChange={(e) => setAddrText(e.target.value)} />
-          <Button onClick={() => setPos(0)}>发送一帧</Button>
+          <Input aria-label="Dirección del esclavo, hexadecimal" className="w-16" value={addrText} maxLength={4} onChange={(e) => setAddrText(e.target.value)} />
+          <Button onClick={() => setPos(0)}>Enviar una trama</Button>
         </ControlField>
-        <ControlField label="数据字节（十六进制）">
+        <ControlField label="Byte de datos (hexadecimal)">
           <span className="tabular text-small text-muted-foreground">0x</span>
-          <Input aria-label="数据字节，十六进制" className="w-16" value={dataText} maxLength={4} onChange={(e) => setDataText(e.target.value)} />
+          <Input aria-label="Byte de datos, hexadecimal" className="w-16" value={dataText} maxLength={4} onChange={(e) => setDataText(e.target.value)} />
         </ControlField>
-        <ControlField label="方向">
+        <ControlField label="Sentido">
           <Segmented
-            aria-label="方向"
+            aria-label="Sentido"
             value={dir}
             onValueChange={setDir}
             options={[
-              { value: "w", label: "主机写" },
-              { value: "r", label: "主机读" },
+              { value: "w", label: "Maestro escribe" },
+              { value: "r", label: "Maestro lee" },
             ]}
           />
         </ControlField>
-        <SwitchField label="从机在线" checked={online} onChange={setOnline} hint="关掉：这个地址上没有器件" />
+        <SwitchField label="Esclavo presente" checked={online} onChange={setOnline} hint="desactivado: no hay componente en esta dirección" />
       </LabControls>
       <LabReadouts>
-        <Readout label="7 位地址" value={hex(addr)} sub={`二进制 ${bin(addr, 7)}`} />
-        <Readout label="线上的第一个字节" value={hex(firstByte)} sub="地址左移一位，末位是读写位" />
-        <Readout label="数据" value={online ? hex(data) : "没发出"} sub={online ? (read ? "从机 → 主机" : "主机 → 从机") : "地址没人应答"} color={trace.second} />
-        <Readout label="SCL 脉冲" value={`${bits.length} 个`} sub={`100 kHz 时约 ${formatSI(bits.length / 100e3, "s")}`} />
+        <Readout label="Dirección de 7 bits" value={hex(addr)} sub={`binario ${bin(addr, 7)}`} />
+        <Readout label="Primer byte en la línea" value={hex(firstByte)} sub="dirección corrida un lugar; el último bit es lectura/escritura" />
+        <Readout label="Datos" value={online ? hex(data) : "no se envió"} sub={online ? (read ? "esclavo → maestro" : "maestro → esclavo") : "nadie respondió a la dirección"} color={trace.second} />
+        <Readout label="Pulsos de SCL" value={`${bits.length}`} sub={`a 100 kHz, unos ${formatSI(bits.length / 100e3, "s")}`} />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

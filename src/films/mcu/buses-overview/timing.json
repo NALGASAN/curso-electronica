@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "板上的接口走不远。线一长，干扰就多，要换一种办法。",
+   "text": "Las interfaces de la placa no llegan lejos. Con un cable largo hay más interferencia, y hace falta otra solución.",
    "start": 0.9,
    "end": 6.46
   },
   {
    "id": "single",
-   "text": "普通信号只用一根线，干扰叠上去，接收端就分不清了。",
+   "text": "Una señal común usa un solo cable; la interferencia se le suma y el receptor ya no distingue.",
    "start": 7.16,
    "end": 11.64
   },
   {
    "id": "diff",
-   "text": "差分用两根线，传一对相反的电压，接收端只看两者的差。",
+   "text": "La señal diferencial usa dos cables con tensiones opuestas, y el receptor solo mira la diferencia.",
    "start": 12.34,
    "end": 17.6
   },
   {
    "id": "cancel",
-   "text": "绞在一起的两根线，受到同样的干扰，相减就抵消了。",
+   "text": "Dos cables trenzados reciben la misma interferencia, y al restar se cancela.",
    "start": 18.3,
    "end": 22.88
   },
   {
    "id": "term",
-   "text": "线很长，信号会在尽头反射，所以两端各并一只一百二十欧电阻。",
+   "text": "En un cable largo la señal rebota al final, por eso va una resistencia de 120 Ω en cada extremo.",
    "start": 23.68,
    "end": 29.4
   },
   {
    "id": "rs485",
-   "text": "R S 四八五，是差分版的串口，一条线上能挂几十个节点。",
+   "text": "RS-485 es un puerto serie diferencial: en un mismo bus se conectan decenas de nodos.",
    "start": 30.2,
    "end": 35.71
   },
   {
    "id": "can",
-   "text": "CAN 总线用在汽车里，多个节点抢着说话，靠仲裁决定谁先。",
+   "text": "El bus CAN se usa en los autos: varios nodos quieren hablar y el arbitraje decide quién va primero.",
    "start": 36.51,
    "end": 43.35
   },
   {
    "id": "usb",
-   "text": "U S B 也是一对差分线，电脑是主机，设备只在被问到时回答。",
+   "text": "USB también es un par diferencial: la computadora es el host y el dispositivo solo responde cuando le preguntan.",
    "start": 44.15,
    "end": 49.93
   },
   {
    "id": "choose",
-   "text": "怎么选：板内的短距离，用前面三种；长距离，选差分总线。",
+   "text": "Cómo elegir: para distancias cortas dentro de la placa, las tres anteriores; para distancias largas, buses diferenciales.",
    "start": 50.73,
    "end": 57.25
   },
   {
    "id": "outro",
-   "text": "下面，拖动干扰的大小，看差分怎样把噪声抵消。",
+   "text": "Abajo, mové el tamaño de la interferencia y mirá cómo la señal diferencial cancela el ruido.",
    "start": 57.95,
    "end": 62.42
   }
@@ -98,58 +98,53 @@
  "captions": [
   {
    "start": 0.9,
-   "end": 2.06,
-   "text": "板上的接口走不远。"
-  },
-  {
-   "start": 3.12,
    "end": 6.46,
-   "text": "线一长，干扰就多，要换一种办法。"
+   "text": "Las interfaces de la placa no llegan lejos. Con un cable largo hay más interferencia, y hace falta otra solución."
   },
   {
    "start": 7.16,
    "end": 11.64,
-   "text": "普通信号只用一根线，干扰叠上去，接收端就分不清了。"
+   "text": "Una señal común usa un solo cable; la interferencia se le suma y el receptor ya no distingue."
   },
   {
    "start": 12.34,
    "end": 17.6,
-   "text": "差分用两根线，传一对相反的电压，接收端只看两者的差。"
+   "text": "La señal diferencial usa dos cables con tensiones opuestas, y el receptor solo mira la diferencia."
   },
   {
    "start": 18.3,
    "end": 22.88,
-   "text": "绞在一起的两根线，受到同样的干扰，相减就抵消了。"
+   "text": "Dos cables trenzados reciben la misma interferencia, y al restar se cancela."
   },
   {
    "start": 23.68,
    "end": 29.4,
-   "text": "线很长，信号会在尽头反射，所以两端各并一只 120 Ω 电阻。"
+   "text": "En un cable largo la señal rebota al final, por eso va una resistencia de 120 Ω en cada extremo."
   },
   {
    "start": 30.2,
    "end": 35.71,
-   "text": "RS-485，是差分版的串口，一条线上能挂几十个节点。"
+   "text": "RS-485 es un puerto serie diferencial: en un mismo bus se conectan decenas de nodos."
   },
   {
    "start": 36.51,
    "end": 43.35,
-   "text": "CAN 总线用在汽车里，多个节点抢着说话，靠仲裁决定谁先。"
+   "text": "El bus CAN se usa en los autos: varios nodos quieren hablar y el arbitraje decide quién va primero."
   },
   {
    "start": 44.15,
    "end": 49.93,
-   "text": "USB 也是一对差分线，电脑是主机，设备只在被问到时回答。"
+   "text": "USB también es un par diferencial: la computadora es el host y el dispositivo solo responde cuando le preguntan."
   },
   {
    "start": 50.73,
    "end": 57.25,
-   "text": "怎么选：板内的短距离，用前面三种；长距离，选差分总线。"
+   "text": "Cómo elegir: para distancias cortas dentro de la placa, las tres anteriores; para distancias largas, buses diferenciales."
   },
   {
    "start": 57.95,
    "end": 62.42,
-   "text": "下面，拖动干扰的大小，看差分怎样把噪声抵消。"
+   "text": "Abajo, mové el tamaño de la interferencia y mirá cómo la señal diferencial cancela el ruido."
   }
  ]
 }

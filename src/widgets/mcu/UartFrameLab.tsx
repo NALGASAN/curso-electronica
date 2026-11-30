@@ -33,7 +33,7 @@ const DEFAULT_CHAR = "A"
 
 /** "A" → 'A', a space is named so it can be seen. */
 function charName(code: number): string {
-  return code === 0x20 ? "空格" : `'${String.fromCharCode(code)}'`
+  return code === 0x20 ? "espacio" : `'${String.fromCharCode(code)}'`
 }
 
 /**
@@ -59,10 +59,10 @@ export function UartFrameLab() {
   const data = Array.from({ length: 8 }, (_, k) => ((byte >> k) & 1) as 0 | 1)
   const ones = data.reduce<number>((a, b) => a + b, 0)
   const frame: { name: string; level: 0 | 1 }[] = [
-    { name: "起始", level: 0 },
+    { name: "Inicio", level: 0 },
     ...data.map((level, k) => ({ name: `D${k}`, level })),
-    ...(parity === "none" ? [] : [{ name: "校验", level: ((parity === "even" ? ones : ones + 1) % 2) as 0 | 1 }]),
-    { name: "停止", level: 1 },
+    ...(parity === "none" ? [] : [{ name: "Paridad", level: ((parity === "even" ? ones : ones + 1) % 2) as 0 | 1 }]),
+    { name: "Parada", level: 1 },
   ]
   const n = IDLE + frame.length + IDLE
 
@@ -82,9 +82,9 @@ export function UartFrameLab() {
   const tx: Level[] = [1, 1, ...frame.map((b) => b.level), 1, 1]
   const rx: Level[] = [1, 1, ...samples.map((s) => s.level), 1, 1]
   const spans: TimingSpan[] = [
-    { from: 0, to: IDLE, label: "空闲" },
+    { from: 0, to: IDLE, label: "Reposo" },
     ...frame.map((b, k) => ({ from: IDLE + k, to: IDLE + k + 1, label: b.name, highlight: !samples[k].ok })),
-    { from: n - IDLE, to: n, label: "空闲" },
+    { from: n - IDLE, to: n, label: "Reposo" },
   ]
   const marks: TimingMark[] = samples.map((s) => ({ at: Math.min(n, IDLE + s.at), color: s.ok ? trace.good : trace.power }))
 
@@ -104,23 +104,23 @@ export function UartFrameLab() {
   let tone: "neutral" | "good" | "bad" = "neutral"
   let note: string
   if (pos != null) {
-    note = sending ? `正在发送「${sending.name}」：TX 线是${sending.level ? "高" : "低"}电平，保持 ${formatSI(bitTime, "s")}。` : "线路空闲：TX 保持高电平。"
+    note = sending ? `Enviando “${sending.name}”: la línea TX está en nivel ${sending.level ? "alto" : "bajo"} durante ${formatSI(bitTime, "s")}.` : "Línea en reposo: TX queda en alto."
   } else if (firstBad >= 0) {
     tone = "bad"
-    note = `偏差 ${sig(Math.abs(drift))}%：误差一位位累积，从「${frame[firstBad].name}」起，采样点滑进了相邻的位。接收端读到 ${hex(rxByte)}${rxByte === byte ? "（这个字符碰巧没读错，换一个就会错）" : `，而不是 ${hex(byte)}`}${framingError ? "，停止位还读成了 0，报帧错误" : ""}。`
+    note = `Error de ${sig(Math.abs(drift))} %: el error se acumula bit a bit y, desde “${frame[firstBad].name}”, el punto de muestreo cae en el bit vecino. El receptor lee ${hex(rxByte)}${rxByte === byte ? " (este carácter justo se leyó bien; con otro, fallaría)" : ` en lugar de ${hex(byte)}`}${framingError ? ", y el bit de parada se leyó como 0: error de trama" : ""}.`
   } else if (drift === 0) {
     tone = "good"
-    note = "两边波特率完全一致：每个采样点（竖虚线）都落在一位的正中间。"
+    note = "Los dos lados tienen exactamente la misma velocidad: cada punto de muestreo (línea punteada vertical) cae en el medio de un bit."
   } else {
     tone = "good"
-    note = `接收端${drift > 0 ? "快" : "慢"} ${sig(Math.abs(drift))}%：采样点一位比一位${drift > 0 ? "提前" : "滞后"}，到停止位累计偏了 ${fixed(lastShift, 2)} 位，还在位内，读到的仍是 ${hex(byte)}。`
+    note = `El receptor va ${sig(Math.abs(drift))} % más ${drift > 0 ? "rápido" : "lento"}: cada punto de muestreo se ${drift > 0 ? "adelanta" : "atrasa"} un poco más que el anterior, y en el bit de parada acumula ${fixed(lastShift, 2)} bits de corrimiento; todavía cae dentro del bit y lee ${hex(byte)}.`
   }
-  if (!valid && pos == null) note = `输入框里不是可打印的 ASCII 字符，按 ${DEFAULT_CHAR} 发送。${note}`
+  if (!valid && pos == null) note = `Lo que hay en el campo no es un carácter ASCII imprimible; se envía ${DEFAULT_CHAR}. ${note}`
 
   return (
     <Lab
-      title="一帧串口数据"
-      hint="上面一行是 TX 线上的波形，下面一行是接收端读到的每一位。拖动波特率偏差，看采样点（竖虚线）怎么跑偏。"
+      title="Una trama serie"
+      hint="Arriba, la forma de onda en la línea TX; abajo, cada bit que lee el receptor. Mové el error de baudios y mirá cómo se corren los puntos de muestreo (líneas punteadas)."
       onReset={() => {
         setText(DEFAULT_CHAR)
         setBaud("9600")
@@ -133,24 +133,24 @@ export function UartFrameLab() {
         <Timing
           signals={[
             { label: "TX", values: tx },
-            { label: "读到", values: rx, color: trace.second },
+            { label: "Leído", values: rx, color: trace.second },
           ]}
           spans={spans}
           marks={marks}
           cursor={pos ?? undefined}
           minSlot={28}
-          ariaLabel={`串口帧时序图：字符 ${charName(byte)}，TX 线和接收端读到的位`}
+          ariaLabel={`Diagrama de tiempos serie: carácter ${charName(byte)}, línea TX y bits que lee el receptor`}
         />
-        <p className="mt-2 text-caption text-muted-foreground">竖虚线是接收端的采样时刻。带底色的位，采样点已经落到别的位上。</p>
+        <p className="mt-2 text-caption text-muted-foreground">Las líneas punteadas verticales son los instantes de muestreo del receptor. En los bits sombreados, el punto de muestreo ya cayó en otro bit.</p>
       </LabStage>
       <LabControls>
-        <ControlField label="要发送的字符">
-          <Input aria-label="要发送的字符" className="w-16 text-center" value={text} onChange={(e) => setText(e.target.value.slice(-1))} />
-          <Button onClick={() => setPos(0)}>发送一帧</Button>
+        <ControlField label="Carácter a enviar">
+          <Input aria-label="Carácter a enviar" className="w-16 text-center" value={text} onChange={(e) => setText(e.target.value.slice(-1))} />
+          <Button onClick={() => setPos(0)}>Enviar una trama</Button>
         </ControlField>
-        <ControlField label="波特率">
+        <ControlField label="Baudios">
           <Segmented
-            aria-label="波特率"
+            aria-label="Baudios"
             value={baud}
             onValueChange={setBaud}
             options={[
@@ -159,30 +159,30 @@ export function UartFrameLab() {
             ]}
           />
         </ControlField>
-        <ControlField label="校验位">
+        <ControlField label="Bit de paridad">
           <Segmented
-            aria-label="校验位"
+            aria-label="Bit de paridad"
             value={parity}
             onValueChange={setParity}
             options={[
-              { value: "none", label: "无" },
-              { value: "even", label: "偶校验" },
-              { value: "odd", label: "奇校验" },
+              { value: "none", label: "Ninguna" },
+              { value: "even", label: "Par" },
+              { value: "odd", label: "Impar" },
             ]}
           />
         </ControlField>
-        <SliderField label="接收端波特率偏差" value={drift} onChange={setDrift} min={-10} max={10} step={0.5} format={(v) => `${v > 0 ? "+" : ""}${sig(v)}%`} />
+        <SliderField label="Error de baudios del receptor" value={drift} onChange={setDrift} min={-10} max={10} step={0.5} format={(v) => `${v > 0 ? "+" : ""}${sig(v)}%`} />
       </LabControls>
       <LabReadouts>
-        <Readout label="发送" value={`${charName(byte)} = ${hex(byte)}`} sub={`二进制 ${bin(byte)}，低位先发`} />
-        <Readout label="每位时长" value={formatSI(bitTime, "s")} sub={`一帧 ${frame.length} 位，${formatSI(frame.length * bitTime, "s")}`} />
+        <Readout label="Enviado" value={`${charName(byte)} = ${hex(byte)}`} sub={`binario ${bin(byte)}, primero el bit menos significativo`} />
+        <Readout label="Duración de un bit" value={formatSI(bitTime, "s")} sub={`${frame.length} bits por trama, ${formatSI(frame.length * bitTime, "s")}`} />
         <Readout
-          label="接收端读到"
+          label="El receptor lee"
           value={`${hex(rxByte)}${rxByte >= 0x20 && rxByte <= 0x7e ? ` ${charName(rxByte)}` : ""}`}
-          sub={framingError ? "帧错误：停止位不是 1" : rxByte === byte ? "和发送的一致" : "读错了"}
+          sub={framingError ? "Error de trama: el bit de parada no es 1" : rxByte === byte ? "coincide con lo enviado" : "lectura errónea"}
           color={trace.second}
         />
-        <Readout label="停止位处的偏移" value={`${fixed(lastShift, 2)} 位`} sub="超过 0.5 位就采错" />
+        <Readout label="Corrimiento en el bit de parada" value={`${fixed(lastShift, 2)} bits`} sub="más de 0.5 bit, lectura errónea" />
       </LabReadouts>
       <LabNote tone={tone}>{note}</LabNote>
     </Lab>

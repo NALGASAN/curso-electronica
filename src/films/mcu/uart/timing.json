@@ -3,55 +3,55 @@
  "lines": [
   {
    "id": "intro",
-   "text": "串口，是最简单的通信方式：两根线，一位一位地发。",
+   "text": "El puerto serie es la comunicación más simple: dos cables, un bit por vez.",
    "start": 0.9,
    "end": 6.33
   },
   {
    "id": "wire",
-   "text": "我的发送线，接你的接收线；两边的地，也要连在一起。",
+   "text": "Mi línea de transmisión va a tu línea de recepción, y las dos masas también se unen.",
    "start": 7.03,
    "end": 12.12
   },
   {
    "id": "async",
-   "text": "没有时钟线，双方只靠事先约好的速度，各自计时。",
+   "text": "No hay línea de reloj: cada lado mide el tiempo con una velocidad acordada de antemano.",
    "start": 12.82,
    "end": 17.34
   },
   {
    "id": "idle",
-   "text": "线路空闲时是高电平。发一个字节，先拉低一位，叫起始位。",
+   "text": "En reposo la línea está en alto. Para enviar un byte, primero un bit en bajo: el bit de inicio.",
    "start": 18.14,
    "end": 24.61
   },
   {
    "id": "data",
-   "text": "接着是八个数据位，低位先发；最后拉高，是停止位。",
+   "text": "Después vienen ocho bits de datos, primero el más bajo; al final se pone en alto: el bit de parada.",
    "start": 25.31,
    "end": 30.41
   },
   {
    "id": "baud",
-   "text": "每秒发多少位，叫波特率。九千六百波特，每一位约一百零四微秒。",
+   "text": "Los bits por segundo son los baudios. A 9600 baudios, cada bit dura unos 104 μs.",
    "start": 31.21,
    "end": 37.89
   },
   {
    "id": "sample",
-   "text": "接收端从起始位的边沿开始，在每一位的正中间采样。",
+   "text": "El receptor arranca en el flanco del bit de inicio y muestrea en el medio de cada bit.",
    "start": 38.69,
    "end": 43.56
   },
   {
    "id": "mismatch",
-   "text": "两边速度对不上，采样越偏越远，收到的就是乱码。",
+   "text": "Si las velocidades no coinciden, el muestreo se corre cada vez más y llegan caracteres raros.",
    "start": 44.36,
    "end": 49.12
   },
   {
    "id": "outro",
-   "text": "下面的实验里，改一改字符和波特率，看一帧怎么变。",
+   "text": "En el simulador de abajo, cambiá el carácter y los baudios y mirá cómo cambia la trama.",
    "start": 49.92,
    "end": 54.31
   }
@@ -91,57 +91,47 @@
   {
    "start": 0.9,
    "end": 6.33,
-   "text": "串口，是最简单的通信方式：两根线，一位一位地发。"
+   "text": "El puerto serie es la comunicación más simple: dos cables, un bit por vez."
   },
   {
    "start": 7.03,
    "end": 12.12,
-   "text": "我的发送线，接你的接收线；两边的地，也要连在一起。"
+   "text": "Mi línea de transmisión va a tu línea de recepción, y las dos masas también se unen."
   },
   {
    "start": 12.82,
    "end": 17.34,
-   "text": "没有时钟线，双方只靠事先约好的速度，各自计时。"
+   "text": "No hay línea de reloj: cada lado mide el tiempo con una velocidad acordada de antemano."
   },
   {
    "start": 18.14,
-   "end": 19.77,
-   "text": "线路空闲时是高电平。"
-  },
-  {
-   "start": 20.86,
    "end": 24.61,
-   "text": "发一个字节，先拉低一位，叫起始位。"
+   "text": "En reposo la línea está en alto. Para enviar un byte, primero un bit en bajo: el bit de inicio."
   },
   {
    "start": 25.31,
    "end": 30.41,
-   "text": "接着是 8 个数据位，低位先发；最后拉高，是停止位。"
+   "text": "Después vienen ocho bits de datos, primero el más bajo; al final se pone en alto: el bit de parada."
   },
   {
    "start": 31.21,
-   "end": 33.76,
-   "text": "每秒发多少位，叫波特率。"
-  },
-  {
-   "start": 34.64,
    "end": 37.89,
-   "text": "9600 波特，每一位约 104 μs。"
+   "text": "Los bits por segundo son los baudios. A 9600 baudios, cada bit dura unos 104 μs."
   },
   {
    "start": 38.69,
    "end": 43.56,
-   "text": "接收端从起始位的边沿开始，在每一位的正中间采样。"
+   "text": "El receptor arranca en el flanco del bit de inicio y muestrea en el medio de cada bit."
   },
   {
    "start": 44.36,
    "end": 49.12,
-   "text": "两边速度对不上，采样越偏越远，收到的就是乱码。"
+   "text": "Si las velocidades no coinciden, el muestreo se corre cada vez más y llegan caracteres raros."
   },
   {
    "start": 49.92,
    "end": 54.31,
-   "text": "下面的实验里，改一改字符和波特率，看一帧怎么变。"
+   "text": "En el simulador de abajo, cambiá el carácter y los baudios y mirá cómo cambia la trama."
   }
  ]
 }

@@ -2,109 +2,109 @@ import { PullResistorLab } from "@/widgets/mcu/PullResistorLab"
 import { DebounceLab } from "@/widgets/mcu/DebounceLab"
 import { OutputStageLab } from "@/widgets/mcu/OutputStageLab"
 
-上一章的逻辑门、触发器、ADC 和 PWM，在产品里很少单独搭，它们都被做进了一颗芯片：单片机。这一课先认识它，再把它和外界打交道的引脚讲清楚。
+Las compuertas, flip-flops, ADC y PWM del capítulo anterior casi nunca se arman sueltos en un producto: vienen todos dentro de un chip, el microcontrolador. En esta lección lo vamos a conocer, y a entender los pines con los que se comunica con el mundo.
 
-## 单片机是什么
+## Qué es un microcontrolador
 
-**单片机**（MCU）是做在一颗芯片里的小电脑：CPU、存程序的 Flash、存变量的 RAM，加上定时器、ADC、串口这些**外设**，全在里面。接上电源、写进程序，它就能读按键、点灯、采集传感器。
+Un **microcontrolador** (MCU) es una computadora chica en un solo chip: CPU, Flash para el programa, RAM para las variables, más **periféricos** como temporizadores, ADC y puertos serie, todo adentro. Con alimentación y un programa cargado, ya puede leer pulsadores, prender LED y leer sensores.
 
-| 常见平台 | 供电 | 一句话 |
+| Plataforma común | Alimentación | En una frase |
 | --- | --- | --- |
-| Arduino Uno（ATmega328P） | 5 V | 8 位，资料最多，入门最容易 |
-| STM32 | 3.3 V | 32 位 ARM 内核，产品里最常见 |
-| ESP32 | 3.3 V | 自带 Wi-Fi 和蓝牙，适合联网设备 |
+| Arduino Uno (ATmega328P) | 5 V | 8 bits, la que más material tiene, la más fácil para empezar |
+| STM32 | 3.3 V | núcleo ARM de 32 bits, la más común en productos |
+| ESP32 | 3.3 V | trae Wi-Fi y Bluetooth, ideal para equipos conectados |
 
-## GPIO：输入和输出
+## GPIO: entradas y salidas
 
-单片机的大部分引脚是 **GPIO**（通用输入输出），由程序决定每个引脚当输入还是输出。
+La mayoría de los pines de un microcontrolador son **GPIO** (entrada/salida de uso general): el programa decide si cada pin es entrada o salida.
 
-- **输出**：程序写 1，引脚输出高电平（约等于供电电压）；写 0，输出 0 V。
-- **输入**：引脚不驱动任何东西，只「看」外面的电压是高还是低。这时它呈**高阻**：阻抗极大，几乎不取电流。
+- **Salida**: si el programa escribe 1, el pin saca nivel alto (más o menos la tensión de alimentación); si escribe 0, saca 0 V.
+- **Entrada**: el pin no maneja nada, solo "mira" si la tensión de afuera es alta o baja. En ese modo está en **alta impedancia**: impedancia enorme, casi sin tomar corriente.
 
-## 输入引脚不能悬空
+## Una entrada no puede quedar al aire
 
-高阻的引脚如果什么都不接，电压没人决定，读数会乱跳。所以按键旁边总有一只电阻：**上拉电阻**把引脚默认拉到高电平，按键按下时再把它接到地；**下拉电阻**反过来。
+Si un pin en alta impedancia no tiene nada conectado, nadie fija su tensión y la lectura salta. Por eso al lado de un pulsador siempre hay una resistencia: la **resistencia de pull-up** lleva el pin a nivel alto por defecto, y el pulsador, al apretarlo, lo conecta a masa; la **pull-down** hace lo contrario.
 
 <PullResistorLab />
 
-阻值看两头：
+Para el valor hay que mirar los dos extremos:
 
-| 阻值 | 后果 |
+| Valor | Consecuencia |
 | --- | --- |
-| 太小（几百 Ω） | 按住时电流大，费电 |
-| 4.7 kΩ–10 kΩ | 常用取值 |
-| 太大（几百 kΩ 以上） | 一点干扰就能把电平带偏 |
+| Muy chico (cientos de Ω) | al apretar circula mucha corriente: consume de más |
+| 4.7 kΩ–10 kΩ | valores habituales |
+| Muy grande (cientos de kΩ o más) | cualquier interferencia mueve el nivel |
 
-按住时流过电阻的电流，用欧姆定律算：
+La corriente por la resistencia con el pulsador apretado sale de la ley de Ohm:
 
 $$
 I = \frac{V_{DD}}{R} = \frac{3.3\ \text{V}}{10\ \text{k}\Omega} = 0.33\ \text{mA}
 $$
 
-<Tip title="内部上拉">
-大多数引脚里都有一只可以用程序打开的上拉电阻，通常是几十 kΩ。接按键够用，能省掉外面那只。
+<Tip title="Pull-up interno">
+La mayoría de los pines trae adentro una pull-up que se activa por programa, en general de algunas decenas de kΩ. Para un pulsador alcanza, y te ahorrás la resistencia externa.
 </Tip>
 
 <Quiz
-  question="按键一端接地，另一端接 GPIO，并打开了内部上拉。松开按键时，程序读到什么？"
-  options={["0", "1", "不确定，会乱跳"]}
+  question="Un pulsador tiene un extremo a masa y el otro a un GPIO con el pull-up interno activado. Con el pulsador suelto, ¿qué lee el programa?"
+  options={["0", "1", "Indefinido, salta"]}
   answer={1}
-  explain="上拉电阻把引脚拉到高电平，读到 1；按下时引脚被接到地，读到 0。这种接法是「按下为 0」。"
+  explain="El pull-up lleva el pin a nivel alto y se lee 1; al apretar, el pin queda a masa y se lee 0. Esta conexión es “apretado = 0”."
 />
 
-## 按键会抖
+## Los pulsadores rebotan
 
-机械触点闭合时会弹跳几下，几毫秒内通断好几次。单片机快得足以把每一次都数进去。
+Al cerrarse, un contacto mecánico rebota varias veces y abre y cierra muchas veces en pocos milisegundos. El microcontrolador es lo bastante rápido para contar cada una.
 
 <DebounceLab />
 
-**消抖**最常用的做法在软件里：发现电平变了，等它稳定 10–20 ms 再认。也可以在按键两端并一只 100 nF 的电容，用 RC 把毛刺滤掉。
+El **antirrebote** más común se hace por software: cuando cambia el nivel, se espera que se estabilice 10–20 ms antes de darlo por válido. También se puede poner un capacitor de 100 nF en paralelo con el pulsador para filtrar los rebotes con un RC.
 
-## 推挽和开漏
+## Push-pull y drenador abierto
 
-输出引脚内部是两只 MOSFET：上管接电源，下管接地。
+Adentro de un pin de salida hay dos MOSFET: el de arriba va a la alimentación y el de abajo, a masa.
 
 <OutputStageLab />
 
-| 对比 | 推挽 | 开漏 |
+| Comparación | Push-pull | Drenador abierto |
 | --- | --- | --- |
-| 输出 1 | 上管导通，主动拉高 | 下管关断，靠外部上拉电阻拉高 |
-| 输出 0 | 下管导通，拉低 | 下管导通，拉低 |
-| 用在哪 | 点灯、一般的数字信号 | 多个输出共用一根线 |
+| Salida en 1 | conduce el de arriba: lleva activamente a alto | el de abajo no conduce: la pull-up externa lleva a alto |
+| Salida en 0 | conduce el de abajo: lleva a bajo | conduce el de abajo: lleva a bajo |
+| Se usa para | LED, señales digitales comunes | varias salidas compartiendo una línea |
 
-**推挽**是默认选择。**开漏**只会拉低，几个开漏输出接在同一根线上不会互相打架，谁拉低都算数。后面的 I²C 总线就靠这一点。
+**Push-pull** es la opción por defecto. **Drenador abierto** solo puede llevar a bajo: varias salidas de drenador abierto en la misma línea no se pelean, y cualquiera que lleve a bajo, manda. El bus I²C se basa justamente en esto.
 
-## 引脚能带多大的负载
+## Cuánta carga aguanta un pin
 
-引脚输出高电平、电流流出去，叫**拉电流**；输出低电平、电流流进来，叫**灌电流**。每个引脚能承受的量级是 10–20 mA，整颗芯片还有总电流上限，具体数字以数据手册为准。
+Cuando el pin está en alto y la corriente sale, el pin **entrega** corriente (source); cuando está en bajo y la corriente entra, **absorbe** corriente (sink). Cada pin aguanta del orden de 10–20 mA, y el chip completo tiene además un límite total: los números exactos, en la hoja de datos.
 
-点一颗 LED 没问题，但要串限流电阻。LED 可以接在引脚和地之间（输出 1 时亮），也可以接在电源和引脚之间（输出 0 时亮）。3.3 V 驱动红色 LED（压降约 2 V），取 5 mA：
+Un LED no hay problema, pero con resistencia limitadora. El LED puede ir entre el pin y masa (prende con salida en 1) o entre la alimentación y el pin (prende con salida en 0). Con 3.3 V, para un LED rojo (unos 2 V de caída) y 5 mA:
 
 $$
 R = \frac{3.3\ \text{V} - 2\ \text{V}}{5\ \text{mA}} = 260\ \Omega
 $$
 
-取相近的标准值 270 Ω。
+Se usa el valor normalizado cercano, 270 Ω.
 
-电机、继电器、灯带动辄几百毫安，引脚带不动。让引脚去控制一只三极管（S8050）或 MOSFET（AO3400），由它来开关负载。
+Motores, relés y tiras de LED piden cientos de mA: el pin no alcanza. El pin comanda un transistor (S8050) o un MOSFET (AO3400), y ese componente conmuta la carga.
 
-<Warn title="5 V 和 3.3 V 不能直接相连">
-3.3 V 单片机的引脚大多不耐 5 V，把 5 V 器件的输出直接接上去，可能烧坏引脚。中间要加分压电阻或电平转换电路，「常见单元电路」一课会讲。
+<Warn title="5 V y 3.3 V no se conectan directo">
+La mayoría de los pines de un microcontrolador de 3.3 V no toleran 5 V: si conectás directo la salida de un componente de 5 V, el pin se puede quemar. En el medio va un divisor o un adaptador de niveles; se ve en la lección "Circuitos típicos".
 </Warn>
 
-同一个引脚往往还能切换成别的功能：ADC 输入、PWM 输出、外部中断、串口等，叫**复用功能**。哪个引脚能复用成什么，查手册的引脚表。
+Muchas veces un mismo pin puede pasar a otras funciones: entrada de ADC, salida PWM, interrupción externa, puerto serie, etc. Son las **funciones alternativas**. Qué función puede tomar cada pin está en la tabla de pines de la hoja de datos.
 
 <Quiz
-  question="要用 3.3 V 单片机控制一只 12 V、线圈电流 40 mA 的继电器，怎么接？"
-  options={["引脚直接接继电器线圈", "引脚经电阻驱动一只三极管，由三极管开关线圈，线圈两端并续流二极管", "把三个引脚并在一起驱动线圈"]}
+  question="Querés comandar con un microcontrolador de 3.3 V un relé de 12 V con 40 mA de bobina. ¿Cómo lo conectás?"
+  options={["El pin directo a la bobina del relé", "El pin, con una resistencia, maneja un transistor que conmuta la bobina, con un diodo de rueda libre en paralelo", "Tres pines en paralelo manejando la bobina"]}
   answer={1}
-  explain="引脚只有 3.3 V，也给不出 40 mA。让三极管或 MOSFET 去开关 12 V 的线圈，线圈是感性负载，别忘了续流二极管。"
+  explain="El pin solo tiene 3.3 V y no da 40 mA. Un transistor o un MOSFET conmuta la bobina de 12 V; como es una carga inductiva, no te olvides del diodo de rueda libre."
 />
 
-## 小结
+## Resumen
 
-- **单片机**把 CPU、存储器和外设做进一颗芯片；**GPIO** 是由程序控制的输入输出引脚。
-- 输入引脚是高阻，不能悬空：用 4.7 kΩ–10 kΩ 的上拉或下拉电阻（或内部上拉）给它一个默认电平。
-- 机械按键会抖，软件里等 10–20 ms 再确认。
-- **推挽**能主动输出高和低；**开漏**只能拉低，高电平靠上拉电阻。
-- 每个引脚只能给 10–20 mA：LED 要串限流电阻，大负载交给三极管或 MOSFET；5 V 和 3.3 V 之间要做电平转换。
+- El **microcontrolador** trae CPU, memoria y periféricos en un chip; los **GPIO** son pines de entrada/salida controlados por programa.
+- Una entrada está en alta impedancia y no puede quedar al aire: una pull-up o pull-down de 4.7–10 kΩ (o la pull-up interna) le da un nivel por defecto.
+- Los pulsadores mecánicos rebotan: por software, se espera 10–20 ms antes de confirmar.
+- **Push-pull** saca activamente alto y bajo; **drenador abierto** solo lleva a bajo, y el alto lo da la pull-up.
+- Cada pin da 10–20 mA: los LED llevan resistencia limitadora, las cargas grandes van con transistor o MOSFET, y entre 5 V y 3.3 V hace falta adaptar niveles.

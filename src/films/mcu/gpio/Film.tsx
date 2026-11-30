@@ -10,7 +10,7 @@ const AMP = trace.current
 const GOOD = trace.good
 
 /*
- * 单片机与 GPIO, ~52 s. Scenes, each keyed to the words that introduce it:
+ * Microcontroladores y GPIO, ~52 s. Scenes, each keyed to the words that introduce it:
  *   title → a chip grows pins
  *   → output: write 1, the pin goes high, the LED lights
  *   → input: the pin only looks at the outside level; unplugged it reads noise
@@ -55,7 +55,7 @@ function Stage({ t, b, still }: StageProps) {
       <Scene o={load}>
         <Load t={t} b={b} still={still} />
       </Scene>
-      <Outro t={t} b={b} still={still} hint="按一按按键，看引脚读到什么" tryAt={b.tryit} />
+      <Outro t={t} b={b} still={still} hint="Apretá el pulsador y mirá qué lee el pin" tryAt={b.tryit} />
     </>
   )
 }
@@ -96,19 +96,19 @@ function Title({ t, b, rise }: { t: number; b: Record<string, number>; rise: (at
         })}
       </Svg>
       <T x={50} y={9} size={6.4} weight={600} o={enter(t, 0.3, 0.6)} dy={rise(0.3)}>
-        单片机与 GPIO
+        Microcontroladores y GPIO
       </T>
       <T x={50} y={27} size={3.4} weight={600} o={chip}>
-        单片机
+        Microcontrolador
       </T>
       <T x={50} y={34} size={2.2} color={MUTED} o={chip}>
         MCU
       </T>
       <T x={28.6} y={31} size={2.6} anchor="end" color={MUTED} o={enter(t, b.pins + 0.2)}>
-        引脚
+        Pin
       </T>
       <T x={71.4} y={31} size={2.6} anchor="start" color={MUTED} o={enter(t, b.pins + 0.3)}>
-        引脚
+        Pin
       </T>
     </>
   )
@@ -149,19 +149,19 @@ function Output({ t, b, still }: StageProps) {
         <Dots poly={back} t={still ? 0 : t} o={lit * 0.9} n={3} />
       </Svg>
       <T x={19} y={cy - 8} size={2.4} color={MUTED} o={pinO}>
-        单片机
+        Microcontrolador
       </T>
       <T x={19} y={cy + 2} size={4.6} weight={600} color={VOLT} o={wr} className="tabular">
-        写 1
+        Escribe 1
       </T>
       <T x={48} y={cy - 5.5} size={2.4} color={MUTED} o={parts}>
-        限流电阻
+        Resistencia limitadora
       </T>
       <T x={32} y={cy + 5} size={2.8} weight={600} color={VOLT} anchor="start" o={enter(t, b.high + 0.1)}>
-        高电平 3.3 V
+        Nivel alto 3.3 V
       </T>
       <T x={19} y={cy + 19} size={2.6} color={MUTED} o={pinO}>
-        输出
+        Salida
       </T>
     </>
   )
@@ -211,25 +211,25 @@ function Input({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={19} y={cy - 8} size={2.4} color={MUTED} o={wire}>
-        单片机
+        Microcontrolador
       </T>
       <T x={19} y={cy + 1.5} size={2.4} color={MUTED} o={enter(t, b.look)}>
-        读到
+        Leído
       </T>
       <T x={19} y={cy + 8} size={5} weight={600} color={t < b.open ? (level ? VOLT : undefined) : MUTED} o={enter(t, b.look)} className="tabular">
         {level}
       </T>
       <T x={19} y={cy + 19} size={2.6} color={MUTED} o={wire}>
-        输入
+        Entrada
       </T>
       <T x={75} y={13} size={2.6} color={MUTED} o={wire * (1 - open)}>
-        外面的电压：高还是低
+        La tensión de afuera: ¿alta o baja?
       </T>
       <T x={75} y={13} size={2.6} color={MUTED} o={open}>
-        什么都不接：读数乱跳
+        Sin nada: la lectura salta
       </T>
       <T x={37} y={cy + 6} size={2.4} color={MUTED} o={open}>
-        悬空
+        Al aire
       </T>
     </>
   )
@@ -280,10 +280,10 @@ function Pull({ t, b, still }: StageProps) {
         <path d={head(30, cy, -1, 1.2)} strokeWidth={0.4} stroke={wireC} opacity={enter(t, b.pull, 0.5)} />
       </Svg>
       <T x={19} y={cy - 8} size={2.4} color={MUTED}>
-        单片机
+        Microcontrolador
       </T>
       <T x={19} y={cy + 2} size={2.4} color={MUTED} o={enter(t, b.pull + 0.3)}>
-        读到
+        Leído
       </T>
       <T x={19} y={cy + 8.5} size={5} weight={600} color={high ? VOLT : undefined} o={enter(t, b.pull + 0.3)} className="tabular">
         {high ? 1 : 0}
@@ -292,21 +292,21 @@ function Pull({ t, b, still }: StageProps) {
         3.3 V
       </T>
       <T x={jx + 4.5} y={17} size={2.6} anchor="start" color={MUTED} o={R}>
-        上拉电阻
+        Resistencia de pull-up
       </T>
       <T x={jx + 6.5} y={38} size={2.6} anchor="start" color={MUTED} o={btn}>
-        按键
+        Pulsador
       </T>
       <T x={73} y={19} size={2.8} anchor="start" o={enter(t, b.dflt)}>
         <span className="inline-flex items-baseline gap-[0.6em]">
-          <span style={{ color: MUTED }}>没按</span>
-          <span style={{ color: VOLT, fontWeight: 600 }}>读到 1</span>
+          <span style={{ color: MUTED }}>Suelto</span>
+          <span style={{ color: VOLT, fontWeight: 600 }}>Lee 1</span>
         </span>
       </T>
       <T x={73} y={27} size={2.8} anchor="start" o={enter(t, b.press)}>
         <span className="inline-flex items-baseline gap-[0.6em]">
-          <span style={{ color: MUTED }}>按下</span>
-          <span style={{ fontWeight: 600 }}>读到 0</span>
+          <span style={{ color: MUTED }}>Apretado</span>
+          <span style={{ fontWeight: 600 }}>Lee 0</span>
         </span>
       </T>
     </>
@@ -346,19 +346,19 @@ function Bounce({ t, b }: Pick<StageProps, "t" | "b">) {
         </g>
       </Svg>
       <T x={x0 - 2} y={20} size={2.6} anchor="end" color={MUTED} o={ok}>
-        引脚
+        Pin
       </T>
       <T x={x0 - 2} y={41} size={2.6} anchor="end" color={MUTED} o={wait}>
-        确认
+        Confirmado
       </T>
       <T x={x0 + 2.45 * slot} y={7.5} size={2.6} weight={600} color={VOLT} o={enter(t, b.shake + 0.2)}>
-        触点弹跳
+        El contacto rebota
       </T>
       <T x={x0 + 3.1 * slot} y={31.5} size={2.6} weight={600} color={MUTED} o={wait}>
-        等 10 到 20 毫秒
+        Espera 10 a 20 ms
       </T>
       <T x={x0 + 6.3 * slot} y={51} size={2.6} color={GOOD} o={enter(t, b.wait + 1.2)}>
-        再确认：按下
+        Recién confirma: apretado
       </T>
     </>
   )
@@ -417,22 +417,22 @@ function OutputStages({ t, b }: Pick<StageProps, "t" | "b">) {
         <path d="M50 8V46" stroke={LINE} strokeWidth={0.2} opacity={odO} strokeDasharray="0.8 0.8" />
       </Svg>
       <T x={L} y={5} size={3.2} weight={600} o={enter(t, b.pp - 0.1, 0.4)}>
-        推挽
+        Push-pull
       </T>
       <T x={R} y={5} size={3.2} weight={600} o={odO}>
-        开漏
+        Drenador abierto
       </T>
       <T x={L + 5.5} y={16} size={2.2} anchor="start" color={MUTED} o={ppO}>
-        上管
+        Transistor de arriba
       </T>
       <T x={L + 5.5} y={38} size={2.2} anchor="start" color={MUTED} o={ppO}>
-        下管
+        Transistor de abajo
       </T>
       <T x={R + 5.5} y={38} size={2.2} anchor="start" color={MUTED} o={odO}>
-        下管
+        Transistor de abajo
       </T>
       <T x={R - 3.5} y={17} size={2.2} anchor="end" color={MUTED} o={odO}>
-        外部上拉
+        Pull-up externa
       </T>
       <T x={L + 6} y={22.5} size={2.8} weight={600} color={k(ppHigh)} o={ppO} className="tabular">
         {ppHigh ? "1" : "0"}
@@ -441,10 +441,10 @@ function OutputStages({ t, b }: Pick<StageProps, "t" | "b">) {
         {odHigh ? "1" : "0"}
       </T>
       <T x={L} y={50} size={2.5} color={MUTED} o={enter(t, b.ppBoth)}>
-        主动拉高，也主动拉低
+        Lleva a alto y a bajo
       </T>
       <T x={R} y={50} size={2.5} color={MUTED} o={enter(t, b.odLow)}>
-        只会拉低，高靠电阻
+        Solo lleva a bajo; el alto lo da la resistencia
       </T>
     </>
   )
@@ -477,16 +477,16 @@ function Load({ t, b, still }: StageProps) {
         <path d={`M${lerp(24, 34, 0)} ${cy + 6}`} strokeWidth={0} />
       </Svg>
       <T x={19} y={cy} size={2.6} color={MUTED} o={on}>
-        单片机
+        Microcontrolador
       </T>
       <T x={48} y={cy - 5.5} size={2.6} weight={rr > 0.5 ? 600 : 400} color={rr > 0.5 ? undefined : MUTED} o={enter(t, b.limR - 0.2)}>
-        限流电阻
+        Resistencia limitadora
       </T>
       <T x={50} y={36} size={3.2} o={lim} dy={0}>
         <span className="inline-flex items-baseline gap-[0.5em]">
-          <span style={{ color: MUTED }}>每个引脚最多</span>
+          <span style={{ color: MUTED }}>Máximo por pin</span>
           <span className="tabular" style={{ color: AMP, fontWeight: 600, fontSize: "1.3em" }}>
-            10 到 20 mA
+            10 a 20 mA
           </span>
         </span>
       </T>
@@ -503,7 +503,7 @@ function Load({ t, b, still }: StageProps) {
 }
 
 export const film: FilmDef = {
-  title: "单片机与 GPIO",
+  title: "Microcontroladores y GPIO",
   timing,
   poster: 6.0,
   Stage,

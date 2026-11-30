@@ -3,61 +3,61 @@
  "lines": [
   {
    "id": "intro",
-   "text": "I 二 C 省线，但是慢。要速度，就用 S P I。",
+   "text": "I²C ahorra cables pero es lento. Para velocidad, SPI.",
    "start": 0.9,
    "end": 5.95
   },
   {
    "id": "wires",
-   "text": "四根线：时钟、发出的数据、收回的数据，再加一根片选。",
+   "text": "Cuatro líneas: reloj, datos que salen, datos que vuelven y un chip select.",
    "start": 6.65,
    "end": 12.15
   },
   {
    "id": "sel",
-   "text": "每个从机有自己的片选线，拉低谁，就是和谁说话。",
+   "text": "Cada esclavo tiene su chip select: al que se le pone en bajo, es con quien se habla.",
    "start": 12.85,
    "end": 17.68
   },
   {
    "id": "shift",
-   "text": "主机和从机各有一个移位寄存器，首尾相接成一个环。",
+   "text": "Maestro y esclavo tienen cada uno un registro de desplazamiento, unidos en anillo.",
    "start": 18.48,
    "end": 23.33
   },
   {
    "id": "swap",
-   "text": "每个时钟，各自移出一位，同时移进一位。",
+   "text": "En cada pulso de reloj, cada uno saca un bit y a la vez recibe otro.",
    "start": 23.93,
    "end": 27.66
   },
   {
    "id": "eight",
-   "text": "八个时钟之后，主从就交换了一个字节。",
+   "text": "Después de ocho pulsos, maestro y esclavo intercambiaron un byte.",
    "start": 28.26,
    "end": 31.76
   },
   {
    "id": "read",
-   "text": "所以没有单独的读：想读，也得发一个字节出去。",
+   "text": "Por eso no hay una lectura aparte: para leer, también hay que enviar un byte.",
    "start": 32.56,
    "end": 37.3
   },
   {
    "id": "mode",
-   "text": "时钟空闲是高还是低，在哪个沿采样，组成四种模式。",
+   "text": "Si el reloj en reposo está alto o bajo y en qué flanco se muestrea forman cuatro modos.",
    "start": 38.1,
    "end": 43.17
   },
   {
    "id": "speed",
-   "text": "没有地址和应答，但推挽输出很快，能到几十兆赫。",
+   "text": "No tiene dirección ni confirmación, pero las salidas push-pull son rápidas: llega a decenas de MHz.",
    "start": 43.97,
    "end": 48.47
   },
   {
    "id": "outro",
-   "text": "下面的实验里，点一下时钟，看两个寄存器怎么换字节。",
+   "text": "En el simulador de abajo, tocá el reloj y mirá cómo los dos registros intercambian el byte.",
    "start": 49.27,
    "end": 53.7
   }
@@ -98,58 +98,53 @@
  "captions": [
   {
    "start": 0.9,
-   "end": 2.94,
-   "text": "I²C 省线，但是慢。"
-  },
-  {
-   "start": 3.97,
    "end": 5.95,
-   "text": "要速度，就用 SPI。"
+   "text": "I²C ahorra cables pero es lento. Para velocidad, SPI."
   },
   {
    "start": 6.65,
    "end": 12.15,
-   "text": "四根线：时钟 SCK、发出的数据 MOSI、收回的数据 MISO，再加一根片选 CS。"
+   "text": "Cuatro líneas: reloj, datos que salen, datos que vuelven y un chip select."
   },
   {
    "start": 12.85,
    "end": 17.68,
-   "text": "每个从机有自己的片选线，拉低谁，就是和谁说话。"
+   "text": "Cada esclavo tiene su chip select: al que se le pone en bajo, es con quien se habla."
   },
   {
    "start": 18.48,
    "end": 23.33,
-   "text": "主机和从机各有一个移位寄存器，首尾相接成一个环。"
+   "text": "Maestro y esclavo tienen cada uno un registro de desplazamiento, unidos en anillo."
   },
   {
    "start": 23.93,
    "end": 27.66,
-   "text": "每个时钟，各自移出一位，同时移进一位。"
+   "text": "En cada pulso de reloj, cada uno saca un bit y a la vez recibe otro."
   },
   {
    "start": 28.26,
    "end": 31.76,
-   "text": "8 个时钟之后，主从就交换了一个字节。"
+   "text": "Después de ocho pulsos, maestro y esclavo intercambiaron un byte."
   },
   {
    "start": 32.56,
    "end": 37.3,
-   "text": "所以没有单独的读：想读，也得发一个字节出去。"
+   "text": "Por eso no hay una lectura aparte: para leer, también hay que enviar un byte."
   },
   {
    "start": 38.1,
    "end": 43.17,
-   "text": "时钟空闲是高还是低，在哪个沿采样，组成四种模式。"
+   "text": "Si el reloj en reposo está alto o bajo y en qué flanco se muestrea forman cuatro modos."
   },
   {
    "start": 43.97,
    "end": 48.47,
-   "text": "没有地址和应答，但推挽输出很快，能到几十 MHz。"
+   "text": "No tiene dirección ni confirmación, pero las salidas push-pull son rápidas: llega a decenas de MHz."
   },
   {
    "start": 49.27,
    "end": 53.7,
-   "text": "下面的实验里，点一下时钟，看两个寄存器怎么换字节。"
+   "text": "En el simulador de abajo, tocá el reloj y mirá cómo los dos registros intercambian el byte."
   }
  ]
 }

@@ -1,100 +1,100 @@
 import { UartFrameLab } from "@/widgets/mcu/UartFrameLab"
 import { UartWiringFigure } from "@/widgets/mcu/UartWiringFigure"
 
-单片机要把数据送给电脑、GPS 模块或另一块单片机，最简单的办法是串口：两根线，一位一位地发。调试时在电脑上看到的打印信息，走的几乎都是它。
+Para mandar datos de un microcontrolador a una computadora, un módulo GPS u otro microcontrolador, lo más simple es el puerto serie: dos cables, un bit por vez. Los mensajes de depuración que ves en la computadora pasan casi siempre por él.
 
-## 两根线，没有时钟
+## Dos cables, sin reloj
 
-**UART**（通用异步收发器）每个方向用一根线：**TX** 发送，**RX** 接收。「异步」的意思是没有时钟线，收发双方按事先约定好的速度各自计时。
+La **UART** (transmisor-receptor asincrónico universal) usa un cable por sentido: **TX** transmite y **RX** recibe. "Asincrónico" significa que no hay línea de reloj: los dos lados miden el tiempo por su cuenta a una velocidad acordada de antemano.
 
-<Figure caption="TX 接对方的 RX，交叉连接；两边的地必须连在一起">
+<Figure caption="TX va al RX del otro, cruzados; las dos masas tienen que estar unidas">
 <UartWiringFigure />
 </Figure>
 
-接线有两条规矩：
+Hay dos reglas de conexión:
 
-- **交叉**：我的 TX 接你的 RX，我的 RX 接你的 TX。
-- **共地**：电压是两点之间的量。没有公共的地，对方就没法判断这根线是高是低。
+- **Cruzar**: mi TX al RX del otro, y mi RX al TX del otro.
+- **Masa común**: la tensión es entre dos puntos. Sin masa común, el otro lado no puede saber si la línea está alta o baja.
 
-## 一帧数据长什么样
+## Cómo es una trama
 
-线路空闲时保持高电平。发一个字节的过程叫一**帧**：
+En reposo la línea queda en alto. Enviar un byte es una **trama**:
 
-| 部分 | 电平 | 作用 |
+| Parte | Nivel | Función |
 | --- | --- | --- |
-| 起始位 | 低，1 位 | 下降沿告诉接收端「开始计时」 |
-| 数据位 | 8 位，低位先发 | 要传的字节 |
-| 校验位 | 可选，1 位 | 把 1 的个数凑成偶数或奇数，能查出单个位的错 |
-| 停止位 | 高，1 位 | 让线路回到高电平，下一帧才有下降沿 |
+| Bit de inicio | bajo, 1 bit | el flanco descendente le avisa al receptor "empezá a contar" |
+| Bits de datos | 8 bits, primero el menos significativo | el byte a transmitir |
+| Bit de paridad | opcional, 1 bit | completa la cantidad de unos para que sea par o impar: detecta un bit erróneo |
+| Bit de parada | alto, 1 bit | devuelve la línea a alto, para que la próxima trama tenga flanco descendente |
 
-最常见的格式写作 **8N1**：8 个数据位，无校验（None），1 个停止位。一个字节在线上占 10 位。
+El formato más común se escribe **8N1**: 8 bits de datos, sin paridad (None) y 1 bit de parada. Cada byte ocupa 10 bits en la línea.
 
 <UartFrameLab />
 
-字符 A 的编码是 0x41，二进制 0100 0001。低位先发，所以线上依次是 1、0、0、0、0、0、1、0。
+El carácter A se codifica como 0x41, en binario 0100 0001. Primero va el bit menos significativo, así que en la línea salen 1, 0, 0, 0, 0, 0, 1, 0.
 
-## 波特率
+## Baudios
 
-**波特率**是每秒传多少位，每一位的时长是它的倒数：
+La **velocidad en baudios** es cuántos bits por segundo se transmiten; cada bit dura la inversa:
 
 $$
-T_{bit} = \frac{1}{\text{波特率}} = \frac{1}{9600} \approx 104\ \mu\text{s}
+T_{bit} = \frac{1}{\text{baudios}} = \frac{1}{9600} \approx 104\ \mu\text{s}
 $$
 
-| 波特率 | 每位时长 | 8N1 每秒字节数 |
+| Baudios | Duración de un bit | Bytes por segundo en 8N1 |
 | --- | --- | --- |
 | 9600 | 104 μs | 960 |
 | 115200 | 8.68 μs | 11520 |
 
-接收端从起始位的下降沿开始，按自己的时钟在每一位的中间采样。两边的时钟不可能完全一样，偏差一位位累积。好在每一帧的起始位都会重新对齐，只要一帧之内不跑出半位就行。8N1 的最后一位，中心在第 9.5 位：
+El receptor arranca en el flanco descendente del bit de inicio y muestrea en el medio de cada bit con su propio reloj. Los dos relojes nunca son idénticos, y la diferencia se acumula bit a bit. Por suerte, el bit de inicio de cada trama vuelve a alinear todo: alcanza con no correrse medio bit dentro de una trama. En 8N1, el centro del último bit está en el bit 9.5:
 
 $$
-9.5 \times \text{偏差} < 0.5 \quad\Rightarrow\quad \text{偏差} < 5.3\%
+9.5 \times \text{error} < 0.5 \quad\Rightarrow\quad \text{error} < 5.3\ \%
 $$
 
-这是两边误差加起来的理论上限。实际要留余量，控制在 2% 以内。
+Ese es el límite teórico de la suma de los errores de los dos lados. En la práctica hay que dejar margen: por debajo del 2 %.
 
 <Quiz
-  question="8N1、9600 波特率，连续发送 100 个字节大约要多久？"
-  options={["约 83 ms", "约 104 ms", "约 10 ms"]}
+  question="En 8N1 a 9600 baudios, ¿cuánto tarda aproximadamente enviar 100 bytes seguidos?"
+  options={["Unos 83 ms", "Unos 104 ms", "Unos 10 ms"]}
   answer={1}
-  explain="每个字节连同起始位和停止位共 10 位，100 个字节是 1000 位，1000 ÷ 9600 ≈ 104 ms。"
+  explain="Cada byte, con bit de inicio y de parada, son 10 bits; 100 bytes son 1000 bits, y 1000 ÷ 9600 ≈ 104 ms."
 />
 
-## 电平：TTL、RS-232 和 USB
+## Niveles: TTL, RS-232 y USB
 
-UART 只规定帧的格式，线上的电压另有几种标准：
+La UART solo define el formato de la trama; para la tensión en la línea hay varios estándares:
 
-| 名称 | 逻辑 1 | 逻辑 0 | 说明 |
+| Nombre | 1 lógico | 0 lógico | Comentario |
 | --- | --- | --- | --- |
-| TTL 串口 | 3.3 V 或 5 V | 0 V | 单片机引脚直接出来的就是它 |
-| RS-232 | −3 V 到 −15 V | +3 V 到 +15 V | 老式电脑和工业设备的 9 针口，要用 MAX232、MAX3232 这类芯片转换 |
-| USB 转串口 | — | — | CH340、CP2102 等芯片，把 TTL 串口变成电脑上的一个串口 |
+| Serie TTL | 3.3 V o 5 V | 0 V | es lo que sale directo del pin del microcontrolador |
+| RS-232 | −3 V a −15 V | +3 V a +15 V | el conector de 9 pines de computadoras viejas y equipos industriales; se adapta con chips como MAX232 o MAX3232 |
+| USB a serie | — | — | chips como CH340 o CP2102 convierten el serie TTL en un puerto serie de la computadora |
 
-<Warn title="RS-232 不能直接接单片机">
-RS-232 的电压有正有负，幅度可达十几伏，逻辑还是反的。直接接到单片机引脚上会烧坏它。
+<Warn title="RS-232 no se conecta directo a un microcontrolador">
+RS-232 tiene tensiones positivas y negativas, de hasta más de diez volts, y además la lógica está invertida. Conectado directo a un pin de microcontrolador, lo quema.
 </Warn>
 
-## 不通的时候先查什么
+## Qué revisar primero cuando no anda
 
-| 现象 | 多半是 |
+| Síntoma | Lo más probable |
 | --- | --- |
-| 收到乱码 | 两边波特率不一致 |
-| 完全收不到 | TX、RX 没有交叉，或者没共地 |
-| 只有一个方向通 | 有一根线没接对 |
-| 时好时坏，甚至烧了引脚 | 电平不匹配：5 V 接了 3.3 V，或 RS-232 接了 TTL |
+| Llegan caracteres raros | la velocidad en baudios no coincide entre los dos lados |
+| No llega nada | TX y RX no están cruzados, o falta la masa común |
+| Solo funciona en un sentido | un cable mal conectado |
+| A veces anda, o se quemó un pin | niveles incompatibles: 5 V en un pin de 3.3 V, o RS-232 en TTL |
 
 <Quiz
-  question="串口调试助手里收到的全是乱码，最先该查什么？"
-  options={["两边的波特率是否一致", "上拉电阻的阻值", "线是不是太长"]}
+  question="En el monitor serie solo aparecen caracteres raros. ¿Qué revisás primero?"
+  options={["Si coincide la velocidad en baudios de los dos lados", "El valor de las pull-ups", "Si el cable es muy largo"]}
   answer={0}
-  explain="乱码说明每一位都采错了位置，最常见的原因是波特率不一致。完全没有数据时，才去查 TX / RX 是否接反、有没有共地。"
+  explain="Caracteres raros significa que cada bit se muestrea en el lugar equivocado; la causa más común es una velocidad distinta. Si no llega nada, recién ahí se revisan TX/RX invertidos y la masa común."
 />
 
-## 小结
+## Resumen
 
-- UART 是异步的：没有时钟线，双方靠约定的**波特率**各自计时。
-- 接线：TX 接 RX、交叉连接，两边必须共地。
-- 一帧 = 起始位（低）+ 8 个数据位（低位先发）+ 可选校验位 + 停止位（高），最常用 8N1。
-- 两边波特率的偏差合计要远小于 5%。收到乱码先查波特率。
-- 单片机的串口是 TTL 电平；接 RS-232 要用 MAX232 类芯片，接电脑用 CH340、CP2102 这类 USB 转串口芯片。
+- La UART es asincrónica: no hay línea de reloj y los dos lados miden el tiempo con una **velocidad en baudios** acordada.
+- Conexión: TX a RX, cruzados, y masa común obligatoria.
+- Una trama = bit de inicio (bajo) + 8 bits de datos (primero el menos significativo) + paridad opcional + bit de parada (alto); lo más común es 8N1.
+- La suma de errores de velocidad de los dos lados tiene que estar muy por debajo del 5 %. Con caracteres raros, revisá primero los baudios.
+- El puerto serie del microcontrolador es de nivel TTL; para RS-232 hace falta un chip tipo MAX232, y para la computadora, un USB a serie como CH340 o CP2102.
